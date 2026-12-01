@@ -1,0 +1,142 @@
+## 2.13.26 — 2026-10-19
+
+## 2.13.26
+
+### Bug fixes
+
+**RBAC binding subjects become stale when a composition's controller identity rotates** — on every composition version bump the controller ServiceAccount is replaced, but the derived `<release>-krateo-rbac` ClusterRoleBinding still names the retired one. The binding grants nothing and logs nothing; the first symptom is "could not get information about the resource: \<kind\>", which reads as a missing CRD. The fix re-subjects every affected binding at the point where the old controller is actually retired (the deployment reconcile that replaces it), so the stale subject is corrected in the same reconcile that creates it rather than waiting for a later Observe cycle. The 2.13.24/2.13.25 path via `cdc` Observe still runs as a fallback but is no longer the primary repair.
+
+No chart change is required — core-provider already holds the necessary RBAC verbs cluster-wide.
+
+### Test improvements
+
+The end-to-end test for the `#66` JSON Patch fix (`TestE2E_PolicyDoesNotDenyQuantityStrings`) had two silent faults that prevented it from ever reproducing the defect it claims:
+
+- The CRD fixture was generated through `GenerateCRD`, which rewrites `type: number` fields to `type: string`. The numeric `cpu` field was therefore a string, the offending value was valid, and the policy never fired.
+- The assertion was widened to a whole error family after the exact 057 string failed, allowing a CRD-registration race to satisfy the check with a different error rather than the #66 conversion error.
+
+The fixture is now hand-built (with a note prohibiting regeneration) and two deterministic probes replace the 3-second sleep: `waitPolicyActive` confirms the policy is bound and the apiserver can type the kind before the control arm runs; `waitConversionDenialClears` confirms the control policy has ceased to apply before the shipped arm runs. The arms now reproduce the krateo-057 messages exactly.
+
+
+## 2.13.25 — 2026-10-14
+
+## 2.13.25
+
+### Bug Fixes
+
+**Policy mutation was broken on every cluster since 2.13.23 (#173, #174)**
+
+The `#66` fix that switched the composition-version `MutatingAdmissionPolicy` from `ApplyConfiguration` to `JSON Patch` only changed `policy.objects()` in Go — both Helm chart templates (`core-provider` and `core-provider-target`) kept the old `ApplyConfiguration` mutation. Every cluster takes its policy from a chart, so no cluster received the fix.
+
+`ApplyConfiguration` converts the entire incoming object to a typed form before merging. A `Quantity` string like `"200m"` in a field the schema types as numeric fails that conversion and the admission webhook **denies the write**. Because the installer's self-heal loop re-applies its whole manifest on every cycle, one such composition wedges the entire umbrella reconcile.
+
+This release ships three coordinated repairs:
+
+1. Both chart templates are updated to the JSON Patch form, byte-identical to `policy.objects()`.
+2. The local target now **migrates** an existing legacy policy on reconcile. Previously `upgradeLegacyPolicy` was unreachable on local (management-cluster) targets because it was guarded by `!e.remote`. The migration is non-fatal: it is a stopgap until the chart upgrade lands; the corrected chart is the real repair.
+3. A new parity test (`TestChartPolicyMatchesGeneratedPolicy`) parses both chart templates and asserts structural equality against `policy.objects()`, so this class of divergence cannot recur silently.
+
+Additionally, the e2e test was found to carry its own hand-written copy of the policy still on the pre-fix mutation. It now calls `EnsureCompositionVersionPolicy` and asserts the live object is `JSONPatch`. A new differential test (`TestE2E_PolicyDoesNotDenyQuantityStrings`) verifies that the JSON Patch form avoids the conversion failure, not merely that it has a different shape.
+
+A silent bug in `upgradeLegacyPolicy` was also fixed: it returned `nil` on a malformed `spec.mutations`, making a broken policy indistinguishable from "nothing to migrate".
+
+### Documentation
+
+**`krateo.io/composition-version` semantics clarified (#172)**
+
+The label records the served CRD version an instance was **last written through**, not the version it was created at and not evidence of controller ownership. The distinction cost real investigation time during the krateo-057 incident. Comment-only changes at five sites; no behaviour change.
+
+### Tests
+
+**Guard against doc-comment re-parenting (#171)**
+
+A new repository-wide check detects when a declaration's doc comment begins with the name of a *different* declaration in the same file while that other declaration has no doc comment of its own — the exact shape of a silent re-parenting that nearly shipped in `#167`. On its first run it found two additional instances in `deploy/restactionrbac.go` and `restactionrbac/generate.go`, both fixed (comment moves only, no behaviour change).
+
+
+## 2.13.24 — 2026-10-13
+
+## 2.13.24
+
+### Bug Fixes
+
+**CDC: derived RBAC now granted before the helm operations that require it**
+
+A composition whose ServiceAccount binding had drifted (e.g. after a controller replacement) could not recover through any available code path:
+
+- In `Observe`, the RBAC apply was sequenced after the stuck-release recovery. The recovery's `Rollback` needs `get` on the chart's own kinds, failed without it, and returned before the grant that would have fixed it.
+- In `Delete`, the RBAC apply was absent entirely. Because anything with a `deletionTimestamp` exits `Observe` early, `Delete` was the only handler that could repair a deleting composition — and it never tried. In one reported incident (`krateo-057`), the portal composition looped rollback → uninstall every 5 minutes for 22 hours, deleting and recreating the portal's own cluster-admin binding on each pass.
+
+The fix (`applyDerivedRBAC` helper) moves the grant ahead of the stuck-release recovery in `Observe`, and adds the same call in `Delete` between the version-migration check and the stuck-uninstall recovery. `Delete`'s call is non-fatal: if chart-inspector is unavailable during teardown, a `RBACRefreshSkipped` warning is recorded and deletion proceeds on existing grants, avoiding a second class of wedge.
+
+`Create` is unchanged — its ordering was already correct.
+
+### Tests
+
+**chartfs: characterization test pins the `Kind` derivation contract**
+
+Adds a table-driven test that drives the real `GroupVersionKind` derivation through a real `ChartFS` built from an in-memory tarball. The expected values are observed outputs, not predicted ones, so the test catches actual drift in `gvr.go` rather than re-stating the author's mental model of it.
+
+Motivation: three blueprint catalogues (AWS, GCP, Azure — roughly 737 charts sharing a single generator core) reproduce this derivation to produce Composition CRDs. A silent change to `Kind` derivation (e.g. via a `flect` bump transiting through `controller-gen`) would rename every Composition type across all three catalogues at once. This test names the drift at the point it occurs.
+
+
+## 2.13.19 — 2026-09-30
+
+## 2.13.19
+
+### Bug fixes
+
+**CDC: not-ready children are now named in the Ready condition**
+
+The `Ready` condition previously reported "1 of 86 managed children are not ready" with no way to identify which child. Finding it required sweeping every kind under `composition.krateo.io` and checking individual CRs — ambiguous during a roll because compositions flap `Ready=False` transiently. In one incident this caused three wrong attributions in an evening.
+
+The message now reads: "1 of 86 managed children are not ready: deployments/krateo-system/web". Up to three identifiers are shown, with "+K more" when there are additional failures, matching the existing cap on the `childFailed` branch. The resource kind in the identifier (`secrets/…`, `deployments/…`) also resolves the ambiguity between Kubernetes objects and compositions that "managed children" previously left open.
+
+**CDC: two signals were silently discarded from the rollup**
+
+Two separate values computed on every reconcile were thrown away before reaching the condition:
+
+1. The tier-2 coverage caveat ("N of M managed children not health-evaluated"), introduced in 2.13.15, was unreachable — `resolveReady` never read the message field that carried it. The caveat now appends to the existing phase message rather than competing with it, so "Composition values updated (2 of 86 not health-evaluated)" is possible for the first time.
+
+2. When a RESTAction projected `ready=false`, the rollup's failing-children names were discarded and only the author's message was returned. The fix appends the names from the rollup so both signals appear together. The existing rule (a projected `ready=true` cannot override a positively-observed sick child) is unchanged and is now covered by a test.
+
+### CI
+
+**Stacked PRs now run the full check suite**
+
+Both `release-pullrequest.yaml` and `security.yml` filtered their `pull_request` trigger to `branches: [main]`. A PR targeting any other branch matched neither file and ran nothing — but GitHub rendered the result as a green tick ("All checks have passed"). The branch filter has been removed from the `pull_request` trigger while remaining on `push`. Stacked PRs now run the full matrix, including the e2e suite added in 2.13.17.
+
+Note: already-open stacked PRs will not pick this up until their base branch is updated (GitHub evaluates the trigger from the PR's base branch, not from `main`).
+
+
+## 2.13.15 — 2026-09-22
+
+## 2.13.15
+
+### Bug fixes
+
+**Compositions with a CronJob (or any chart using the standard `fullname` helper) could not install** — Generated RBAC objects (Role, RoleBinding, ClusterRole, ClusterRoleBinding) were named after the composition, which is also what Helm's conventional `{{ include "chart.fullname" . }}` template produces. Because Helm's install order places Role (21) and RoleBinding (23) before CronJob (34), the chart's own resources deterministically overwrote the generated ones on every attempt: the binding's subject was rewritten from the CDC's ServiceAccount to the chart's, leaving the controller with no link to the Role. The install then failed on the first resource kind the static baseline role did not already cover — appearing as a missing `batch/cronjobs` permission, which was not the real cause. Generated RBAC objects now carry a reserved `-krateo-rbac` suffix that a `fullname` template cannot produce. Additionally, writes into RBAC owned by an existing Helm release are now rejected with an explicit error, turning a previously silent revert into an actionable diagnosis. (#130, #131, #132)
+
+**A composition interrupted during its first create could wedge permanently** — Incomplete-create recovery checked whether the Helm release existed by calling `Observe`, which also computes drift and runs a self-heal apply. If the chart could not converge (e.g. because a missing RBAC rule blocked it), `Observe` returned an error and recovery interpreted that as "cannot determine creation result", refusing permanently. This wedged the composition and simultaneously blocked the reconcile that would have repaired the RBAC. The fix implements `ExistenceChecker` (from `unstructured-runtime` v1.5.0), which queries Helm storage directly for the narrow existence question only — no drift, no apply. A release in any status (including failed or pending) counts as existing, because the question is whether the create landed, not whether it succeeded. (#133)
+
+**`CompositionDefinition` carried no `Ready` condition after a first-reconcile failure** — `Observe`'s error paths returned early without seeding a `Ready=False` condition, so a definition failing its first reconcile showed only `Synced=False`. It was invisible to any sweep filtering on `Ready==False` and read as "still starting" rather than "broken". The condition is now seeded before any work that can fail, and it persists across failures because `Status().Update` is called before the error is propagated. (#131)
+
+
+## 2.13.14 — 2026-09-22
+
+## 2.13.14
+
+### Documentation
+
+- Added internal reference doc (`docs/internals/cdc-events-and-logs.md`) describing what the CDC (change-data-capture) controller emits: events, structured logs, and the predicates that gate each. Useful for operators debugging reconciliation behaviour or building alerting on top of controller output.
+
+### CI
+
+- Added `.github/workflows/release-notes.yaml` — a trigger shim for the org-wide reusable workflow that auto-generates release notes on a release tag. No operator action required.
+
+### Dependency updates
+
+- `google.golang.org/grpc` bumped from 1.82.1–1.83.0 to **1.83.2** across `core-provider`, `chart-inspector`, and `composition-dynamic-controller`.
+- `github.com/containerd/containerd` bumped from 1.7.33 to **1.7.35**.
+- `go.opentelemetry.io/otel/sdk` and `otlptrace/otlptracehttp` bumped from 1.44.0 to **1.45.0**; `otlptrace/otlptracegrpc` bumped from 1.34.0 to **1.45.0**.
+
+

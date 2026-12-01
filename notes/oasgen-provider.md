@@ -1,0 +1,202 @@
+## 0.32.0 — 2026-10-19
+
+## 0.32.0
+
+### Breaking
+
+**Path-item-level parameters are now read.** OAS allows a path item to declare `parameters` shared by all its operations; previously these were invisible. A required parameter declared only at path-item level never became a CRD spec field, leaving the generated kind unable to build its own URL.
+
+The fix is correct but changes generated CRDs for any RestDefinition whose document uses path-item parameters. Keycloak declares them on 273 of 274 paths (555 parameters); PagerDuty on 7. GitHub, Jira and SonarQube declare none.
+
+- **Optional** path-item parameters added to a spec: benign.
+- **Required** path-item parameters: the generated spec field is now marked `required`. Any existing CR that omits it will fail admission on create or on an update that touches the field. Stored CRs are not retroactively invalidated.
+
+The chart floor is 1.36, where CRD validation ratcheting (LockToDefault) is active, so an update that does not touch a newly-required field is still accepted.
+
+### New features
+
+**Swagger / OpenAPI 2.0 support.** Documents at version 2.0 were previously rejected outright. A second adapter now handles them without converting to 3.0 first, preserving the guarantee that `status.oasHash` always hashes the document as the vendor published it. Affected high-value targets: ArgoCD, Grafana, Argo Workflows, Harbor. Path-item parameter merging is honoured on the 2.0 side as well.
+
+**`includedSpecFields` allowlist.** A new field on `VerbsDescription` lets you name exactly the vendor schema fields you want in the generated spec, instead of excluding the ones you don't. This is the practical option when a vendor schema is wide (Keycloak's `RealmRepresentation` has 152 fields). Rules:
+
+- Mutually exclusive with `excludedSpecFields`.
+- Append-only (like `additionalStatusFields`); removing or reordering entries is rejected.
+- A listed field that does not exist is a hard error.
+- `configurationRef`, required-parameter fields, and identifier-selector fields are always kept regardless of the list.
+- Max 256 entries.
+
+**`dispatch` action verb.** For fire-and-forget endpoints (ArgoCD sync, GitHub `workflow_dispatch`, Jenkins build, Argo resubmit) that return no handle and are not idempotent. Because a level-based reconciler would re-POST on every pass, dispatch requires a correlation token: a CR-supplied value that the API echoes into an observable collection. The controller fires once per token; a changed token triggers one new invocation. Uncorrelated dispatch is refused — a resource that re-fires on every resync would report Ready while causing duplicate runs.
+
+Admission also refuses: dispatch combined with create or update, more than one dispatch per kind, and `compareScope` set alongside a dispatch verb. Delete is a no-op that releases the finalizer.
+
+**Note:** the dispatch verb has not yet been validated against a live vendor API.
+
+**Built-in name collision guard.** Generation now refuses to mint a CRD whose plural or singular name shadows a resource already served by the cluster (e.g. `deployments.github.krateo.io` shadowing `apps/v1 Deployment`). The check queries the discovery API at generation time, covers every non-CRD group, and fails open if discovery is unreachable. It refuses only while the CRD does not yet exist; once it does, it warns on every generation and leaves remediation to a human (renaming the kind destroys the old CRD's resources).
+
+**Snowplow URL warning at generation.** If a RestDefinition delegates a verb to a `*ApiRef` but the controller's ConfigMap carries no `URL_SNOWPLOW`, generation now emits an `ApiRefWithoutSnowplow` event. Previously the error surfaced only when the first CR was reconciled, by someone who may not have set the chart values. The default `rdc.env: {}` makes the unconfigured case the common one.
+
+### Fixes
+
+**Documentation corrections.** Two code comments still described the version-label fallback removed in 0.31.0, and stated the chart floor as 1.33. Both are corrected: the floor is 1.36, the fallback is gone, and the dead `version` field and `NewHandler` parameter that outlived it are removed. No behaviour change.
+
+### Docs
+
+Added a note explaining why the `oasgen-provider-crds` chart must never be renamed or replaced. A `helm uninstall` of that release removes the `restdefinitions.ogen.krateo.io` CRD and every RestDefinition on the cluster with it. The annotation that prevents this (`krateo.io/deletion-policy=orphan`) lives in the installer, not here.
+
+
+## 0.31.0 — 2026-10-19
+
+## 0.31.0
+
+### Per-verb `oasPath` (closes #108)
+
+A `verbsDescription` entry can now carry its own `spec.oasPath`, routing that verb's lookups to a different OpenAPI document than the resource default. The feature was previously blocked by an admission guard that has been removed.
+
+**Single-document resources are unaffected.** Generated CRDs are byte-identical; no action is required.
+
+### Required action for split-document resources
+
+If you use per-verb `oasPath`, re-read the generated Configuration CRD before upgrading any Configuration CR against it. A `query.<action>.<param>` entry's default value and `required` flag now come from that action's own document. Previously, the field-level resolution (whichever document answered first) was stamped onto every action — meaning a verb could silently receive the wrong default or omit a required field.
+
+### New failure mode: conflicting cross-document parameters
+
+If two verbs reference different documents and those documents describe the same parameter name with incompatible schemas, the RestDefinition is **refused at generation** (not admitted as a warning). This is scoped to cross-document conflicts only; same-document first-wins behaviour is unchanged and unaffected RestDefinitions cannot reach this check.
+
+### OAS hash is now composite
+
+The drift check previously hashed `spec.oasPath` alone. It now hashes every referenced document keyed by path in sorted order. Editing a secondary document will now register as drift and trigger regeneration. Before this fix, a changed secondary document left `status.OASHash` unchanged and the resource stayed Ready while serving a stale schema.
+
+### Validation status
+
+Generation was verified against the real published Aruba CloudServer documents on Kubernetes 1.36.1. The per-verb configuration-field fix (`dde0bb0`) was found during that live install, after the full static suite passed with a byte-identical golden CRD. No verb of a split-document resource has been exercised against a live vendor API in this release.
+
+
+## 0.26.0 — 2026-10-01
+
+## 0.26.0
+
+### Breaking
+
+**`render.*` values removed from the oasgen-provider chart.**
+The render sub-deployment has been extracted into its own chart, `controller-render-service`. Setting `render.enabled=true` is now rejected by `values.schema.json` — it is not silently ignored.
+
+**Migration:** uninstall the provider chart's render objects before installing the new `controller-render-service` component. The new chart produces the same object names that the old sub-deployment produced when `render.fullnameOverride` was set, so the two cannot coexist. Nothing in the controller itself changes.
+
+### New chart: `controller-render-service`
+
+`helm/controller-render-service` is a first-class chart (Deployment + Service + snowplow endpoint Secret), co-versioned with the provider and CRD charts. Its defaults are correct for composition use — `snowplowEndpoint.enabled: true`, port 8080, `automountServiceAccountToken: false` — so installing it as a Krateo component requires no `componentValues`. This mirrors how `blueprint-render-service` already works; previously the Controller Builder had no working defaults while Blueprint Builder did.
+
+### Bug fix: concurrent `BuildClient` calls corrupted each other's downloads
+
+`BuildClient` used a single fixed path (`/tmp/rest-dynamic-controller`) and called `os.RemoveAll` on it when each call finished. With `REST_CONTROLLER_WORKERS` (default 5) running concurrently, one worker's cleanup deleted files another worker was still writing, producing:
+
+```
+failed to download file: creating destination file:
+open /tmp/rest-dynamic-controller/repository.yaml: no such file or directory
+```
+
+The race rate tracks concurrency, not a clock — it was rare during normal operation but fired 852 times in 61 minutes after a pod restart (when all CRs reconcile simultaneously). It surfaced during the 0.25.1 rollout and was misread as a regression; the 0.25.1 diff of the affected code is empty — the restart exposed a pre-existing race.
+
+Fixed by switching to `os.MkdirTemp` per call. A new concurrency test (16 goroutines × 10 calls) catches the race reliably; a second test asserts no temp directory is leaked.
+
+### Dependencies
+
+Bumped the four otel log modules together to 0.22.0 (`otel/log`, `otel/sdk/log`, `contrib/bridges/otelslog`, `exporters/otlploghttp`). They must move as a set — 0.21.0 has no compatible bridge and Dependabot's single-module bump (#156) would have stayed broken indefinitely.
+
+
+## 0.25.1 — 2026-10-01
+
+## 0.25.1
+
+### render service: body cap reduced and memory ceiling added
+
+The render container accepted up to 32 MiB of untrusted OpenAPI but shipped with `resources: {}`. Measurement showed that parsing and rendering holds ~29× the document size as live heap at peak (a 3 MiB input drives ~90 MiB of live heap). At the old 32 MiB cap that extrapolates to ~930 MiB for a single request — more than any reasonable container limit — so the service accepted bodies it could not render without an OOM kill.
+
+Two coupled changes fix this:
+
+- `DefaultMaxBodyBytes` drops from **32 MiB to 4 MiB**. This covers every real document observed (the largest known consumer sends at most ~0.6 MiB). The render service is new and default-off, so no existing deployment is broken by the lower cap.
+- `render.resources` in the Helm chart now sets a real ceiling (`512Mi` memory limit) instead of `{}`. The cap and the limit are documented as coupled: raising one without the other restores the inconsistency.
+
+### New Helm chart knobs for the render service
+
+Four values were added to allow the render pod to be placed under a platform naming convention:
+
+| Value | Effect |
+|---|---|
+| `render.fullnameOverride` | Names the Deployment, Service, and selector labels |
+| `render.service.port` | Already existed; now consistently typed |
+| `render.resources` | Real ceiling (see above) |
+| `render.snowplowEndpoint` | Creates a Secret whose `server-url` points at the render Service, using the same name helpers so a rename or port change moves both together |
+
+**Action required if you set `render.fullnameOverride` on an existing release:** a Deployment's `spec.selector` is immutable. Setting or changing `fullnameOverride` on a release that already has the render Deployment running will fail the upgrade with "field is immutable". Delete the Deployment before upgrading. Setting it on a fresh install (the common case, since render is default-off) is not affected.
+
+### Test coverage: golden file for `render.CRDs`
+
+`render.CRDs` previously had no test that could catch a behavioural change to its output. `TestRenderMatchesControllerCreate` appeared to cover it but both sides of that comparison call the same function, so a change moves both halves identically and the test stays green. A golden file (`testdata/github-repo.crds.json`) now pins the output. To regenerate intentionally:
+
+```
+go test ./internal/tools/render/ -run TestCRDsMatchGolden -update-golden
+```
+
+
+## 0.25.0 — 2026-09-30
+
+## 0.25.0
+
+### Breaking
+
+**Kubernetes 1.33 minimum.** The Helm chart now declares `kubeVersion: ">=1.33.0-0"`. The Observe path relies on CRD validation ratcheting (GA in 1.33, cannot be disabled from 1.33 onward) to skip re-validating status fields it does not modify. On an older cluster, `helm upgrade` will now refuse rather than proceed silently. Any cluster running a supported Kubernetes version is already above this floor.
+
+### Fixes
+
+**A deleted RestDefinition no longer permanently owns its CRDs.** (#137) The ownership check compared annotation strings instead of verifying that the named owner still exists. A deleted RestDefinition continued to block regeneration indefinitely; recovering required editing CRD annotations by hand. This surfaced as a 1h40m outage on a live cluster during a routine chart version bump, with the composition reporting `Ready=True` throughout. The controller now looks up the owner: a live owner still blocks, a confirmed-gone owner is displaced (an Event is raised), and a lookup failure (e.g. RBAC denial) returns `ErrOwnershipUndetermined` rather than adopting.
+
+**findby no longer creates duplicate resources when list items need normalization.** (#145) List items were matched against the CR before `responseTransform`/field-mapping ran, so a field that differs in shape between the list response and the spec (e.g. `head` as an object in the list vs. a branch string in the spec) never matched. A no-match triggered a Create, producing a duplicate and then a 422 loop. Items are now normalized before matching.
+
+**findby no longer guesses which array is the collection when a response has more than one.** (#110) The runtime picked "the first array in the object", but Go map iteration is random, so an envelope with two arrays (`data`, `included`) searched a different one on each reconcile. The generator also failed to unwrap envelopes, degrading identifier types to `string`. Both sides now follow the same rule: bare array → its items; `itemsPath` declared → that property; exactly one array → that one; two or more → generation error (never a guess). `itemsPath` is a new optional field on the `findby` verb.
+
+**Build stamp is now embedded in published images.** (#127) Every image previously reported an empty `service.version` because the release workflow did not pass `build_args` and `oasgen-provider` had no version `ARG` at all. Both modules now embed the stamp via ldflags and fall back to it when `SERVICE_VERSION` is not set in the environment, so no chart change is required.
+
+**Schema generation warnings no longer print as `generation error at :`.** (#150) `SchemaGenerationError.Error()` included the `Path` field unconditionally; most emitters leave it empty, producing a message that looked like a missing format argument. The clause is now omitted when `Path` is empty, and status-field emitters set a coordinate (`additionalStatusFields.<field>`) so the location is actionable.
+
+### New
+
+**`oasgen-render` preview service.** (#157) An optional HTTP service (`render.enabled: false` by default) that accepts a `POST /render` with a `RestDefinition` and an OAS document and returns the CRDs the controller would create, plus any validation refusals and warnings, without touching the cluster. The binary ships in the provider image; the chart deploys it as a ClusterIP Service with no ServiceAccount token.
+
+### CI
+
+CI now runs tests and scans on every PR regardless of base branch. Previously, a PR targeting any branch other than `main` ran no checks but showed a green tick. (#149)
+
+### Dependencies
+
+- `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp` 1.44.0 → 1.45.0
+
+
+## 0.24.0 — 2026-09-25
+
+## 0.24.0
+
+### Fixes
+
+**Provider events were silently dropped** (#136, closes #126). The provider's `ClusterRole` granted event permissions only in the legacy core API group (`""`), but modern client-go event broadcasters write to `events.k8s.io`. Every Kubernetes Event the provider emitted was being 403'd and discarded, removing the diagnostics needed to debug stalled `RestDefinition` reconciliations.
+
+### Features
+
+**Page-number pagination** (#142, #141). `findby` could only paginate via continuation tokens. For APIs that use `?page=N&per_page=M`-style pagination (the large majority of real collection endpoints), the walk stopped after page one and returned not-found — causing the reconciler to **create a duplicate** of any resource sitting on page two or later.
+
+Two CRD changes ship together:
+
+- A new `pageNumber` pagination strategy on `RestDefinition`. Required fields: `startPage`, `maxPages`, and exactly one end-of-collection signal — a header whose value marks the next page, a body path carrying a total count, or the short-page rule. All fields are required with no defaults; silent 0-vs-1-based guessing and unbounded walks are not possible.
+- `continuationToken.tokenIn` now accepts `body` in addition to `header`. The body branch existed in the code as an unreachable stub; the enum restriction was the only thing blocking it.
+
+**Improved pagination internals** (#141). The `Paginator` interface previously returned a plain bool, making "the collection ended" and "I could not tell whether it ended" indistinguishable — both turned into a 404, causing the reconciler to create duplicates. The interface now returns `MorePages | Exhausted | Indeterminate`; only `Exhausted` can produce a 404.
+
+### CI
+
+Release notes are now generated automatically on each release tag (#139).
+
+### Dependencies
+
+`go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp` bumped from 1.44.0 to 1.45.0 (indirect).
+
+

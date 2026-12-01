@@ -1,0 +1,15 @@
+## 1.1.9 — 2026-10-14
+
+## 1.1.9
+
+### Performance
+
+**Sargable poll cursor** (`main.go`): the poller previously filtered with `toUnixTimestamp(Timestamp) > N`, which wraps the indexed column in a function and forces a full table scan — 730 granules (~4.25 M rows) on every 3-second poll, consuming most of a 4-core ClickHouse instance. The cursor is now `Timestamp >= toDateTime64(N+1, 9)`, which is index-friendly and reads 1 granule while returning identical results.
+
+**Newest-window-first `/events`** (`main.go`): the initial `/events` fetch had no time bound and always scanned the full table. It now tries a 1-hour window, then 24 hours, then falls back to unbounded, stopping at the first window that fills the requested limit. Because every row outside a window is strictly older than every row inside it, results are identical to the unbounded query. On the reference dataset this reduces the unfiltered scan from 730 granules to 4, and the filtered scan from 528 to 86.
+
+Tests covering the new window-selection logic are added in `events_window_test.go` (212 lines).
+
+Fixes #25.
+
+
