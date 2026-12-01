@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.156](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.156) — 2026-12-01
+
+**`spec.chart.credentials.pullSecretRef` — chart credentials from a pull secret** (#765)
+A `CompositionDefinition` can now draw its chart registry credential from a `kubernetes.io/dockerconfigjson` pull secret instead of `username`/`passwordRef`, so charts and images can share one Secret. The new field (`pullSecretRef: {name, namespace}`) is mutually exclusive with `username`/`passwordRef`; a CEL rule rejects a definition carrying both.
+- Only the auths entry that matches the chart's registry host is projected to the target; unrelated registries in the Secret do not travel.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.265](https://github.com/krateo-platformops/portal/releases/tag/1.8.265) — 2026-12-01
 
 **ProjectedCredentials support in Retire flow** (`core-provider >= 2.13.156` required)

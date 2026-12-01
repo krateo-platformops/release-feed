@@ -1,3 +1,40 @@
+## 2.13.156 — 2026-12-01
+
+## 2.13.156
+
+### Features
+
+**`spec.chart.credentials.pullSecretRef` — chart credentials from a pull secret** (#765)
+
+A `CompositionDefinition` can now draw its chart registry credential from a `kubernetes.io/dockerconfigjson` pull secret instead of `username`/`passwordRef`, so charts and images can share one Secret. The new field (`pullSecretRef: {name, namespace}`) is mutually exclusive with `username`/`passwordRef`; a CEL rule rejects a definition carrying both.
+
+- Only the auths entry that matches the chart's registry host is projected to the target; unrelated registries in the Secret do not travel.
+- Cross-namespace access is opt-in: the Secret must annotate the definition's namespace before the RBAC is provisioned.
+- A `KubernetesTarget` that holds projected credentials (from either `pullSecretRef` or `passwordRef`) now carries a finalizer. Its deletion is refused while copies are live or cannot be listed, unless the target is annotated `core.krateo.io/abandon-projected-credentials`. The new `ProjectedCredentials` condition and `status.projectedCredentials` field report what is projected and to where.
+
+**`SpecChangeNoUpdateVerb` / `SpecChangeOutsideCompareScope` read as failed** (#770)
+
+oasgen-provider 1.8.1 split `SpecChangeNotApplied` into two distinct reasons before it shipped. Both now map to `childFailed`; the old literal `SpecChangeNotApplied` is removed from the arm (an unknown `Ready=False` reason falls through to converging, as before).
+
+### Fixes
+
+**Credential leak: a credentialed HTTPS repo was forwarding its credential to cross-origin chart URLs** (#764)
+
+The index entry's chart URL can be on any origin. Previously, the credential was sent there too. plumbing is bumped to v1.119.1, which applies Helm `--pass-credentials` semantics: a download on a different scheme+host+port goes without credentials.
+
+**Hub cluster refused as a remote target (`TargetIsHub`)** (#766)
+
+A `KubernetesTarget` whose `kube-system` UID matches the hub's is now refused before any write, with `Ready=False/TargetIsHub`. Previously, seeding the hub as a remote target could overwrite or delete the hub's own `compositiondefinitions` CRD. CRD writes and teardown deletes are additionally guarded by an ownership label (`core.krateo.io/seeded-by-hub`); objects the seed did not create are never touched.
+
+**Retryable chart-fetch errors hold `Ready` for a grace period before `Unavailable`** (#773)
+
+Transient errors (timeout, connection refused/reset, DNS, 5xx/429) no longer immediately set `Ready=False/Unavailable`. The definition stays Ready and requeues within 15 s; after 3 failures or 2 minutes the condition degrades. The failure count persists in `status.chartFetch` across restarts.
+
+**Stalled `Deployment` reads failed, not converging forever** (#771)
+
+A `Deployment` that is not fully rolled out and carries `Progressing=False/ProgressDeadlineExceeded` now reports `childFailed` with detail `ProgressDeadlineExceeded`, and the parent reads `Ready=False/Unavailable`. A paused Deployment and a fully-ready one with a stale condition are unaffected.
+
+
 ## 2.13.26 — 2026-10-19
 
 ## 2.13.26
