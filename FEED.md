@@ -1,3 +1,12 @@
+### [krateo-platformops/identity-lifecycle 0.6.3](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.6.3) — 2026-12-01
+
+- **Chart: deciders could not approve access requests.** The `decided-by` policy restricts `spec.decision` to `accessRequest.deciders`, but no RBAC was granted to those subjects. Unless deciders held `cluster-admin`, they had no permission to patch `accessrequests` resources and could not approve. The chart now renders a `Role` (get/list/watch/patch/update on `accessrequests`) and a `RoleBinding` in the requests' namespace, bound to the subjects listed in `accessRequest.deciders`. Neither object is created when the list is empty.
+- Two new optional fields in `values.yaml` drive the deciders RBAC. If `accessRequest.deciders` was previously empty or unset, no action is required.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.167](https://github.com/krateo-platformops/frontend/releases/tag/1.8.167) — 2026-12-01
 
 Refusal chips and cancelled publish actions now carry their state in explicit fields (`refused`, `reason`, `cancelled: true`) rather than encoding it in prose prefixes. This affects:
