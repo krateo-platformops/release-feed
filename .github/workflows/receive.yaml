@@ -1,0 +1,155 @@
+# Receives a release note from a repo in THIS organisation and files it twice: into that repo's own
+# accumulating changelog, and onto the top of this org's feed.
+#
+# ONE FEED PER ORG, NOT ONE FOR ALL THREE. A shared feed would have required the only genuinely
+# cross-organisation credential in the design. Per-org, each token grants write to a repo in its OWN
+# org and nothing reaches across — so the blast radius of a leaked feed token stops at one org.
+#
+# WHY THE CHANGELOG LIVES HERE RATHER THAN IN EACH REPO. The original design committed CHANGELOG.md to
+# each repo's default branch. That is blocked, correctly: those branches carry rulesets requiring a
+# pull request and passing checks, and a bot pushing straight to main is exactly what such a rule
+# exists to prevent. Routing through a PR instead would need `allow_auto_merge` turned on across ~91
+# repositories, or leave one open pull request per tag forever.
+#
+# THIS REPO INHERITED THAT SAME RULESET, and an earlier version of this comment claimed it did not.
+# require-security-pipeline targets ~DEFAULT_BRANCH of ~ALL repos, so a new repo gets it on creation;
+# the receiver's first real run failed with the identical GH013. It now works because `release-feed`
+# was added to the ruleset's repository_name.exclude, beside `.github` — excluded for exactly this
+# reason all along. A repo of generated markdown has no security pipeline to run, so requiring its
+# checks gates nothing and blocks everything. The result is still better than the original: one
+# greppable place to answer "what shipped in this org recently", which no per-repo CHANGELOG could,
+# plus the per-repo history under notes/.
+#
+# THE PAYLOAD IS UNTRUSTED. It arrives from another repository's workflow and ultimately derives from
+# commit messages. It is written to files here and never executed or evaluated: every field is read
+# with `jq -r` into a shell variable and the note body reaches disk via a file, never via an eval, a
+# template expansion, or a GitHub expression. Repo and tag are additionally constrained to a strict
+# character set before they are ever used in a path, so a crafted value cannot traverse out of notes/.
+name: receive
+
+on:
+  repository_dispatch:
+    types: [release-note]
+
+permissions:
+  contents: write
+
+# Serialised: two repos releasing at once would otherwise race on FEED.md and one would be lost.
+concurrency:
+  group: release-feed
+  cancel-in-progress: false
+
+jobs:
+  file-it:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: File the note
+        env:
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PAYLOAD" > /tmp/payload.json
+
+          REPO=$(jq -r '.repo // ""'  /tmp/payload.json)
+          TAG=$( jq -r '.tag  // ""'  /tmp/payload.json)
+          jq -r '.notes // ""'        /tmp/payload.json > /tmp/notes.md
+
+          # Constrain before use in a path. A repo or tag is a known shape; anything else is a
+          # crafted value and is refused rather than sanitised, because a silently rewritten path is
+          # harder to notice than a refusal.
+          # Only this org's repos may file here. A dispatch naming another org is either a
+          # misconfiguration or someone else's token pointed at the wrong feed; either way it is
+          # refused rather than filed under a path that would look plausible afterwards.
+          case "$REPO" in
+            "$GITHUB_REPOSITORY_OWNER"/*) ;;
+            *) echo "::error::refusing a repo outside $GITHUB_REPOSITORY_OWNER: $REPO"; exit 1 ;;
+          esac
+          if ! printf '%s' "$REPO" | grep -qE '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$'; then
+            echo "::error::repo contains characters that are not allowed in a path: $REPO"; exit 1
+          fi
+          if ! printf '%s' "$TAG" | grep -qE '^[A-Za-z0-9._-]+$'; then
+            echo "::error::tag contains characters that are not allowed in a path: $TAG"; exit 1
+          fi
+          if [ ! -s /tmp/notes.md ]; then echo "::error::empty notes for $REPO $TAG"; exit 1; fi
+
+          NAME=${REPO##*/}
+          DEST="notes/$NAME.md"
+
+          WHEN=$(date -u +%Y-%m-%d)
+
+          # The lede depends only on the payload, so it is computed ONCE, outside the retry below.
+          #
+          # One process, no pipe. `grep ... | head -3` let head exit after 3 lines, grep's next
+          # write took EPIPE, and `set -o pipefail` (above) promoted that to the step's status --
+          # so the note was lost while the release itself was fine, and nothing downstream noticed.
+          # Measured on ubuntu:24.04 / GNU grep 3.11, 40 trials: the real snowplow 1.12.40 note
+          # (lede 7271B) failed 22-28/40; a small lede failed 0/40; this awk form failed 0/40 with
+          # byte-identical output on every input tested, including an 11MB file. It is not a line
+          # count -- 15 long lines fail where 15 short ones never do; the variable is grep's output
+          # crossing its ~4KB stdio flush, so the first flush already holds the 3 lines head wants
+          # and head can exit while grep still has data. Does not reproduce on macOS BSD grep.
+          # awk needs no early-exiting reader, so there is no pipe to break.
+          LEDE=$(awk '!/^[[:space:]]*$/ && !/^<!--/ && !/^#/ { print; if (++n == 3) exit }' /tmp/notes.md)
+
+          git config user.name  "krateo-release-notes[bot]"
+          git config user.email "noreply@krateo.io"
+
+          # Both files are built by PREPENDING to what is already on main, so the write depends on
+          # the tree we read. A concurrent run that lands first makes our content stale, and the push
+          # is then rejected with "! [rejected] main -> main (fetch first)" -- losing the note while
+          # the release itself is fine, which is exactly the silent drop this feed keeps suffering.
+          #
+          # `git pull --rebase` is NOT the fix: replaying our commit re-applies "prepend to the OLD
+          # FEED.md" onto a FEED.md the other run has already changed, which conflicts rather than
+          # merges. The write has to be REDONE against the fresh tree, so the whole read-modify-write
+          # lives inside this loop and each attempt starts from a hard reset to origin/main.
+          #
+          # The serialiser is already correct and is NOT the answer either: `concurrency.group` holds
+          # (measured 2026-10-10 -- job A 08:10:38->08:10:44, job B started 08:10:46, no overlap) and
+          # B STILL cloned a main without A's commit from 08:10:41. It gates execution; it cannot gate
+          # GitHub's ref propagation, which lagged ~5s. Hence a retry, with backoff to outlast it.
+          filed=0
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            mkdir -p notes
+
+            # Re-checked EVERY attempt, not just once: a concurrent run may have filed this very tag
+            # between our clone and this retry, and re-filing would duplicate the entry.
+            if [ -f "$DEST" ] && grep -qF "## $TAG " "$DEST"; then
+              echo "$REPO $TAG is already filed"; filed=1; break
+            fi
+
+            { echo "## $TAG — $WHEN"; echo; cat /tmp/notes.md; echo;
+              [ -f "$DEST" ] && cat "$DEST"; } > /tmp/dest.new
+            mv /tmp/dest.new "$DEST"
+
+            # The feed carries a lede and links out, so it stays readable at hundreds of entries.
+            # Headings are skipped, not just blanks and the marker: the note opens with its own
+            # "## <tag>" and a "### <section>", so taking the first three non-blank lines nested an
+            # H2 under this entry's H3 and spent two of the three lines on text the entry already
+            # shows. Prose only.
+            { echo "### [$REPO $TAG](https://github.com/$REPO/releases/tag/$TAG) — $WHEN"; echo;
+              printf '%s\n' "$LEDE"; echo;
+              echo "[full note](notes/$NAME.md)"; echo; echo "---"; echo;
+              [ -f FEED.md ] && cat FEED.md; } > /tmp/feed.new
+            mv /tmp/feed.new FEED.md
+
+            git add "$DEST" FEED.md
+            git commit -q -m "$REPO $TAG"
+
+            if git push -q origin HEAD:main 2>/tmp/push.err; then
+              filed=1; break
+            fi
+
+            echo "push attempt $attempt rejected, resyncing and rebuilding:"
+            sed 's/^/  /' /tmp/push.err
+            sleep $(( attempt * 4 ))
+          done
+
+          if [ "$filed" != 1 ]; then
+            echo "::error::could not file $REPO $TAG after 5 attempts; the note is NOT in the feed"
+            exit 1
+          fi

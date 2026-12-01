@@ -1,0 +1,2832 @@
+### [krateo-platformops/portal 1.8.81](https://github.com/krateo-platformops/portal/releases/tag/1.8.81) — 2026-10-21
+
+**`acceptance.s6Probe` removed from `helm/portal`**
+This key was read by nothing at 1.8.80 — no template, no script, no UI. The feature it once armed (a `/s6-probe` nav entry resolved via the `page:<slug>` convention) left the portal chart when every page moved to its own chart. The key, its schema entry, and its values block are all removed. No behaviour is lost; a deployer who had this set in production (it was present on krateo-057) can drop it without consequence.
+**`namespace` now has `minLength: 1` in all fourteen page-chart schemas**
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.443](https://github.com/krateo-platformops/installer/releases/tag/0.3.443) — 2026-10-21
+
+**`dataNamespace` removed from marketplace-page, incidents-page, and alerts-page blocks.**
+All three page charts drop `dataNamespace` at 1.8.80, and their schemas now have `additionalProperties: false`. Any `values.yaml` or Installer CR that still sets `componentValues.marketplace-page.dataNamespace` (or the incidents/alerts equivalents) **will fail validation** after this upgrade rather than silently degrading. Remove the key before rolling.
+The portal page-split is finished. The shell now owns 59 objects and 9 widget CRs; all 36 page roots live in 14 dedicated page charts. Ten new page components are added:
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.80](https://github.com/krateo-platformops/portal/releases/tag/1.8.80) — 2026-10-21
+
+**Per-page chart split requires installer coordination.** Six more pages now live in separate Helm charts (`dashboard-page`, `compositions-page`, `blueprints-page`, `resources-page`, `search-page`, `portal-agents`). The installer must add the matching CompositionDefinition, CR, and pin for each new chart in the same roll as this portal bump; the bump prunes ~300 templates and those pages will not exist until the new components reconcile.
+**`readerGroups` schema defaults removed from all 14 page charts.** Previously, a `default:` in `values.schema.json` silently re-applied the schema default over any group set through the installer's `componentValues`. The schema default is gone in every page chart; `values.yaml` still carries the chart default, which the schema lint permits. Groups set through `componentValues` will now take effect as intended.
+**`dataNamespace` and `portalNamespace` removed as page chart values.** A page chart's release lives in the shell namespace, so `.Release.Namespace` already resolves to the portal namespace — no value needed. Remove these from any `componentValues` you set for page charts.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.442](https://github.com/krateo-platformops/installer/releases/tag/0.3.442) — 2026-10-21
+
+Three page components are pinned for the first time, splitting `/marketplace`, `/incidents`, and `/alerts` out of the portal chart into dedicated charts in their own namespaces:
+| Component | Kind | Namespace |
+|---|---|---|
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.79](https://github.com/krateo-platformops/portal/releases/tag/1.8.79) — 2026-10-21
+
+Trial installs now show a countdown card at the top of the dashboard: "Trial: 5 days 2 hours left — Ends on …". The card turns orange in the final two days and red once the trial has ended. On non-trial installs the card is hidden automatically — no configuration required.
+**How it works:**
+- A new RESTAction (`restaction.tenant-trial`) reads a `tenant-trial` ConfigMap from the release namespace and computes remaining time on each request, so the display counts down live.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/portal 1.8.78](https://github.com/krateo-platformops/portal/releases/tag/1.8.78) — 2026-10-21
+
+**Marketplace, incidents, and alerts pages have moved to three separate charts and namespaces.**
+The pages that were previously rendered by `helm/portal` into a single namespace are now in:
+| Chart | Namespace |
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.441](https://github.com/krateo-platformops/installer/releases/tag/0.3.441) — 2026-10-21
+
+Bumps `frontend` and `frontend-crd` together. The CRD bump is a **roll-order dependency**, not optional: `frontend-crds` 1.8.9 adds the `ellipsis` and `footerNavigateTo` fields to the Listy CRD, which an upcoming portal tag requires. The CRD must be applied before that portal tag rolls; installing it now ensures a portal carrying those widgets does not arrive before the schema that accepts them.
+Both fields are additive and optional; existing Listy CRs are unaffected. The `frontend` chart itself is a pure image bump — templates and `values.schema.json` are unchanged.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.440](https://github.com/krateo-platformops/installer/releases/tag/0.3.440) — 2026-10-21
+
+- **snowplow + snowplow-crd pinned to 1.12.51** (was 1.12.50). This is a security fix: an access-filtered step with no stage filter was serving the raw service-account response instead of the refiltered result. 1.12.51 ensures access-filtered steps never leak unfiltered data. The chart delta is image-only (Chart.yaml version bump, no schema changes).
+- **`OTEL_LOGS_ENABLED` is now settable on the Installer CR** (`componentValues.snowplow.env`). Previously the env schema was `additionalProperties: false` and did not declare this key, so any attempt to set it was rejected with a validation error. It is now declared as a `string` with enum `["true", "false"]` and no default, so the snowplow chart's own default of `"false"` remains in effect unless explicitly overridden. Setting it to `"true"` enables the server-authored audit trail (identity: `enduser.id`, `user.name`, `user.roles`) written to the dedicated `krateo_audit` pipeline added in otel-collector-daemonset 0.1.11 (shipped in 0.3.439).
+- `chart/files/component-pins.yaml` — snowplow/snowplow-crd pin bumped to 1.12.51
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.51](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.51) — 2026-10-20
+
+- **`userAccessFilter` with no stage filter served the raw service-account response** instead of the refiltered result on its fail-closed branches (missing UserInfo, unresolved `resourcesFrom`, denied single object). The refilter replaces `pig[key]` on those branches; the merge read the pre-refilter copy. Fixed by re-reading from `pig` after the refilter. (#759 / #762)
+- **UAF stage errors now propagate correctly on missing SA endpoint or requester.** Both cases previously served an empty body with no stage error; since #561 that empty was persisted into the identity-bound widgets cell and `RAFullList`. (#760 / #774)
+- **A null `resourcesFrom` element is now skipped silently**, matching `""`. A not-yet-dispatched or unreconciled CompositionDefinition (`[null]` resourcesFrom) was producing WARN + ERROR on every resolve (8,401 pairs over 7 days on one cluster) and, since #761, a stage error that prevented caching. The cached empty answer re-resolves automatically when the compdef gains `status.resource`. (#767 / #771)
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.439](https://github.com/krateo-platformops/installer/releases/tag/0.3.439) — 2026-10-20
+
+`alert-provider` and `incident-controller-crd` were gated on `specialistAgents`, so on a portal-only cluster `alert-provider` never installed and Alert CRs sat with a null status — despite `alert-provider-crd` already being present. Both components are re-gated to `portal`.
+`incident-agent` and `model-configs` are also removed from `alert-provider`'s dependency list. They serve the RCA/incident path only; syncing and delivering alerts needs neither. On a cluster that has the agent tier both remain installed; on a portal-only cluster the incident path degrades to "no verdict", which is the upstream maintainer's stated intended behaviour.
+**Ordering side effect:** `alert-provider` no longer waits for `model-configs` to be Ready. On clusters that have the agent tier it may start before `model-configs`; a comparison that fires before `model-configs` exists returns "no verdict" and recovers once it does.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/observability 3.1.19](https://github.com/krateo-platformops/observability/releases/tag/3.1.19) — 2026-10-20
+
+Audit records (produced by snowplow when `OTEL_LOGS_ENABLED` is set) now flow through their own OpenTelemetry pipeline and land in a separate ClickHouse table rather than sharing the main pod-log pipeline.
+**What changed**
+- A new `logs/audit` pipeline routes OTLP log input to a dedicated `clickhouse/audit` exporter that creates and writes the `krateo_audit` table.
+
+[full note](notes/observability.md)
+
+---
+
+### [krateo-platformops/frontend 1.8.9](https://github.com/krateo-platformops/frontend/releases/tag/1.8.9) — 2026-10-20
+
+Two new fields on the `Listy` widget, both aimed at reducing dense walls of text on composition-detail pages:
+- **`footerNavigateTo`** — renders the card footer as a real navigable link to the specified route. Previously a footer that looked like a link could not receive keyboard focus or respond to Enter.
+- **`itemTemplate.ellipsis`** — truncates each row's title and sub-line to one line, with the full text available in a tooltip. Incident titles (root-cause sentences) and event rows (full backend error strings) no longer overflow their cards.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.438](https://github.com/krateo-platformops/installer/releases/tag/0.3.438) — 2026-10-20
+
+**Portal devs group loses two ClusterRoles and two ClusterRoleBindings on upgrade.**
+Helm will prune these four objects during the upgrade to portal + portal-agents 1.8.77:
+- `devs-list-any-namespace-in-cluster` (ClusterRole + ClusterRoleBinding)
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.77](https://github.com/krateo-platformops/portal/releases/tag/1.8.77) — 2026-10-20
+
+The `devs` persona previously carried two cluster-wide grants to satisfy portal reads:
+- `devs-list-any-namespace-in-cluster` (namespace list for the project picker)
+- `devs-get-list-any-customresourcedefinition-in-cluster` (CRD discovery for dashboard, events, global-search, and the blueprint create form)
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.437](https://github.com/krateo-platformops/installer/releases/tag/0.3.437) — 2026-10-20
+
+Pins `frontend` and `frontend-crd` from 1.8.6 to 1.8.8 (skipping 1.8.7, which is included in the range).
+The 1.8.8 image stops the Portal Builder from emitting a dead `tiers.common` field into every page set it publishes. The field appeared in install forms but nothing read it; this is the generator-side fix for portal#261 (the chart side shipped in portal 1.8.75/76). No chart templates or schema keys changed — only `appVersion` and the container image move.
+Already-published page sets are unaffected and will not regenerate on this roll.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.436](https://github.com/krateo-platformops/installer/releases/tag/0.3.436) — 2026-10-20
+
+Portal 1.8.75 introduced RBAC-discovered nav, which lists every namespace where the caller can list Flexes. For admin users, this included `previewSandbox.namespace` (`krateo-preview`), causing draft compositions from the Portal Builder's scratch space to appear as real sidebar entries. The fix (portal 1.8.76) excludes `previewSandbox.namespace` from the namespace fan-out before discovery runs.
+Blast radius was admin-only. Regular users and `system:authenticated` were unaffected.
+**Correction to 0.3.435 release notes:** the "byte-identical to 1.8.74 — 43 items, 37 refs" claim in the 0.3.435 pin was wrong. It was computed against a hand-built namespace list that omitted `krateo-preview`'s 12 Flexes. History is not rewritten; this note is the correction.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.76](https://github.com/krateo-platformops/portal/releases/tag/1.8.76) — 2026-10-20
+
+**Preview sandbox pages appeared in the sidebar for admins** (regression in 1.8.75, confirmed live on krateo-057). Navigation discovery lists every namespace where the caller may list `Flex` resources; for admins that included `previewSandbox.namespace`, so ten draft/orphaned page CRs from `krateo-preview` became real sidebar entries. Seven of them shared the label "Event sites", making the pollution visible. Non-admin users were not affected. The fix excludes `previewSandbox.namespace` from the namespace iterator before it fans out, so the sandbox never costs a request. A new test (`the preview sandbox is never listed` in `test-ra-input-gates`) is fixtured on the exact duplicate-label data that was live and confirmed to fail against the pre-fix template.
+A comment in the 1.8.75 sidebar-nav template cited the wrong function when explaining what authorises the `pages` discovery step. The citation pointed to `bearerAppendForStage`, which lost the nil-ref case in #292. What actually carries the authorisation is `resolveStageEndpoint`: a nil ref resolves to the caller's `<user>-clientconfig` (their k8s credential), and the apiserver evaluates that user. The comment now cites and quotes the correct doc. No template output changed (590 of 592 rendered objects are byte-identical across the two commits; the 2 that differ are `randAlphaNum` secrets that re-roll on every `helm template` run).
+- `helm/portal/templates/restaction.sidebar-nav.yaml` — sandbox exclusion filter + corrected authorisation comment
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.435](https://github.com/krateo-platformops/installer/releases/tag/0.3.435) — 2026-10-20
+
+- Pins portal and portal-agents from 1.8.74 to 1.8.75.
+  Key changes in 1.8.75:
+  - **Sidebar nav now discovers namespaces from the caller's RBAC** rather than reading them from chart values. The `tiers` model is removed from both portal and portal-agents charts.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.8.8](https://github.com/krateo-platformops/frontend/releases/tag/1.8.8) — 2026-10-20
+
+**Page sets no longer carry a `tiers` namespace knob.**
+Previously, every page set published by the Portal Builder included a `_tiers.tpl` partial, a `{{ include "page.tierNamespace" ... }}` call in each CR's `metadata.namespace`, and a `tiers.common` property in `values.schema.json`. That property propagated through core-provider into the CRD, so it appeared as a field in the page set's install form — asking deployers to supply a namespace they had already chosen via `__composition_namespace__`.
+The knob was redundant: a page set is installed by a composition, so `.Release.Namespace` is already the deployer's chosen namespace. The portal sidebar now discovers the namespaces it may read page roots in (portal#261), so nothing needs to be told where a page set's pages landed.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/portal 1.8.75](https://github.com/krateo-platformops/portal/releases/tag/1.8.75) — 2026-10-20
+
+**`Values.tiers.{common,tenant,admin}` and the `portal.tierNamespace` helper are removed** from both the `portal` and `portal-agents` charts. If your `values.yaml` sets any of these keys, remove them before upgrading — they are no longer read and will produce no effect (and no error, so silent misconfiguration is the risk). The sidebar no longer needs them; see below.
+---
+`restaction.sidebar-nav` no longer depends on deployer-supplied namespace lists. It now:
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.434](https://github.com/krateo-platformops/installer/releases/tag/0.3.434) — 2026-10-19
+
+- **core-provider + core-provider-crds 2.13.25 → 2.13.26** — fixes a stale RBAC binding window with no upper bound. When an umbrella dependency gate withdraws a CR (as the installer's own dependency gate does), the derived RBAC resource (`<release>-krateo-rbac`) could remain stale indefinitely because the repair path only ran from a composition's own Observe cycle. 2.13.26 re-subjects the derived RBAC in the same operation that retires the per-version controller ServiceAccount, closing the unbounded window. The chart files themselves are unchanged; all behavioural fixes are in the images.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/oasgen-provider 0.32.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/0.32.0) — 2026-10-19
+
+**Path-item-level parameters are now read.** OAS allows a path item to declare `parameters` shared by all its operations; previously these were invisible. A required parameter declared only at path-item level never became a CRD spec field, leaving the generated kind unable to build its own URL.
+The fix is correct but changes generated CRDs for any RestDefinition whose document uses path-item parameters. Keycloak declares them on 273 of 274 paths (555 parameters); PagerDuty on 7. GitHub, Jira and SonarQube declare none.
+- **Optional** path-item parameters added to a spec: benign.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
+### [krateo-platformops/frontend 1.8.7](https://github.com/krateo-platformops/frontend/releases/tag/1.8.7) — 2026-10-19
+
+**Chrome widgets no longer bleed page route params into their cache keys** (`fix #777`)
+Widgets mounted in the Shell (header context, tenant chip, project select) sit above the router outlet. React Router made the current page's route params and query string visible to them, causing snowplow's L1 cache to treat each page navigation as a distinct cache cell — even though the request body was byte-identical. This produced 74 unnecessary `/call` declines over 7 days (33 % of all logged declines). Shell now marks its top-level `WidgetRenderer` as chrome, which scopes it to only the route inputs owned at or above the root layout (none). Page widgets are unaffected: their cache keys are byte-identical before and after.
+**`useWidgetQuery` accepts caller-supplied extras**
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/core-provider 2.13.26](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.26) — 2026-10-19
+
+**RBAC binding subjects become stale when a composition's controller identity rotates** — on every composition version bump the controller ServiceAccount is replaced, but the derived `<release>-krateo-rbac` ClusterRoleBinding still names the retired one. The binding grants nothing and logs nothing; the first symptom is "could not get information about the resource: \<kind\>", which reads as a missing CRD. The fix re-subjects every affected binding at the point where the old controller is actually retired (the deployment reconcile that replaces it), so the stale subject is corrected in the same reconcile that creates it rather than waiting for a later Observe cycle. The 2.13.24/2.13.25 path via `cdc` Observe still runs as a fallback but is no longer the primary repair.
+No chart change is required — core-provider already holds the necessary RBAC verbs cluster-wide.
+The end-to-end test for the `#66` JSON Patch fix (`TestE2E_PolicyDoesNotDenyQuantityStrings`) had two silent faults that prevented it from ever reproducing the defect it claims:
+
+[full note](notes/core-provider.md)
+
+---
+
+### [krateo-platformops/oasgen-provider 0.31.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/0.31.0) — 2026-10-19
+
+A `verbsDescription` entry can now carry its own `spec.oasPath`, routing that verb's lookups to a different OpenAPI document than the resource default. The feature was previously blocked by an admission guard that has been removed.
+**Single-document resources are unaffected.** Generated CRDs are byte-identical; no action is required.
+If you use per-verb `oasPath`, re-read the generated Configuration CRD before upgrading any Configuration CR against it. A `query.<action>.<param>` entry's default value and `required` flag now come from that action's own document. Previously, the field-level resolution (whichever document answered first) was stamped onto every action — meaning a verb could silently receive the wrong default or omit a required field.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
+### [krateo-platformops/installer 0.3.433](https://github.com/krateo-platformops/installer/releases/tag/0.3.433) — 2026-10-19
+
+Pins portal and portal-agents from 1.8.73 to 1.8.74.
+The functional change is in `flowchart.composition-detail-architecture.yaml`: the `widgetDataTemplate` jq gains a `names` key carrying every composition instance's full real name, and a `version` key (`apiVersion // ""`). Previously, the display name was the only form stored — with the composition prefix elided and a range compressed to `first … last` — so hover tooltips on the FlowChart card could only repeat the truncated label. Instance names are now disclosed on hover and keyboard focus.
+**Prerequisite already satisfied by 0.3.432:** frontend-crd 1.8.6 must be live before this pin takes effect. The FlowChart CRD in earlier versions lacks an `x-kubernetes-preserve-unknown-fields` covering `widgetData.data.items`; against a 1.8.4 CRD the apiserver silently prunes `names` with no error or event, leaving tooltips truncated with no diagnostic signal.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.432](https://github.com/krateo-platformops/installer/releases/tag/0.3.432) — 2026-10-19
+
+`frontend-crd 1.8.6` adds two new CRD fields (`FlowChart.widgetData.data.items.names` and `Steps.reviewCurrent`). If the CRD is not updated first, the `names` key will be silently pruned with no error or event, because no `x-kubernetes-preserve-unknown-fields` covers that path.
+Fixes a silent namespace-drop on keep-warm calls. The expression `[.compdef.status.resource]` evaluated to `[null]` when compdef had not been dispatched; snowplow failed closed on the null element, dropped every namespace, and the empty-list fallback restored the pre-userAccessFilter behaviour. Changed to `[.compdef.status.resource // empty]`. This also prevents forms staying permanently COLD when any compdef is unready (snowplow 1.12.50 makes an unresolved `resourcesFrom` a never-cached stage error).
+Two Topology fixes: graph cards were clipped, and node names shortened server-side showed the short form again in the tooltip. Also carries the 1.8.5 changes (list rows open with their fields, review shows YAML, wizard follows the review) which were skipped in the previous pin.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.74](https://github.com/krateo-platformops/portal/releases/tag/1.8.74) — 2026-10-19
+
+The topology FlowChart template was applying a display-only name truncation (eliding a composition's own prefix, rendering forEach ranges as `first … last`) to the **data** passed to the browser, not just to the visible card label. This meant the real Kubernetes object names behind nodes like `-000 … 008` were completely unreachable — no hover, no keyboard path, no way to look them up.
+Two new fields are now populated on each FlowChart node:
+- **`names`** — the full name of every instance, taken from `.instances[].name`.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/frontend 1.8.6](https://github.com/krateo-platformops/frontend/releases/tag/1.8.6) — 2026-10-19
+
+**Node hover now shows full names and apiVersion** (portal#311)
+Architecture cards display a shortened name — the composition prefix is stripped, and a forEach range is written as `first … last`. The tooltip was showing this already-shortened string, making the full object names unreachable from the UI. Hovering `…-repo` returned `…-repo`.
+- A `names` field has been added to the FlowChart widget schema and CRD. It carries every object a node stands for, by full name. The field is optional; charts from backends predating portal 1.8.74 omit it and the card renders as before.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.427](https://github.com/krateo-platformops/installer/releases/tag/0.3.427) — 2026-10-15
+
+- **snowplow + snowplow-crd 1.12.47 → 1.12.48** — concurrent list readers now share a single cache rebuild instead of each triggering their own; heap usage during an arrival burst dropped from 1,089 MiB to 56 MiB in a 5,000-identity × 200-request test. Additional fixes in this upstream release: upstream 404 responses are now surfaced as 404 instead of a JSON-decode 500; an upstream `Status.reason` field can no longer influence internal error classification; and an expected per-identity pre-dial deny is demoted from ERROR (logged ~4,566 times/hour) to a single WARN.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.48](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.48) — 2026-10-15
+
+**apistage: concurrent readers of a stale content cell caused a memory storm (#717)**
+Under load, every concurrent reader of a missing or known-stale content cell independently fetched and decoded the full list envelope. With 200 concurrent readers of a single 5 K-item list, this produced 200 fills and 199 duplicate envelopes in flight simultaneously (HeapInuse 25 → 1,089 MiB). Readers now join the in-flight fill for that key instead of starting their own. A joiner's epoch check ensures it is never served a body older than its own fill would have produced. The leader fills under a context detached from its own request, so a cancelled leader cannot fail its joiners. Measured result: 200 readers → 1 fill, 199 joined, HeapInuse 26 → 64 MiB.
+New metrics: `snowplow_apistage_content_fill_joined_total`, `join_refused_total` (by close reason), and `join_waiting` gauge.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.426](https://github.com/krateo-platformops/installer/releases/tag/0.3.426) — 2026-10-14
+
+- **snowplow + snowplow-crds 1.12.46 → 1.12.47** — fixes a key-rotation race (snowplow#703): a rotated-away key could remain authorizing during the window between key publication and permission-snapshot update. Shipped ahead of schedule because of the security impact.
+- Stuck-rebuild visibility gauges (#692)
+- OTLP spans now sent to `/v1/traces` (#596)
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.47](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.47) — 2026-10-14
+
+`rebuildRBACSnapshot` drained every pending sub-gen bump after building and storing the snapshot. A bump recorded between the indexer read and the drain was rotated against a snapshot built without its change, so a revocation could pair the new key with the pre-revoke grant. A cached resolve under that key served the revoked verdict until TTL. The rebuild now takes the pending set *before* the indexer read and rotates only that set after the store. A bump recorded after the take stays pending and is handled by the next rebuild, one cycle late (the safe side).
+`scheduleRBACRebuild` decided "dirty is false, exit" while still holding the writer slot. An RBAC event landing in that window set dirty, failed its CAS against the held slot, and returned — the loop exited without rebuilding, and the revoked subject retained in-process access until the next RBAC event. The slot is now released first; dirty is re-checked after the release. A panicking rebuild re-marks dirty and is retried with bounded backoff rather than waiting for the next event. The initial publish now also runs under the writer slot to prevent a concurrent event-driven rebuild from storing a newer snapshot last.
+**RBAC snapshot health metrics** (#691): Three new instruments surface a stuck rebuild that would previously look identical to a quiet cluster:
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/frontend 1.8.5](https://github.com/krateo-platformops/frontend/releases/tag/1.8.5) — 2026-10-14
+
+Three issues found while testing array-of-object fields (e.g. `ingress.hosts`, `ingress.tls`, `imagePullSecrets`) on the live portal:
+- **List rows opened empty.** A newly added row (e.g. "hosts 1") rendered as a closed card when all of its fields were optional, because the "Advanced · N settings" collapsible had nothing to distinguish it from required fields. Sections with no required fields now render open by default.
+- **Review step showed JSON; confirm dialog showed YAML.** The Review step rendered object values as compact JSON while the write-confirm dialog one click later used YAML. Both now share a common `YamlBlock` component. Sections where nothing was entered (`{}` or all keys left undefined) are omitted from the review summary, matching the existing behaviour for empty lists. The label column is constrained to one quarter of the width.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.425](https://github.com/krateo-platformops/installer/releases/tag/0.3.425) — 2026-10-14
+
+**Portal-only installs now render `krateo-observability` correctly.** When `specialistAgents` was off and `portal` was on, the `Alert` CRD (`observability.krateo.io/v1alpha1`) was never installed because it was gated on `specialistAgents` while its consumer (`krateo-observability`) is gated on `portal`. This caused `chart-inspector` to fail dry-render with `no matches for kind "Alert"`, leaving that component permanently `Ready=False/Creating`.
+Two changes in `chart/files/component-pins.yaml`:
+- `alert-provider-crd`: feature gate changed from `specialistAgents` → `portal`, co-gating the CRD with its consumer.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/core-provider 2.13.25](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.25) — 2026-10-14
+
+**Policy mutation was broken on every cluster since 2.13.23 (#173, #174)**
+The `#66` fix that switched the composition-version `MutatingAdmissionPolicy` from `ApplyConfiguration` to `JSON Patch` only changed `policy.objects()` in Go — both Helm chart templates (`core-provider` and `core-provider-target`) kept the old `ApplyConfiguration` mutation. Every cluster takes its policy from a chart, so no cluster received the fix.
+`ApplyConfiguration` converts the entire incoming object to a typed form before merging. A `Quantity` string like `"200m"` in a field the schema types as numeric fails that conversion and the admission webhook **denies the write**. Because the installer's self-heal loop re-applies its whole manifest on every cycle, one such composition wedges the entire umbrella reconcile.
+
+[full note](notes/core-provider.md)
+
+---
+
+### [krateo-platformops/installer 0.3.424](https://github.com/krateo-platformops/installer/releases/tag/0.3.424) — 2026-10-14
+
+pins: portal + portal-agents 1.8.71 → 1.8.72
+Fixes a bug where global search returned 0 blueprints and blueprint-builder-deliverables lost all `$inCatalog` matches. The root cause was a duplicate `filter:` key in the rendered YAML for the ConfigMap branch — duplicate keys decode last-wins, so the `fromjson` filter was silently dropped and `.catalog.entries` read the raw ConfigMap, producing an empty catalog (0 of 293 blueprints visible on affected clusters). The fix eliminates both duplicate keys; verified with a strict YAML loader against the published 1.8.72 artifacts. Also includes a `| floor` fix for `sp-pod-uptime` on `x-kubernetes-int-or-string` fields.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.72](https://github.com/krateo-platformops/portal/releases/tag/1.8.72) — 2026-10-14
+
+**Catalog returned zero rows in ConfigMap mode** (`portal#302`). `portal.catalogStep` emits a `filter:` key per step. Two callers — `restaction.global-search` and `restaction.blueprint-builder-deliverables` — appended a second `filter:` key to the same YAML map; YAML last-wins semantics silently dropped the `fromjson` projection, so those steps read `.entries` on the raw ConfigMap (which has no such field) and `// {}` coerced the result to an empty catalog. No error was surfaced. On `krateo-057` this meant global search found 0 of 293 blueprints and blueprint-builder deliverables lost every `$inCatalog` match. The `catalogStep` helper now accepts an optional `postFilter` and composes it inside the existing filter expression rather than emitting a separate key. The five callers that pass no `postFilter` are byte-identical to the previous output.
+**`sp-pod-uptime` widget failed validation on every boot** (`portal#305`). The RESTAction SQL returns `uptime_min` with one decimal place (`round(..., 1)`), and `tonumber` produced a JSON float. The `Statistic` CRD's `widgetData.value` field is `x-kubernetes-int-or-string`, which rejects floats. This caused repeated `child_resolve_failed` validation errors on every snowplow pod start, resulting in ~8 minutes of re-walks and excess ClickHouse queries per boot before the no-progress bound gave up on the widget. Fixed by applying `floor` to `uptime_min`, matching the pattern already used by the `statistic.composition-reconcile-p95` sibling widget.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.423](https://github.com/krateo-platformops/installer/releases/tag/0.3.423) — 2026-10-14
+
+Pins `krateo-sse-proxy` to 0.1.15, which makes the unconditional 3-second background poll predicate sargable. The poll previously scanned 731 ClickHouse granules on every tick regardless of whether any client was connected; it now scans 1. This was consuming ~3.24 of ClickHouse's 4 cores and degrading all ClickHouse consumers on the cluster — including the portal's events widgets and snowplow's ClickHouse RestActions — not just sse-proxy itself.
+Only `chart/files/component-pins.yaml` changes.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/sse-proxy 1.1.9](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.1.9) — 2026-10-14
+
+**Sargable poll cursor** (`main.go`): the poller previously filtered with `toUnixTimestamp(Timestamp) > N`, which wraps the indexed column in a function and forces a full table scan — 730 granules (~4.25 M rows) on every 3-second poll, consuming most of a 4-core ClickHouse instance. The cursor is now `Timestamp >= toDateTime64(N+1, 9)`, which is index-friendly and reads 1 granule while returning identical results.
+**Newest-window-first `/events`** (`main.go`): the initial `/events` fetch had no time bound and always scanned the full table. It now tries a 1-hour window, then 24 hours, then falls back to unbounded, stopping at the first window that fills the requested limit. Because every row outside a window is strictly older than every row inside it, results are identical to the unbounded query. On the reference dataset this reduces the unfiltered scan from 730 granules to 4, and the filtered scan from 528 to 86.
+Tests covering the new window-selection logic are added in `events_window_test.go` (212 lines).
+
+[full note](notes/sse-proxy.md)
+
+---
+
+### [krateo-platformops/installer 0.3.422](https://github.com/krateo-platformops/installer/releases/tag/0.3.422) — 2026-10-14
+
+- **frontend + frontend-crd 1.8.2 → 1.8.4** — the frontend chart now sets resource requests (cpu: 50m, memory: 64Mi) and a memory limit (256Mi) on the pod, moving it from BestEffort to Burstable QoS. Previously the zero-request pod was first to be evicted under node pressure and was not counted against the node's CPU budget during scheduling. 1.8.3 is skipped intentionally; it carried no resource changes and is a strict subset of 1.8.4. The frontend-crd chart re-registers the CRD at v1-8-4 and prunes v1-8-2, so the Frontend leaf CR will briefly disappear and return during the upgrade roll.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.421](https://github.com/krateo-platformops/installer/releases/tag/0.3.421) — 2026-10-14
+
+Fixes a sequencing defect in the composition dynamic controller (cdc) that could wedge portal: derived RBAC is now granted **before** the Helm recovery that depends on it. Previously, when a release was stuck in an incomplete Helm operation, the recovery path returned early on failure — before the `ApplyRBAC` call that would have re-subjected the ServiceAccount. This left the RoleBinding pointing at the old SA, making both rollback and uninstall return `Forbidden`.
+No manual restart required. core-provider's Observe loop dry-run-deploys and compares a digest, so every CompositionDefinition automatically re-deploys its cdc at 2.13.24.
+**Still open:** the migration race introduced by composition version bumps (core-provider#168) is not included in this release. 2.13.24 ensures a stuck release can repair itself afterwards; the pause-first recipe remains the recommended remedy for version handovers.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.420](https://github.com/krateo-platformops/installer/releases/tag/0.3.420) — 2026-10-13
+
+- **snowplow + snowplow-crd 1.12.45 → 1.12.46** — fixes the 1.12.45 roll failure where the Composition CRD was rejected by the apiserver, causing the CompositionDefinition to never reach Ready and dropping the composition from the umbrella render. The root cause was that `crdgen` compiled `not: {enum: [...]}` constraints on `rbac.impersonateGroups` and `rbac.impersonateServiceAccounts` into unbounded CEL rules; the cost estimator refused them ("exceeds budget by factor of ~1.47×"). 1.12.46 bounds both arrays (`maxItems 1024`, `items.maxLength 253`) and restates the group ban as an explicit CEL rule. No CRD schema changes in the CRDs chart; no new RBAC grants.
+**Upgrade note:** expect adoption (not reinstall) on roll — 1.12.45's gate failure already removed the old leaf CR. Confirm the CompositionDefinition reaches Ready before the app upgrade proceeds. Cold start is ~11–13 min with 503s before `/readyz` reports ready; do not restart the pod during it.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/core-provider 2.13.24](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.24) — 2026-10-13
+
+**CDC: derived RBAC now granted before the helm operations that require it**
+A composition whose ServiceAccount binding had drifted (e.g. after a controller replacement) could not recover through any available code path:
+- In `Observe`, the RBAC apply was sequenced after the stuck-release recovery. The recovery's `Rollback` needs `get` on the chart's own kinds, failed without it, and returned before the grant that would have fixed it.
+
+[full note](notes/core-provider.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.46](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.46) — 2026-10-13
+
+**1.12.45 chart was uninstallable.** `core-provider` 2.13.23's `crdgen` refused the generated CRD because the `rbac.impersonateGroups` and `rbac.impersonateUsers` arrays had no `maxItems`, making the CEL cost estimator treat them as unbounded. This release adds `maxItems: 1024` and `maxLength: 253` to both, bringing the CRD within budget. Operators on 1.12.45 must upgrade.
+**Stage jq filter failures now fail the stage** (#638). A `filter` that failed to compile or evaluate was only logged; the raw unfiltered response was merged into the stage dict and cached at L1. The stage now returns an error, the stage-error sink is bumped, and `dict[stage]` is never written. The same applies to a `dependsOn.iterator` error, which previously let the stage run with a partial or empty plan that was then cached. jq runtime errors no longer include response body bytes — only the error class, jq function/operator name, and the Go type of the offending value are retained.
+**Reserved built-in jq module names; custom module parse errors fail closed** (#639). The layered module loader allowed an operator module in `JQ_MODULES_PATH` to shadow a built-in of the same name, and silently fell through to the built-in (or gave a misleading "not found") when a custom module failed to read or parse. Built-in names are now reserved (enumerated from the embedded FS, so new built-ins like `krateo/architecture/v1` are covered automatically). A same-named operator file is refused at load with an ERROR log. A custom module that fails to read or parse now fails the importing filter rather than silently falling back.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.419](https://github.com/krateo-platformops/installer/releases/tag/0.3.419) — 2026-10-13
+
+**snowplow + snowplow-crd 1.12.44 → 1.12.45**
+The headline fix is the refresher's new preflight check (#608/#620): before impersonating a cohort principal it now issues a `SelfSubjectAccessReview` and falls back to the re-gated service-account transport when refused, rather than firing into a 403. On a measured cluster this eliminated ~470 impersonate-on:user-info:get denials per 10 minutes that were wasting calls and blocking cache puts (the pod was Ready throughout, but the denials inflated churn).
+Two env vars retired by upstream: `REFRESH_DROP_EVICT_MAX_PER_MINUTE` and `REFRESH_SUPPRESS_AFTER_DECLINES` are removed from `values.yaml` and the schema. No migration needed — the installer never set them and neither appears in live release values.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.8.4](https://github.com/krateo-platformops/frontend/releases/tag/1.8.4) — 2026-10-13
+
+`helm/frontend/values.yaml` previously shipped with `resources: {}` — the scaffold default — which placed the frontend pod in the BestEffort QoS class: no CPU budget on the node, first evicted under memory pressure. That is the wrong trade-off for the component that serves the entire portal UI.
+Resources are now set from live measurements (1m CPU / 7Mi memory across repeated samples on krateo-057):
+```yaml
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/frontend 1.8.3](https://github.com/krateo-platformops/frontend/releases/tag/1.8.3) — 2026-10-13
+
+**`strong` renders as bold, not as a page title (C25, T3)**
+`Paragraph` with `strong: true` was rendering at 30 px — the same size as the page title — so section labels such as "Audit log" and the Observability tab headings were visually indistinguishable from top-level headings. It now uses antd's standard bold weight.
+**Card extra-variant pills are StatusPill (C24)**
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.45](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.45) — 2026-10-13
+
+- `REFRESH_DROP_EVICT_MAX_PER_MINUTE` and `REFRESH_SUPPRESS_AFTER_DECLINES` environment variables are removed. The cache no longer evicts on non-404 refresh drops; these knobs controlled that eviction path.
+- Helm chart schema now rejects `system:masters` and `"*"` in the group impersonation allowlist. Deployments carrying either value must remove them before upgrading.
+**RBAC lists silently returned empty results** — `roles`, `rolebindings`, `clusterroles`, and `clusterrolebindings` are stored as typed objects in the informer. The three serve paths only handled `*bytesObject` and `*unstructured.Unstructured`, so every typed slot was dropped: a RESTAction stage that listed any RBAC resource received `items: []` with `served=true`, and portal grants were created but never displayed. GET-by-name for RBAC objects missed silently. Fixed by routing all store items through a single converter; unrenderable slots now fail closed and are counted on `snowplow_informer_unrenderable_store_items_total{site,gvr}`. (#624)
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/portal 1.8.71](https://github.com/krateo-platformops/portal/releases/tag/1.8.71) — 2026-10-13
+
+**Ask Autopilot buttons** — all Autopilot entry points are now filled primary buttons labelled "Ask Autopilot →" with the magic-wand icon. Previously some were styled as links. Affected buttons: `controller-builder-ask`, `blueprint-builder-ask`, `portal-builder-ask`, `review-proposal-ask`, `alerts-author-autopilot` (was `fa-robot` icon), `alert-detail-investigate`, `obs-errors-diagnose`.
+**Intent colours** — `incident-detail-close` now carries `intent: dismiss` (amber). This field requires the Button CRD from frontend-crds 1.7.0; on an older CRD the field is pruned and the button remains neutral.
+**`PageHeader` layout** — no chart change required; frontend 1.7.0's `PageHeader` renders header items on one row centred on title and subtitle.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.418](https://github.com/krateo-platformops/installer/releases/tag/0.3.418) — 2026-10-13
+
+All changes are dependency-pin bumps in `chart/files/component-pins.yaml`.
+- **authn-crd 0.27.2 → 0.27.3** — closes a split pair where `authn` had already moved to 0.27.3 while `authn-crd` was left at 0.27.2. The CRD content is byte-identical between versions; the fix prevents a future authn release that does change CRDs from shipping stale ones silently.
+- **snowplow + snowplow-crd 1.12.43 → 1.12.44** — Chart.yaml-only bump; no CRD changes and no functional chart changes. Image tag moves to `ghcr.io/krateo-platformops/snowplow:1.12.44`. The pair stays in lockstep.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.44](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.44) — 2026-10-13
+
+- **Metric renamed:** `snowplow_ra_full_list_uaf_bypass_total` is replaced by `snowplow_ra_full_list_uaf_cached_total`. The old counter counted bypasses (always zero after the fix); the new one counts UAF-narrowed cells actually stored. Update any dashboards or alerts referencing the old name.
+- **UAF-backed grids were never caching full lists** (`ra_full_list_store.go`). A bypass in `raFullListServe` refused the entire RAFullList cache layer for any RESTAction declaring a `userAccessFilter`, before key derivation even ran. The bypass predated the identity-aware key introduced in earlier releases and was never removed. On production (057): 31 RESTActions declare a UAF, producing 35,328 unnecessary bypasses per measurement period — every page fetch against a UAF-backed paginated grid was a fresh unpaginated resolve. The bypass is now removed. Cell isolation is preserved through the existing identity key (which folds the requester's binding set), and a shortened TTL is applied via `UAFTTLOverrideForEntry` when a UAF is detected.
+- **LIST rebuilds were non-deterministic**, blocking no-op refresh detection (`indexer_order.go`). Both indexer read paths iterated a Go map, so rebuilding a cache cell from unchanged data produced different bytes on every pass. This made it impossible to detect whether a refresh was a genuine update or a no-op. A new shared `indexerPartition()` helper now sorts results by `(namespace, name)` — the order the apiserver itself returns — ensuring an unchanged LIST always rebuilds to identical bytes.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/frontend 1.8.2](https://github.com/krateo-platformops/frontend/releases/tag/1.8.2) — 2026-10-13
+
+Blueprints published before 1.8.1 (which fixed the `readyWhen` condition form) continue running the filter they were compiled with. Two new operational tools and a provenance mechanism address this.
+The composer now writes two annotations onto every emitted `<chart>-status` RESTAction at publish time:
+- `krateo.io/generated-by` — `frontend-<version>`
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.417](https://github.com/krateo-platformops/installer/releases/tag/0.3.417) — 2026-10-12
+
+- **portal + portal-agents 1.8.69 → 1.8.70** — fixes an inefficiency in composition-events handling where the RESTAction was listing the entire CRD registry (15.3 MB on the wire, 1.9 MB gzipped) to resolve event plurals, retaining only 49.3 KB. The fix resolves plurals from per-group discovery instead. No other behavioral changes; the readyWhen fix and composition-architecture from 1.8.69 are carried forward unchanged.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.70](https://github.com/krateo-platformops/portal/releases/tag/1.8.70) — 2026-10-12
+
+**composition-events: stop fetching the entire CRD list on every call**
+The `composition-events` RESTAction previously fetched the cluster-wide CRD list on every invocation to build a group/kind → plural map for event deep-links. On a measured cluster this was 15.3 MB fetched per call to keep 49 KB — 99.69% discarded.
+Because this RESTAction declares a `userAccessFilter`, snowplow does not cache it before deriving a cache key, so every revisit of a composition page paid the full cost (~1.2 s vs ~71 ms for other widgets).
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.416](https://github.com/krateo-platformops/installer/releases/tag/0.3.416) — 2026-10-12
+
+**Fix: `readyWhen` condition form never reported satisfied in composition architecture view**
+The composition architecture view uses `readyWhen` to determine whether a node is ready. Only the dotted-field form (e.g. `.status.someField`) was handled correctly; the condition form (e.g. `.status.conditions[] | select(.type == "X") | .status == "True"`) was silently broken — `pathOf` split on dots and passed the result to `getpath`, which is nonsense for a condition expression. Any resource whose `readyWhen` used the condition form would never show as satisfied, regardless of actual resource state.
+This release pins both halves of the fix together:
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.412](https://github.com/krateo-platformops/installer/releases/tag/0.3.412) — 2026-10-12
+
+- **frontend + frontend-crd 1.6.97 → 1.8.0** — skips 1.7.0 deliberately. 1.7.0 carries only the write-path hardening (#476); 1.8.0 adds the POST-body subscription (#478, #479) that removes the page-reload workaround required in earlier versions.
+- **krateo-autopilot 0.6.9 → 0.7.0** — fixes three prompt bugs observed in live use: the agent declining to open a change-request drawer (incorrectly treating a zero-blast-radius form prefill as a write), reading a pull request's state from the wrong resource, and narrating actions it never emitted.
+- **portal-agents 1.8.67 → 1.8.68** — corrects a missed pin: the cluster was running portal 1.8.68 with portal-agents still at 1.8.67; the mismatch would not have self-corrected on the next portal bump.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.411](https://github.com/krateo-platformops/installer/releases/tag/0.3.411) — 2026-10-12
+
+Bumps `snowplow` and `snowplow-crd` from 1.12.38 to 1.12.41 (three versions at once). `snowplow-agent` is unchanged.
+**1.12.39**
+- Endpoint `ServerURL` no longer logged with credentials
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.68](https://github.com/krateo-platformops/portal/releases/tag/1.8.68) — 2026-10-10
+
+**Platform Review drawer hung indefinitely with no error** (`fix(review): the change-request claim ref carries its own name`)
+`builder: review` had never successfully produced a `BuilderPublish` on any cluster. The claim's `resourcesRefsTemplate` omitted `name`, which broke the flow in two places: the missing name caused an empty string to overwrite the correct `metadata.name` in the frontend's `buildPayload` merge (lodash merge does not skip `""` the way it skips `undefined`), and the `/call` path then sent a request with `name=` empty, causing snowplow to return `400 missing 'name' query parameter`. The drawer remained open with a spinner and no visible error. The fix adds `name` to the claim ref template. The test suite now also asserts the claim's own name, not only `decide-pr-open`'s.
+**Incidents: switched to `lastChecks`, removed `firings` and `lastSyncedAt`, times now shown as absolute** (`fix(incidents): read lastChecks, drop firings and lastSyncedAt, show absolute times`)
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.40](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.40) — 2026-10-10
+
+- **Credential leak via url.Error** (`fix(security)` #523): A `net/url.Error` rendered its URL verbatim in log output, so a credential-bearing `ServerURL` that failed `url.Parse` reached `slog` in clear — on the same record where the `host` field was already redacted. `redact.ErrorURL` now walks the error chain, finds each `*net/url.Error` by type, and re-renders it with the URL scrubbed. The fix applies at the error-construction boundary in `external_fetch.go`, so the same text does not also leak through the response body or the item error.
+- **Secret data in AUTHN informer store** (`fix(cache)` #510): The Secrets informer for `AUTHN_NAMESPACE` was started without a transform, so every `data` key, `managedFields`, and the `kubectl.kubernetes.io/last-applied-configuration` annotation (a verbatim copy of `data`) sat resident for the process lifetime. An `informers.WithTransform` now strips all unread keys on entry; the 14 endpoint labels and `client-certificate-data` are retained.
+- **Live refresh dead on dense pages** (`feat(refreshes)` #560): `GET /refreshes?sub=` grows ~361 encoded bytes per widget. A 50-widget page sends an 18 000-character URL; the ingress returns 431 before the request reaches snowplow, and nothing logged it. Two changes ship together: (1) a new metrics quartet (`snowplow_live_refresh_arming`) makes the defect a positive signal — `arm_stamped_total` climbing while `subscribe_arrived_total` and `streams_open` are both zero — instead of a silent absence; (2) `POST /refreshes` accepts the same coordinate array in the body, where no request-line limit applies. `GET` is kept byte-identical; both transports are accepted so the server can deploy ahead of the client.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.41](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.41) — 2026-10-10
+
+**New metric family: `snowplow_informer_dispatch_shape`**
+Adds a counter family that exposes the serve shape of informer dispatch — specifically the ratio `list_served_raw / list_served`, which is the share of LIST serves that took the zero-decode path introduced in #578. The full family (`get_served`, `fallthrough`, `rbac_dropped`, `sync_wait_served`) publishes together so a collapsed ratio cannot be confused with an idle pivot.
+The previous approach of using `memstats.TotalAlloc` rate and pod CPU to verify #578's envelope optimisation turned out to be unreliable: those instruments moved two orders of magnitude when an unrelated component (incident-controller) was fixed, which would have falsely credited snowplow with a 149x improvement. The new counter is rate-independent by design.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.410](https://github.com/krateo-platformops/installer/releases/tag/0.3.410) — 2026-10-09
+
+The Config Connector upgrade in 0.3.408 (1.99.0 → 1.158.0) updated CRDs, ClusterRole, and the StatefulSet, but the operator image stayed at the old `operator:cb81985` tag on any cluster whose Installer CR already had `componentValues.gcp-configconnector.operator.image` set. Because the self-bootstrap hook applies `componentValues` as an RFC-7386 deep-merge patch, a key written to the CR is never removed by a later patch that omits it — so the stale override silently won.
+Fix: `chart/values.yaml` now seeds the correct 1.158.0 image under `componentValues.gcp-configconnector.operator.image`, making the chart the source of truth again.
+**Required action:** `componentValues.gcp-configconnector.operator.image` must be bumped **in lockstep** with the `gcp-configconnector` / `gcp-configconnector-crd` pins going forward. If they disagree, this value wins and the pin has no effect.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.409](https://github.com/krateo-platformops/installer/releases/tag/0.3.409) — 2026-10-09
+
+Pins `incident-controller` + `incident-controller-crd` to 0.3.0, `alert-provider` + `alert-provider-crd` to 0.2.49, and `portal` to 1.8.68.
+Unchanged Incidents and Alerts resources are no longer rewritten on reconciliation.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/alert-provider 0.2.49](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.49) — 2026-10-09
+
+- **Covered firings no longer trigger unnecessary writes.** When a firing is already covered, the alert controller was previously writing an empty `lastSyncedAt` value and could rewrite an unchanged Incident or Alert on every reconcile loop. Both the Incident writer and the Alert controller now skip the write when there is nothing to change.
+
+[full note](notes/alert-provider.md)
+
+---
+
+### [krateo-platformops/installer 0.3.408](https://github.com/krateo-platformops/installer/releases/tag/0.3.408) — 2026-10-09
+
+Bumps the GCP Config Connector operator across 59 minor releases. The CRD chart grows from 2 to 8 CRDs (six new `customize.core.cnrm.cloud.google.com` customization CRDs), the `cnrm-viewer` ClusterRole expands from 54 to 167 rules, `manager-role` from 12 to 16, and the operator StatefulSet gains `GOMEMLIMIT=900MiB`, an explicit `replicas: 1`, and moves from a commit-SHA image tag to `operator:1.158.0`.
+All 206 GCP blueprints were verified against 1.158.0's 623 resource CRDs — every previously-served group/kind/version is still served; no CRDs are missing.
+Chart sourced from the upstream GCS release bundle (recent Config Connector releases ship no GitHub assets).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.7.0](https://github.com/krateo-platformops/frontend/releases/tag/1.7.0) — 2026-10-08
+
+**Collection POST missing `name` parameter caused 400 errors and infinite spinner.**
+Widget write paths (create flows) took `metadata.name` from the payload and skipped the
+`COLLECTION_POST_NAME` placeholder rewrite when the field was absent or empty. An empty
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.407](https://github.com/krateo-platformops/installer/releases/tag/0.3.407) — 2026-10-08
+
+**RBAC tightening:** the installer-driver Role drops the `patch` verb on `installers` (`[get,list,watch,patch]` → `[get,list,watch]`). The agent has held no mutating tool since 2026-09-16, so the grant was latent authority — but an audit sees a write verb on an agent whose card, prompt and docs all claim it holds none. No action required; the Role is corrected on next chart apply.
+**Four new routable skills** (3 → 7 total): `upgrade-preflight`, `rollback-advisor`, `migration-assessment`, `upgrade-plan`. No autopilot change needed; installer-agent is already in krateo-autopilot's `extraAgents` and the orchestrator routes from the A2A card rendered by this chart.
+**Bug fixes in component comparison:**
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.406](https://github.com/krateo-platformops/installer/releases/tag/0.3.406) — 2026-10-07
+
+**Required status checks were unmergeable on pull requests** — four of the five required workflows (`fill-defaults`, `no-unknowns`, `pin-kinds`, `feature-keys`) had `pull_request` path filters narrow enough that a pins-only PR never triggered them. The contexts were never reported, leaving PRs permanently stuck on "Expected - waiting for status to be reported". Since every installer release is a pins-only change, no release could ever be merged via pull request. Fix: path filters removed from all four workflows so required contexts always report on every PR.
+`nightly-review` + `nightly-review-crd` bumped to **0.1.31** — fixes a bug where blueprint findings could never resolve to a destination. `normalise_subject` was folding `"blueprint <name>"` to `"blueprint-<name>"`, but the registry was keyed on the bare `"<name>"`, causing an unconditional lookup miss for every blueprint finding ever produced. Both spellings are now registered, so blueprint subjects resolve correctly.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.31](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.31) — 2026-10-07
+
+**Blueprint component lookup never resolved a destination** (`targets.py`). When the model writes a finding, `failures._blueprint_text` formats the subject as `blueprint <name>` and `prompt.py` instructs the model to copy that spelling exactly. `normalise_subject` then folds the space to `blueprint-<name>`, but `register_blueprints` keyed the registry on the bare `<name>`. The lookup could therefore never match — every blueprint finding was silently dropped with `TargetResolved=False/NoDestination`. Both spellings (`blueprint-<name>` and `<name>`) are now registered. The bare-name entry is kept so existing callers are unaffected. Closes #44.
+**`destinations-vs-installer-pins` check broken since 2026-10-05** (`drift/unmapped-components.yaml`). The installer pins `gcp-configconnector` and `gcp-configconnector-crd` (from `oci://ghcr.io/krateo-blueprints/charts`), but neither had an entry in `config.destinations.components` or `drift/unmapped-components.yaml`. No source repository exists for these components (four candidate repo names all 404 as of 2026-10-07), so they are recorded as deliberately unmapped upstreams wrapped as charts, following the same precedent as `gateway-api-crds`.
+- `tests/test_blueprint_destination.py` added (71 lines) covering both subject spellings for blueprint destination lookup.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.39](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.39) — 2026-10-06
+
+**Endpoint credentials were written to logs in clear text** (#503). Fourteen log sites in `internal/resolvers/restactions/api` passed `Endpoint.ServerURL` directly to slog with no redaction. Three of those sites are at `Error` level and two at `Warn` — both always enabled in production — so a tenant endpoint Secret of the form `https://user:pass@host/base` wrote its password into otel_logs on every failed API step, including in 1.12.37 and 1.12.38. All fourteen sites now route through `redact.URL`, which strips userinfo, replaces query values while keeping keys, and returns `<unparseable>` for anything it cannot clean. **Known gap**: the same credential can still appear in error *text* on one log line when `url.Parse` rejects a malformed URL (filed as #523; the gap is asserted and cannot be silently claimed closed).
+**A single stale aggregated APIService broke `GET /list` for every category** (#517). `discovery.ServerPreferredResources` returns healthy groups alongside a partial-failure error; the old code treated any non-nil error as fatal and discarded all results, returning a 500. A departed metrics-server or custom aggregated API is the common failure mode for aggregated APIs, so this was a routine availability issue. The fix returns the healthy resources, logs the degraded group/versions at `WARN`, and records them in the new `snowplow_discovery` expvar family on `/debug/vars`. Transport failures and total-discovery outages (every group failed) remain 500s.
+**A RESTAction with a query-string template on a literal resource path was refused with a 422** (#520). `ResourceTemplated` inspected the full raw path including the query, so `"/apis/apps/v1/?labelSelector=" + (.sel // "")` was flagged as a collapsed resource and rejected. The fix strips the query before checking for template sentinels; only a template in the path segment affects the read coordinate.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.405](https://github.com/krateo-platformops/installer/releases/tag/0.3.405) — 2026-10-06
+
+Pins snowplow and snowplow-crd to 1.12.38.
+**Fixes carried in 1.12.38:**
+- **apiRef reconcile broken on 1.12.3x (#504):** Any `CompositionDefinition` with `spec.apiRef` set could not reconcile. core-provider calls `GET /rbac` before a composition instance exists; the dial guard correctly rejected the resulting malformed path, and the shared plan builder dropped the option entirely. The read-set now derives from the stage template rather than the collapsed render.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.38](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.38) — 2026-10-06
+
+**`spec.apiRef` CompositionDefinitions could not reconcile** (`fix(rbac)` #504, #515)
+Any CompositionDefinition using `spec.apiRef` sat `Synced=False / ReconcileError` permanently and its dynamic controller Deployment was never created. The RBAC read-set enumeration was sharing the dispatch plan builder, so the dial guard (correctly) refused collapsed-namespace paths and the stage reported "produced no request path" → 422.
+The fix introduces `cache.ReadSetSkeleton`, a sibling analyser that reads from the stage *template* rather than its rendered output — the same pattern the two existing skeleton analysers already use. A templated namespace in a read-set is the normal case (no instance exists yet), whereas in a dep-edge it would cause a harmful cluster-wide fan-out.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/alert-provider 0.2.48](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.48) — 2026-10-06
+
+The alert-provider controller (`reconciler.py`, `report_v2.py`, and the accompanying Python test suite) has been replaced with a native Go implementation built on provider-runtime. The Python source files are removed; the Go entrypoint is `main.go` with logic split across `internal/incident`, `internal/report`, `internal/pyfmt`, and `internal/webhook`.
+Behavioural parity is covered by golden-file and integration tests ported to Go.
+`golang.org/x` dependencies updated to their patched releases targeting Go 1.26, addressing gosec findings in the previous dependency set.
+
+[full note](notes/alert-provider.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.99](https://github.com/krateo-platformops/frontend/releases/tag/1.6.99) — 2026-10-06
+
+Two layout rules are now enforced across the app:
+**P26 — status and actions on the title row.** `ComposerHost` previously built its own `<header>` per frame, placing Preview/Undo/Publish/Close below the description on the left in the Page composer and top-right in the Controller Builder. Both are replaced by the new `ScreenHeader` component (title left, status + actions trailing, subtitle below), used consistently in every frame.
+**P27 — one breadcrumb per page.** Three composer frames were printing an eyebrow (e.g. `"<Builder> / Compose"`) beneath the shell breadcrumb that already contained the same path — a duplicate visible to users. Those eyebrows are removed (9 → 0).
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.98](https://github.com/krateo-platformops/frontend/releases/tag/1.6.98) — 2026-10-06
+
+Three keyboard/screen-reader gaps are now enforced in CI and fixed:
+- **C8/C9 (new CI gate):** `eslint-plugin-jsx-a11y` rules run on every build. Found and fixed four icon-only buttons with no accessible name: Card help, Markdown copy, Markdown download, YamlViewer copy.
+- **Select tag-remove** was a `<span onClick>` with no keyboard access; replaced with a named `<button>`.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.404](https://github.com/krateo-platformops/installer/releases/tag/0.3.404) — 2026-10-06
+
+Pins snowplow and snowplow-crd to **1.12.37**, carrying two unreleased security fixes:
+- **Secret data leaked into OpenTelemetry logs.** The debug-level "resolved api" log emitted every stage body, including Secret values, into `otel_logs`. Now suppressed.
+- **Credentials leaked in spans and logs.** URLs with embedded credentials were not scrubbed before being recorded in outbound client spans (`url.full`) or log fields. A schemeless URL bypassed the sanitiser entirely — `url.Parse` treated the leading token as the scheme, leaving no `User` field to clear, so passwords round-tripped verbatim.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.37](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.37) — 2026-10-06
+
+`observability.md` previously stated that `remint_total 0` on an exercised pod was a FAIL. The warmth gate (#496) inverts this: on a pod whose working set is not customer-warm, `0` is the correct reading. A real FAIL is **both** `remint_total` and the new `remint_refused_cold_total` staying `0` past `maxAge - L`. The #448 OTLP table and the P1 acceptance SQL are updated accordingly.
+---
+Three credential-exposure paths are closed:
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.403](https://github.com/krateo-platformops/installer/releases/tag/0.3.403) — 2026-10-05
+
+- **frontend 1.6.97, frontend-crd 1.6.97** — fixes a missing Krateo brand icon in charts started by the Controller Composer. Charts without an `https` icon are silently excluded from the Marketplace blueprints index, so every controller created via the Controller Composer was published to GHCR but never appeared as an installable tile in the Marketplace, and the Controller Builder hub's "Next step: Register" pointed at a tile that did not exist. `controllerStart.ts` now sets `chart.icon` to the brand logo, mirroring the fix applied to the Blueprint Composer in 1.6.96 (#454). `frontend-crd` is a lockstep version bump only — packaged content is byte-identical to 1.6.96.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.97](https://github.com/krateo-platformops/frontend/releases/tag/1.6.97) — 2026-10-05
+
+**Controller Composer charts were silently excluded from the Marketplace.** The Marketplace blueprints index requires an `https` icon URL in `Chart.yaml`. The Blueprint Composer already included this icon (added in #454), but the Controller Composer's `chartYaml()` did not, so every controller chart published to GHCR was skipped by the index job — the Controller Builder's own "Next step: Register" led to a tile that did not exist.
+`controllerStart.ts` now writes the same Krateo brand icon path that `startChart.ts` does, inserted after `description` and before `type`. The icon can be overridden in the Files tab like any other `Chart.yaml` field.
+A new test (`controllerStart.test.ts`) pins the generated `Chart.yaml` content, including the icon, its position, and that the rest of the file is unchanged. Snapshots for `ControllerComposer.test.tsx` were regenerated to match the one-line addition.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/oasgen-provider 0.26.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/0.26.0) — 2026-10-01
+
+**`render.*` values removed from the oasgen-provider chart.**
+The render sub-deployment has been extracted into its own chart, `controller-render-service`. Setting `render.enabled=true` is now rejected by `values.schema.json` — it is not silently ignored.
+**Migration:** uninstall the provider chart's render objects before installing the new `controller-render-service` component. The new chart produces the same object names that the old sub-deployment produced when `render.fullnameOverride` was set, so the two cannot coexist. Nothing in the controller itself changes.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
+### [krateo-platformops/installer 0.3.359](https://github.com/krateo-platformops/installer/releases/tag/0.3.359) — 2026-10-01
+
+- **snowplow 1.12.31 + snowplow-crd 1.12.31** pinned in `chart/files/component-pins.yaml`.
+`snowplow/values.yaml` gains `env.SHADOW_PARITY_ENABLED: "false"`. Runtime behaviour is unchanged (the toggle is explicitly off), but the key is now present so the setting survives a pod restart — previously it did not. This is the only chart-default difference from 1.12.30.
+- **#218** — CRD re-list warmth amplifier, now gated on two fingerprints.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.358](https://github.com/krateo-platformops/installer/releases/tag/0.3.358) — 2026-10-01
+
+- **krateo-autopilot 0.6.4** — the orchestrator prompt now drives the Controller Builder's six authoring verbs (`controllerStart`, `controllerRemoveKind`, and four others) instead of passing a whole `RestDefinition` inline. The prompt text lives in the `cm/krateo-prompts-eng` ConfigMap; verify the roll there by confirming the six verb names appear and inline `"restDefinition":` references are gone. This is a prompt-only change; no API or schema differences.
+This bump must follow frontend 1.6.86 (shipped as installer 0.3.357); deploying it on an older frontend will leave the orchestrator referencing verbs the UI does not yet expose.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.357](https://github.com/krateo-platformops/installer/releases/tag/0.3.357) — 2026-10-01
+
+- **frontend + frontend-crd bumped to 1.6.86.** Autopilot can now author controllers through the Controller Builder's six new verbs (`controllerStart`, `controllerPlace`, `controllerMapVerb`, `controllerSetIdentifiers`, `controllerSetStatusFields`, `controllerRemoveKind`). Each verb is gated by the Builder CR's `verbs.allowed` list, which is deny-by-default. `publishRestDef` now publishes the held, previewed draft; the legacy rail path is removed. RestDefinition writes through `applyResourceSet` are refused. An un-previewed draft is blocked before the destination form.
+  This is the second of three steps. `portal 1.8.62` (shipped in 0.3.356) must be live first — it carries the `verbs.allowed` list and `summarizer.plugin` that these frontend verbs are gated on. `krateo-autopilot` moves last (remains at 0.6.3 in this release).
+**Files changed:** `chart/files/component-pins.yaml`
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.356](https://github.com/krateo-platformops/installer/releases/tag/0.3.356) — 2026-10-01
+
+- **portal + portal-agents bumped to 1.8.62.** The `controller-builder` Builder CR now has `spec.summarizer.plugin: controller-model` and `spec.verbs.allowed` expanded from 2 to 8 entries (adding `createController`, `deleteController`, `getController`, `updateController`, `previewRestDef`, `publishRestDef`). This is preparatory for the frontend 1.6.86 controller-authoring work; the extra verb entries are inert under the current frontend 1.6.85.
+  Deployment order matters: portal ships before frontend to avoid a window where the frontend offers verbs the CR does not yet permit.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.29](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.29) — 2026-10-01
+
+A new `sync_health.py` module detects Krateo resources that have been out of sync past a configurable threshold and writes **service-generated Proposals** for them — bypassing the model path so stalls are always reported even when the nightly LLM call fails.
+The motivating incident: a GitHub token expiry left every `github.krateo.io` / `git.krateo.io` resource at `Synced=False` with HTTP 401 for hours with no notification.
+**How it works:** for each group listed under `config.syncStall.groups`, the checker finds objects whose `Synced` (or `Ready`, for resources without a `Synced` condition) has been `False` longer than `thresholdMinutes` by `lastTransitionTime`. Objects are grouped by component and failure pattern, and one Documentation Proposal is written per group through the same validate/redact/aim boundary as model proposals.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.31](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.31) — 2026-10-01
+
+Every ~9.5-minute idle reflector re-list (a `Sync`/`UpdateFunc` with no actual change) was firing three unconditional global invalidations: a cluster-wide discovery memcache wipe, an SA CachedDiscoveryClient/RESTMapper rebuild, and a compiled-schema memo reset. On clusters with many CRDs this caused continuous discovery churn at rest.
+The invalidations are now gated on two per-CRD fingerprints: a schema fingerprint (gates the schema-memo reset) and a new discovery-identity fingerprint over `{spec.group, spec.names, spec.scope, per-version name/served/storage/deprecated, status/scale subresource presence}` (gates discovery wipe + RESTMapper rebuild). An idle re-list trips neither fingerprint and becomes a full no-op.
+A new counter `crd_discovery_noop` is exposed on `/debug/vars` and OTLP, and documented in `docs/architecture/observability.md`. (Closes #218)
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/portal 1.8.62](https://github.com/krateo-platformops/portal/releases/tag/1.8.62) — 2026-10-01
+
+- **controller-builder fixture**: Updated `controller-builder.builder.yaml` to match the version shipped in `krateo-platformops/frontend` at commit `a02fe28`. The fixture now includes the `controller-model` summarizer and the controller authoring verbs (`controllerStart` through `controllerRemoveKind`), aligning the test fixture with what the frontend actually delivers.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.86](https://github.com/krateo-platformops/frontend/releases/tag/1.6.86) — 2026-10-01
+
+Autopilot now drives the Controller Builder instead of publishing a standalone RestDefinition directly. Six new draft verbs (`controllerStart`, `controllerPlace`, `controllerMapVerb`, `controllerSetIdentifiers`, `controllerSetStatusFields`, `controllerRemoveKind`) route through the composer's own kernels and buses. Publishing a controller now requires a held, previewed draft; the old path that published directly from `oasStore` and `previewGate.lastDraft` is removed.
+**Removed:** `kogPublish.ts`, `previewGate.ts`, `previewEditBus.ts`, the `restdef` publish-form kind, and the KOG narrated-publish nudge. Any code depending on those modules will need to migrate to the controller-verb path.
+- Spec URLs and base URLs that contain credentials (user:pass@, or query parameters named key, token, secret, password, or signature) are refused on both the interactive and agent paths. A hand-edited URL with such a parameter is masked on the envelope and flagged by the linter.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.355](https://github.com/krateo-platformops/installer/releases/tag/0.3.355) — 2026-10-01
+
+- **frontend + frontend-crd bumped to 1.6.85.** The builder catalogue pages now read the three Builder CRs from the cluster at runtime (via `GET /list?category=builders&ns=krateo-system`) instead of using a hardcoded list. A new chart value `BUILDERS_NAMESPACE` (default `krateo-system`) controls which namespace is queried. The frontend-crd pin moves only to keep the pair in lockstep; no CRD content changed.
+This release depends on the Builder CRs, Role, and RoleBinding shipped in portal 1.8.61 (installer 0.3.354). That release must be applied before or alongside this one, or the builder pages will return empty results.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.354](https://github.com/krateo-platformops/installer/releases/tag/0.3.354) — 2026-10-01
+
+- **portal-agents bumped to 1.8.61** to match portal 1.8.61, restoring the portal/portal-agents same-version invariant broken in 0.3.353. 0.3.353 should be considered undeployable; 0.3.354 is the intended release. The portal-agents chart is otherwise byte-identical to 1.8.60 — no functional change beyond the version alignment.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.353](https://github.com/krateo-platformops/installer/releases/tag/0.3.353) — 2026-10-01
+
+Bumps portal from 1.8.60 to 1.8.61 (`chart/files/component-pins.yaml`).
+This release adds three `builders.templates.krateo.io/v1alpha1` CRs (`portal-builder`, `blueprint-builder`, `controller-builder`) in `krateo-system`, along with a `Role`+`RoleBinding` (`authenticated-get-list-builders`) that grants `system:authenticated` get/list on the `builders` resource. No feature flag; applied unconditionally.
+**Sequencing note:** `frontend` and `frontend-crd` are intentionally held at 1.6.84. The Builder CRs must exist in the cluster before frontend 1.6.85 starts reading them; without them every Builder page reports "no Builder is installed in krateo-system". A follow-up release will advance `frontend` once this pin is live.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.85](https://github.com/krateo-platformops/frontend/releases/tag/1.6.85) — 2026-10-01
+
+Builders are now read from the cluster as the signed-in user rather than bundled as fixtures in the registry. After sign-in, the shell fetches Builder CRs via `GET /list?category=builders&ns=<BUILDERS_NAMESPACE>` using the user's bearer token.
+**New required config: `BUILDERS_NAMESPACE`** — set this in `values.yaml` (defaults to `krateo-system` in the chart). Without it, no Builders will load.
+Behaviour when the read fails or is in progress:
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/portal 1.8.61](https://github.com/krateo-platformops/portal/releases/tag/1.8.61) — 2026-10-01
+
+The three builder definitions (`portal-builder`, `blueprint-builder`, `controller-builder`) are now deployed as `builders.templates.krateo.io/v1alpha1` Builder CRs in the release namespace. Their specs are carried verbatim as Helm files under `helm/portal/files/builders/` and rendered by `templates/builders.yaml`.
+**Required:** the `builders.templates.krateo.io` CRD must be present on the cluster before upgrading. It ships with `frontend-crds >= 1.6.82`; this chart does not install the CRD itself.
+Previously, Builder read access rode on the `devs` Role, which is only rendered when `enableCyberjokerUser: true`. Installs using OIDC/LDAP groups or with the demo user disabled left all non-admin users unable to read Builders, causing every builder page to report an access error.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.352](https://github.com/krateo-platformops/installer/releases/tag/0.3.352) — 2026-10-01
+
+Previously, setting `componentValues.oasgen-provider.render` was **rejected** by the installer schema with `additional properties 'render' not allowed`, making it impossible to enable the controller renderer via the installer at all.
+This release fixes that in two coordinated parts:
+- **Pin**: `oasgen-provider` and `oasgen-provider-crds` bumped from 0.25.0 to 0.25.1 (tag `dd2c6b3`).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/oasgen-provider 0.25.1](https://github.com/krateo-platformops/oasgen-provider/releases/tag/0.25.1) — 2026-10-01
+
+The render container accepted up to 32 MiB of untrusted OpenAPI but shipped with `resources: {}`. Measurement showed that parsing and rendering holds ~29× the document size as live heap at peak (a 3 MiB input drives ~90 MiB of live heap). At the old 32 MiB cap that extrapolates to ~930 MiB for a single request — more than any reasonable container limit — so the service accepted bodies it could not render without an OOM kill.
+Two coupled changes fix this:
+- `DefaultMaxBodyBytes` drops from **32 MiB to 4 MiB**. This covers every real document observed (the largest known consumer sends at most ~0.6 MiB). The render service is new and default-off, so no existing deployment is broken by the lower cap.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
+### [krateo-platformops/installer 0.3.351](https://github.com/krateo-platformops/installer/releases/tag/0.3.351) — 2026-10-01
+
+- Removed `krateo-helm-render-service` from `component-pins.yaml` (run 2 of the renderer rename). The CR was deleted manually before this upgrade so that its controller could release the finalizer and uninstall the leaf Helm release cleanly. Helm now has only the `CompositionDefinition` and its generated CRD left to prune. The replacement, `blueprint-render-service`, was already running from 0.3.350 and was unaffected throughout.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.350](https://github.com/krateo-platformops/installer/releases/tag/0.3.350) — 2026-10-01
+
+This release adds `blueprint-render-service 0.5.0` and updates `portal` to `1.8.60`. It does **not** remove the old `krateo-helm-render-service` component. A follow-up release (run 2) will remove it once the rename is safe.
+**Why two runs:** renaming the chart from `helm-render-service` to `blueprint-render-service` changes the CRD kind (PascalCase of the chart name), making it a delete-and-create at the API level rather than an in-place rename. On a live cluster the existing CR holds `composition.krateo.io/finalizer` and the CompositionDefinition holds `finalizer.managedresource.krateo.io`. Dropping the old entry in the same run would let helm prune the CD and CR together with no ordering guarantee — if the CD is deleted first, its per-kind controller is gone, the CR's finalizer can never be released, and the resource hangs in `Terminating` requiring manual finalizer surgery. Running in two stages avoids that entirely.
+The two renderers do not conflict: `krateo-helm-render-service` continues serving `helm-render-endpoint`; `blueprint-render-service` serves the new `blueprint-render-endpoint`. No outage window.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.60](https://github.com/krateo-platformops/portal/releases/tag/1.8.60) — 2026-09-30
+
+**`secret.oasgen-render-endpoint.yaml` removed.** Portal no longer ships this Secret. Each renderer now owns its endpoint Secret: `blueprint-render-endpoint` is shipped by the blueprint renderer, `controller-render-endpoint` by oasgen-provider's render. If you reference `oasgen-render-endpoint` anywhere outside Portal, update those references.
+`/controller-builder/configure/{namespace}/{name}` is a new endpoint that handles the "Configure credentials" step for a `RestDefinition` whose API declares security schemes. On submit it performs two writes into the install namespace:
+1. An Opaque `Secret` with the credential in `stringData`.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/helm-render-service 0.5.0](https://github.com/krateo-platformops/helm-render-service/releases/tag/0.5.0) — 2026-09-30
+
+- **Helm chart renamed to `blueprint-render-service`** and now publishes to `oci://ghcr.io/krateo-platformops/charts/blueprint-render-service`. Any CI pipeline or `helm install` referencing the old chart name must be updated.
+- **Snowplow Endpoint Secret default renamed** from the previous name to `blueprint-render-endpoint`. Installations using the default secret name must update references accordingly.
+The Go module, binary, and container image names are unchanged.
+
+[full note](notes/helm-render-service.md)
+
+---
+
+### [krateo-platformops/installer 0.3.349](https://github.com/krateo-platformops/installer/releases/tag/0.3.349) — 2026-09-30
+
+Bumps **portal + portal-agents 1.8.58 → 1.8.59**.
+The `/controller-builder` page has been rebuilt on the blueprint-builder widget structure. It now shows a drafts card, a controller deliverables section (Registering / Installed / Failed / Configure credentials), and a RestDefinitions registry card. Buttons on that page link to `/controller-builder/compose`, which requires frontend ≥ 1.6.84 (shipped in 0.3.348); this release must be installed on top of 0.3.348, not before it.
+A `controller-render-draft` RestAction and an endpoint Secret (`oasgen-render-endpoint`, pointing at `http://oasgen-provider-render.<ns>.svc:80`) are added unconditionally. The render service itself remains disabled (`render.enabled` is still off) and the `componentValues.oasgen-provider.render` key is not yet typed in `values.schema.json`, so attempting to enable it will cause Helm to reject the chart. Typing that key is a planned follow-up. Until it lands, controller Preview will report that oasgen-render is needed and Publish will remain unavailable; the page and drafts card work normally.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.348](https://github.com/krateo-platformops/installer/releases/tag/0.3.348) — 2026-09-30
+
+`frontend` 1.6.84 must be deployed **before** `portal` 1.8.59. Portal 1.8.59 adds buttons that link to `/controller-builder/compose`, a route that does not exist until this version. Deploying in the wrong order ships dead links.
+- **frontend + frontend-crds 1.6.84** — ships the Controller Builder front half: composer host, builder UI at `/controller-builder/compose`, controller preview via `controller-render-draft`, and generic draft records. The CRD set is byte-identical to 1.6.83; the `frontend-crds` chart version bumps only to stay in lockstep.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.59](https://github.com/krateo-platformops/portal/releases/tag/1.8.59) — 2026-09-30
+
+The `/controller-builder` landing page is now structured identically to `/blueprint-builder`, replacing the previous two-form flow (paste OpenAPI document, define RestDefinition) with the same widget layout:
+- **controller-builder-page-header** — "Build a controller" primary action into `/controller-builder/compose` and "Ask Autopilot" link. Replaces `kog-builder-page-header` and the `kog-builder-ask-cta` wrapper.
+- **controller-builder-drafts-card** — Your drafts, fed from the same `portal.draftBuilders` declaration that drives the blueprint card.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.347](https://github.com/krateo-platformops/installer/releases/tag/0.3.347) — 2026-09-30
+
+- **snowplow + snowplow-crds 1.12.27 → 1.12.30** — eliminates a content-staleness bug and adds a dirty-mark attribution instrument. The dirty-mark rate gauge is now directly readable in expvar; any measurement taken against 1.12.27 or earlier was an estimate, not an actual reading.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.84](https://github.com/krateo-platformops/frontend/releases/tag/1.6.84) — 2026-09-30
+
+This release delivers the Controller Builder end-to-end: composition, preview, and publish all wired together.
+The Controller Builder's three plugins ship: `openapi` palette, `restdef-graph` canvas, and `restdef-mapping` inspector, served at `/controller-builder/compose`.
+- **Start modal** accepts an OAS document by paste, file upload, or URL; parses it once per text+base-URL pair; enforces an 8 MiB input cap, refuses YAML aliases, and rejects output more than 10× the source size; URL fetches omit credentials, cap at `Content-Length`, and time out after 20 s.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.30](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.30) — 2026-09-30
+
+**`/call` could not target subresources (e.g. `/status`)** (#282)  
+The portal could not record a decision on a CR whose status lived under a `/status` subresource because `/call` only addressed the whole object. A new `subresource` query param threads through the existing `/call` plumbing and appends `/{name}/<subresource>` to the URI path. Subresource RBAC is enforced natively by the apiserver (a parent-resource grant does not cover `update` on `<subresource>`). Empty `subresource` is byte-identical to the old path — fully backward compatible. A read-side safety gate in `proxy.go` prevents a subresource GET from being mis-served the parent's cached body.
+**Two lazy-eviction holes in the resolved cache** (#315, #316)  
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.346](https://github.com/krateo-platformops/installer/releases/tag/0.3.346) — 2026-09-30
+
+**Portal 1.8.58** closes a live exposure: the password field in Settings → Users → New was rendered in plain text and its value passed through snowplow `/jq`. It is now `format: password` + `writeOnly: true`, so the value is masked in the UI and only reaches the `/call` write body. `reviewBeforeSubmit` is removed from that form.
+**Requires frontend ≥ 1.6.83** to honour those keys. 1.6.83 has been live since installer 0.3.343, so the dependency is already satisfied in current deployments.
+- **Portal 1.8.58** also adds a `my-drafts` RestAction that serves every builder from a single list, plus a controller drafts card widget (no page mounts it yet).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.58](https://github.com/krateo-platformops/portal/releases/tag/1.8.58) — 2026-09-30
+
+`form.settings-user-create` was writing the password secret from a plain-text input and displaying it in clear on the review page. The field is now `format: password` + `writeOnly: true`, and `reviewBeforeSubmit` is disabled for the password step. The group being granted is still confirmed before any write. The masking takes effect once the frontend honours those schema keys (krateo-platformops/frontend#424).
+`restaction.my-drafts` and `list.my-drafts` previously named the supported draft kinds (page, blueprint) in three separate places: a filter, a resume-path branch, and the card range. The set of builders is now declared once in `_builder.tpl` (`portal.draftBuilders`), and all three read from it.
+The controller builder is the first new kind to arrive via this path: its draft records (`draft-controller-<owner>-<slug>`) now appear in the My Drafts lists under `card.controller-builder-drafts`. Page and blueprint behaviour is unchanged.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.345](https://github.com/krateo-platformops/installer/releases/tag/0.3.345) — 2026-09-30
+
+- **core-provider 2.13.18 → 2.13.19** — the Ready rollup now names the unhealthy children it counted, up to three, in `resource/namespace/name` form. Previously the condition message reported a count ("1 of 86 managed children are not ready") with no further identification, requiring a manual sweep of all composition kinds to find the failing resource. The named set covers children that were unready or absent at read time; GET errors other than NotFound (Forbidden, transient failures) are still silent by design so a missing RBAC grant cannot break a healthy composition.
+  Also in 2.13.19: a tier-2 coverage value that was recomputed and discarded every reconcile (making tier-2 status invisible), a fix for projected `ready=false` discarding failing children's names, and CI now runs PR checks regardless of base branch.
+  **Note on `Ready.lastTransitionTime`:** this field records when the condition was last written, not when it last changed. Because the message now varies as the converging set changes, the timestamp will update more frequently than before.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.344](https://github.com/krateo-platformops/installer/releases/tag/0.3.344) — 2026-09-30
+
+Fixes a permanent reconciliation deadlock: if a RestDefinition was deleted while it still owned CRDs, those CRDs retained its name in the `krateo.io/owned-by-restdefinition` annotation. Any subsequent OAS change on a different RestDefinition that touched the same CRD would raise `ErrOwnershipConflict` with no automated recovery path — manual annotation edits were the only way out.
+**What was broken:** a leftover ownership annotation from a deleted RestDefinition was indistinguishable from a live second owner, so CRD regeneration was permanently blocked. On this platform a kog bump triggered exactly this: a RestDefinition entered `Ready=False`, Repository CRs lost `status.default_branch`, the builder-publish gate closed, and 35 LocalResources were pruned.
+**What changed:** a CRD annotated with a *deleted* RestDefinition as its owner is now adopted by the reconciling RestDefinition instead of blocking. An unresolvable ownership lookup (RBAC or transport failure) still retries rather than adopting, so a transient API error cannot incorrectly hand a CRD to a second controller.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.343](https://github.com/krateo-platformops/installer/releases/tag/0.3.343) — 2026-09-30
+
+**frontend + frontend-crds 1.6.83** — form fields marked `format: password` or `writeOnly: true` now render masked and are no longer sent to the snowplow `/jq` endpoint. They leave the browser only in the `/call` write body, are masked in the review and blast-radius confirm steps, are never drafted or prefilled, and `AuditRecord` retains only the status. Two adversarial security reviews were conducted upstream before this landed.
+- **New CRD**: `builders.builders.templates.krateo.io` (group `builders.templates.krateo.io`, namespaced) added by frontend-crds 1.6.83, backing the Builder CR contract and plugin registry.
+- **Composer engine** updated to read the Builder spec; behaviour-preserving with one routing bug fixed.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.83](https://github.com/krateo-platformops/frontend/releases/tag/1.6.83) — 2026-09-30
+
+Fields marked `format: password` or `writeOnly: true` in a Form schema are now treated as secrets end-to-end:
+- **Never sent to `/jq`**: any `payloadToOverride` expression that names a secret field, reads the whole form (bare `.`, `..`, `getpath`, interpolation, etc.), or reaches a secret indirectly is refused in the browser before any network request. The refused expression is identified by name. Expressions that do not touch secrets continue to work and produce byte-identical `/jq` requests.
+- **Never pre-filled**: secret fields are not populated from schema defaults, `initialValues`, refetch, saved drafts, or Autopilot drafts, and are excluded from the Autopilot field inventory.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/oasgen-provider 0.25.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/0.25.0) — 2026-09-30
+
+**Kubernetes 1.33 minimum.** The Helm chart now declares `kubeVersion: ">=1.33.0-0"`. The Observe path relies on CRD validation ratcheting (GA in 1.33, cannot be disabled from 1.33 onward) to skip re-validating status fields it does not modify. On an older cluster, `helm upgrade` will now refuse rather than proceed silently. Any cluster running a supported Kubernetes version is already above this floor.
+**A deleted RestDefinition no longer permanently owns its CRDs.** (#137) The ownership check compared annotation strings instead of verifying that the named owner still exists. A deleted RestDefinition continued to block regeneration indefinitely; recovering required editing CRD annotations by hand. This surfaced as a 1h40m outage on a live cluster during a routine chart version bump, with the composition reporting `Ready=True` throughout. The controller now looks up the owner: a live owner still blocks, a confirmed-gone owner is displaced (an Event is raised), and a lookup failure (e.g. RBAC denial) returns `ErrOwnershipUndetermined` rather than adopting.
+**findby no longer creates duplicate resources when list items need normalization.** (#145) List items were matched against the CR before `responseTransform`/field-mapping ran, so a field that differs in shape between the list response and the spec (e.g. `head` as an object in the list vs. a branch string in the spec) never matched. A no-match triggered a Create, producing a duplicate and then a 422 loop. Items are now normalized before matching.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.82](https://github.com/krateo-platformops/frontend/releases/tag/1.6.82) — 2026-09-30
+
+Five pure-logic modules land in `ui/src/pages/ControllerComposer/` as the data layer for the upcoming Controller Builder UI (T7):
+- **oasImport** — parses OpenAPI 3.x JSON/YAML (including multi-document YAML streams), trims to selected paths with transitive `#/components` refs, enforces `BLUEPRINT_DRAFT_MAX_BYTES`, and supports the security schemes oasgen emits (basic/bearer/header apiKey; oauth2/openIdConnect skipped).
+- **paletteModel** — groups parsed operations by first path segment with filtering support.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.342](https://github.com/krateo-platformops/installer/releases/tag/0.3.342) — 2026-09-30
+
+Bumps `model-configs` to 0.1.2.
+This adds the `flashLow` ModelConfig slot (`gemini-flash-low`: Gemini 3.8 Flash at `reasoningEffort: low`). No existing agent is repointed; the slot is inert until something sets `componentValues.<agent>.modelConfig.name: gemini-flash-low`. This is a prerequisite pin — the snowplow-agent repoint follows separately once this slot is confirmed live.
+**Note:** `reasoningEffort` is only effective on the agentgateway route path (provider OpenAI with `/llm/v1` baseUrl). A bare `helm template` using chart defaults renders the vertexAI branch, where `reasoningEffort` is intentionally absent; this is expected behaviour, not a broken feature.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.341](https://github.com/krateo-platformops/installer/releases/tag/0.3.341) — 2026-09-30
+
+**TLS exposure now applies to every platform listener, not just the shared one.**
+Previously, when path-mode TLS was enabled, only the shared `platform-http` listener was promoted to `platform-https:443` with `Terminate`. Component listeners pinned to their own entries were left on plaintext HTTP. Because all platform listeners share a single LoadBalancer Service (via the agentgateway controller), this produced a split outcome on the same public IP: the portal served HTTPS on :443 while HyperDX served plaintext HTTP on :3000 — the observability UI reachable from the internet over cleartext, gated only by HyperDX's own app login. Component listeners now inherit the same `protocol` and `certificateRef` as the shared listener. The certificate is issued for `exposure.tls.host`, which is valid on any port.
+**`FRONTEND_URL` is no longer set by the installer for HyperDX.**
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/core-provider 2.13.19](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.19) — 2026-09-30
+
+**CDC: not-ready children are now named in the Ready condition**
+The `Ready` condition previously reported "1 of 86 managed children are not ready" with no way to identify which child. Finding it required sweeping every kind under `composition.krateo.io` and checking individual CRs — ambiguous during a roll because compositions flap `Ready=False` transiently. In one incident this caused three wrong attributions in an evening.
+The message now reads: "1 of 86 managed children are not ready: deployments/krateo-system/web". Up to three identifiers are shown, with "+K more" when there are additional failures, matching the existing cap on the `childFailed` branch. The resource kind in the identifier (`secrets/…`, `deployments/…`) also resolves the ambiguity between Kubernetes objects and compositions that "managed children" previously left open.
+
+[full note](notes/core-provider.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.29](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.29) — 2026-09-30
+
+`dirtyMarkTotal` was a single scalar counter, making it impossible to distinguish benign fan-out from anomalous dirty-mark storms. This release adds a structured attribution layer across two axes:
+- **Emit (post-dedup, OTLP):** a `{path, cause, class}` distribution — `path` is `object_event|type_event`; `cause` covers `add_update/delete/degraded` (object events) and `crd_add/crd_delete/schema_relist/store_repair` (type events); `class` is `self/list_dep/exact_dep`. All writes go through a single `recordDirtyMarks` function so `Sum(buckets) == dirtyMarkTotal` by construction.
+- **Submit (pre-dedup, per-source):** a count by submission mechanism (`watch/relist_bridge/reconcile`) — the only point where "which path submits the most events" can be answered soundly.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.340](https://github.com/krateo-platformops/installer/releases/tag/0.3.340) — 2026-09-30
+
+- **portal 1.8.56 → 1.8.57** — fixes a live regression introduced in 1.8.56 (shipped as 0.3.339) where every composition detail page resolved nothing for admin-level callers. Before the fix: 1 of 44 compositions resolved; after: 44 of 44.
+  Root cause: portal-1.8.56 changed composition-detail, -editdef, -events, and -resources to fan out `found` as per-namespace LISTs over 46 kinds. snowplow's cluster-list collapse replaces a multi-namespace iterator with a single cluster list keyed on the **first** element's kind only, so every other kind went unread. The fix iterates unique kinds and issues one cluster-scope list per kind, plus a `userAccessFilter` so namespace-scoped tenants still see only their own compositions.
+  **Known cost:** the `userAccessFilter` on these four high-traffic RestActions causes snowplow to decline their L1 cache puts (cache key does not fold UAF scope until snowplow v7/1.13.0). The composition-detail pages are now uncached until that snowplow release lands. Correctness was chosen over cache.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.57](https://github.com/krateo-platformops/portal/releases/tag/1.8.57) — 2026-09-30
+
+**Composition detail page resolved nothing on clusters with multiple composition kinds** (`restaction.composition-detail.yaml`, `restaction.composition-editdef.yaml`, `restaction.composition-events.yaml`, `restaction.composition-resources.yaml`)
+1.8.56 changed these four REST-action templates to list each composition kind scoped to a namespace. snowplow's cluster-list collapse logic then replaced the per-kind iterator with a single cluster-wide list derived from the first kind only — every other kind went unread. On a real cluster with 44 compositions across many kinds, only one (whichever kind appeared first in snowplow's CRD order) resolved; all others showed header "composition", tag Unknown, empty rail, and an empty edit form.
+The templates now request each kind cluster-scope (matching the approach used by the compositions-list page). snowplow's collapse path is not triggered for cluster-scope requests, so all kinds are read. A `userAccessFilter` on each step means snowplow lists as its service account and retains only items in namespaces where the calling user may list that kind, preserving namespace-scoped tenant isolation. The step's input gate (namespace + name required) is unchanged.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.28](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.28) — 2026-09-30
+
+**POST /call/read — body channel for large extras (#186)**
+A new `POST /call/read` route accepts `{"extras":{...}}` in the request body instead of the `?extras=` query string. The query-string path was charged against gateway header budgets (Envoy 16 KiB, nginx 8 KB), causing 431 rejections for any read whose extras payload exceeded a few KiB (e.g. Autopilot `previewBlueprint`). The body channel is capped at 1 MiB and produces the same cache key as the query channel — no cold cache misses when switching. The route is read-only by construction; it cannot create or mutate even on a dispatch miss. Existing `GET /call` callers are byte-identical.
+See `.release-notes/e2e/bench/...extras-body-channel-integration-2026-09-30.md` for the frontend integration guide (threshold guidance, POST-with-GET-on-404 rollout strategy).
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.339](https://github.com/krateo-platformops/installer/releases/tag/0.3.339) — 2026-09-30
+
+Bumps snowplow (and its CRD chart) across three releases that were published while the installer sat on 1.12.24. Deploying this tag picks up everything in 1.12.25 and 1.12.26 as well; ancestry was verified via merge-base before collapsing.
+The substantive change carried here is the read-independent maxEntryAge reaper for UAF-decline-FROZEN L1 cells (issue #248, shipped in 1.12.25). This does **not** reduce the UAF decline rate — the gate that declines Puts due to the restactions L1 key is unchanged until v7 in 1.13.0. What it does is bound the staleness of a widget-content cell that was cached and then frozen, by evicting it past `maxEntryAge` without waiting for a read.
+To verify #248 is active after rolling:
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.338](https://github.com/krateo-platformops/installer/releases/tag/0.3.338) — 2026-09-30
+
+**Correctness fix: proposal destinations are now driven entirely by values.**
+Previously, the review job inferred destination repos by constructing `krateo-platformops/<component>` — three of those repos do not exist. The bad targets were:
+- `krateo-platformops/kagent` → `krateo-agentiko/kagent`
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.81](https://github.com/krateo-platformops/frontend/releases/tag/1.6.81) — 2026-09-30
+
+The "Use one that exists" picker in the Data modal now shows RESTActions that belong to the current draft, listed first under an **"In this draft"** group, before the cluster-wide list. Previously only cluster RESTActions were offered, so a second widget on the same page could not be bound to a RESTAction that had just been authored in the same draft session.
+When picking a draft RESTAction, the template row pre-selects the widget's own data field (`data` for a PieChart, `dataSource` for a Table) and pre-populates the kind's widgetData paths, reducing the binding to a single field and expression.
+Arrays of objects with declared sub-fields are now rendered as an `antd` Form.List — one card per row — instead of being collapsed into a raw JSON textarea. This means:
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.27](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.27) — 2026-09-30
+
+**Cache: stale content cells can no longer be resurrected after a DELETE eviction** (`fix(cache)` #323)
+Three content-cell write paths — `cluster_list`, `PutRAFullList`, and `widget_content` — were not generation-guarded. A DELETE eviction landing during a concurrent re-resolve could let the stale pre-delete body be written back, with the window lasting up to the 86 400 s max-age TTL. Each carrier now captures the cell's generation before its resolve and refuses the tail write (`PutIfGen`) if a DELETE has moved it in the interim. The unused `PutRAFullListPinned` (zero call sites) is removed rather than left as an unguarded write path.
+**Cache: store-verification forced LIST no longer emits false reflector-transition warnings** (`fix(cache)` #263)
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.28](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.28) — 2026-09-30
+
+Proposal destinations are no longer inferred by the model or hardcoded. Every component's target repository and path prefix must be declared in `config.destinations.components` in `values.yaml`. Prompt proposals land at the path declared under `prompt.path`; a component with no `prompt` block receives no prompt proposal.
+When no destination is configured for a component:
+- `target.repo` is cleared (not guessed)
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.80](https://github.com/krateo-platformops/frontend/releases/tag/1.6.80) — 2026-09-30
+
+- **Charts no longer stay blank after data arrives late.** `PieChart` and `LineChart` show a placeholder while they have no data, which meant the measured container did not exist at mount. `useMeasuredWidth` attached its `ResizeObserver` only once at mount, so the observer never fired, the width stayed 0, and the chart remained empty even after its data loaded. This was reproducible in Portal Builder: binding a pod-sizing pie chart to a Snowplow data source yielded four resolved slices but a blank canvas. The hook now uses a callback ref and attaches the observer whenever the element appears, so late-mounting containers are handled correctly.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.337](https://github.com/krateo-platformops/installer/releases/tag/0.3.337) — 2026-09-30
+
+This is an ordered pair — the CRD pin must land before the controller. Rolling 0.1.26 alone is unsafe; 0.1.27 carries both changes.
+**Alert proposals were silently failing.** `config.targets` maps a proposal kind to a fixed `{repo, pathPrefix}`, and for `Alert` the service now replaces whatever the model guessed. The model was emitting `krateo-observability` — wrong owner prefix and wrong repo name — so every Alert proposal failed `TargetResolved` with a format rejection that never reached GitHub. This is fixed.
+**`*_TOKEN` env vars were not redacted.** The key pattern matched `access_token` but not `token`, so `TARGET_CHECK_TOKEN=<value>` passed through the denylist unredacted. `token` and `secret_key` are now included, using the same word-boundary class as the `DB_PASSWORD=` fix at 0.1.23.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.27](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.27) — 2026-09-30
+
+- **Redaction now covers any key named `token` or `secret_key`, regardless of value shape.**
+  0.1.26 added `TARGET_CHECK_TOKEN` to the review pod's environment. A classic GitHub PAT (`ghp_…`) was already caught by its value pattern, but a token-scoped key whose value matched no known shape was left in the clear — only `access_token` was in the key allowlist, not the bare word `token`. Both `token` and `secret_key` are now treated as sensitive key names. Token-count strings (`max_tokens=4096`, `totalTokens: 221497`) and ordinary prose are unaffected.
+Files changed: `proposals.py`, `tests/test_redact_key_names.py`.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.26](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.26) — 2026-09-30
+
+`config.targets` maps a resource kind to a `{repo, pathPrefix}` pair. `Alert` previously
+landed in the wrong repository; it now defaults to
+`krateo-platformops/observability` under
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/installer 0.3.336](https://github.com/krateo-platformops/installer/releases/tag/0.3.336) — 2026-09-30
+
+Fixes a false positive in the `encodingEvasion` guardrail that was blocking Krateo's own identifiers and silently dropping an agent from nightly review coverage.
+Krateo uses strings like `<user>-clientconfig` in snowplow source and tool output. The previous `<\|?(system|im_start|im_end|endoftext|assistant|user)\|?>` regex matched bare `<user>` as a role-delimiter injection signal, causing the snowplow-agent's analyse call to be 403'd. The agent was unreviewable without any obvious operator alert — the failure only surfaced because the run recorded the error verbatim in `evidence[agent-analysis].agents[]`.
+The rule is now split: role tokens (`system`, `assistant`, `user`) require their pipes; special tokens (`im_start`, `im_end`, `endoftext`) keep optional pipes. The `###` rule gains case-insensitive multiline matching and requires a standalone header or colon suffix.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.335](https://github.com/krateo-platformops/installer/releases/tag/0.3.335) — 2026-09-30
+
+- **krateo-autopilot 0.6.1 → 0.6.2** — prompt fix: the page-brief rule no longer quotes the anti-pattern it prohibits. In 0.6.1 the counter-example string was present verbatim (labelled as wrong), and autopilot copied it into a generated brief. 0.6.2 states the rule without including the bad phrasing.
+**Verification note from the commit:** confirm the change took effect by checking `config-hash` on `deploy/autopilot` — it must move from `13533324902980676084`. Pod readiness alone does not prove the updated prompt reached the pod; check the mounted secret, not the ConfigMap.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.26](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.26) — 2026-09-30
+
+**Cache: generation-guarded Put closes the resurrection race on directly-served L1 carriers** (#189, #330)
+A request-path resolve that ran concurrently with a DELETE-eviction of the same key could resurrect the pre-delete body: the resolve captured the old value before eviction, then wrote it back via a plain `Put` after eviction completed. The stale body was then served.
+Each resolved-cache carrier now captures a per-key generation before its resolve (`CaptureGen`) and writes through `PutIfGen` / `ReplaceIfGen`. The write is refused under a single mutex critical section if the generation moved since capture. Tombstone lifetime is derived from the server's `http.Server` `WriteTimeout` — no new environment variable. Affected carriers: restactions dispatch, the refresher (`resolve_populate`), apistage content serve, and the widget dispatcher.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.334](https://github.com/krateo-platformops/installer/releases/tag/0.3.334) — 2026-09-30
+
+Snowplow bumped from 1.12.22 to 1.12.24. The primary reason is a silent credential leak that was not addressed by the earlier 1.12.22 roll.
+**What was broken:** When a pipeline stage had a nil `EndpointRef` and the resolved client used certificate authentication (a user `<user>-clientconfig`), snowplow's `isSA=false` path bypassed the guard introduced in #271. Because cert-auth has no bearer round-tripper to suppress existing headers, the stray `Authorization: Bearer <user-JWT>` header was sent on the wire — and the dial **succeeded silently**. This was live on cluster 057 from before 1.12.22 until this roll. It does not produce a 401, so SAR-401 counters cannot detect it by construction.
+**Fix:** The bare `EndpointRef == nil` disjunct is dropped entirely. Only two callers legitimately attach a Krateo JWT: an explicit `ExportJWT` opt-in, and snowplow's own JWT-gated `/call` loopback (matched by `parsedHostEqualsSelf`).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.25](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.25) — 2026-09-30
+
+**Cache: UAF-decline-frozen L1 cells are now reaped** (`fix(cache)` #248)
+Cells whose refresh was permanently suppressed by a UAF-decline were never evicted because both TTL and `maxEntryAge` are only enforced inside `Get`. A cell nobody reads froze indefinitely (observed: 143 widget cells at ~19 h median on krateo-057). A new read-independent reaper runs on the existing `startResolvedCacheSummary` tick, evicts entries that are both refresh-suppressed and past `maxEntryAge`, and re-validates under lock to close the walk→evict TOCTOU. After eviction the cell is served live on its next read rather than returning stale frozen data. Bound on staleness: `maxEntryAge` + one summary tick (~24 h 05 m at the 300 s / 86400 s defaults). A new `suppressed_resident` gauge appears in stats and the summary line.
+**Cache: RBAC sub-gen no longer rotates on label-only role writes** (`fix(cache)` #257)
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.24](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.24) — 2026-09-30
+
+- **JWT leak on nil-endpointRef dials fixed (#292).** A nil-endpointRef stage that resolves to a user's `<user>-clientconfig` was still appending the Krateo authn JWT to the outbound request. Because clientconfig uses cert-auth, the JWT was presented on the wire to the apiserver in plain sight. The bare `EndpointRef==nil` disjunct in `bearerAppendForStage` is now dropped. ExportJWT opt-in and the self-loopback path (#57) are unaffected.
+- **Transient discovery errors no longer retract confirmed GVR servability (#217).** `resourceTypeServed` returned a bare bool and folded a transient error (timeout, 5xx) into "not served", causing `applyConfirmLocked` to retract a granted confirmation on a blip — stopping the informer and degrading dep events to dirty-marks. Conjunct-4 is now three-state: only a definitive absent answer (successful empty list, authoritative 404/410) retracts; a transient error fails open and leaves the confirmed state intact. New counter `snowplow_informer_confirm_retained_unknown_total{reason}` is non-zero during a blip episode.
+- **AWS-auth SigV4 nil-pointer panic fixed (#232).** `httpFetchAllowingNonJSON` defaulted a nil Verb to GET for the HTTP request but did not carry that value onto `RequestInfo.Verb`. The AWS-auth client builder dereferenced `RequestInfo.Verb` unguarded, causing a nil-pointer panic. Fixed at the delegation boundary. Dormant on clusters without an AWS-auth endpoint, but one config away.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.333](https://github.com/krateo-platformops/installer/releases/tag/0.3.333) — 2026-09-30
+
+Pins portal and portal-agents to 1.8.56, which fixes at the source the malformed-dial class that was generating `//`-fallback API paths across 19 RestActions. The three remaining dial shapes after snowplow 1.12.22's DNS-invalid guard were:
+- `review-proposal` — phase-1 prewarm resolved with `extras=nil`, producing a `//`-prefixed path
+- `blueprint-detail` / `composition-architecture` — had no `dependsOn` and raced `compdef` on map order, causing a sentinel fake GVR (`none.krateo.io/v1/none`) to be dialled; this shape is DNS-valid and therefore could not be caught by the snowplow guard
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.23](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.23) — 2026-09-30
+
+**Cache:** A templated-namespace empty-fan LIST no longer records a cluster-wide `(gvr,"","*")` dependency edge for a namespaced resource (#300, closes #299).
+Previously, when `ParseAPIServerListDepSkeleton` short-circuited on an empty-fan path whose namespace segment was a template variable, it fell back to recording `ns=""` — which is the correct scope for a cluster-scoped resource but produces an over-broad cluster-wide edge for a namespaced one. Invalidation was still correct (over-marking), but the blast radius was larger than necessary and dependent on the RA corpus.
+Now, if the resource is namespaced and the namespace is unknown (templated), the parser declines (`ok=false`) and defers to the existing `#285` seed re-walk fence and TTL — the same bounded residual already accepted for templated GVRs. `ns=""` is recorded only when the path genuinely has no `/namespaces/` segment (i.e. the resource is cluster-scoped). A static namespace is recorded verbatim, unchanged.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/portal 1.8.56](https://github.com/krateo-platformops/portal/releases/tag/1.8.56) — 2026-09-30
+
+A step whose path depends on a page input (route param, name, namespace, etc.) was previously executing during snowplow's Phase-1 walk, when those inputs are not yet available. Missing params collapsed to `//` in the path, producing a flood of malformed requests that `continueOnError` silently swallowed. In one 20-minute window on 1.8.55, this generated 601 GETs to `.../builderpublishes/review-`, 358 to `/apis/none.krateo.io/v1/none`, and 67 to `/api/v1/namespaces//configmaps/-architecture`, all 404s.
+Each affected step is now gated on its input via a `dependsOn.iterator` that yields nothing when the input is absent; snowplow skips the request entirely for an empty iterator.
+Pages and steps corrected:
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.332](https://github.com/krateo-platformops/installer/releases/tag/0.3.332) — 2026-09-30
+
+**snowplow 1.12.21 → 1.12.22** closes a live credential leak (#271). When a
+`nil` endpoint-ref PREWARM stage carried a Krateo authn JWT and targeted the
+ServiceAccount endpoint, `bearerAppendForStage` injected that JWT into the
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.79](https://github.com/krateo-platformops/frontend/releases/tag/1.6.79) — 2026-09-30
+
+- **Autopilot:** The delegation label and its brief no longer run together as one word. In the live-activity row, the label now carries a right margin so there is visible space between it and the adjacent mono brief (e.g. "frontend-agent" and "Build a page…" are correctly separated).
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.22](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.22) — 2026-09-30
+
+**Cache: degraded-probe deletion left harvested copy resident** — when a refresher confirmed a 404 during a degraded-probe self-eviction, `notifyObjectGone` was never fired (it only triggered on `objAbsent` events). The L1 entry was evicted but the harvested copy stayed in memory; the next seed re-Put the deleted object for the pod's remaining lifetime. `EvictSelfGone` now fires `notifyObjectGone` unconditionally on a 404, sourcing the coordinate from the refresher's own held entry rather than the event path, closing the LRU/TTL pre-eviction race. (#216, #297)
+**Cache: cold empty fan-out not invalidated on subsequent CR ADD** — the empty-fan short-circuit in `collapseOrFanoutPlan` returned before the edge-3 recorder ran, so no `(gvr, ns, *)` LIST edge was recorded. A later CR ADD would dirty-mark nothing, producing a stale-negative cache hit. A new `cache.ParseAPIServerListDepSkeleton` records the static-GVR LIST edge at the short-circuit point. (#279, #298)
+**RESTAction: user Krateo JWT leaked onto SA-endpoint dials** — a `nil` `endpointRef` prewarm stage carrying the cohort's Krateo JWT resolved to the SA endpoint; because the JWT was appended before client-go's round-tripper, the SA token was never presented, causing apiserver 401s and leaking the user JWT. The fix gates JWT appending on `isSA`: JWT is never appended on an SA dial; all other credential paths (cert-auth, loopback) are byte-identical. (#271, #296)
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.331](https://github.com/krateo-platformops/installer/releases/tag/0.3.331) — 2026-09-29
+
+- **frontend / frontend-crds 1.6.78** (skipping 1.6.77, which was never rolled). Both pins move together in `chart/files/component-pins.yaml`. The CRDs are byte-identical to 1.6.76 outside `Chart.yaml`, so there is no CRD surface change and no ordering constraint between the CRD chart and the app chart.
+  Three changes ship in this image:
+  - **Autopilot rail label** — the live-activity label in the Autopilot rail no longer collapses to a single letter beside a long request name.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.78](https://github.com/krateo-platformops/frontend/releases/tag/1.6.78) — 2026-09-29
+
+**"Not found" flash on edit.** Editing a page deleted every widget name and re-posted it, causing a brief window where widgets showed "Not found" cards. Writes now use merge-PATCH for existing names, POST for new ones, and DELETE only for names that were removed — in that order. A POST that hits an orphan (409) falls back to PATCH; a PATCH that finds the object gone (404) falls back to POST.
+**RESTActions appeared as layout nodes on the canvas.** The object tree was emitting RESTActions as root nodes, so the canvas rendered them as layout boxes. They now appear attached to the widget that reads them (`dataSource` on the data tag). This also prevents a RESTAction that shares a name with a widget from shadowing that widget.
+**First row of a virtual table was clipped.** When a table had 100 or more rows, the virtual list's scroll-jump correction opened the list scrolled down past the first row. The row height estimate now accounts for wrapped cells. Non-virtual tables are unaffected.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.330](https://github.com/krateo-platformops/installer/releases/tag/0.3.330) — 2026-09-29
+
+Two changes shipped together because the CRD must be updated before the app; 0.1.24 was never rolled and is carried inside 0.1.25.
+**Agent analysis (0.1.24):** the nightly review now runs a per-agent analysis pass. For each agent with sessions in the review window it calls the tool-less reviewer with the full conversation and that agent's system prompt (read from `*-prompts-eng` ConfigMaps in the release namespace). Bounded by `config.agentAnalysis`: `maxAgents` 8, `excludeAgents ["*-bench"]`, `corpusMaxChars` 16000, `timeoutSeconds` 300 per call, `totalSeconds` 1500. New RBAC is `get` on `agents.kagent.dev` and `get` on ConfigMaps in the release namespace only; no Secrets access.
+0.1.24 also fixes a redaction gap: the denylist matched on `\b`, which does not fire after an underscore, so `KAGENT_DB_PASSWORD=`, `PGPASSWORD=`, `MY_API_KEY=`, `CLICKHOUSE_PASSWORD=` and similar patterns were not redacted. This was latent before tool-call content reached the model; 0.1.24 is the first release where that content is present.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.25](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.25) — 2026-09-29
+
+The analyse stage added in 0.1.24 extended run time by up to ~25 minutes, but the CronJob had no `activeDeadlineSeconds`. A call that stalled would hold the slot indefinitely; with `concurrencyPolicy: Forbid`, every later night would be silently skipped.
+This release adds a deadline to the Job and graceful shutdown handling to the runner:
+- **`jobDeadlineSeconds`** — new Helm value (default `3600`, minimum `600`) wired to the Job's `activeDeadlineSeconds`. Adjust it if your runs consistently need more than an hour.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/installer 0.3.329](https://github.com/krateo-platformops/installer/releases/tag/0.3.329) — 2026-09-29
+
+- **snowplow 1.12.19 → 1.12.21** (both `snowplow` and `snowplow-crd` pins move together): adds a diagnostic field `sa_dial` to the three api-call-failure log sites in `dispatchOneCall`. When `sa_dial=true` the 057 "subjectaccessreviews … Unauthorized" errors indicate a stale SA-endpoint token; when `false`, a rejected per-user clientconfig. This splits previously ambiguous error lines so each points at its own root cause. The two tags are rolled as one pin flip because 1.12.21 is a strict superset of 1.12.20 and each flip carries a brief window where dependents can sit unready. The 1.12.21 content beyond the diagnostic (a shadow-parity hook defaulting OFF, no helm values wired) is inert at deploy time.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.77](https://github.com/krateo-platformops/frontend/releases/tag/1.6.77) — 2026-09-29
+
+- **Autopilot:** In the live-activity row, a delegation's label (e.g. "asking core-provider-agent") was being squeezed to a single character wide when placed next to a long request brief. The label is now fixed-width and no longer shrinks; the request text takes the remaining space and wraps when the rail is narrow.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.21](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.21) — 2026-09-29
+
+Added a shadow-parity hook on the seed/populate path (`seedOneRestaction` / `seedOneWidget`) so that a fresh-pod boot-walk now measures **cohort parity** under the v7 key scheme. The earlier hook (#266) only covered `ServeHTTP`, leaving the seed path — the primary v7-key leak vector — unobserved.
+The hook ships **dark** (`rbac.ShadowParityEnabled` defaults off); no runtime behaviour changes until the flag is flipped. Four accounting buckets (`passthrough`, `allow_bearing`, `rbac_denied`, `rbac_gated_no_check`) sum to `installs_total` and three invariants are verified by tests.
+**Files changed:** `phase1_pip_seed.go`, `shadow_parity_hook.go` (new), `shadow_parity_seed_test.go` (new, 404 lines of tests).
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.24](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.24) — 2026-09-29
+
+A new `analyse` stage runs between gather and ask. For each kagent agent with sessions in the review window, the reviewer reads that agent's full conversation history — questions, replies, tool calls, tool results, and delegations — along with its current prompt (resolved from the ConfigMaps named in the `promptTemplate`). It returns an assessment covering failure patterns, prompt findings, recurring needs, what was served well, and a summary. Only the bounded assessment reaches the main review, never a raw transcript.
+Results are recorded under `evidence["agent-analysis"]`, `status.agentAnalysis.assessments`, and `status.usage` (per-call and totals). An `analyse` step appears in the run record. All fields are declared; the declared-fields test now also enforces `maxLength`/`maxItems` limits.
+Budgets for this stage (`config.agentAnalysis`) are declared separately from `evidenceMaxChars` in `values.schema.json` and `values.yaml`.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.20](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.20) — 2026-09-29
+
+- **Cache / REST actions:** `sa_dial` is now logged at the three `api-call-failure` sites in `dispatchOneCall`, making recurring SAR-401 errors self-identifying. `sa_dial=true` indicates a stale service-account endpoint token (the gap introduced in #267); `sa_dial=false` indicates a rejected per-user client config. No behaviour change — diagnostic only.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.328](https://github.com/krateo-platformops/installer/releases/tag/0.3.328) — 2026-09-29
+
+- **portal 1.8.55** — completes the Platform Review feature: `/reviews` with Proposals and Runs tabs, admin-tier detail routes, 70 review templates, and decision forms. Reject and "record as change request open" write `spec.decision` using the caller's token.
+  This pin was held until the prerequisite CRD (nightly-review 0.1.23, shipped in 0.3.327) was confirmed live via a write-and-read-back probe rather than a version comparison. Against the prior CRD (0.1.22), a Reject PATCH returns HTTP 200 with the field silently pruned — the UI would report success but the cluster would never record the decision. The probe also confirmed the MutatingAdmissionPolicy is active: `decidedBy` is stamped with the real authenticated identity and cannot be spoofed by the caller.
+  Phase logic: effective phase is decision-first, with Merged status as the only override. Actions are gated by phase — Proposed shows both Reject and approve, PrOpen shows Reject only, all other phases show neither. Reject reason is optional. Supersedes 1.8.53 and 1.8.54.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.327](https://github.com/krateo-platformops/installer/releases/tag/0.3.327) — 2026-09-29
+
+Pins `nightly-review-crd` to 0.1.23 and `nightly-review` (app) to 0.1.23. This is **step 1 of an ordered pair** — portal 1.8.55 must not be deployed until the CRD component reports Ready.
+**Why the order matters:** 0.1.23 adds `spec.decision` (`claim`, `decidedAt`, `decidedBy`, `phase`, `reason`) as a structural field. Portal 1.8.55 writes that field from 24 templates. Against the 0.1.22 CRD, a PATCH returns HTTP 200 and silently stores nothing — a Reject the UI reports but the cluster never records.
+The installer dependency declaration (`deps: [nightly-review-crd, kagent, krateo-observability]`) ensures Pass B holds the app until the CRD component is Ready, so the ordering is enforced automatically within a single installer version.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.55](https://github.com/krateo-platformops/portal/releases/tag/1.8.55) — 2026-09-29
+
+The proposal action buttons and reject form have been updated to match the decision schema introduced in `nightly-review` 0.1.23.
+**What changed:**
+- **Effective phase** is now derived from `spec.decision.phase` first; `status.phase` is used only when the status is `Merged`. This corrects which actions are offered when a decision has already been recorded.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/portal 1.8.54](https://github.com/krateo-platformops/portal/releases/tag/1.8.54) — 2026-09-29
+
+The `/reviews` section is now the complete Platform Review UI: **Proposals** (default) and **Runs** tabs, individual proposal and run detail pages, and two decision actions.
+**Proposals list**
+- Proposals are grouped by `spec.subject`, newest first. A superseded proposal is counted against the one that replaced it, following the chain to its end; legacy proposals without a subject stand alone.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.23](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.23) — 2026-09-29
+
+**`spec.decision` — human decisions on Proposals** (#33)
+A portal user can now record a decision on a Proposal without needing write access to `proposals/status`. The decision is written as `spec.decision` using the user's own token (matching the `spec.lifecycle` pattern), and the service mirrors it to `status` at the start of every run.
+- New `spec.decision` fields: `phase` (`PrOpen` | `Rejected`), `reason`, `decidedBy`, `decidedAt`, `claim` (`PrOpen` requires a claim).
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/installer 0.3.326](https://github.com/krateo-platformops/installer/releases/tag/0.3.326) — 2026-09-29
+
+- **snowplow 1.12.19**: fixes a live staleness bug where shared-RA widgets (including the compositions datagrid) served stale rows for up to ~1 hour after a backing mutation, because the fast-path serve recorded no invalidation edge. Also carries forward the `/debug/shadow-parity` toggle route (1.12.17) and allow/deny split (1.12.18), both still dark and inert.
+- **frontend 1.6.76**: fixes incorrect "Autopilot thread" attribution on drafts composed by hand. Attribution now requires an Autopilot proposal to have actually modified the draft.
+Neither component carries a CRD change (verified byte-identical outside Chart.yaml). No two-version ordering constraint applies — a single installer version covers both.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.325](https://github.com/krateo-platformops/installer/releases/tag/0.3.325) — 2026-09-29
+
+- **nightly-review bumped to 0.1.22** (`chart/files/component-pins.yaml`). This is a CRD-before-app upgrade; one installer run is sufficient because `nightly-review` already declares `deps: [nightly-review-crd, kagent, krateo-observability]`, so Pass B holds the app until the CRD component is Ready.
+**Bug fix — `evidence.*.queries` silently dropped on every write.** The field has recorded real bound SQL since 0.1.15, but the apiserver discarded it on each write because the field was never declared. This is now fixed. The companion field `evidence[].query` (which the model invented and 0.1.16 stopped writing) remains absent.
+**`TargetResolved` condition added.** Proposal targets are now verified. Private or nonexistent repos are reported as `NotFoundOrPrivate` rather than invented — anonymous GitHub returns 404 for both and the condition message makes that explicit. No token added.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.22](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.22) — 2026-09-29
+
+- **Private repos no longer reported as missing.** An anonymous GitHub check returns 404 for both private and non-existent repos. `TargetResolved=False` now carries reason `NotFoundOrPrivate` instead of `RepoNotFound`, so reviewers won't see "repo not found" for repos such as `krateo-agentiko/krateo-autopilot` and `incident-agent` that are intentionally private and are valid proposal targets.
+- **Open PRs are no longer retired when a same-file replacement proposal arrives.** The target index now covers only `Proposed` proposals, matching the subject index. Previously a same-file replacement could retire a `PrOpen` proposal, orphaning the pull request that a person had opened from it.
+- **Stale confidence-cap claim removed from PR bodies.** The PR body no longer references the confidence cap that was removed in a prior release.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.21](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.21) — 2026-09-29
+
+This release is a single large commit that fixes several silent failures observed on a live cluster (057, 2026-09-29). No breaking changes; one new opt-in default.
+A single chart-inspector failure was producing multiple Alert proposals across several repositories with no supersession, because the only stable identity was the exact fingerprint and the model picks a different `target` each night. A new `spec.subject` field (`component/signal`, lowercase kebab, normalised in code) is added to the Proposal CRD. A new proposal whose kind and subject match an existing `Proposed` one supersedes it, with `supersededBy` now written for the first time (the field was declared since 0.1.1 but never set). Kind is part of the key so an Alert and its Documentation sibling do not retire each other. Proposals with a null subject never group, preserving existing legacy records. `PrOpen` proposals are excluded from supersession.
+All thirteen Alert proposals on the test cluster were invalid: eleven referenced `PrometheusRules`, two used an invented `monitoring.krateo.io` group — neither CRD exists on the cluster. The prompt now carries the live `observability.krateo.io/v1alpha1` Alert spec read from the cluster at runtime. Anything that does not conform is dropped with a logged note.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.19](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.19) — 2026-09-29
+
+**Shared-RA widgets (including the north-star compositions datagrid) no longer go stale.**
+Edge-3 dependency edges — the resources an RA reads internally — were only recorded while the RA stages executed under the widget's L1 cache key. Any serve path that bypassed the stages produced a cell with no edge on its backing data, so informer events never invalidated it.
+Two paths triggered the problem:
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.76](https://github.com/krateo-platformops/frontend/releases/tag/1.6.76) — 2026-09-29
+
+- **Drafts:** A draft is now attributed to an Autopilot thread only when Autopilot actually changed it. Previously, autosave latched the active rail thread on a draft's first save regardless of what triggered it, so a fully hand-composed chart was incorrectly labelled as an "Autopilot thread" and showed a misleading "Autopilot's thread is re-linked" resume banner. Now the Autopilot thread is recorded only when an agent proposal (compose, chart, `previewBlueprint`, or `previewPage`) edits the held draft; hand-composed drafts carry no thread attribution.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.324](https://github.com/krateo-platformops/installer/releases/tag/0.3.324) — 2026-09-29
+
+Pins portal to 1.8.53, completing the ordered upgrade pair started in 0.3.323 (frontend-crd 1.6.75).
+**What changed in portal 1.8.53:**
+- Adds RESTActions `my-drafts` and `unowned-drafts`.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.323](https://github.com/krateo-platformops/installer/releases/tag/0.3.323) — 2026-09-29
+
+This tag must be applied **before** the companion portal 1.8.53 installer bump. The ordering is load-bearing: portal 1.8.53 writes Listys that use the new `spec.widgetData.itemTemplate.rowActionsDisplay` field. Under the old CRD that field is structural (not under a `x-kubernetes-preserve-unknown-fields` subtree), so Kubernetes silently prunes it on apply — no error, no event, row actions simply never render. The CRD must be live first.
+- **frontend-crds 1.6.75** adds `spec.widgetData.itemTemplate.rowActionsDisplay` to the Listy CRD. The field is structural and was absent in 1.6.73.
+- **Draft records kernel** (frontend 1.6.75, supersedes 1.6.73–1.6.74): every form edit is previewed and stored, restorable when a user abandons the flow. Includes autosave, resume, adopt, and discard flows.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.75](https://github.com/krateo-platformops/frontend/releases/tag/1.6.75) — 2026-09-29
+
+**Listy: keyboard activation inside navigable rows now reaches the control** — the row's Enter/Space handler was intercepting key events from any element inside the row, not just the row itself. This caused Enter on a row-actions kebab (⋮) to navigate the row instead of opening the menu, and Enter on a card action button to navigate instead of running the action. The row now checks `event.target === currentTarget` before handling, so controls inside default, tree, card, and rich row variants all receive their own key events correctly.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.322](https://github.com/krateo-platformops/installer/releases/tag/0.3.322) — 2026-09-29
+
+Bump `nightly-review` to 0.1.20.
+Fixes a permanent false-positive in the nightly review agent: session rows outlive the agent that created them, so a deleted agent would be reported as `IDLE 21d` indefinitely and keep generating pruning proposals even after it was already removed. The fix gates stale/rare/active classification on the deployed agent set, not session rows alone. If the deployed set cannot be read, the source over-reports with an existing note rather than silently reporting nothing.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.53](https://github.com/krateo-platformops/portal/releases/tag/1.8.53) — 2026-09-29
+
+Both `/blueprint-builder` and `/portal-builder` now show a **Your drafts** card listing the current user's in-progress draft records. `/portal-builder` also shows an **Unowned drafts** card for preview roots that have no draft-owner label.
+Each list is a Listy with per-row action buttons matching the approved mockup:
+- **Your drafts**: Resume (primary) navigates to the composer with `?resume=<record>`; Remove from list deletes the record after a standard confirm.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.20](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.20) — 2026-09-29
+
+- **Retired agents no longer produce permanent false findings.** Session rows outlive the agent that created them, so after an agent was deleted its sessions remained and it continued to be reported as idle indefinitely — generating a prune proposal every night even after the prune had been carried out. `stale`, `rare`, and `active` findings were derived from session rows alone; only `never` was gated on the deployed set. All four finding types are now intersected with the deployed set, so a session belonging to a retired agent is treated as history, not a live problem. If the deployed set cannot be read, the code falls back to reporting every seen agent and flags that the comparison was unavailable, preferring over-reporting with an explanation over silently suppressing live issues.
+- The gate test for the deployed-set intersection is now AST-based rather than a source-text slice. The previous version passed even with the gate removed because a neighbouring assignment contained the same string within the slice window. The new test parses the function, locates each `stale`/`rare`/`active` assignment, and walks its own expression tree to confirm the `k in live` guard is present — verified in both passing and failing states.
+**Files changed:** `evidence.py`, `tests/test_review_bookkeeping.py`
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.74](https://github.com/krateo-platformops/frontend/releases/tag/1.6.74) — 2026-09-29
+
+Drafts are now autosaved to a ConfigMap in the preview sandbox while you work (debounced ~2 s). A closed or crashed tab loses at most the last ~2 s of edits. Composer headers show **Saving…**, **Saved · HH:MM**, or **Not saved — \<reason\>**.
+Both the Blueprint Composer and the Page Composer accept a `?resume=<record-name>` query parameter to restore a previously saved draft. Undo history starts at the restored tree; Publish re-arms only when the rendered hash matches the restored tree.
+Closing a draft no longer discards it — a pending save is flushed on close and the record is preserved. The close-confirm dialog now says the draft stays saved when a record exists; the discard warning is shown only when there is no record.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.321](https://github.com/krateo-platformops/installer/releases/tag/0.3.321) — 2026-09-29
+
+Bumps the `nightly-review` chart pin from 0.1.18 to 0.1.19. Two fixes ship together:
+**Window bug fixed — absence is now visible.** The previous release made `kagent-sessions` return data, but the results were useless because the query filtered rows by `updated_at`, meaning any agent that had never been used (or had been idle long enough to fall outside the window) had no row and therefore could not appear in proposals. The fix retains the window only as a marker on existing rows; it no longer restricts which agents are returned. Agents with zero sessions or very old sessions are now surfaced.
+**New cluster-scoped RBAC grant ships with this pin.** Seeing agents with no sessions requires `list` on `kagent.dev/agents` cluster-wide. That permission was absent before this change (`can-i list agents` returned no). The grant is now declared in the chart and arrives automatically when this pin is rolled. Without it the source degrades silently rather than failing — which matches the same quiet-403 pattern fixed in alert-troubleshooter#31.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.18](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.18) — 2026-09-29
+
+The single `checks_total` counter on the v7 shadow-parity hook is now split into `checks_allow_total` and `checks_deny_total`, partitioned by the live `EvaluateRBAC` verdict. The invariant `allow + deny == checks` holds unconditionally. Both new counters live on the existing cache-gated expvar map; no new registration is required.
+This is a pure observability change and remains dark (both expvar keys are gated behind the existing v7 cache toggle). It makes the allow direction of live ServeHTTP calls observable without touching the populate/seed engine. Full populate-side parity coverage is deferred to Step 2E (#275).
+No behaviour change, no configuration change, no action required.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.19](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.19) — 2026-09-29
+
+**kagent-sessions: idle and never-used agents are now visible**
+The previous query filtered rows by `updated_at`, which excluded agents that had been idle long enough to fall outside the window — the exact agents worth flagging. The window now only annotates in-window rows via a `FILTER` inside the aggregate instead of a `WHERE` clause, so agents with old or absent rows still appear.
+Agents deployed but never used had no session row at all, so no `GROUP BY` could ever surface them. The source now reads the full deployed set from the kagent `Agents` CRD and matches on a deterministic ID (`ConvertToPythonIdentifier(namespace + "/" + name)`), then joins against session history. A test pins the identifier mapping against three real observed values.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/installer 0.3.320](https://github.com/krateo-platformops/installer/releases/tag/0.3.320) — 2026-09-29
+
+Bumps `nightly-review` to 0.1.18 and declares `secrets.kagentDb` in the installer's values schema.
+**What was broken:** kagent-sessions has reported `empty` every night since it shipped. The review service read `/api/sessions` as itself, but kagent 0.10.x scopes that endpoint to the calling principal's sessions — the service owns none, so it silently reasoned on two of three sources for every run since launch.
+**What 0.1.18 does:** reads kagent's Postgres directly via a role granted `SELECT` on the `session` table only (`event`, `task`, and `feedback` are revoked). The role boundary is enforced at the database level, not by convention. The source emits aggregate counts and never `user_id` values.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.18](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.18) — 2026-09-29
+
+The `kagent-sessions` evidence source has reported `empty` every night since it shipped. kagent 0.10.x scopes `/api/sessions` to the calling principal and offers no way to widen it — the service saw only sessions belonging to its own identity, which owns none (its A2A traffic is filed under synthetic `A2A_USER_<contextId>` identities). The nightly review was reasoning on two of three sources from the start, and the third was silently confirming the gap in a `note` nobody could act on.
+The source now reads kagent's Postgres directly with a role granted `SELECT` on `session` and nothing else (`event`, `task`, and `feedback` are explicitly revoked — verified live and covered by a test that fails CI if a query for content is added back). The query returns counts, never `user_id` values, so no real user identities flow into the corpus or into pull request bodies.
+**Required manual steps for existing deployments:**
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/installer 0.3.319](https://github.com/krateo-platformops/installer/releases/tag/0.3.319) — 2026-09-29
+
+**Gateway CORS origin is now derived from `exposure.tls.host` instead of defaulting to `*`.**
+The agentgateway has been running with a wildcard CORS origin (`allowOrigins: ["*"]`) on any install that did not explicitly pin it via `componentValues`. This release makes `exposure.tls.host` the default CORS origin, using the same value already used for consumer URLs and voice endpoints.
+`allowCredentials` remains `false`, so the wildcard posed a weak posture rather than a full session-hijack risk — cross-origin reads were possible but a user's session cookies could not be carried. This closes that gap.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.318](https://github.com/krateo-platformops/installer/releases/tag/0.3.318) — 2026-09-29
+
+The `regex.pii` guardrail used agentgateway's `PhoneNumber` builtin (backed by libphonenumber), which treated any run of 7+ digits as a potential phone number. On the request path this caused silent data corruption: `json-schema.org/draft/2020-12/schema` became `draft/<PHONE_NUMBER>/schema`, chart names like `catalog-service-09291152` became `catalog-service-phonenumber`, and Preview renders failed. Version strings, dates, and SHAs were all affected. Because masking is the expected behaviour of the guardrail, the corruption was silent.
+**What changed:** `PhoneNumber` is removed. Two explicit patterns replace it — international format (leading `+`, country code, 8–15 digits) and US format `(415) 555-2671`.
+**Trade-off to be aware of:** National-format numbers without a leading `+` (e.g. `415 555 2671`) are no longer masked. This is a deliberate narrowing of PII coverage in exchange for not corrupting version strings and dates.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.317](https://github.com/krateo-platformops/installer/releases/tag/0.3.317) — 2026-09-29
+
+- **Portal 1.8.52 + Frontend 1.6.73**: fixes Preview returning HTTP 431 on any realistic chart. The draft chart was previously sent as a `?extras` query parameter on a GET request; gateway rejects requests whose headers exceed 16 KB, and a typical chart exceeds that limit. The draft is now written to a ConfigMap in `krateo-preview`, POSTed as a body via a new `blueprint-render-draft` RESTAction, and deleted immediately after the render responds.
+  The frontend 1.6.73 chart also grants the sandbox Role `ConfigMaps` (create/get/list/watch/delete) in `krateo-preview` and **removes** `preview-sandbox/resourcequota.yaml`, which **deletes `ResourceQuota/preview-widget-count` in `krateo-preview`**. This deletion is intentional.
+  The values `previewSandbox.quota` and `previewSandbox.widgetPlurals` are dropped from the frontend chart schema; neither was injected by this installer, so no existing Frontend CR is affected.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.52](https://github.com/krateo-platformops/portal/releases/tag/1.8.52) — 2026-09-29
+
+- **blueprint-render-draft**: Fixed previewing large draft charts that exceeded the gateway's 16 KB header limit (HTTP 431). Previously, the chart JSON was passed in the GET URL via `?extras`, which inflated a 12 KB chart to 16–20 KB and caused the snowplow gateway to reject the request. The composer now POSTs the draft into the preview sandbox as a ConfigMap (under the user's identity, through the audited write path); this RESTAction reads it back and forwards the chart to the render service. Only the ConfigMap namespace and name travel in `?extras`. The output contract with blueprint-render is unchanged.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.316](https://github.com/krateo-platformops/installer/releases/tag/0.3.316) — 2026-09-29
+
+- **bump: snowplow 1.12.16 → 1.12.17** — adds `GET`/`POST /debug/shadow-parity` toggle route, making Step-E reachable. In 1.12.16 the v7 Step 2 dark subsystem shipped but `SetShadowParityEnabled` had no live callers (only tests), so the toggle could never be flipped. 1.12.17 fixes that. The feature remains off by default; no env variable, no boot flag, no observable change until an operator explicitly POSTs to the route.
+Two preconditions must be met before flipping the toggle (neither can be verified from the chart):
+1. An unauthenticated call to `/debug/shadow-parity` on the live pod must return **401**. A 503 indicates a misconfigured JWKS (the #271 failure mode); a measurement taken in that state would be void.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.17](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.17) — 2026-09-29
+
+**New runtime toggle endpoint for v7 shadow-parity** (`#272`, `#273`)
+Two new JWT-gated routes under `/debug/`:
+- `GET /debug/shadow-parity` — returns the current shadow-parity state (`{"enabled": <bool>}`); read-only, safe to call while the cache is on or off.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.315](https://github.com/krateo-platformops/installer/releases/tag/0.3.315) — 2026-09-29
+
+- **portal 1.8.51** — fixes a crash in the prewarm resolve path affecting the `marketplace-detail-*` widgets and `blueprint-install-page-header`. When the RESTAction's own route had no `?extras.name`, `$n` resolved to null and `.entries[$n]` failed. An absent name now returns `found:false`; nameless compdef entries are dropped defensively. No user-facing widget was broken (all occurrences carried an empty `traceId`, confirming the prewarm path only), but error volume was ~336 per 30 minutes on 1.8.50.
+- **nightly-review 0.1.17** — closes confidence issue #14: the confidence cap meant to demote `high` unless backed by two evidence items or a combined `observedCount` ≥ 2 never actually fired, because it performed arithmetic on the model's own unbounded field. Confidence now keeps its name and stops misrepresenting verification status. The Proposal CRD is not byte-identical this time: three descriptions were reworded and `evidence[].query` is marked historical and retained (removing it would silently prune the value from every stored proposal on its next write).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.314](https://github.com/krateo-platformops/installer/releases/tag/0.3.314) — 2026-09-29
+
+**Autopilot was broken on every fresh gateway install.** `componentValues.frontend.agentgateway.enabled` carried `default: false` in `chart/values.schema.json`. Because core-provider injects schema defaults into the Installer CR spec before the platform render runs, the key was never absent when `inst.fillPath` (fill-if-absent) tried to write `true` — so the flag stayed `false`, the frontend served the bare gateway origin as `AUTOPILOT_API_BASE_URL`, and every Autopilot request failed with HTTP 405. Any install with `features.agentGateway` enabled was affected from first boot. The default is removed; existing clusters that already persisted `true` are unaffected, but the explicit override applied to env 057 remains necessary there since removing a schema default does not retract a value already written into a CR spec.
+A new guard script (`check-fill-defaults.py`) and workflow (`check-fill-defaults.yaml`) are added. The check fails if any `componentValues` leaf carries a schema default that an `inst.fillPath` call also targets — the exact class of bug fixed here. It also fails if the regex matches no `fillPath` calls at all, so a stale pattern does not pass silently. `inst.forcePath` writes are correctly excluded (forcePath overwrites unconditionally, so a default beneath it is inert by design).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.17](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.17) — 2026-09-29
+
+**`confidence` no longer claims to be a verified property** (`proposals.py`, `proposal.crd.yaml`)
+The previous release included a cap that demoted `high` confidence to `medium` unless a proposal carried two evidence items or a summed `observedCount` of at least two. That check was arithmetic on model-authored fields — `observedCount` is unverified and unbounded — so a single fabricated item with a large count cleared it every time. Across nine real proposals it failed to demote a single one. A check that never fires is worse than none, because reviewers treat `high` as a meaningful signal when deciding how much scrutiny to give a pull request.
+The cap is removed. The CRD description for `confidence` now states it is the model's own estimate, not a verified property of `evidence`. A per-proposal confidence derived from corpus-level facts would be identical for every proposal in a run — a run-level quality score wearing a per-proposal label — so no substitute check is introduced here. The path to earning this field back is citation (evidence referencing a named query, validated against a per-run enum) combined with the merge/reject prior from #21.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/portal 1.8.51](https://github.com/krateo-platformops/portal/releases/tag/1.8.51) — 2026-09-29
+
+- **marketplace-detail**: Fixed a crash where the background prewarm resolved marketplace-detail without a `?extras.name` query parameter. This caused `.entries[null]` and `$instVer[null]` to raise `"expected a string for object key but got: null"`, failing all six widgets on the detail page — roughly 670 errors per hour in production (background requests only). An absent name is now treated as `found: false`, and any compdef entry without a name is dropped rather than keyed as `null`. Named resolves are unchanged.
+- `test-builder-install.py` now covers marketplace-detail resolution both with and without a name, running under both `jq` and `gojq`, and CRD-validates all six widgets in each case.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.313](https://github.com/krateo-platformops/installer/releases/tag/0.3.313) — 2026-09-29
+
+- **snowplow 1.12.15 → 1.12.16**: Adds the v7 Step 2 dark subsystem on top of the SA-serve fix from 1.12.15. The dark subsystem is default-off and process-local; enabling shadow-parity for Step-E measurement requires a separate runtime toggle. No observable change on deploy. Chart is otherwise byte-identical to 1.12.15; the pin bump is the image bump (image tag is empty, version moves via `appVersion`).
+- **nightly-review 0.1.15 → 0.1.16**: Removes `evidence[].query` from the proposal contract. The model was reconstructing the query rather than recording what the service actually issued, which produced plausible but incorrect SQL in pull request output. The service now records and renders the query it actually executed.
+- Both `-crd` chart halves are byte-identical to their predecessors outside `Chart.yaml` and are bumped only to keep version pairs aligned.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.312](https://github.com/krateo-platformops/installer/releases/tag/0.3.312) — 2026-09-29
+
+- **core-provider 2.13.16 → 2.13.18** (skips 2.13.17). Version 2.13.17 had a crdgen bug that emitted `default: {}` on `configurationRef`, which has a required `name` field; the API server rejected the default, wedging builder-publish. 2.13.18 carries the fix. core-provider-crds remains at 0.36.16 (no newer release available).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.16](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.16) — 2026-09-28
+
+Adds the internal subsystem that will validate an `AccessDigest` against a live `EvaluateRBAC` result before the v6→v7 key migration (Step 3, #254) trusts it. **Nothing observable changes in this release**: no `ComputeKey` behaviour changes, no served bytes change, the shadow-parity hook is default-off and process-local. Merging is safe and changes no runtime behaviour for operators.
+What was built (all gated behind a disabled toggle):
+- **All-namespace RoleBinding reverse index** (`rbac_snapshot.go`): subjects can now be looked up across all namespaces efficiently.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.311](https://github.com/krateo-platformops/installer/releases/tag/0.3.311) — 2026-09-28
+
+- **portal 1.8.49 → 1.8.50** — closes three Blueprint Builder bugs:
+  - A composition-detail node whose gate is open but which was never created no longer falsely reports "waiting for" an already-finished parent; it now reports that it was not created and, where available, surfaces the composition's `NotSynced` exception as the reason.
+  - `blueprint-create` no longer fails with `split cannot be applied to: null` before core-provider has generated the kind. This defect was producing ~48 malformed-path 401s per 30 minutes on the snowplow prewarm path and was independently observed 8,459 times overnight by nightly-review.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.50](https://github.com/krateo-platformops/portal/releases/tag/1.8.50) — 2026-09-28
+
+**Blueprint Builder: open-gate node showed wrong status**
+A node whose apply had failed, but whose every parent was already done (gate open), was displayed as "waits for ConfigMap" on the composition detail page. It now reads "not created yet" during resync, or "not created — the composition is not synced" when `Synced=False`, with the composition's `NotSynced` exception surfaced on the node. `Ready=False` alone is treated as the composition still converging, not a failure.
+**Blueprint Builder: create form crashed during post-Install registration**
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.310](https://github.com/krateo-platformops/installer/releases/tag/0.3.310) — 2026-09-28
+
+Composer-gated workloads could not be previewed: the same gate that prevents a composition from being applied to a real cluster also blocked the render, so Blueprint Builder previews were always incomplete for gated designs.
+Preview now supplies stand-ins (lookupStubs) for the lookups a gate depends on, and reports which gates those stand-ins opened, so a draft can be rendered without being applied.
+The three components are pinned together in a single installer version because partial state is safe by construction — an older render service ignores lookupStubs, an older portal never forwards them, and with no report the frontend prints nothing. The feature becomes effective once all three are live, which this single reconcile delivers.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.71](https://github.com/krateo-platformops/frontend/releases/tag/1.6.71) — 2026-09-28
+
+Chart preview now renders gated resources correctly. Previously, the preview rendered nothing behind a generated gate because the render service is client-only and every dependency lookup came back empty — a Deployment gated on a ConfigMap would preview as the ConfigMap alone, and image placeholders first appeared only after deployment to the cluster.
+A new `previewStubs.ts` module builds one stand-in per resource kind that any graph edge depends on, shaped to satisfy each gate's readiness check:
+- `readyWhen` field or condition gates
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/portal 1.8.49](https://github.com/krateo-platformops/portal/releases/tag/1.8.49) — 2026-09-28
+
+The Blueprint Composer's Preview now accepts `lookupStubs` — objects that helm-render-service's lookup gates inspect — so gated resources render correctly during preview instead of being skipped.
+- `lookupStubs` are forwarded to helm-render-service only when the array is non-empty, so all existing request bodies remain byte-identical.
+- The render filter now passes the service's `lookups` report back alongside the rendered objects on a successful render, giving callers visibility into which lookups were exercised.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.16](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.16) — 2026-09-28
+
+- **Proposals no longer carry a model-invented query.** The `query` field in each proposal's response schema has been removed. Previously, the model was asked to reproduce the query that produced a proposal; in practice it generated a plausible-looking but fabricated query that did not match any query the service had actually issued. A reviewer who re-ran that query would have got a different count and — correctly — concluded the output was unreliable. The field is now absent from the schema and `additionalProperties: false` prevents the model from reintroducing it. The actual queries the service issued are already rendered into the pull request body from `evidence.py`'s own record (added in 0.1.14); the duplicate invented field beside them would have been worse than either alternative. `observedCount` is unaffected.
+- A test asserts both that the field is absent from the schema and that `additionalProperties` is set, since a schema that merely omits a field is not the same as one that rejects it.
+**Files changed:** `prompt.py`, `publish.py`, `tests/test_review_bookkeeping.py`
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/helm-render-service 0.4.0](https://github.com/krateo-platformops/helm-render-service/releases/tag/0.4.0) — 2026-09-28
+
+`/render` now accepts a `lookupStubs` field — a list of objects matched by `apiVersion`, `kind`, and optionally `name` and `namespace`. When stubs are provided, template lookups that would normally require a live cluster are answered from those stubs instead of returning empty. The response reports every distinct lookup the chart performed and whether a stub satisfied it.
+This lets callers preview charts whose templates are gated on the existence of other objects (e.g. a Secret or ConfigMap that must already be present) without a cluster. Requests that omit `lookupStubs` are unchanged.
+See `docs/api.md` for the updated request schema.
+
+[full note](notes/helm-render-service.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.62](https://github.com/krateo-platformops/frontend/releases/tag/1.6.62) — 2026-09-26
+
+- **DependencyGraph**: graph canvases are no longer spurious Tab stops. G6 sets `tabIndex=1` on every canvas layer, which placed four unnamed, invisible focusable elements ahead of the page navigation in the Tab order (WCAG 2.4.3, 2.4.7, 4.1.2). `DependencyGraph` now removes all canvas layers from the Tab order and accessibility tree on creation and after every canvas reinitialisation (`aftercanvasinit`, `afterrender`, `afterrendererchange`). Keyboard focus now reaches the node cards directly.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/portal 1.8.43](https://github.com/krateo-platformops/portal/releases/tag/1.8.43) — 2026-09-26
+
+The Blueprint Composer's left pane now has a palette of placeable kinds backed by the new `restaction.blueprint-palette` RESTAction. It supplies two of the three classes the composer shows:
+- **Custom resource kinds** — reads `customresourcedefinitions`, projects each to a small descriptor (group, kind, plural, version, scope, owner, status fields), and drops internal Krateo composition/widget/template/core kinds.
+- **Installed blueprints** — reads `compositiondefinitions`, keeping only those whose CRD core-provider has already generated, and annotates each with the API version it currently serves.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.61](https://github.com/krateo-platformops/frontend/releases/tag/1.6.61) — 2026-09-26
+
+Install `frontend` and `frontend-crds` together before merging portal S11c. Until the updated FlowChart CRD is live, snowplow rejects resolved widgets that carry the new `variant` field.
+---
+`FlowChart` gains a `widgetData.variant` field (`resource`, the existing default, or `architecture`). The architecture variant draws a composition's declared resources as a topology with live state from the portal's `composition-architecture` RESTAction. Each node renders one of six states: `done` (neutral), `waiting` (primary border), `withheld` (dashed, faded), and `unreadable`/`unavailable`/`unknown` (muted with a detail line). A red exception dot appears on `NotSynced` or `NotReady`, with `label: reason — message` in a tooltip. The canvas is keyboard-accessible: Tab walks all cards, each panning into view; focus opens the exception tooltip, Escape closes it. Contrast on withheld cards meets AA (≥4.5:1 in both themes).
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.60](https://github.com/krateo-platformops/frontend/releases/tag/1.6.60) — 2026-09-25
+
+This release completes the frontend side of the blueprint publish chain. Before this change, a blueprint could be composed, previewed, published, and merged — and still never be installable: no `CompositionDefinition` was written for it, its repository was not seeded with a release workflow, and the publish form defaulted new artifacts into the previous artifact's repository.
+**Registration.** Both the blueprint builder and the page-set builder now commit a `blueprintCompositionDefinition` file at publish time, alongside the existing `ociChartLocation`. The version in that file is taken from `Chart.yaml` — so merging the change request releases exactly that version. Owner values are now lower-cased to match GHCR path requirements; `ociChartLocation` also lower-cases, so the composer shows the real chart URL.
+**Seeding.** A new environment variable `AUTOPILOT_BLUEPRINT_BUILDER_TEMPLATE` controls the scaffold template for blueprint publishes. Both builder types now default to `krateo-blueprints/builder-scaffold`, a chart-free and CD-free scaffold. The previous portal-builder template injected its own example chart and CD pipeline into every page-set repository; those are gone. The scaffold must exist before deploying this version — see the configuration notes below.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/portal 1.8.42](https://github.com/krateo-platformops/portal/releases/tag/1.8.42) — 2026-09-25
+
+The builder lists (`/blueprint-builder`, `/portal-builder`) can now guide a user from a merged publish through creating its `CompositionDefinition`. A new **Next step** column on each list shows what to do with an ended change request:
+- **Install** — the change request closed and its chart's registration file is present; the row links directly to `/marketplace/<chart>/install`.
+- **Tag a release, then install** — page-set publishes, whose chart is released only on a pushed semver tag.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/portal 1.8.41](https://github.com/krateo-platformops/portal/releases/tag/1.8.41) — 2026-09-25
+
+The `/blueprint-builder` page now has a single primary action: **Compose a blueprint**, which navigates to the Blueprint Composer at `/blueprint-builder/compose` (shipped in frontend 1.6.59). The old `card.author-blueprint` / `form.author-blueprint` — a JSON textarea for path → file contents — is removed. The composer edits files as files, draws resource dependencies, previews a live render, and publishes through the same `BuilderPublish` claim.
+**Required deployment order:** ship this chart only after frontend >= 1.6.59 is deployed. Before that, the "Compose a blueprint" button navigates to a route that does not exist.
+"Ask Autopilot" is retained as a secondary link beside the primary button and now deep-links to `/blueprint-builder/compose?ask=…`, so the chart Autopilot drafts is previewed directly on the composer canvas — one door, not two. Both actions sit in the `PageHeader` action row (Autopilot first, primary last), matching the Portal Builder layout. The `flex.blueprint-builder-ask-cta` wrapper is retired.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/oasgen-provider 0.24.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/0.24.0) — 2026-09-25
+
+**Provider events were silently dropped** (#136, closes #126). The provider's `ClusterRole` granted event permissions only in the legacy core API group (`""`), but modern client-go event broadcasters write to `events.k8s.io`. Every Kubernetes Event the provider emitted was being 403'd and discarded, removing the diagnostics needed to debug stalled `RestDefinition` reconciliations.
+**Page-number pagination** (#142, #141). `findby` could only paginate via continuation tokens. For APIs that use `?page=N&per_page=M`-style pagination (the large majority of real collection endpoints), the walk stopped after page one and returned not-found — causing the reconciler to **create a duplicate** of any resource sitting on page two or later.
+Two CRD changes ship together:
+
+[full note](notes/oasgen-provider.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.59](https://github.com/krateo-platformops/frontend/releases/tag/1.6.59) — 2026-09-25
+
+The Blueprint Composer is now live at `/blueprint-builder/compose`. It mirrors the Page Composer for chart drafts: start a chart, view its architecture as a dependency graph, step through derived states, inspect each resource, preview the chart, and publish — without Autopilot in the loop. The page fetches nothing directly; all reads go through the provider over snowplow `/call`.
+State coverage: no draft open (Start modal), a held page draft (parked with a link to Portal Builder), and a held chart (header, lint problems, Architecture pane, side panels, Chart files, and Source).
+Any write to a held chart draft forgets its render arming; only a successful render re-arms it. Publish is off until a preview runs on the current files. Pages stay lint-gated. An unconfigured render service no longer arms a chart that was never rendered.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.283](https://github.com/krateo-platformops/installer/releases/tag/0.3.283) — 2026-09-25
+
+- **nightly-review + nightly-review-crd 0.1.5 → 0.1.6**: Fixes silent pruning of `ReviewRun.status.evidence` fields (`empty`, `note`, `shape`) that were being dropped by the apiserver because the CRD schema lacked `x-kubernetes-preserve-unknown-fields`. The collector wrote these fields since 0.1.5 but they never persisted, causing verification runs to report empty results with no explanation. The app image is unchanged; only the CRD pin carries the fix.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.6](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.6) — 2026-09-25
+
+**Evidence diagnostics were silently dropped by the apiserver** — `empty`, `note`, and `shape` fields written by the collector to `ReviewRun.status.evidence` were absent from the per-source CRD schema and no `x-kubernetes-preserve-unknown-fields` was set, so the apiserver pruned them on write. The result: a run reporting `returned: 0` still could not explain whether the source had no data, a permission gap, or an unrecognised payload shape — exactly the question 0.1.5 added those fields to answer. The CRD schema now includes all three fields. No code change; both charts move together because the CRD changed.
+The three fields and what they distinguish:
+- `empty` — source was queried and returned nothing (explains why a run is degraded rather than Completed)
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/installer 0.3.282](https://github.com/krateo-platformops/installer/releases/tag/0.3.282) — 2026-09-25
+
+**The CRD pin must move together with the agent pin.** `Proposal.status.phase` gained a new `Refused` enum value and `ReviewRun.status.proposals` gained a `refused` counter. Neither CRD sets `x-kubernetes-preserve-unknown-fields`, so running the new agent against the old CRDs will cause the apiserver to reject the phase write and silently prune the counter.
+**What was broken (0.1.2 baseline):**
+- **No Proposal objects were ever created.** An empty `proposalAllowlist` was evaluated as "refuse everything", so all proposals were dropped from the result set and the entire night's output was refused notes — the opposite of what `values.yaml` documented for `dryRun + empty allowlist`.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.5](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.5) — 2026-09-25
+
+**Note on tags:** 0.1.4 was tagged at the same commit as 0.1.3 (3b81627) due to a tagging error before the CI result was confirmed. Nothing was deployed between those tags; the installer pin remains 0.1.2. 0.1.5 is the first tag that advances past 0.1.3.
+**`is_publishable()` is now a named predicate (`proposals.py`)**
+The rule that a refused proposal must never reach a repository previously lived inline in whatever loop happened to iterate results in `main.py`. It is now a single function in `proposals.py` that both the publisher and the tests call. This means a future change to the rule cannot silently leave one call site behind.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.4](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.4) — 2026-09-25
+
+**Both charts must be upgraded together.** The CRDs for `Proposal` and `ReviewRun` were extended; installing one chart without the other leaves the schemas out of sync and the apiserver will reject or silently prune the new fields at runtime.
+**Empty allowlist produced no Proposal objects** (`proposals.py`, `main.py`)  
+With the shipped default (`dryRun: true`, empty `proposalAllowlist`), every proposal was silently discarded and the run wrote nothing readable. Refusals are now kept: the proposal is stored as a Proposal CR in the new `Refused` phase so the night's output is visible. Refused proposals are still never published to a repository — the skip now sits in `main.py` next to the only code that can reach a repository.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.3](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.3) — 2026-09-25
+
+**Empty allowlist produced no Proposal objects** (`proposals.py`, `main.py`). With the shipped default (`dryRun: true`, empty `proposalAllowlist`), `validate_batch` continued every proposal out of the kept list, so zero Proposal CRs were written and the night's output was only unreadable refusal notes on the ReviewRun. Refusals are now kept, marked `refused`, and written as Proposal objects in a new `Refused` phase. They are still never published — the publish skip sits in `main.py` next to the only code that can reach a repository.
+**A single bad proposal field discarded the entire batch** (`proposals.py`). Schema validation ran over the full payload, so one wrong enum value raised and silently dropped all siblings. Because the agent corpus is attacker-influenceable, triggering one schema violation was the cheapest way to suppress the review entirely. The envelope is still validated strictly; each proposal is now validated individually — a bad one is dropped with a note while its siblings survive.
+**The evidence fence was forgeable** (`prompt.py`, `evidence.py`). Evidence bodies were interpolated raw between `<evidence source="x">` and `</evidence>`, so a log line or chat message containing the closing tag could escape the quoted region and speak with harness authority. The tag now carries a per-window nonce (never derived from the corpus), any literal closing tag in a body is neutralised visibly, and the data-region rule is restated in the user turn.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/installer 0.3.281](https://github.com/krateo-platformops/installer/releases/tag/0.3.281) — 2026-09-25
+
+`krateo-blueprint-agent` is fully removed from the component list. This is a coordinated two-part change in a single commit by design: removing the pin and adding the retired-name allowlist entry together. Without the allowlist entry, any live Installer CR that still carries `krateo-blueprint-agent` in `spec.components` (which is normal during a mid-reconcile cycle) would trigger the typo-guard in `_helpers.tpl` and abort the entire umbrella render — breaking both composition and bootstrap mode on every existing install until the CR was manually patched.
+**What changed:**
+- `krateo-blueprint-agent` pin removed from `chart/files/component-pins.yaml` (components 48 → 47).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.280](https://github.com/krateo-platformops/installer/releases/tag/0.3.280) — 2026-09-25
+
+**`AUTOPILOT_PUBLISH_VIA_GIT_PROVIDER` config key removed from frontend.** The frontend chart previously accepted this key to opt out of the git-provider publish path; it is gone in 1.6.58. If any cluster has a CR that set this key to `false`, that opt-out is now silently ignored and publishing will require git-provider plus the builder-publish composition. A CR that set it `true` (the former default) or never set it needs no change.
+**`autopilot-bench` must be bounced by hand.** `core-provider-agent` 0.58.0 carries `mcpBackend: true`, which rotates `gateway.mcpBackendHash` and re-rolls every installer-managed agent automatically. `autopilot-bench` is not installer-managed and will not be restarted on its own.
+- **`core-provider-agent` 0.57.0 → 0.58.0.** Updates the agent's description and a2aConfig prompt to reflect that it is now the sole blueprint author and no longer claims apply or publish capabilities. This is a prompt catch-up following `krateo-blueprint-agent`'s retirement in 0.3.279. Tool grants are unchanged. Because this pin sets `mcpBackend: true`, every installer-managed agent is re-rolled as a side effect.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.279](https://github.com/krateo-platformops/installer/releases/tag/0.3.279) — 2026-09-25
+
+**core-provider-agent** moves from the `specialistAgents` feature gate to `coreAgents`. It now deploys on every coreAgents-only install. This also fixes a pre-existing bug: `krateo-autopilot` (a coreAgents component) listed `core-provider-agent` in its `deps:` while that component sat behind `specialistAgents`, meaning coreAgents-only clusters were running an orchestrator that depended on an author it never deployed.
+**krateo-blueprint-agent** moves from `coreAgents` to `codegenAgents`, which defaults to `false`. On any cluster where `codegenAgents` is false (the default), the component controller will tear it down. It is also removed from `krateo-autopilot`'s deps list.
+The pin block for `krateo-blueprint-agent` is **not** removed yet. Deleting it while the Composition and CompositionDefinition still exist would fail the unknown-name check on existing installs. Pin removal is phase 2, after those objects are gone everywhere.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.58](https://github.com/krateo-platformops/frontend/releases/tag/1.6.58) — 2026-09-25
+
+The `frontend` and `frontend-crds` charts from 1.6.57 were never pushed to GHCR. A `Chart.yaml` inside a test fixture (`builder-publish`) was picked up by the org release workflow, packaged as a spurious `builder-publish` chart, and rejected with a 403. The job exited at that point — before publishing the real charts.
+The fixture's `Chart.yaml` has been removed (a `README.md` now explains why it is absent). A new test (`chartsOnlyUnderHelm.test.ts`) fails the build if any `Chart.yaml` is found outside `helm/`, preventing the same class of breakage in future releases.
+**No action required** — the 1.6.57 image shipped correctly; only its charts were missing. Re-publishing is handled by the release pipeline for 1.6.58.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.57](https://github.com/krateo-platformops/frontend/releases/tag/1.6.57) — 2026-09-25
+
+- **`AUTOPILOT_PUBLISH_VIA_GIT_PROVIDER` config key removed.** The legacy GitHub publish path is gone. Any install that still sets this key in chart values is unaffected (the config block accepts unknown keys), but the feature it gated no longer exists.
+- **`$fileContent` substitution removed.** An apply-set carrying the token is now refused by name, pointing callers at `publishBlueprint` / `publishPage` / `publishRestDef` instead.
+- **`github.krateo.io` gitrefs / repocontents / pullrequests are permanently blocked from `applyResourceSet`.** A model-emitted or hand-written set targeting those kinds is refused with an explicit denial.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.278](https://github.com/krateo-platformops/installer/releases/tag/0.3.278) — 2026-09-25
+
+Fixes a broken A2A response parser that caused five consecutive nightly-review runs to fail with `ValueError: empty response` despite the underlying agent completing successfully. The old client read `result.message.parts` and `result.parts`; kagent's A2A executor sends neither. The correct paths are `result.status.message.parts[].text` and `result.artifact.parts[].text`, now verified against the live cluster.
+Two diagnosability gaps are also closed:
+- A crashed agent (carrying `failed to extract tools from the tool set "mcp_tool_set"` in `status.message`) was previously indistinguishable from a silently successful empty run — that error text is now surfaced.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.2](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.2) — 2026-09-25
+
+**A2A response harvesting was reading the wrong field path** (`autopilot.py`). kagent's A2A executor
+puts the answer in `result.status.message.parts`, not `result.message.parts` or `result.parts`. Five
+consecutive nightly runs collected valid evidence (ClickHouse queries, Kubernetes resources) and then
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/installer 0.3.277](https://github.com/krateo-platformops/installer/releases/tag/0.3.277) — 2026-09-25
+
+- **snowplow + snowplow-crd 1.12.12 → 1.12.13**: adds four new observability counters for RBAC sub-generation tracking (`snowplow_rbac_subgen_bumps_total`, `snowplow_rbac_subgen_subjects_tracked`, `snowplow_rbac_binding_noop_updates_total`, `snowplow_rbac_binding_semantic_noop_updates_total`). No behaviour change; existing code paths are unaffected. Two new expvar registrations run unconditionally at startup so the counters appear at `/debug/vars` even when OTLP is disabled (`OTEL_METRICS_ENABLED=false`, the default). **All-zero readings immediately after a roll are expected** — the counters need at least two distinct `rbacSubGen` values in the cache before any reading is meaningful.
+- **agentgateway-policies pin comment corrected** (docs only, no component version change): the 0.2.11 pin note incorrectly stated that cited 429 timestamps could not be found in gateway logs. The correct query is `kubectl -n krateo-system logs deploy/krateo-agent-gateway --since=6h | grep "agentgateway-policies-llm" | grep "http.status=429"` — note `deploy/krateo-agent-gateway` (not the platform gateway) and field-scoped grep (`http.status=429`, not bare `429`).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.13](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.13) — 2026-09-24
+
+No behaviour changes. All additions are instrumentation only.
+Four new expvar counters are now published to `/debug/vars` for diagnosing L1 cache key rotation driven by RBAC binding events:
+- `snowplow_rbac_subgen_bumps_total` — cumulative per-subject subgen bumps (every bump rotates that subject's L1 key)
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.276](https://github.com/krateo-platformops/installer/releases/tag/0.3.276) — 2026-09-24
+
+Two prompt-only fixes in `files/prompts-eng.yaml`; `values.yaml` and `values.schema.json` are byte-identical so there are no new installer CR keys.
+**Delegation citation (third category).** The prompt previously split citation duty into two cases — platform facts (cite repo/path:line) and inline contracts (cite nothing). A specialist sub-agent's answer fits neither: it is prose with no path:line. Without an explicit rule the agent could re-derive an answer it had already been given. 0.5.13 names the third category: a specialist's answer cites the delegation itself and is carried through unchanged.
+**LaTeX notation in plain Markdown.** The agent was emitting `$\le 25%$` mid-answer; the rail renders Markdown only, so those characters reached the screen literally. The fix replaces notation with prose. Confirmed from a recorded frame, not inferred.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.275](https://github.com/krateo-platformops/installer/releases/tag/0.3.275) — 2026-09-24
+
+Bumps `agentgateway-policies` and sets `componentValues.agentgateway-policies.llm.retry` to `{attempts: 3, backoff: 15s}`.
+**What was broken:** The retry backoff for LLM calls was 2 s. With attempts × backoff + call overhead totalling ~13 s, every retry landed inside the same rate-limit window that triggered the 429, so the policy never actually helped. A failed LLM call aborts the sub-agent's entire A2A task; autopilot then re-derives the work itself — presenting to users as "the agent ignored its specialists".
+**What changed:** Backoff raised to 15 s, attempts to 3 (≈ 69 s total, within the 120 s request timeout). The chart default in 0.2.11 is already 15 s, but **the pin alone is a no-op** — the `componentValues` change is what takes effect on live installs, because the existing CR keys override the chart default.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.274](https://github.com/krateo-platformops/installer/releases/tag/0.3.274) — 2026-09-24
+
+Adds four diagnostic fields (`rbacSubGen`, `perPage`, `page`, `extrasHash`) to the resolved-cache metadata surface, readable via `/debug/apistage`. No key change, no serve-path behaviour change, no Put decision change, and no repair verb. Risk profile is equivalent to 1.12.10 (lower than 1.12.11).
+The sole runtime cost is a hash computed once per Put, off the lock, benchmarked at ~50 Puts/s. The read path is unaffected.
+The fields are the instrument needed to verify the previously reported 40.7% cache-waste figure; that number was computed on a collapsed key tuple, so the true figure may revise downward once a production capture is taken. The capture script refuses to run if the four fields are absent from the rows, preventing a silent zero from being misread as evidence the fix is unnecessary.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.273](https://github.com/krateo-platformops/installer/releases/tag/0.3.273) — 2026-09-24
+
+Autopilot was authoring widget CRs directly instead of delegating to frontend-agent, which is the designated owner of that work. The symptom was `spec/widgetData must NOT have additional properties` validation failures — autopilot lacks the `validate_manifest` tool that frontend-agent holds precisely because it is not the author.
+The fix is a prompt correction in the compose path: the ownership rule that already existed for the `previewPage` scope is now enforced on the broader compose path as well. No image change (autopilot continues to run `kagent/golang-adk:0.10.1`); only `Chart.lock`, `Chart.yaml`, and `files/prompts-eng.yaml` differ (7 prompt diff lines).
+**What to measure after roll:** delegations from autopilot moving off zero, not settle time. A zero-to-nonzero transition is an unambiguous signal; prior releases that targeted latency directly shifted corpus-read ratios (96.9% → 96.1% → 25.5 reads) without ever addressing the root cause.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.272](https://github.com/krateo-platformops/installer/releases/tag/0.3.272) — 2026-09-24
+
+Bumps **frontend** and **frontend-crd** from 1.6.55 to 1.6.56.
+A second preview of the same draft would 409 on objects the first preview had already created, then tear down the resources that first preview had successfully landed — leaving the rendered view gone and the draft apparently broken. Clicking Preview twice, or the agent's routine double-preview, reliably triggered the loss.
+Root cause: the pre-apply sweep deleted conflicting objects before writing, but `handleActionSet` resolves per-operation results as `{ok:false}` rather than throwing. The sweep's helper discarded that result, making a refused DELETE indistinguishable from a successful one. The existing sweep ran and was silently ignored.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.271](https://github.com/krateo-platformops/installer/releases/tag/0.3.271) — 2026-09-24
+
+Pins agentgateway-policies to 0.2.10 and exposes the `llm.toolHistory.truncate` setting in `values.schema.json` and `component-pins.yaml`. This allows operators to configure tool-history truncation behaviour for LLM interactions via the installer chart.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.12](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.12) — 2026-09-24
+
+`cache.ResolvedEntryMeta` (readable at `/debug/apistage`) gains four new fields per resident entry:
+```
+rbacSubGen  perPage  page  extrasHash
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.56](https://github.com/krateo-platformops/frontend/releases/tag/1.6.56) — 2026-09-24
+
+**Preview: previewing the same draft twice destroyed the live render** (`previewPageV2.ts`)
+A second "Preview page" of an unchanged draft produced a 409 conflict on the objects the first preview had just created. The failure path then tore down those drafts, removing the "Rendered (live)" tab. This happened because the pre-apply sweep deleted the conflicting names before a POST, but `dispatchBestEffort` discarded the per-op result, so a refused DELETE was indistinguishable from a successful one — the sweep appeared to succeed, the same name was POSTed again, and the 409 triggered the teardown.
+Two changes fix this:
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.270](https://github.com/krateo-platformops/installer/releases/tag/0.3.270) — 2026-09-24
+
+Two changes bundled in this pin bump.
+**Citation duty fix (#135).** The autopilot agent was issuing runaway `search_repo` calls for
+terms already present verbatim in the prompt — it was hunting for a citable source for facts
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.269](https://github.com/krateo-platformops/installer/releases/tag/0.3.269) — 2026-09-23
+
+Adds a turn-budget policy template (`templates/policy-llm-turn-budget.yaml`) gated behind `.Values.llm.turnBudget.enabled`, which **ships `false`**. Rendered output at default values is identical to 0.2.7 — no behaviour change on upgrade.
+When enabled, the policy clamps `tool_choice` to `"none"` once an agent turn exceeds the configured iteration count, forcing the model to return a final answer rather than continuing to loop. A rate-limit (429) was considered and rejected: a 429 is retried by `llm.retry`, producing no output at all, which is worse than the existing behaviour.
+**Do not set `llm.turnBudget.enabled: true` without running the probe first.** CEL expressions that reference a missing body field fail silently and report `Accepted=True`, making a misconfigured policy indistinguishable from a working one. The required sequence: layer `examples/turn-budget-probe/values.yaml`, run one agent turn, and read `probe_msgcount`. A rising value across the turn means the root is correct and the feature can be enabled; an empty value means the body-root field name differs from what the chart expects.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.268](https://github.com/krateo-platformops/installer/releases/tag/0.3.268) — 2026-09-23
+
+Fixes the corpus-loop regression introduced in 0.5.9. The 0.5.9 prompt correctly diagnosed that the agent was re-deriving Krateo's own API contracts instead of using them directly, but its remedy (more worked examples) made no difference because the root cause was a prompt self-contradiction: a blanket "verify before you assert" directive appeared ~70 lines before the compose contract, causing the agent to treat the contract as a claim to be verified by grepping the corpus rather than as a normative directive to follow.
+The result was a bimodal failure mode — roughly one run in three entered a corpus loop and never exited, leaving the user with no output for the entire turn (one observed instance was still issuing `search_repo` at 900 s, 56 calls in). 96.9% of tool calls (248/256) were `read_repo_file` against the repo corpus.
+0.5.10 fixes this with a scope carve-out: the compose verbs, Table `dataSource` shape, `${ }` wrapper, and quantity helpers are now marked `NORMATIVE HERE` so the agent treats them as contracts rather than claims awaiting verification. The "verify before you assert" rule for platform facts is unchanged.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.267](https://github.com/krateo-platformops/installer/releases/tag/0.3.267) — 2026-09-23
+
+- **snowplow + snowplow-crd 1.12.10 → 1.12.11** (`chart/files/component-pins.yaml`): pins the divergence-detection (deliverable B) build. On a confirmed divergence between the informer store and its authoritative snapshot, snowplow now fires a targeted relist for the affected GVR. The relist is globally serialised (one in flight across all GVRs), gated by an alarmable breaker, and exposes `store_repairs_pending` and `store_repair_queue_age_seconds` for observability.
+  **Reading note**: check `store_verifications_total` and `objects_verified_total` first — if both are zero, every divergence counter below them means "did not look", not "looked and found nothing".
+  **Scope constraint**: the divergence check compares the store against the most recently received snapshot, not against the apiserver directly. A stale cacher means store and snapshot agree even with the defect active; issue #237's root cause remains open. This release arms detection for other candidate loss classes, not the stale-cacher candidate.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.266](https://github.com/krateo-platformops/installer/releases/tag/0.3.266) — 2026-09-23
+
+- **frontend + frontend-crd 1.6.53 → 1.6.55** (skips 1.6.54 deliberately): fixes a misleading caption in the live preview component. The caption previously told users to close a drawer to remove permissions; when the composer embeds the preview inline there is no drawer, making the instruction wrong. 1.6.55 adds a separate caption constant for the inline surface and lets `PreviewContent` accept a caption override. Change is presentation-only (4 files under `ui/src/components/Autopilot/` and `ui/src/pages/PageComposer/`); no CRD, schema, or widget-kind changes.
+> **Note on 1.6.54**: that tag is a byte-identical re-release of 1.6.53 (same commit `d9438b7c`) caused by a `gh pr merge` i/o timeout being misread as success. It must not be deployed. 1.6.55 (`bfb8e30f`) is the correct release carrying the fix.
+Only `chart/files/component-pins.yaml` is touched (version strings for `frontend` and `frontend-crd`). No other components roll; `$mcpHash` is unchanged.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.55](https://github.com/krateo-platformops/frontend/releases/tag/1.6.55) — 2026-09-23
+
+**Composer preview caption no longer refers to a drawer that doesn't exist** — when the live preview is embedded inline in the composer's split view, the caption previously ended with "Closing this drawer removes them", referring to a drawer control that isn't present in that context. The composer now shows a distinct caption that names "Close draft" rather than a drawer. The drawer's original wording is unchanged.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.265](https://github.com/krateo-platformops/installer/releases/tag/0.3.265) — 2026-09-23
+
+- **bump(autopilot): krateo-autopilot 0.5.8 → 0.5.9** — prompt-only update; no image change. The agent was spending ~30 extra tool calls per run re-discovering three contracts it was never told: the `composeBind` directive shape, `quantity.jq` function signatures, and the `dataSource` rows-of-typed-cells cell contract. 0.5.9 states all three explicitly in the prompt, removing that rediscovery as the measured source of run-length variance and incomplete-directive outputs.
+  **Verify by the field, not the ConfigMap.** The prompt reaches the pod via the agent's config secret. Check `.spec.template.metadata.annotations."kagent.dev/config-hash"` on `deploy/autopilot` — it should move from `13541428634643632331`. If it does not move, the pod has not taken the new prompt.
+  `KRATEO_ROLL_GUARD` should remain `07410cf88ec2a37e` — only the autopilot pod re-rolls, not the 16-agent fleet.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.54](https://github.com/krateo-platformops/frontend/releases/tag/1.6.54) — 2026-09-23
+
+**Autopilot:** `composeCreate` + `composeBind` in the same reply now both execute (#361).
+The one-proposal-per-reply cap existed to prevent page-flash when two navigate actions fired back to back. That guard was applied to every verb, including compose verbs that edit the held draft and never navigate. The result: when the agent created a widget and then bound it to a data source in the same reply, the bind was always the second proposal and was silently dropped. The widget appeared on the page but with no data attached.
+Compose proposals now run as an ordered sequence, awaited one at a time. All other verbs retain the single-action rule.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.264](https://github.com/krateo-platformops/installer/releases/tag/0.3.264) — 2026-09-23
+
+Pins `snowplow` and `snowplow-crd` to 1.12.10 in `chart/files/component-pins.yaml`. Observability-only changes; no serve-path behaviour change.
+**What 1.12.10 adds:**
+- `GET /debug/store?gvr=&namespace=&name=` (behind the existing `/debug/*` JWT gate) — reports the informer store's view of one object (resourceVersion, uid, last-seen, sha256). Intended as a layer discriminator when investigating cache staleness, not an automated detector.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.11](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.11) — 2026-09-23
+
+Previously, all three repair paths in the cache were keyed on object disappearance — a lost UPDATE where the object remained present in the store went undetected. The live capture of issue #237 read `divergent: 0` with the defect active because of this gap.
+This release inserts a comparison at the point where truth arrives: the ListerWatcher decorator compares every incoming snapshot against the current store before forwarding it, covering the full GVR set at zero additional API server load. Four divergence classes are now detected:
+- Lost UPDATE (field change not applied to store)
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.10](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.10) — 2026-09-23
+
+A new debug endpoint `GET /debug/store?gvr=&namespace=&name=` reports what the informer store holds for a single object coordinate — resourceVersion, uid, generation, creationTimestamp, a SHA-256 of the stored bytes, the full stored representation, GVR servability conjuncts, indexer count, and event clocks.
+This gives operators a direct way to answer "is the informer store stale, or is the L1 cache cell stale?" — previously the two states were indistinguishable through `/debug/apistage` and `/debug/reconcile`, which both sit downstream of the store. The endpoint makes no apiserver contact and returns `200` with `found: false` for unregistered GVRs (a `404` would be ambiguous with an unregistered route).
+A `WrapTransport` hook installed before the first client is built now records which code path each informer's reflector took at establishment — watch-list (SendInitialEvents streamed from the apiserver watch cache) or classic paged LIST.
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/installer 0.3.263](https://github.com/krateo-platformops/installer/releases/tag/0.3.263) — 2026-09-23
+
+Bumps frontend + frontend-crd from 1.6.52 to 1.6.53.
+**Fix:** when an AI agent authored a data-backed widget, the bind step was silently dropped. Building such a widget requires two compose proposals — first create the Table, then bind it to its RESTAction — but the host was applying at most one proposal per reply. The second directive was discarded with no chip, no error, and no signal back to the agent.
+The one-proposal cap existed to prevent double-navigation (two `navigate` verbs would flash screen A then land on B, leaving the displayed chip mismatched). That constraint was correct but too broad: `compose` verbs edit the held draft and navigate nothing, so the cap did not need to apply to them. 1.6.53 runs compose proposals as an ordered sequence, awaited one at a time (necessary because a bind references the widget the preceding create just made); all other verbs keep the single-action rule, and the two-navigate case is covered by a new test.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.53](https://github.com/krateo-platformops/frontend/releases/tag/1.6.53) — 2026-09-23
+
+**Autopilot: compose `create` + `bind` pairs now both execute**
+When the autopilot agent authored a widget and immediately bound it to a data source, only the `create` directive ran — the `bind` was silently discarded. The one-proposal-per-reply cap existed to prevent page-flashing when two navigation actions arrived in the same reply, but compose verbs edit the held draft and navigate nothing, so the cap should never have applied to them.
+The result was that a Table could be created but left unbound even when the agent's reply explicitly described — and believed it had performed — the binding step. No error was surfaced to either side.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.262](https://github.com/krateo-platformops/installer/releases/tag/0.3.262) — 2026-09-23
+
+- **portal + portal-agents 1.8.39 → 1.8.40** — content-only update to the portal builder page; no structural change, no CRD change, zero objects added or removed.
+  Two copy defects fixed on the rendered page: the header and the draft list section now use the same label (previously named two different things for the same set of objects), and the draft lifecycle descriptions were rewritten in terms of what the user can do rather than internal implementation vocabulary.
+  **Cache note:** if `/portal-builder` still shows the old text after this lands, the resolved-body cache has not been evicted. Annotate `krateo.io/cache-poke` on `card.your-drafts` rather than re-rolling or concluding the deploy failed — this same scenario occurred with the 1.8.36 page header and was confirmed as a cache issue.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.40](https://github.com/krateo-platformops/portal/releases/tag/1.8.40) — 2026-09-23
+
+Three cosmetic defects on the Portal Builder landing page, introduced in 1.8.39:
+- **Inconsistent naming for drafts.** The page header counted "drafts in progress" while the section listing them was titled "Your unfinished drafts". Both now say "drafts in progress".
+- **User-facing copy leaked implementation vocabulary.** The drafts note referred to "the preview sandbox", "swept on a timer", and "not wired yet". Replaced with what the reader actually needs: closing the tab is safe, and reopening a closed draft is not yet possible.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/installer 0.3.261](https://github.com/krateo-platformops/installer/releases/tag/0.3.261) — 2026-09-23
+
+**repo-mcp-server bumped 0.1.4 → 0.1.5** — fixes stale version pins served to agents.
+The MCP server was reading the installed-versions ConfigMap once at pod startup and caching the result for the pod's entire lifetime. Any component upgrade that happened while the pod kept running was invisible to agents: they would query for a symbol that shipped in the newer version, be told it did not exist, and correctly decline to use it — producing behaviour that looked like an agent error but was caused by a confidently wrong answer from the server.
+0.1.5 re-reads the pins on a 300-second TTL through the single fetch path all queries share, fail-open. The bump alone corrects the current instance (pod recreate re-reads the ConfigMap); the TTL prevents the next occurrence (a component upgraded while the same pod runs).
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.260](https://github.com/krateo-platformops/installer/releases/tag/0.3.260) — 2026-09-23
+
+Bumps frontend to 1.6.52, frontend-crd to 1.6.52 (lockstep, byte-identical), and krateo-autopilot to 0.5.8.
+**The problem:** When asked to build a new widget (e.g. "a table of pods with their CPU requests"), the agent would search the cluster for an existing widget whose name resembled the request. If a same-named leftover from a previous session existed in the preview sandbox, the agent would place that stale object and bind it to a RESTAction nobody requested. The page rendered nothing; every status signal reported success.
+**frontend 1.6.52:** The widget placement check previously included the preview sandbox (a scratch space shared across all in-flight drafts) in its existence lookup. It now restricts that lookup to the authoring namespace only. Widgets belonging to the current draft remain placeable; other drafts' leftovers are refused.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.52](https://github.com/krateo-platformops/frontend/releases/tag/1.6.52) — 2026-09-23
+
+**Builder:** The agent no longer places widgets left behind by a different draft. Previously, the placement check searched both the authoring namespace and the shared preview sandbox. Because the sandbox is scratch space rather than a catalogue, it could contain residual widgets from unrelated drafts — the agent would find them, report placing them, and add a widget wired to a data source nobody requested. The sandbox is now excluded from the search; the current draft's own widgets remain placeable via the held draft directly, and another draft's leftovers are refused.
+Files changed: `PageComposer.tsx`, `PageComposer.agent.test.tsx`.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.259](https://github.com/krateo-platformops/installer/releases/tag/0.3.259) — 2026-09-23
+
+**Regression fix: agent widget placement timed out after 0.3.258**
+Every `composeAdd` call from the autopilot agent failed with "no page composer is open to apply this" — a misleading error, since the composer was open and working. The root cause: the validation introduced in frontend 1.6.50 (to prevent placing non-existent widgets) enumerated all widgets in both namespaces on every placement check. On a real cluster (~882 widget CRs) this took ~7100ms against a 4000ms deadline, causing a guaranteed timeout. The error message blamed the wrong component.
+frontend 1.6.51 fixes this by fetching a single widget by name instead of listing all of them: 111ms when the widget exists, 58ms when it does not. This also improves correctness — a 404 now cleanly distinguishes "widget does not exist" from "you cannot read it" (403), which a listing cannot do.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.51](https://github.com/krateo-platformops/frontend/releases/tag/1.6.51) — 2026-09-23
+
+**Widget placement timed out on every attempt (regression from 1.6.50)**
+The placement validation introduced in 1.6.50 enumerated all widgets in both
+namespaces — on a real cluster this took ~7 100 ms against a 4 000 ms budget,
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.258](https://github.com/krateo-platformops/installer/releases/tag/0.3.258) — 2026-09-22
+
+- **frontend 1.6.49 → 1.6.50** — adds two new composer operations: `addWidget` and `bindData`.
+- **frontend-crd** — lockstep bump only; all 44 templates byte-identical to previous release.
+- **krateo-autopilot 0.5.6 → 0.5.7** — prompt-only update; extends `portal-protocol` to expose the `composeAdd` (with `kind`) and `composeBind` verbs so the agent knows these operations exist.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.50](https://github.com/krateo-platformops/frontend/releases/tag/1.6.50) — 2026-09-22
+
+The builder agent can now **create** widgets of any kind, not only place widgets that already exist.
+Previously the agent had three operations — move, addExisting, addContainer — none of which creates a widget. When asked to add a table or chart the agent reached for `addExisting`, named a widget that did not exist, and the page published cleanly with a hole in it. #353 turned that silent hole into a loud refusal; this release adds the missing capability so a refusal is not the final answer.
+**New composer operations (builder):**
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.257](https://github.com/krateo-platformops/installer/releases/tag/0.3.257) — 2026-09-22
+
+Pins `frontend` from 1.6.48 to 1.6.49. One file changed (`chart/files/component-pins.yaml`); blast radius is the frontend pod only — no RBAC, no CRD changes, no fleet re-roll.
+- **Widget dropped into a container was invisible.** `defaultExpandAll` is evaluated once at mount, so any widget added after initial render landed inside a collapsed subtree that antd never drew. The widget existed in the draft and the publish set but had no reachable Data, Move, or Remove action because its row was never rendered. (#354)
+- **Agent could publish a dangling widget reference.** The agent could write a `resourcesRef` pointing to a widget that did not exist on the cluster, report success, and publish cleanly with no error. The result rendered as a hole on the page. The reference is now validated at the authoring boundary. (#355)
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.49](https://github.com/krateo-platformops/frontend/releases/tag/1.6.49) — 2026-09-22
+
+**Agent could place widgets that don't exist on the cluster (#355)**
+When the AI agent authored a page, it could insert a `resourcesRefs` entry naming a widget that had never been created, producing a draft that rendered zero rows with no error. A human author cannot do this — the palette and PlaceWidgetModal are constrained to real, listed widgets — but the agent accepted any string. The check now consults the same catalogue the palette uses, so both paths agree on what is placeable.
+Two additional corrections came with this fix:
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.256](https://github.com/krateo-platformops/installer/releases/tag/0.3.256) — 2026-09-22
+
+**Every AI agent in the fleet was grounding on an outdated component version list.** `repo-mcp-server` reads `cm/krateo-installed-versions` at startup to override its build-time pins, but the chart never granted the app's ServiceAccount permission to do so. The 403 was swallowed silently (logged at debug), the stale build-time pins were served instead, and nothing surfaced the gap: healthy pod, correct ConfigMap, quiet logs, wrong answers.
+Observed impact: `frontend-agent`, asked to build a page referencing a snowplow widget, found only unrelated widgets and produced no output. Two earlier prompt fixes had no effect because it was never a prompt problem.
+0.1.4 adds `templates/rbac.yaml`:
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.48](https://github.com/krateo-platformops/frontend/releases/tag/1.6.48) — 2026-09-22
+
+**Dropping fourteen widget kinds no longer fails with a missing-field error.**
+Table, BarChart, LineChart, PieChart, FlowChart, Breadcrumb, ButtonGroup, Checkbox, Descriptions, Filters, Menu, Radio, Select, and Steps all have required CRD fields whose schema type is `array`. The drop form treated an untouched array field as missing and refused with "‹Kind› requires ‹field› — the CRD rejects it without them". The only workaround was adding a tag and deleting it, leaving the `[]` that the form now writes automatically.
+The fix writes `[]` for required array fields that the author has not filled in, which satisfies the CRD. Required scalar fields (blank strings, etc.) are still validated and refused by name. The check is generated from the CRD table rather than a hardcoded list, so future required array fields are covered automatically.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.47](https://github.com/krateo-platformops/frontend/releases/tag/1.6.47) — 2026-09-22
+
+- **Builder: RESTAction picker was always empty** — The "use one that exists" list in the Data modal silently discarded every RESTAction returned by the server. `listPlaceableByCategory` resolved each row's kind through `WIDGET_KINDS`, which only covers the forty-four widget types generated from `helm/frontend-crds`. RESTAction belongs to `templates.krateo.io` and is not in that table, so every row was dropped with no error shown — indistinguishable from an empty namespace. The plural is now passed as a parameter rather than looked up through the shared table: widget rows still resolve through the generated table; action rows use the fixed plural `restactions`. Covered by four new tests against a real listing response shape.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.255](https://github.com/krateo-platformops/installer/releases/tag/0.3.255) — 2026-09-22
+
+Single commit: four component-pin bumps in `chart/files/component-pins.yaml`.
+**frontend 1.6.46** — fixes the Data action introduced in 1.6.45. The modal never opened: clicking the button set state but showed nothing, with no error or console output. Root cause was a null-guard that checked `draftNamespace(files)`, which deliberately returns null for page drafts (their namespace is templated), so the guard blocked the modal for exactly the drafts it was built for.
+**frontend-crd 1.6.46** — byte-identical to 1.6.45 across all 44 CRD templates; bumped only to keep the pair in step.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.254](https://github.com/krateo-platformops/installer/releases/tag/0.3.254) — 2026-09-22
+
+- **agents**: removed the unbounded `k8s_get_events` tool across all agents in the fleet (`chart/files/component-pins.yaml`)
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.39](https://github.com/krateo-platformops/portal/releases/tag/1.8.39) — 2026-09-22
+
+The `/portal-builder` landing page has been restructured to fix several broken or misleading elements.
+**What was broken:**
+- The drafts table rendered as an unlabelled, unheaded grid because the `title` and `description` fields on the Table CR were pruned by the apiserver (Table's CRD has no `preserve-unknown`). The table now lives inside a Card, which is the only widget that can render a section heading.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/alert-troubleshooter 0.2.44](https://github.com/krateo-platformops/alert-troubleshooter/releases/tag/0.2.44) — 2026-09-22
+
+- **Prompt construction**: The incident data is now correctly passed in the user message rather than the method parameter (`handler.py`). This fixes a misplacement that would have sent the wrong content to the model.
+
+[full note](notes/alert-troubleshooter.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.46](https://github.com/krateo-platformops/frontend/releases/tag/1.6.46) — 2026-09-22
+
+**Data modal never opened in the page composer** (`ObjectTreePanel`). The modal's render guard required a resolved `namespace`, but page drafts intentionally store a templated namespace (`{{ include "page.tierNamespace" ... }}`) so that the published chart does not hardcode an authoring namespace. `draftNamespace()` returns `null` for any namespace containing `{{`, so the guard always failed — the button appeared, the click registered, and nothing rendered. The fix applies the same fallback already used elsewhere in the composer (`draftNamespace(files) ?? NEW_DRAFT_NAMESPACE`) and adds a mount-level test that exercises a real `pageDraftFiles` output rather than a hand-written fixture, ensuring the modal opens with its three surfaces and both `apiRef` routes.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.253](https://github.com/krateo-platformops/installer/releases/tag/0.3.253) — 2026-09-22
+
+- **Bind-data now accepts expressions.** The column form previously blocked pipes, functions, and arithmetic in bind-data fields. The guard is now containment-only (an expression may not escape its interpolation parentheses); validation errors are surfaced by the server through the existing widget error UI.
+- **apiRef, widgetDataTemplate, and resourcesRefsTemplate are now exposed in the composer for every widget.** All 44 widget CRDs already declared these fields; the composer was not exposing them, making multi-source joins appear impossible without the agent.
+- A new `/list?category=actions` call is made by the frontend after this roll. It uses the same snowplow endpoint already called for widgets, under the caller's own RBAC — no new permissions or services required.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.45](https://github.com/krateo-platformops/frontend/releases/tag/1.6.45) — 2026-09-22
+
+The Page Composer can now author the three fields that control what a widget does with its data source — `apiRef`, `widgetDataTemplate`, and `resourcesRefsTemplate` — all of which have been declared by every widget CRD all along but were previously inaccessible through the UI.
+A **Data** action now appears on every drafted widget (not only containers). It opens a modal with three tabs:
+- **apiRef** — choose a RESTAction already on the cluster (listed via the same `/list?category=actions` endpoint the widget palette uses, which returned 92 RESTActions on the dev cluster) or write a new one inline that will be published with the page.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.252](https://github.com/krateo-platformops/installer/releases/tag/0.3.252) — 2026-09-22
+
+Fixes a factually wrong orchestrator prompt. The 0.5.4 prompt stated that `frontend-agent` *delegates* new RESTAction authorship to `snowplow-agent` — measured on a live cluster this is false: `frontend-agent` self-authors, and `snowplow-agent` never takes a turn on that path. An orchestrator reasoning from the old wording assumed the specialist's review was implicit in any RESTAction produced by `frontend-agent`; it is not.
+The corrected prompt in 0.5.5 records the permission, the measurement, and the operative instruction: do not treat the delegation as a guarantee.
+This is the final piece of a three-part fix. `snowplow-agent` 1.2.2 (0.3.248) and `frontend-agent` 1.5.2 (0.3.249) addressed the authoring side; this closes the orchestrator's outdated description.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.251](https://github.com/krateo-platformops/installer/releases/tag/0.3.251) — 2026-09-22
+
+Corrects a wrong pin introduced in 0.3.250. `2.13.14` contained only docs and dependabot changes; the two fixes it was assumed to carry exist only in `2.13.15`.
+**What was broken:**
+- **RBAC name collision** — generated Role/RoleBinding were named after the helm release, matching `{{ include "chart.fullname" . }}` whenever the composition name contained the chart name. The chart's own RBAC overwrote the generated permissions (Role is installed before CronJob in helm's order), leaving the composition permanently `Ready=False` with a `forbidden` error on its ServiceAccount.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.44](https://github.com/krateo-platformops/frontend/releases/tag/1.6.44) — 2026-09-22
+
+**bind-data now accepts jq expressions** (pipes, `if/then/else`, arithmetic, `join`, alternatives, etc.) that were previously rejected by the form validator.
+The old validator refused anything beyond a simple path on the premise that authors would be left debugging blind. That premise was wrong: the server (snowplow) already returns precise error messages — quoting the bad query, naming the unexpected token, or naming the offending value for runtime faults — and `useWidgetQuery.readErrorDetail` already surfaces those messages in the live preview panel. Authors who write a bad expression see the server's own words immediately, so the blanket rejection provided no safety, only friction.
+**What is still refused:** expressions that are structurally unbalanced (e.g. `1) } ], evil: (2`). The expression is interpolated inside a generated `(try ( … ) catch null)` wrapper; a balanced expression cannot escape that wrapper regardless of content, but an unbalanced one can rewrite the generated program. `isContainedExpression` counts delimiters outside string literals, honours backslash escapes, rejects control characters, and caps length. It makes no judgement about whether the jq is semantically correct — that is the server's job.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.250](https://github.com/krateo-platformops/installer/releases/tag/0.3.250) — 2026-09-22
+
+Component pin bumps in `chart/files/component-pins.yaml`:
+- **autopilot** 0.5.3 → 0.5.4 (+ CRDs)
+- **alert-troubleshooter** 0.2.42 → 0.2.43 (+ CRDs)
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/core-provider 2.13.15](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.15) — 2026-09-22
+
+**Compositions with a CronJob (or any chart using the standard `fullname` helper) could not install** — Generated RBAC objects (Role, RoleBinding, ClusterRole, ClusterRoleBinding) were named after the composition, which is also what Helm's conventional `{{ include "chart.fullname" . }}` template produces. Because Helm's install order places Role (21) and RoleBinding (23) before CronJob (34), the chart's own resources deterministically overwrote the generated ones on every attempt: the binding's subject was rewritten from the CDC's ServiceAccount to the chart's, leaving the controller with no link to the Role. The install then failed on the first resource kind the static baseline role did not already cover — appearing as a missing `batch/cronjobs` permission, which was not the real cause. Generated RBAC objects now carry a reserved `-krateo-rbac` suffix that a `fullname` template cannot produce. Additionally, writes into RBAC owned by an existing Helm release are now rejected with an explicit error, turning a previously silent revert into an actionable diagnosis. (#130, #131, #132)
+**A composition interrupted during its first create could wedge permanently** — Incomplete-create recovery checked whether the Helm release existed by calling `Observe`, which also computes drift and runs a self-heal apply. If the chart could not converge (e.g. because a missing RBAC rule blocked it), `Observe` returned an error and recovery interpreted that as "cannot determine creation result", refusing permanently. This wedged the composition and simultaneously blocked the reconcile that would have repaired the RBAC. The fix implements `ExistenceChecker` (from `unstructured-runtime` v1.5.0), which queries Helm storage directly for the narrow existence question only — no drift, no apply. A release in any status (including failed or pending) counts as existing, because the question is whether the create landed, not whether it succeeded. (#133)
+**`CompositionDefinition` carried no `Ready` condition after a first-reconcile failure** — `Observe`'s error paths returned early without seeding a `Ready=False` condition, so a definition failing its first reconcile showed only `Synced=False`. It was invisible to any sweep filtering on `Ready==False` and read as "still starting" rather than "broken". The condition is now seeded before any work that can fail, and it persists across failures because `Status().Update` is called before the error is propagated. (#131)
+
+[full note](notes/core-provider.md)
+
+---
+
+### [krateo-platformops/alert-troubleshooter 0.2.43](https://github.com/krateo-platformops/alert-troubleshooter/releases/tag/0.2.43) — 2026-09-22
+
+- **CRD `where` example corrected** — the example in `crd.alert.yaml` previously filtered on a column that this pipeline does not populate, making it non-functional as written. The example now references a column that is actually present in pipeline output.
+- Release notes are now generated automatically on a release tag via a trigger shim wired to the org-wide reusable workflow in `krateo-platformops/.github` (pilot repo).
+
+[full note](notes/alert-troubleshooter.md)
+
+---
+
+### [krateo-platformops/installer 0.3.249](https://github.com/krateo-platformops/installer/releases/tag/0.3.249) — 2026-09-22
+
+Bumps the `frontend-agent` pin in `chart/files/component-pins.yaml`.
+The 1.5.1 prompt lacked an explicit rule against hand-writing resource thresholds, so
+`frontend-agent` was authoring `RESTAction` filters with an invented threshold (`usage <
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.248](https://github.com/krateo-platformops/installer/releases/tag/0.3.248) — 2026-09-22
+
+- **snowplow-agent 1.2.1 → 1.2.2** — fixes an overprovisioning analysis defect where the agent hand-wrote a threshold for pod verdicts instead of using the `provisioning_verdict` and `utilization_pct` helpers from the `quantity` module. The incorrect predicate ("uses less than it reserved") flagged 75 of 91 pods as overprovisioned where the module-based verdict flags 54, and the threshold was not reproducible. The fix enforces use of the full module (`utilization_pct`, `provisioning_verdict`, `health`/`normalize_health`/`usage_health`) so that policy thresholds live in one place and two prompts cannot disagree about what "overprovisioned" means. The prompt text is the only rendered change; the Agent CR is byte-identical between the two chart versions.
+> **Note:** The snowplow ≥ 1.12.9 floor established in 1.2.1 still applies. Rollback of snowplow below 1.12.9 while this agent is deployed is not supported, as `sum_quantities`, `utilization_pct`, and `provisioning_verdict` all require that version.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/installer 0.3.247](https://github.com/krateo-platformops/installer/releases/tag/0.3.247) — 2026-09-22
+
+- **nightly-review 0.1.1** — fixes a broken 0.1.0 release: charts shipped without `values.schema.json`, causing `core-provider` to fail with `error getting spec schema: open nightly-review-crds/values.schema.json: file does not exist`. Both CompositionDefinitions were wedged with no `Ready` condition at all (not `Ready=False`), making them invisible to health checks that filter on `Ready == False`.
+- **frontend 1.6.43** — the portal was rejecting Cards that the cluster CRDs accepted. `allowedResources` was present in six container CRDs generated by the template but absent from the co-located ajv schemas used for portal-side validation, producing `must NOT have additional properties` errors and silently falling back to source-only preview. A CI drift gate has been added to prevent the two halves diverging again.
+- **frontend-crd** pin updated alongside frontend. The CRD files changed in byte count but carry zero semantic differences (key reordering only, 38 byte-identical, 6 key-order-only, no additions or removals). The pin caveat from 1.6.37 — "move as a pair the first time templates actually change" — is now clarified: the trigger is a semantic change, not a changed file.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.1](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.1) — 2026-09-22
+
+- **Both Helm charts now ship `values.schema.json`**, fixing a hard install failure introduced in 0.1.0. core-provider reads each chart's schema to derive the Composition CRD; without it, every `CompositionDefinition` stalled with `Synced=False` and *no* `Ready` condition — meaning health sweeps that filter on `Ready=False` reported a clean fleet while the fleet was broken.
+  The `nightly-review-crds` chart also gains a minimal `values.yaml` that documents the chart carries no tuneable values (static CRDs only).
+  The `nightly-review` app chart's schema is generated from `values.yaml`, asserts full key coverage, and carries no `default` values on schema leaves — a schema `default` is silently applied into the live composition spec by core-provider, making it a hidden override rather than documentation.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/core-provider 2.13.14](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.14) — 2026-09-22
+
+- Added internal reference doc (`docs/internals/cdc-events-and-logs.md`) describing what the CDC (change-data-capture) controller emits: events, structured logs, and the predicates that gate each. Useful for operators debugging reconciliation behaviour or building alerting on top of controller output.
+- Added `.github/workflows/release-notes.yaml` — a trigger shim for the org-wide reusable workflow that auto-generates release notes on a release tag. No operator action required.
+- `google.golang.org/grpc` bumped from 1.82.1–1.83.0 to **1.83.2** across `core-provider`, `chart-inspector`, and `composition-dynamic-controller`.
+
+[full note](notes/core-provider.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.43](https://github.com/krateo-platformops/frontend/releases/tag/1.6.43) — 2026-09-22
+
+**Widget validation incorrectly rejected valid CRs** — The portal validated widget manifests against two separate schemas: the live cluster's CRD (via `validate_manifest`) and a co-located `<Kind>.schema.json` used by ajv with `additionalProperties: false`. The `allowedResources` property, declared in six container CRDs (Breadcrumb, Card, Descriptions, Filters, Form, Steps), was absent from all six co-located schemas. As a result, a widget the cluster accepted would be rejected by the portal with a spurious validation error, silently dropping the live preview and falling back to source-only display. The failure read as an agent authoring error when the agent was correct.
+`allowedResources` has been added to all six co-located schemas, sourced from the CRD's own definition. The six CRDs and the generated `widgetKinds.generated.ts` have been regenerated to reflect the updated key ordering in the schemas (semantically identical — same 22 properties on Card, same 8 on Steps).
+A new drift gate test (`schemaCrdDrift.test.ts`) now fails at build time if any closed co-located schema is missing a property its CRD declares, preventing this class of divergence from recurring.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.246](https://github.com/krateo-platformops/installer/releases/tag/0.3.246) — 2026-09-22
+
+Two new component pins — `nightly-review` and `nightly-review-crds` — are wired into `chart/files/component-pins.yaml`. The component reads platform telemetry and agent conversation history once a night and **proposes** changes (alerts, widgets, agent prompts, gateway policies, documentation) as pull-request-ready Proposal objects. It applies nothing: the agent it consults has no write tool, so a prompt injection in the corpus can produce a refused proposal, never a commit.
+**It is inert by default.** The chart ships with `dryRun: true` and an empty `proposalAllowlist`. Installing it causes the platform to be reviewed and Proposal objects to be written, but no repository is touched until two explicit switches are thrown.
+Portal gains a `/reviews` page (RESTAction, Table, PageHeader, page root) that renders nightly-review Proposal output. Both API reads carry `continueOnError`, so a cluster without the `review.krateo.io` CRDs shows an empty table rather than a broken page — portal and nightly-review can be installed in either order.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.38](https://github.com/krateo-platformops/portal/releases/tag/1.8.38) — 2026-09-22
+
+**`/reviews` page under Observability** — adds a nightly platform review page that lists open pull requests produced by the nightly review service. The page surfaces four new Helm objects: a `RESTAction`, a `Table`, a `PageHeader`, and the page root (`flex.page-reviews`). No new widget kinds, no CRD changes.
+Key design decisions documented in the commit:
+- Rows are sorted undecided-first, then by observation count, not by recency, so well-grounded proposals are not buried by last night's noise.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/nightly-review 0.1.0](https://github.com/krateo-platformops/nightly-review/releases/tag/0.1.0) — 2026-09-22
+
+First release of `nightly-review`, a Kubernetes operator that reads Krateo platform telemetry and kagent conversation history nightly, proposes changes (new alerts, portal widgets, agent-prompt corrections, gateway policy tuning, missing documentation) as pull requests and `Proposal` CRDs, and applies nothing automatically.
+A fresh install has `dryRun: true` and an empty target `allowlist`. The agent runs, produces `Proposal` objects you can inspect, and opens no pull requests until you opt in to both switches. The system is designed to earn trust before touching production repositories.
+**Agent proposes; service writes.** The agent (Claude Opus 5, 1 M context) returns JSON. The service schema-checks, redacts, and allowlist-filters that JSON before any write reaches a repository, using a credential the model cannot access. A successful prompt injection can produce a refused proposal, not a commit.
+
+[full note](notes/nightly-review.md)
+
+---
+
+### [krateo-platformops/installer 0.3.245](https://github.com/krateo-platformops/installer/releases/tag/0.3.245) — 2026-09-22
+
+- **frontend 1.6.41 → 1.6.42** (+ frontend-crd, unchanged): fixes a race condition between concurrent preview applies introduced in 1.6.40. The apply sequence deletes existing objects then re-creates them; if two applies ran simultaneously, the second sweep could race ahead of the first re-create, producing a `409 Already Exists` conflict. The failed apply was silently rolled back, causing the "Rendered (live)" tab to disappear until a subsequent successful apply restored it. Because the tab eventually recovered on its own, the defect appeared as sluggishness rather than an error. 1.6.42 serialises applies so only one runs at a time.
+Single file changed: `chart/files/component-pins.yaml`.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.42](https://github.com/krateo-platformops/frontend/releases/tag/1.6.42) — 2026-09-22
+
+**Builder: concurrent preview applies no longer produce 409 conflicts** (`useDraftFileBuses.ts`)
+When editing a draft, each change triggered a full apply cycle — DELETE existing objects, then POST the new ones. If two applies overlapped, the sweep from the second could race between the delete and create of the first, causing the API server to return a 409 (`already exists`). The affected apply was rolled back and the "Rendered (live)" tab disappeared from that drawer until a later apply succeeded. The issue self-healed, which made it easy to miss in normal use.
+The fix introduces a lock-and-drain gate: a new apply arriving while one is in flight sets a pending flag instead of starting immediately. When the in-flight apply finishes, exactly one more apply runs against the final state at that moment — not one per intermediate edit. The initial apply at draft start goes through the same gate.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.244](https://github.com/krateo-platformops/installer/releases/tag/0.3.244) — 2026-09-22
+
+- Bump `frontend` and `frontend-crd` from 1.6.40 to 1.6.41.
+  This is the second half of a two-part fix for a rendered pane showing stale (zero-row) data after an apply. 1.6.40 made the preview sandbox follow the draft; 1.6.41 makes the rendered pane refetch when the sandbox content changes. The root cause: a mounted pane whose URL never changed had no trigger to refetch, so the widget query cache was never invalidated regardless of stale time. The fix reuses the existing widget-query invalidation that write actions already perform (`useHandleActions`). Neither half alone is sufficient; both are required for the pane to show correct data after apply.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.41](https://github.com/krateo-platformops/frontend/releases/tag/1.6.41) — 2026-09-22
+
+**Builder: rendered pane now refetches after an apply** (#346, follow-up to #345)
+After #345 made the sandbox serve the updated draft, the preview pane still displayed stale data. Widget queries are keyed on the fetched URL, and that URL never changed when an apply updated what the sandbox served — so the pane had no trigger to refetch. A query going stale is not the same as fetching; a mounted pane whose URL is unchanged will not re-request data on its own.
+The fix invalidates the entire `['widgets']` query key after a successful apply, mirroring what widget write actions already do via `useHandleActions`. The full key (not just the page root) is invalidated because a page renders its children through their own queries — invalidating only the root would refresh the frame while leaving child widgets stale.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.243](https://github.com/krateo-platformops/installer/releases/tag/0.3.243) — 2026-09-22
+
+- bump `frontend` and `frontend-crd` from 1.6.39 to 1.6.40 — fixes a bug where the preview sandbox was only populated once (at draft seed time) and never updated on subsequent edits, causing the "Rendered (live)" surface to silently display stale content while the canvas and publish set reflected the current state.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.40](https://github.com/krateo-platformops/frontend/releases/tag/1.6.40) — 2026-09-22
+
+**Builder sandbox now reflects all draft edits, not just the initial seed** (`#345`)
+The "Rendered (live)" preview was only ever accurate at the moment a draft was created. Any subsequent edit — dragging a widget onto the canvas, binding a data source, wiring a child into a container — updated the held draft store but never reached the preview sandbox. The sandbox silently served a stale page while the UI showed it as live.
+The fix: every accepted draft write now schedules a debounced re-apply of the full held draft to the sandbox via the existing `previewLive` / `previewPage` path. The debounce (700 ms) coalesces the several writes that a single gesture produces so the sandbox is torn down and rebuilt once per interaction, not once per file touched. The timer is cleared on unmount to prevent a late-firing apply from writing into an already-closed sandbox.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.242](https://github.com/krateo-platformops/installer/releases/tag/0.3.242) — 2026-09-21
+
+- **frontend** 1.6.38 → 1.6.39
+- **frontend-crd** 1.6.38 → 1.6.39 (no schema changes)
+- **portal** 1.8.36 → 1.8.37
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/portal 1.8.37](https://github.com/krateo-platformops/portal/releases/tag/1.8.37) — 2026-09-21
+
+`card.author-widget`, `card.compose-page`, `form.author-widget`, and `form.compose-page` are gone. The page builder now exposes a single path: the drag-and-drop composer.
+The Forms were removed because they could only produce flat pages with static `widgetData` — no Rows, Cols, or Tabs, no `apiRef`, no `widgetDataTemplate`. That rules out 212 of 425 shipped widget templates, which compute their data server-side. The Forms looked like peer alternatives to the composer but could not reach the same results.
+**Gap introduced:** the composer places and arranges widgets that already exist; it cannot author a brand-new Paragraph, Card, or Statistic from scratch. That use case is now only reachable through Autopilot until the palette gains a "new widget" pick.
+
+[full note](notes/portal.md)
+
+---
+
+### [krateo-platformops/snowplow 1.12.9](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.9) — 2026-09-21
+
+A new built-in jq module (`quantity.jq`) adds quantity parsing for Kubernetes resource strings — CPU values like `"100m"`, memory like `"71192Ki"`, and nanosecond-scale metrics like `"4817987n"` — converting them to base units so they can be compared, sorted, and passed to the existing `health` functions.
+Previously, RESTActions joining resource requests with metrics.k8s.io samples had no way to turn opaque quantity strings into comparable numbers. The join was correct but produced a table that could not answer any question.
+Functions added:
+
+[full note](notes/snowplow.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.39](https://github.com/krateo-platformops/frontend/releases/tag/1.6.39) — 2026-09-21
+
+The canvas and preview pane now share the centre column of the Page Composer, split by a draggable divider. Previously the preview rendered below the entire builder row, which meant it was off-screen whenever the draft was short enough that the row did not fill the viewport — the common case for work in progress. The two panes are now visible simultaneously without scrolling, so edits and their rendered output are always on the same screen.
+The divider is keyboard-operable (arrow keys nudge, Home/End snap to bounds) and is clamped so neither pane can be collapsed entirely. Each column scrolls independently; the document no longer scrolls. Below the narrow-viewport threshold the previous wrapping behaviour is preserved.
+Removed a redundant "executing" indicator from the Autopilot rail. While streaming, a yellow blinking caret appeared above the live-activity strip, which already shows its own yellow "working…" mark — two stacked indicators for the same state. The caret was removed; the live-activity mark remains. The surviving indicator is now guarded with `prefers-reduced-motion` so the indefinite blink stops for users who have requested reduced motion.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.241](https://github.com/krateo-platformops/installer/releases/tag/0.3.241) — 2026-09-21
+
+Bumps `frontend` and `frontend-crd` from 1.6.37 to 1.6.38. This is a UI-only update (composer drag-and-drop legibility); no CRD changes, no schema changes.
+Three visual defects in the Page Composer are fixed:
+- **Drag chip** was drawn at the grab offset on top of the label it was hovering, making the dragged widget's name unreadable. The chip is now opaque, elevated, and offset clear of the pointer.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.38](https://github.com/krateo-platformops/frontend/releases/tag/1.6.38) — 2026-09-21
+
+Three visual defects in the composer, all visible during normal use:
+- **Drag chip was illegible.** The chip shown while dragging a widget was 27px wide, translucent, and rendered directly over the label of the widget beneath it. It is now an opaque, elevated chip offset clear of the pointer, with the drop-target accent as its border.
+- **Palette labels wrapped mid-word.** Kind names such as "ButtonGroup" and "PageHeader" broke across lines ("ButtonGrou" / "p"). Kind rows no longer wrap, and the plural badge is suppressed on kind rows — it could not fit alongside the full name and caused the name to truncate. Instance rows retain the plural. Filtering still matches on plural forms.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.240](https://github.com/krateo-platformops/installer/releases/tag/0.3.240) — 2026-09-21
+
+- **frontend + frontend-crd: 1.6.33 → 1.6.37** (`chart/files/component-pins.yaml`). Four frontend releases were tagged and published but never pinned here; this bump closes the divergence between git and the live cluster.
+**1.6.34** — fixes two composer defects: a container locked to the first widget dropped into it (silently refusing subsequent drops), and a deleted widget that persisted in the draft and was emitted in the change request despite the author having removed it.
+**1.6.35** — the Files tab shows the live draft and edits are undoable. Widget kind metadata is now derived from the CRDs at build time (compiled into `widgetKinds.generated.ts`) rather than read at runtime, reducing coupling.
+
+[full note](notes/installer.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.37](https://github.com/krateo-platformops/frontend/releases/tag/1.6.37) — 2026-09-21
+
+Previously, binding an API response to a widget only worked for Tables. Any other kind that accepts live data (LineChart, BarChart, etc.) had to be hand-written in YAML after creation. The binding emitter now targets the correct array property for each kind, derived from the widget's CRD:
+- Kinds with `dataSource` use that field; kinds with `data` use that; structural arrays (`items`, `allowedResources`) on containers are never filled with fetched rows.
+- A kind that has neither is refused by name rather than silently emitting a no-op template.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.36](https://github.com/krateo-platformops/frontend/releases/tag/1.6.36) — 2026-09-21
+
+**Keyboard editing in the tree now works end-to-end.** Move-up/move-down and reparent operations in the Object Tree previously produced no feedback, no announcement, and destroyed focus after every action (activeElement became `body`, costing ~100 keystrokes to recover position). A live ARIA region now announces every outcome — successes and refusals — mounted unconditionally so it exists before its first message. Focus is restored by `aria-label` after each operation.
+**Widget icons now cover the full palette.** The icon map covered 11 widget kinds while the palette offered 44. The 33 unrecognised kinds all rendered the same generic block glyph, implying distinctions that were not there. Every kind now has its own icon. A test asserts coverage against the generated kind set, so a kind added to the CRDs will fail the test rather than silently joining the undifferentiated rows.
+**Palette discovery no longer requires a hand-maintained list.** Previously, placeable widgets were enumerated by a RESTAction in the portal chart (`page-composable`) with seven kinds hardcoded across eight API steps in a separate repository. Any kind missing from that list was absent from the palette with no error. The palette now queries snowplow's `/list?category=widgets` endpoint, which discovers all widget GVRs server-side and returns every instance the user may see across all 44 kinds. The `page-composable` resource in the portal chart can be deleted whenever that repo next releases; nothing here reads it and leaving it deployed is harmless.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.35](https://github.com/krateo-platformops/frontend/releases/tag/1.6.35) — 2026-09-21
+
+The palette previously allowed creating five layout kinds (Flex, Row, Col, Card, Tabs) and could only reference widgets already present on the cluster. All other forty-four widget kinds were unreachable to the builder. This release removes that constraint.
+**What changed:**
+- **Palette now offers all 44 widget kinds** — eleven containers and thirty-three widgets — derived directly from the CRDs rather than maintained by hand. PageHeader, which the composer always treated as a leaf, is now correctly offered as a container.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/frontend 1.6.34](https://github.com/krateo-platformops/frontend/releases/tag/1.6.34) — 2026-09-21
+
+The canvas now uses [dnd-kit](https://dndkit.com/) instead of the browser's native HTML5 drag API. Four structural defects in the old implementation are fixed as a result:
+- **Refusals were silent.** Native DnD requires `preventDefault` on `dragover` to allow a drop, so declining it (the correct way to block an illegal placement) meant the `drop` event never fired and the reason computed by `planAdd`/`planMove` could never surface. Every container is now a droppable; the kernel refuses, and the reason reaches the UI.
+- **Touch did not work at all.** Native DnD does not fire on coarse pointers. The canvas was inert on tablets; tree controls were hidden behind `:hover`. `PointerSensor` covers mouse, trackpad, and touch.
+
+[full note](notes/frontend.md)
+
+---
+
+### [krateo-platformops/installer 0.3.239](https://github.com/krateo-platformops/installer/releases/tag/0.3.239) — 2026-09-21
+
+## 0.3.239
+### Must act on: autopilot and frontend must roll together
+`krateo-autopilot` 0.5.2 → 0.5.3 and `frontend` 1.6.32 → 1.6.33 are co-dependent and **must be deployed in the same installer version**. Rolling autopilot alone with a frontend older than 1.6.33 will leave the agent reading compose-bus fields that do not exist in that frontend, producing the degraded behaviour described below.
+
+[full note](notes/installer.md)
+
+---
+
