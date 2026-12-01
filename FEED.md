@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.166](https://github.com/krateo-platformops/frontend/releases/tag/1.8.166) — 2026-12-01
+
+The Controller Builder's lint problems are now represented as structured `Diagnostic[]` objects rather than plain English strings. `DraftProblemsAlert` renders them through `renderDiagnostic`, so problem messages in the Builder panel now respect the viewer's language setting.
+The agent-facing path and the publish gate are unaffected: `lintHeldDraft` continues to return the English text those consumers expect. Blueprint chart-lint and gate-drift results are still carried as verbatim strings until that side of the builder is similarly structured.
+The `draft-changed` broadcast gains an optional `problemDiagnostics` field alongside the existing `problems` field. No schema changes are required on the wire; receivers that do not read `problemDiagnostics` continue to work without modification.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/oas-gitops 0.1.3](https://github.com/krateo-platformops/oas-gitops/releases/tag/0.1.3) — 2026-12-01
 
 First public release of `krateo-oas-gitops`, an in-cluster GitOps pull reconciler that closes the Krateo API-Builder "merge PR → live kind" loop without out-of-band `kubectl apply`.
