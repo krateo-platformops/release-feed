@@ -1,3 +1,24 @@
+## 1.8.167 — 2026-12-01
+
+## 1.8.167
+
+### Agentiko: refusal and cancellation state moved to structured fields
+
+Refusal chips and cancelled publish actions now carry their state in explicit fields (`refused`, `reason`, `cancelled: true`) rather than encoding it in prose prefixes. This affects:
+
+- **`chartVerbs`** — previously distinguished refusals by a label prefix; now reads `chip.refused` / `chip.reason`.
+- **`claimCheck`** — reads `chip.reason` directly instead of parsing the chip's text.
+- **`publishDraft`** — a cancelled publish sets `cancelled: true` on the chip instead of prepending `"publish cancelled"` to the content string.
+- **`conversationStore` / `legacyChips`** — chips persisted before this change are migrated on read: the one known English prefix pattern is matched and the structured fields are added once.
+
+**If you store or inspect Agentiko chip objects externally**, update any code that tests for the `"publish cancelled"` prefix or parses refusal reason from prose — those fields are now `chip.cancelled` and `chip.reason`.
+
+### Internal
+
+- Import order in `actionBridge` corrected.
+- Test fixtures updated to carry the new refusal fields; cancelled-publish assertions now target `chip.cancelled` rather than string content.
+
+
 ## 1.8.166 — 2026-12-01
 
 ## 1.8.166

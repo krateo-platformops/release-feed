@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.167](https://github.com/krateo-platformops/frontend/releases/tag/1.8.167) — 2026-12-01
+
+Refusal chips and cancelled publish actions now carry their state in explicit fields (`refused`, `reason`, `cancelled: true`) rather than encoding it in prose prefixes. This affects:
+- **`chartVerbs`** — previously distinguished refusals by a label prefix; now reads `chip.refused` / `chip.reason`.
+- **`claimCheck`** — reads `chip.reason` directly instead of parsing the chip's text.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.166](https://github.com/krateo-platformops/frontend/releases/tag/1.8.166) — 2026-12-01
 
 The Controller Builder's lint problems are now represented as structured `Diagnostic[]` objects rather than plain English strings. `DraftProblemsAlert` renders them through `renderDiagnostic`, so problem messages in the Builder panel now respect the viewer's language setting.
