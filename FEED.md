@@ -1,3 +1,13 @@
+### [krateo-platformops/oas-gitops 0.1.3](https://github.com/krateo-platformops/oas-gitops/releases/tag/0.1.3) — 2026-12-01
+
+First public release of `krateo-oas-gitops`, an in-cluster GitOps pull reconciler that closes the Krateo API-Builder "merge PR → live kind" loop without out-of-band `kubectl apply`.
+Every `INTERVAL_SECONDS` (default: 60 s) the reconciler:
+1. Lists `apis/<kind>/` directories in `OAS_REPO@OAS_BRANCH` (default: `krateo-platformops/oas@main`).
+
+[full note](notes/oas-gitops.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.81](https://github.com/krateo-platformops/portal/releases/tag/1.8.81) — 2026-10-21
 
 **`acceptance.s6Probe` removed from `helm/portal`**
