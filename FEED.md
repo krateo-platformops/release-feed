@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.265](https://github.com/krateo-platformops/portal/releases/tag/1.8.265) — 2026-12-01
+
+**ProjectedCredentials support in Retire flow** (`core-provider >= 2.13.156` required)
+core-provider 2.13.156 now projects chart credentials to targets for both `username+passwordRef` and `pullSecretRef` forms. As a result, the private-chart workaround (`privateChartRule`, `privateChartInstallNotice`, the cluster-detail private-chart row) has been removed. The Retire flow now reads the target's `ProjectedCredentials` condition:
+- `Live` or `Unknown` — Retire is disabled; the portal lists the copied Secrets and blueprints by name (`Unknown` notes "as of the last check").
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.6.3](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.6.3) — 2026-12-01
 
 - **Chart: deciders could not approve access requests.** The `decided-by` policy restricts `spec.decision` to `accessRequest.deciders`, but no RBAC was granted to those subjects. Unless deciders held `cluster-admin`, they had no permission to patch `accessrequests` resources and could not approve. The chart now renders a `Role` (get/list/watch/patch/update on `accessrequests`) and a `RoleBinding` in the requests' namespace, bound to the subjects listed in `accessRequest.deciders`. Neither object is created when the list is empty.

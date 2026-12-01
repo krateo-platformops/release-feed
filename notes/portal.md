@@ -1,3 +1,44 @@
+## 1.8.265 — 2026-12-01
+
+## 1.8.265
+
+### New features
+
+**ProjectedCredentials support in Retire flow** (`core-provider >= 2.13.156` required)
+
+core-provider 2.13.156 now projects chart credentials to targets for both `username+passwordRef` and `pullSecretRef` forms. As a result, the private-chart workaround (`privateChartRule`, `privateChartInstallNotice`, the cluster-detail private-chart row) has been removed. The Retire flow now reads the target's `ProjectedCredentials` condition:
+
+- `Live` or `Unknown` — Retire is disabled; the portal lists the copied Secrets and blueprints by name (`Unknown` notes "as of the last check").
+- `Abandoned` — stated plainly.
+- Absent condition — existing behaviour is preserved.
+- Target being deleted — shows "Retiring: waiting for credential copies to be removed" with no Edit or Retire button.
+
+The portal surfaces information only and never offers the abandon annotation.
+
+**TargetIsHub diagnosis**
+
+When a connection is Healthy but `Ready=False` with reason `TargetIsHub` (the target's server is the platform's own cluster), the cluster detail and register wizard Verify step now explain who fixes it. The cluster list tags such targets; both pickers omit them. Older core-providers write no such reason — no change in that case.
+
+**SeedOwnership diagnosis row**
+
+The `SeedOwnership` condition is now shown in cluster detail as a non-blocking diagnosis row:
+
+- `SeedObjectsNotOwned` — warns and lists the objects from the condition message.
+- `SeedOwnershipUnknown` — informational row.
+- `Owned` or absent (older core-provider) — nothing shown.
+
+This row may appear alongside other diagnoses and does not block Retire or deploy.
+
+### Dependency updates
+
+- `core-provider` floor pinned to `2.13.156` across `blueprints-page`, `marketplace-page`, `clusters-page`, and `portal` charts.
+- Dashboard page updated to follow the shared `_target-health.tpl` helper (picks up `TargetIsHub`, removes the now-redundant private-chart rule).
+
+### Required action
+
+Charts that declare `krateo.io/requires-core-provider` now require `>= 2.13.156`. Upgrade core-provider before deploying this release.
+
+
 ## 1.8.81 — 2026-10-21
 
 ## 1.8.81
