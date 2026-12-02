@@ -1,3 +1,20 @@
+## 3.1.140 — 2026-12-02
+
+## 3.1.140
+
+### Alerts
+
+**`sre-rbac-denied-burst` now counts only user-driven denials.** Previously the alert fired on snowplow's own background warm-up and identity-refresh requests, which legitimately lack access and are not actionable. A `work_origin = 'customer'` filter restricts the match to customer-originated requests. Over a 7-day window, all 407 previously-matched lines were background traffic — no customer denials were being surfaced.
+
+The attempted addition of a companion `sre-snowplow-sa-denied` alert (tracking 403s via `sa_dial = true`) was withdrawn after the snowplow owner confirmed `sa_dial` indicates endpoint provenance, not who was denied. All related tests, count pins, docs, and render-claim entries were removed.
+
+Both alerts remain at the extended tier; the default render is unchanged from 0.1.74.
+
+### CI
+
+Shared reusable workflows pinned from 2.2.0 (`705b79c738b9`) to 3.5.1 (`5da099340d33`) across all four callers: `release-oci`, `release-notes`, `security`, `lint-docs`.
+
+
 ## 3.1.19 — 2026-10-20
 
 ## 3.1.19

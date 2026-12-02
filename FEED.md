@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.140](https://github.com/krateo-platformops/observability/releases/tag/3.1.140) — 2026-12-02
+
+**`sre-rbac-denied-burst` now counts only user-driven denials.** Previously the alert fired on snowplow's own background warm-up and identity-refresh requests, which legitimately lack access and are not actionable. A `work_origin = 'customer'` filter restricts the match to customer-originated requests. Over a 7-day window, all 407 previously-matched lines were background traffic — no customer denials were being surfaced.
+The attempted addition of a companion `sre-snowplow-sa-denied` alert (tracking 403s via `sa_dial = true`) was withdrawn after the snowplow owner confirmed `sa_dial` indicates endpoint provenance, not who was denied. All related tests, count pins, docs, and render-claim entries were removed.
+Both alerts remain at the extended tier; the default render is unchanged from 0.1.74.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.156](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.156) — 2026-12-01
 
 **`spec.chart.credentials.pullSecretRef` — chart credentials from a pull secret** (#765)
