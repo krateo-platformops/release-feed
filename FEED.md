@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.157](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.157) — 2026-12-02
+
+A `values.schema.json` field typed as `{number, string}` is now enforced at admission time rather than silently accepted as any value. For each CRD version, core-provider generates a `ValidatingAdmissionPolicy` and binding (failure policy: Fail) that rejects values that are neither a number nor a string. The policy is reported on the `CompositionDefinition` via a new `NumberOrStringPolicyChecked` condition.
+**Gaps reported, not silently skipped:**
+- Fields whose names require CEL escaping (`my-key`, `a__b`, `in`, etc.) cannot be addressed in a VAP rule and are skipped; the `NumberOrStringPolicyChecked` message names each one.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/provider-runtime v1.28.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.28.0) — 2026-12-02
 
 The reconciler now writes the qualified finalizer name `managedresource.krateo.io/finalizer` as the canonical form. On a live reconcile pass it replaces the old name `finalizer.managedresource.krateo.io` in-place, in a single `Update` that leaves all other fields unchanged. A deleting object is never touched by this swap. Removal continues to strip both names, so old and new controllers remain interoperable during a rollout.

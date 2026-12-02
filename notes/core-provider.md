@@ -1,3 +1,36 @@
+## 2.13.157 — 2026-12-02
+
+## 2.13.157
+
+### number|string union enforcement via ValidatingAdmissionPolicy (#776)
+
+A `values.schema.json` field typed as `{number, string}` is now enforced at admission time rather than silently accepted as any value. For each CRD version, core-provider generates a `ValidatingAdmissionPolicy` and binding (failure policy: Fail) that rejects values that are neither a number nor a string. The policy is reported on the `CompositionDefinition` via a new `NumberOrStringPolicyChecked` condition.
+
+**Gaps reported, not silently skipped:**
+- Fields whose names require CEL escaping (`my-key`, `a__b`, `in`, etc.) cannot be addressed in a VAP rule and are skipped; the `NumberOrStringPolicyChecked` message names each one.
+- Fields inside `oneOf`/`anyOf` that are not themselves the union, `not`, `if/then/else`, `patternProperties`, `additionalItems`, tuple items, or `dependencies` are also unpoliced and named.
+
+**Permission handling:** If the core-provider `ClusterRole` lacks verbs on `validatingadmissionpolicies`/`validatingadmissionpolicybindings` (e.g. an older installed chart), definitions with no number|string fields continue to reconcile normally. Definitions that do have such fields get `NumberOrStringPolicyChecked=Unknown/NotChecked` naming the missing permission, and the fields accept any value until the permission is granted. The ClusterRole in `helm/core-provider` already includes the required verbs.
+
+**Chart value:** `compositionTypePolicy.actions` controls the admission policy actions. Setting `COMPOSITION_TYPE_POLICY_ACTIONS` via the open `env` map now fails the render (use the chart value instead).
+
+**`SchemaDefaultsMatchValues` fix:** The condition message previously named the reason incorrectly; it now names `valuesValueInvalid` correctly and prints a bounded value and generated type for each invalid entry.
+
+### Credential grant revoke on cross-namespace opt-in removal (#769)
+
+Revoking a chart-credential `Secret`'s cross-namespace opt-in now removes the `CompositionDefinition`'s `Role`/`RoleBinding` grant on it, provided no sibling definition on the same `KubernetesTarget` still needs it. Previously the grant was left behind indefinitely.
+
+**Sibling scoping fixes:**
+- Remote definitions share a credentials grant only with siblings that resolve to the same `KubernetesTarget` cluster, identified by `status.clusterID` (the target cluster's `kube-system` Namespace UID). Two `KubernetesTarget` objects pointing at the same cluster now correctly share one `Role`; an unknown `clusterID` on either side is treated as sharing (safe default).
+- A failed sibling list skips the revoke for this reconcile cycle rather than aborting `Deploy`; the next `Observe` re-lists.
+
+A new `status.clusterID` field is added to `KubernetesTarget` (CRDs regenerated). No reason-row changes.
+
+### Dependency update
+
+- `provider-runtime` v1.25.0 → v1.27.0 (qualified-finalizer step 1; `Sink.Observe(ctx)`). No `Sink` implementer and no non-test finalizer name matches in this repo.
+
+
 ## 2.13.156 — 2026-12-01
 
 ## 2.13.156
