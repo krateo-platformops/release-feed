@@ -1,3 +1,13 @@
+### [krateo-platformops/provider-runtime v1.28.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.28.0) — 2026-12-02
+
+The reconciler now writes the qualified finalizer name `managedresource.krateo.io/finalizer` as the canonical form. On a live reconcile pass it replaces the old name `finalizer.managedresource.krateo.io` in-place, in a single `Update` that leaves all other fields unchanged. A deleting object is never touched by this swap. Removal continues to strip both names, so old and new controllers remain interoperable during a rollout.
+**Prerequisite:** consumers must be on v1.27.0 or later (which added recognition of the qualified name) before upgrading to v1.28.0, so the swap does not cause a reconcile loop on a mixed cluster.
+- `pkg/reconciler/reconciler.go` — live pass writes `managedresource.krateo.io/finalizer`; swaps the old name for the new one when both or only the old one is present.
+
+[full note](notes/provider-runtime.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.266](https://github.com/krateo-platformops/portal/releases/tag/1.8.266) — 2026-12-02
 
 Each chart that declares a `core-provider >= 2.13.156` floor requirement now also carries a human-readable reason annotation (`krateo.io/requires-core-provider-reason`). The installer prints this reason verbatim when the floor is violated, so operators see a clear explanation instead of a bare version constraint.
