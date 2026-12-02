@@ -1,3 +1,12 @@
+### [krateo-platformops/frontend 1.8.169](https://github.com/krateo-platformops/frontend/releases/tag/1.8.169) — 2026-12-02
+
+Page lint problems are now expressed as `{ code, params }` data rather than English strings, and the portal resolves them through `pageLintDiagnostics.ts` into the viewer's language using the i18n catalog. The gate and the agent continue to receive the same English-rendered messages via `pageProblemEnglish`, so builder-side behaviour is unchanged. `problemDiagnostics` is attached to the page preview payload and the surface prefers it when present. A new test pins the English rendering of every code so the two paths stay in sync.
+**Files changed:** `pageLint.ts`, `pageLintDiagnostics.ts` (new), `pageLintDiagnostics.test.ts` (new), `previewBus.ts`, `previewPageV2.ts`, `previewSandbox.ts`, `previewSurface.tsx`, `ui/src/i18n/en.json`.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.267](https://github.com/krateo-platformops/portal/releases/tag/1.8.267) — 2026-12-02
 
 When core-provider detects that a CompositionDefinition's schema contains a `number|string` field and sets `NumberOrStringPolicyChecked` to `TypeCheckFailed` (False), the blueprint detail page now surfaces a warning under the blueprint header. The warning includes the condition message verbatim and the note "Writes of this kind can be refused until the chart's schema is fixed." This does not affect the blueprint's Ready status.
