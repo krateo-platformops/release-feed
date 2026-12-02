@@ -1,3 +1,14 @@
+## 1.8.170 — 2026-12-02
+
+### i18n: run timeline step labels now use the message catalog
+
+Step labels in the run timeline (Agentiko) are now driven by ICU messages in the catalog (`en.json`) rather than hardcoded English strings. Each of the 49 tools has its own message entry, with object names and counts as named parameters and proper ICU plural handling. Fold labels and fallback phrases (e.g. "a pod", "a release") are catalog messages as well.
+
+A regression fixture capturing 580 distinct label inputs across all tools was added to hold English output byte-for-byte.
+
+**Files changed:** `stepLabels.ts`, `runSteps.ts`, `en.json`, new fixture and corpus test.
+
+
 ## 1.8.169 — 2026-12-02
 
 ## 1.8.169

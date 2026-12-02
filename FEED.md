@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.170](https://github.com/krateo-platformops/frontend/releases/tag/1.8.170) — 2026-12-02
+
+Step labels in the run timeline (Agentiko) are now driven by ICU messages in the catalog (`en.json`) rather than hardcoded English strings. Each of the 49 tools has its own message entry, with object names and counts as named parameters and proper ICU plural handling. Fold labels and fallback phrases (e.g. "a pod", "a release") are catalog messages as well.
+A regression fixture capturing 580 distinct label inputs across all tools was added to hold English output byte-for-byte.
+**Files changed:** `stepLabels.ts`, `runSteps.ts`, `en.json`, new fixture and corpus test.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.169](https://github.com/krateo-platformops/frontend/releases/tag/1.8.169) — 2026-12-02
 
 Page lint problems are now expressed as `{ code, params }` data rather than English strings, and the portal resolves them through `pageLintDiagnostics.ts` into the viewer's language using the i18n catalog. The gate and the agent continue to receive the same English-rendered messages via `pageProblemEnglish`, so builder-side behaviour is unchanged. `problemDiagnostics` is attached to the page preview payload and the surface prefers it when present. A new test pins the English rendering of every code so the two paths stay in sync.
