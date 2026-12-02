@@ -1,3 +1,12 @@
+### [krateo-platformops/portal 1.8.266](https://github.com/krateo-platformops/portal/releases/tag/1.8.266) — 2026-12-02
+
+Each chart that declares a `core-provider >= 2.13.156` floor requirement now also carries a human-readable reason annotation (`krateo.io/requires-core-provider-reason`). The installer prints this reason verbatim when the floor is violated, so operators see a clear explanation instead of a bare version constraint.
+Charts updated: `blueprints-page`, `clusters-page`, `dashboard-page`, `marketplace-page`, and the umbrella `portal` chart. The `clusters-page` reason specifically notes its dependency on `status.projectedCredentials` and `SeedOwnership`.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.140](https://github.com/krateo-platformops/observability/releases/tag/3.1.140) — 2026-12-02
 
 **`sre-rbac-denied-burst` now counts only user-driven denials.** Previously the alert fired on snowplow's own background warm-up and identity-refresh requests, which legitimately lack access and are not actionable. A `work_origin = 'customer'` filter restricts the match to customer-originated requests. Over a 7-day window, all 407 previously-matched lines were background traffic — no customer denials were being surfaced.

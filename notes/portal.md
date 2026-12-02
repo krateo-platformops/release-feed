@@ -1,3 +1,12 @@
+## 1.8.266 — 2026-12-02
+
+### 1.8.266
+
+Each chart that declares a `core-provider >= 2.13.156` floor requirement now also carries a human-readable reason annotation (`krateo.io/requires-core-provider-reason`). The installer prints this reason verbatim when the floor is violated, so operators see a clear explanation instead of a bare version constraint.
+
+Charts updated: `blueprints-page`, `clusters-page`, `dashboard-page`, `marketplace-page`, and the umbrella `portal` chart. The `clusters-page` reason specifically notes its dependency on `status.projectedCredentials` and `SeedOwnership`.
+
+
 ## 1.8.265 — 2026-12-01
 
 ## 1.8.265
