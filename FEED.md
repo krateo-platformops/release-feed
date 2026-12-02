@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.267](https://github.com/krateo-platformops/portal/releases/tag/1.8.267) — 2026-12-02
+
+When core-provider detects that a CompositionDefinition's schema contains a `number|string` field and sets `NumberOrStringPolicyChecked` to `TypeCheckFailed` (False), the blueprint detail page now surfaces a warning under the blueprint header. The warning includes the condition message verbatim and the note "Writes of this kind can be refused until the chart's schema is fixed." This does not affect the blueprint's Ready status.
+Conditions of `Checked`, `NotChecked`, or the absence of the condition (older core-provider) show nothing — no floor condition is required.
+Requires **core-provider 2.13.157** or later for the warning to appear.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.168](https://github.com/krateo-platformops/frontend/releases/tag/1.8.168) — 2026-12-02
 
 Blueprint lint output for the chart identity, descriptor, names, graph block, empty-image, values-schema, and size/missing-file checks is now surfaced as structured diagnostics (`blueprint.lint.*`) rather than raw strings. Lines that originate from other modules (own-definition, architecture parser, chart-name rules) are passed through verbatim.

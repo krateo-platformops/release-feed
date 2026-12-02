@@ -1,3 +1,16 @@
+## 1.8.267 — 2026-12-02
+
+### Blueprints: warning when number|string type check fails
+
+When core-provider detects that a CompositionDefinition's schema contains a `number|string` field and sets `NumberOrStringPolicyChecked` to `TypeCheckFailed` (False), the blueprint detail page now surfaces a warning under the blueprint header. The warning includes the condition message verbatim and the note "Writes of this kind can be refused until the chart's schema is fixed." This does not affect the blueprint's Ready status.
+
+Conditions of `Checked`, `NotChecked`, or the absence of the condition (older core-provider) show nothing — no floor condition is required.
+
+Requires **core-provider 2.13.157** or later for the warning to appear.
+
+**Dependency:** core-provider pinned to 2.13.157.
+
+
 ## 1.8.266 — 2026-12-02
 
 ### 1.8.266
