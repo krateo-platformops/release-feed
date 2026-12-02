@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.168](https://github.com/krateo-platformops/frontend/releases/tag/1.8.168) — 2026-12-02
+
+Blueprint lint output for the chart identity, descriptor, names, graph block, empty-image, values-schema, and size/missing-file checks is now surfaced as structured diagnostics (`blueprint.lint.*`) rather than raw strings. Lines that originate from other modules (own-definition, architecture parser, chart-name rules) are passed through verbatim.
+`lintBlueprintDraft` is the English-language rendering of those diagnostics.
+A test for the catch-all line and its English view was also added.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.157](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.157) — 2026-12-02
 
 A `values.schema.json` field typed as `{number, string}` is now enforced at admission time rather than silently accepted as any value. For each CRD version, core-provider generates a `ValidatingAdmissionPolicy` and binding (failure policy: Fail) that rejects values that are neither a number nor a string. The policy is reported on the `CompositionDefinition` via a new `NumberOrStringPolicyChecked` condition.

@@ -1,3 +1,18 @@
+## 1.8.168 — 2026-12-02
+
+## 1.8.168
+
+### Blueprint lint diagnostics (i18n)
+
+Blueprint lint output for the chart identity, descriptor, names, graph block, empty-image, values-schema, and size/missing-file checks is now surfaced as structured diagnostics (`blueprint.lint.*`) rather than raw strings. Lines that originate from other modules (own-definition, architecture parser, chart-name rules) are passed through verbatim.
+
+`lintBlueprintDraft` is the English-language rendering of those diagnostics.
+
+A test for the catch-all line and its English view was also added.
+
+**Files changed:** `blueprintDraft.ts`, `proposedChart.ts`, `en.json`, `blueprintLintDiagnostics.test.ts`
+
+
 ## 1.8.167 — 2026-12-01
 
 ## 1.8.167
