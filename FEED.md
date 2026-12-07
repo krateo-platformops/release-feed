@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.7.4](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.7.4) — 2026-12-07
+
+A new `Revoked` decision value is available on `spec.decision`. An `Enabled` agent client can now be revoked by a decider; the controller sets the underlying KOG CR's `enabled=false`, confirms the change, and moves the phase to `Revoked`. A CR that is manually re-enabled in Keycloak while `Revoked` is disabled again on the next reconcile.
+- `decidedBy`/`decidedAt` are preserved from the original approval; `revokedBy`/`revokedAt` record who revoked and when.
+- `Revoked` is a terminal phase — no further transitions are allowed.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.7.3](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.7.3) — 2026-12-07
 
 - **agentclientrequest start gate is now safe to retry after a partial start.** Previously, if `startControllers` registered the `agentclientrequest` controller but then failed on a subsequent step (adding the cache or the filer to the manager), a retry attempt would try to register the same controller name again — which controller-runtime refuses. This left the filer permanently unstarted. The startup sequence is now structured so that each completed step (cache creation, controller registration, cache addition) is recorded and skipped on retry, and the cache is created before the non-repeatable registration step. (#73, fixes #72)

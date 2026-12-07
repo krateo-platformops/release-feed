@@ -1,3 +1,23 @@
+## 0.7.4 — 2026-12-07
+
+## 0.7.4
+
+### AgentClientRequest: revocation support (Approved → Revoked)
+
+A new `Revoked` decision value is available on `spec.decision`. An `Enabled` agent client can now be revoked by a decider; the controller sets the underlying KOG CR's `enabled=false`, confirms the change, and moves the phase to `Revoked`. A CR that is manually re-enabled in Keycloak while `Revoked` is disabled again on the next reconcile.
+
+- `decidedBy`/`decidedAt` are preserved from the original approval; `revokedBy`/`revokedAt` record who revoked and when.
+- `Revoked` is a terminal phase — no further transitions are allowed.
+
+### Policy: full decision transition table
+
+The admission policy previously only enforced "a decision is final", which inadvertently allowed `Pending → Revoked` (the CRD was the only guard). The policy now explicitly permits only `Pending → Approved`, `Pending → Rejected`, and `Approved → Revoked`, closing that gap.
+
+### Files changed
+
+`apis/agentclientrequest/v1alpha1/types.go`, `crds/`, chart templates, controller, and e2e test script.
+
+
 ## 0.7.3 — 2026-12-07
 
 ## 0.7.3
