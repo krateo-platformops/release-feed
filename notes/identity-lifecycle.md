@@ -1,3 +1,20 @@
+## 0.6.4 — 2026-12-07
+
+## 0.6.4
+
+### Bug fix
+
+**Chart: `accessRequest.deciders` default was bound to a nonexistent group.**
+Since 0.6.3 the chart renders a `Role` and `RoleBinding` from `accessRequest.deciders`. The previous default referenced `platform-admins`, which no longer exists in Krateo realm baselines (the current baseline carries `admins`, `devs`, `sre`, and `tenants`). The default is now `[admins]`. If you were relying on the old default, update your values to name a group that exists in your realm baseline.
+
+The chart check script and README have been updated to reflect the new default. A test covering the deciders RBAC rendering was added.
+
+### Maintenance
+
+- `CODEOWNERS` now points to the `maintainers` team rather than three individual logins.
+- `CONTRIBUTING.md` documents that releases are performed by the repository owner only.
+
+
 ## 0.6.3 — 2026-12-01
 
 ## 0.6.3

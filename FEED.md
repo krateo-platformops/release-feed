@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.6.4](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.6.4) — 2026-12-07
+
+**Chart: `accessRequest.deciders` default was bound to a nonexistent group.**
+Since 0.6.3 the chart renders a `Role` and `RoleBinding` from `accessRequest.deciders`. The previous default referenced `platform-admins`, which no longer exists in Krateo realm baselines (the current baseline carries `admins`, `devs`, `sre`, and `tenants`). The default is now `[admins]`. If you were relying on the old default, update your values to name a group that exists in your realm baseline.
+The chart check script and README have been updated to reflect the new default. A test covering the deciders RBAC rendering was added.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.170](https://github.com/krateo-platformops/frontend/releases/tag/1.8.170) — 2026-12-02
 
 Step labels in the run timeline (Agentiko) are now driven by ICU messages in the catalog (`en.json`) rather than hardcoded English strings. Each of the 49 tools has its own message entry, with object names and counts as named parameters and proper ICU plural handling. Fold labels and fallback phrases (e.g. "a pod", "a release") are catalog messages as well.
