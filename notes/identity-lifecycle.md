@@ -1,3 +1,29 @@
+## 0.7.0 — 2026-12-07
+
+## 0.7.0
+
+### New: AgentClientRequest
+
+A new `AgentClientRequest` custom resource and controller let a decider approve or reject self-registered MCP (agent) clients before they are enabled in Keycloak.
+
+**How it works:**
+
+- One `AgentClientRequest` is created per anonymous, never-touched client registration, identified via the `AgentRegistrationCleanup` predicate (shared as `idp.Snapshot`).
+- The request goes through the same approval flow as `AccessRequest` — Kyverno decided-by stamp, `accessRequest.deciders`.
+- Approval enables the client via a `KeycloakClientEnablement` CR; this requires **keycloak-config-kog >= 0.17.0**.
+- The controller holds `Phase: Observing` until client details are mirrored from the IDP; the policy refuses a decision before that point.
+- Clients that are never enabled are tracked via `status.cleanupCandidate` on the request object itself, replacing a previously separate object for that set.
+- `clientName` is capped in length and stored as plain text.
+
+**CRD chart updated:** `identity-lifecycle-crds` now ships 7 CRDs, with `agentclientrequests` added. Upgrade the CRD chart before deploying this release.
+
+**Helm values:** new fields under `agentClientRequest` in `values.yaml` / `values.schema.json` control the new controller; see the updated chart for details.
+
+### Fixes
+
+- E2E test helper `http_of` now reads kubectl's structured `-v=6` output (`verb="…" … status="NNN"`). The old `PATCH url code` format was dropped in kubectl 1.36, causing every HTTP status read to return empty and approve/reject checks to fail silently.
+
+
 ## 0.6.5 — 2026-12-07
 
 ## 0.6.5

@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.7.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.7.0) — 2026-12-07
+
+A new `AgentClientRequest` custom resource and controller let a decider approve or reject self-registered MCP (agent) clients before they are enabled in Keycloak.
+**How it works:**
+- One `AgentClientRequest` is created per anonymous, never-touched client registration, identified via the `AgentRegistrationCleanup` predicate (shared as `idp.Snapshot`).
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.6.5](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.6.5) — 2026-12-07
 
 - **Deciders can now read the access-requests portal page.** The `identity-lifecycle-deciders` Role gains `get/list/watch` on the page's widget resources (`flexes`, `pageheaders`, `cards`, `tables`, `paragraphs`, `buttons`) and `get` on `restactions` in the requests' namespace. `accessRequest.deciders` remains the single source of truth for who decides and who sees the page — the portal page chart creates no RBAC of its own.
