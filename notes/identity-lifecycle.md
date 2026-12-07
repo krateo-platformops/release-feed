@@ -1,3 +1,12 @@
+## 0.7.3 — 2026-12-07
+
+## 0.7.3
+
+### Bug fixes
+
+- **agentclientrequest start gate is now safe to retry after a partial start.** Previously, if `startControllers` registered the `agentclientrequest` controller but then failed on a subsequent step (adding the cache or the filer to the manager), a retry attempt would try to register the same controller name again — which controller-runtime refuses. This left the filer permanently unstarted. The startup sequence is now structured so that each completed step (cache creation, controller registration, cache addition) is recorded and skipped on retry, and the cache is created before the non-repeatable registration step. (#73, fixes #72)
+
+
 ## 0.7.2 — 2026-12-07
 
 ## 0.7.2

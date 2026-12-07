@@ -1,3 +1,11 @@
+### [krateo-platformops/identity-lifecycle 0.7.3](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.7.3) — 2026-12-07
+
+- **agentclientrequest start gate is now safe to retry after a partial start.** Previously, if `startControllers` registered the `agentclientrequest` controller but then failed on a subsequent step (adding the cache or the filer to the manager), a retry attempt would try to register the same controller name again — which controller-runtime refuses. This left the filer permanently unstarted. The startup sequence is now structured so that each completed step (cache creation, controller registration, cache addition) is recorded and skipped on retry, and the cache is created before the non-repeatable registration step. (#73, fixes #72)
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.7.2](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.7.2) — 2026-12-07
 
 The Helm chart now verifies that the `keycloakclientenablements.keycloak.ogen.krateo.io` CRD (v1) is served before rendering. Installs that do not have the KOG CRD present will fail at render time unless `agentClientRequests.kog.crdVerified=true` is set in values. Set that flag for clusterless or test environments where the CRD is intentionally absent.
