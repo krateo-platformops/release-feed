@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.11.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.11.0) — 2026-12-07
+
+**rdc: dispatch re-invocation on status-write failure** — when a create dispatch succeeded but the subsequent `SetConditions(Creating)` call failed, the controller returned `Requested: false`, causing the runtime to treat the create as failed and retry a non-idempotent dispatch. The dispatch is now routed through `createReachedTheVendor`, matching the behaviour of the `UpdateStatus` path.
+**rdc: orphaned resource detection after a lost status write** — when a create reached the vendor and the status write then failed, the log and event previously said the next observe would repopulate status. For resource kinds whose get/findby address is built from a status field, no repopulation is possible: the next observe cannot construct its request. The controller now detects when there is no recovery route and reports the external resource as **ORPHANED**, telling the operator to reconcile or delete it at the vendor manually.
+**oasgen: spurious warning on status-mapped path parameters that are also spec properties** — an explicit `inPath` mapping from status is skipped at runtime when the source field is absent, after which the path parameter falls back to the ordinary spec-first fill. Because this case is recoverable, the warning is now suppressed when the mapped parameter also exists as a spec property. A mapped parameter with no spec property still warns.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.6.4](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.6.4) — 2026-12-07
 
 **Chart: `accessRequest.deciders` default was bound to a nonexistent group.**

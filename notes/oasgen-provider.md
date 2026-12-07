@@ -1,3 +1,26 @@
+## 1.11.0 — 2026-12-07
+
+## 1.11.0
+
+### Bug fixes
+
+**rdc: dispatch re-invocation on status-write failure** — when a create dispatch succeeded but the subsequent `SetConditions(Creating)` call failed, the controller returned `Requested: false`, causing the runtime to treat the create as failed and retry a non-idempotent dispatch. The dispatch is now routed through `createReachedTheVendor`, matching the behaviour of the `UpdateStatus` path.
+
+**rdc: orphaned resource detection after a lost status write** — when a create reached the vendor and the status write then failed, the log and event previously said the next observe would repopulate status. For resource kinds whose get/findby address is built from a status field, no repopulation is possible: the next observe cannot construct its request. The controller now detects when there is no recovery route and reports the external resource as **ORPHANED**, telling the operator to reconcile or delete it at the vendor manually.
+
+**oasgen: spurious warning on status-mapped path parameters that are also spec properties** — an explicit `inPath` mapping from status is skipped at runtime when the source field is absent, after which the path parameter falls back to the ordinary spec-first fill. Because this case is recoverable, the warning is now suppressed when the mapped parameter also exists as a spec property. A mapped parameter with no spec property still warns.
+
+### New warnings
+
+**oasgen: observe addressed by an update-carried spec field with no recovery route** — a new validation pass (sibling of the issue 1183 detector) warns when an observe is addressed by a spec field that no update body carries and no `findby` covers. The message names the remedy and the uniqueness precondition. A definition covered by the existing detector is never reported twice.
+
+A related fix ensures a `findby` addressed by a spec-bound path parameter is counted as a recovery route under the same predicate as a query-bound key, so authors are not told to add a `findby` they already have.
+
+### Documentation
+
+Corrected a 1.8.3 changelog entry that mis-stated the set of status codes covered by `statusAllowsEmpty` and incorrectly claimed an empty 200 response cannot reach branch 2.
+
+
 ## 0.32.0 — 2026-10-19
 
 ## 0.32.0
