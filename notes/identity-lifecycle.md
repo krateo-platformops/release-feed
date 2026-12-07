@@ -1,3 +1,22 @@
+## 0.7.2 — 2026-12-07
+
+## 0.7.2
+
+### Breaking
+
+The Helm chart now verifies that the `keycloakclientenablements.keycloak.ogen.krateo.io` CRD (v1) is served before rendering. Installs that do not have the KOG CRD present will fail at render time unless `agentClientRequests.kog.crdVerified=true` is set in values. Set that flag for clusterless or test environments where the CRD is intentionally absent.
+
+### Changes
+
+**agentclientrequests controller — KOG CRD handling reworked** (`#68`)
+
+Previously the manager could block or become unstable while waiting for the `KeycloakClientEnablement` kind to become available. The kind is no longer registered in the manager's `ByObject` cache or `Owns()` at startup. Instead, a leader-only gate polls the RESTMapper every 30 s; on each miss it logs an `ERROR` and retries. Once the CRD is served, the gate adds the namespaced cache, the controller, and the filer to the running manager. This means the manager starts cleanly regardless of whether the KOG CRD is installed, and recovers automatically when it appears.
+
+**CI: release-notes workflow can be re-triggered with announce** (`#67`)
+
+`workflow_dispatch` now accepts an `announce` input, allowing a manual re-run to publish the announcement for a release whose initial notes generation failed. No operator action required.
+
+
 ## 0.7.1 — 2026-12-07
 
 ## 0.7.1

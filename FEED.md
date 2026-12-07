@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.7.2](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.7.2) — 2026-12-07
+
+The Helm chart now verifies that the `keycloakclientenablements.keycloak.ogen.krateo.io` CRD (v1) is served before rendering. Installs that do not have the KOG CRD present will fail at render time unless `agentClientRequests.kog.crdVerified=true` is set in values. Set that flag for clusterless or test environments where the CRD is intentionally absent.
+**agentclientrequests controller — KOG CRD handling reworked** (`#68`)
+Previously the manager could block or become unstable while waiting for the `KeycloakClientEnablement` kind to become available. The kind is no longer registered in the manager's `ByObject` cache or `Owns()` at startup. Instead, a leader-only gate polls the RESTMapper every 30 s; on each miss it logs an `ERROR` and retries. Once the CRD is served, the gate adds the namespaced cache, the controller, and the filer to the running manager. This means the manager starts cleanly regardless of whether the KOG CRD is installed, and recovers automatically when it appears.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.7.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.7.1) — 2026-12-07
 
 - **Deciders Role now covers Tabs and Inputs widgets**: the `deciders` ClusterRole has been extended to grant `get`/`list`/`watch` on `tabs` and `inputs` resources in the same widgets rule as other widget kinds. This is required because the access-requests page includes Tabs and Inputs widgets when agent clients are enabled, and without these permissions deciders could not read those resources.
