@@ -1,3 +1,18 @@
+## 0.6.5 — 2026-12-07
+
+## 0.6.5
+
+### Chart
+
+- **Deciders can now read the access-requests portal page.** The `identity-lifecycle-deciders` Role gains `get/list/watch` on the page's widget resources (`flexes`, `pageheaders`, `cards`, `tables`, `paragraphs`, `buttons`) and `get` on `restactions` in the requests' namespace. `accessRequest.deciders` remains the single source of truth for who decides and who sees the page — the portal page chart creates no RBAC of its own.
+
+### Tests
+
+- E2E suite extended with audience and delegation-chain coverage: the bridge's `/delegate` calls now require an explicit audience (`krateo-agent-gateway.krateo-system`); passing `audience=agentiko` returns `400 InvalidTarget`. Chaining tests verify `SubjectAudienceNotAllowed` when a bridge re-offers a delegated token as a subject, `DelegationTooDeep` at depth 1, and correct exchange at depth 2. The tenant policy wait is now bounded and reports status on timeout. Test inputs (`BRIDGE_RENDERED`, `AUTHN_VERSION`, `TENANT_POLICY`, etc.) are documented in the script header.
+- E2E retry logic tightened: `/delegate` polling now stops at the first non-`403 NoMapping` answer; prior code could overwrite a successfully issued token by retrying past a real response.
+- E2E aligned with the `0.6.4` chart default: `accessRequest.deciders.groups` defaults to `[admins]`, so the explicit override is dropped. The realm baseline uses `admins` (not `platform-admins`); `allowedGroups` and the `GroupNotAllowed` arm are updated to match.
+
+
 ## 0.6.4 — 2026-12-07
 
 ## 0.6.4

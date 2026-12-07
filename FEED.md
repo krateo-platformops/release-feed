@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.6.5](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.6.5) — 2026-12-07
+
+- **Deciders can now read the access-requests portal page.** The `identity-lifecycle-deciders` Role gains `get/list/watch` on the page's widget resources (`flexes`, `pageheaders`, `cards`, `tables`, `paragraphs`, `buttons`) and `get` on `restactions` in the requests' namespace. `accessRequest.deciders` remains the single source of truth for who decides and who sees the page — the portal page chart creates no RBAC of its own.
+- E2E suite extended with audience and delegation-chain coverage: the bridge's `/delegate` calls now require an explicit audience (`krateo-agent-gateway.krateo-system`); passing `audience=agentiko` returns `400 InvalidTarget`. Chaining tests verify `SubjectAudienceNotAllowed` when a bridge re-offers a delegated token as a subject, `DelegationTooDeep` at depth 1, and correct exchange at depth 2. The tenant policy wait is now bounded and reports status on timeout. Test inputs (`BRIDGE_RENDERED`, `AUTHN_VERSION`, `TENANT_POLICY`, etc.) are documented in the script header.
+- E2E retry logic tightened: `/delegate` polling now stops at the first non-`403 NoMapping` answer; prior code could overwrite a successfully issued token by retrying past a real response.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.11.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.11.0) — 2026-12-07
 
 **rdc: dispatch re-invocation on status-write failure** — when a create dispatch succeeded but the subsequent `SetConditions(Creating)` call failed, the controller returned `Requested: false`, causing the runtime to treat the create as failed and retry a non-idempotent dispatch. The dispatch is now routed through `createReachedTheVendor`, matching the behaviour of the `UpdateStatus` path.
