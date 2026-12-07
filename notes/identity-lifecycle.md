@@ -1,3 +1,14 @@
+## 0.7.1 — 2026-12-07
+
+## 0.7.1
+
+### Changes
+
+- **Deciders Role now covers Tabs and Inputs widgets**: the `deciders` ClusterRole has been extended to grant `get`/`list`/`watch` on `tabs` and `inputs` resources in the same widgets rule as other widget kinds. This is required because the access-requests page includes Tabs and Inputs widgets when agent clients are enabled, and without these permissions deciders could not read those resources.
+
+Helm chart templates and RBAC tests updated accordingly; no manual steps required on upgrade.
+
+
 ## 0.7.0 — 2026-12-07
 
 ## 0.7.0
