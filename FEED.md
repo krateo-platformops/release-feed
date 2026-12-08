@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.164](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.164) — 2026-12-08
+
+`CompositionDefinition` gains an optional `spec.chart.digest` field (OCI-only, `sha256:<64 hex chars>`, CRD-validated). When set, every chart-fetch site — `ChartFromSpec`, `chartfs.ForSpec`, the composition controller's three Helm `ActionConfigs`, and chart-inspector — fetches by that digest and refuses if it cannot honour the pin. There is no fallback to a version fetch.
+**New Ready/ControllerActive conditions introduced by this feature:**
+- `Ready=False/ChartDigestNotEnforceable` — the rolled-out controller for the current image has not announced `chart-digest` capability after the grace period, or a follower is pinned differently from its owner.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.7.4](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.7.4) — 2026-12-07
 
 A new `Revoked` decision value is available on `spec.decision`. An `Enabled` agent client can now be revoked by a decider; the controller sets the underlying KOG CR's `enabled=false`, confirms the change, and moves the phase to `Revoked`. A CR that is manually re-enabled in Keycloak while `Revoked` is disabled again on the next reconcile.

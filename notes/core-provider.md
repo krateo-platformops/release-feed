@@ -1,3 +1,47 @@
+## 2.13.164 — 2026-12-08
+
+## 2.13.164
+
+### chart digest enforcement (`spec.chart.digest`)
+
+`CompositionDefinition` gains an optional `spec.chart.digest` field (OCI-only, `sha256:<64 hex chars>`, CRD-validated). When set, every chart-fetch site — `ChartFromSpec`, `chartfs.ForSpec`, the composition controller's three Helm `ActionConfigs`, and chart-inspector — fetches by that digest and refuses if it cannot honour the pin. There is no fallback to a version fetch.
+
+**New Ready/ControllerActive conditions introduced by this feature:**
+
+- `Ready=False/ChartDigestNotEnforceable` — the rolled-out controller for the current image has not announced `chart-digest` capability after the grace period, or a follower is pinned differently from its owner.
+- `ControllerActive=False/ChartDigestNotEnforceable` — the controller Deployment is held at 0 replicas until the image changes or the pin is removed.
+
+A pinned definition is always dedicated (ignores `spec.controller.pool`).
+
+Capability announcement is via the ownership Lease; a controller image that does not write the `chart-digest` capability entry will trigger the hold. Controllers must be updated before definitions carry a digest.
+
+### `observedAnnotationsDigest` and stale-cache contract (provider-runtime v1.34.0)
+
+CD now tracks `observedAnnotationsDigest` and emits `GenerationNotObserved` when the spec has changed but not yet been observed.
+
+**Behaviour change:** a paused definition whose spec changed after `Ready` was decided now writes `Ready=Unknown/ReconcilePaused` (previously it stayed behind silently). Paused with no pending edit keeps `Ready` unchanged.
+
+**Stale-cache contract tightened:** `Observe`'s live read is now a conflict check — when the live `resourceVersion` differs from the pass-start one, the pass ends with a rate-limited requeue and no external writes (no CRD, Deployment, RBAC, or authn-mapping changes). `ObjectMeta` is never replaced from the live object; only `Spec` and `Status` are taken.
+
+### Envtest control-plane reaping
+
+All envtest environments in the repo are now wrapped by `internal/envtestreap`, which arms an out-of-process reaper holding a kernel-closed pipe. If the test binary dies (SIGKILL, `-timeout`), the reaper terminates the matching etcd and kube-apiserver processes. Previously, test timeouts left orphaned control-plane processes.
+
+### `CreateWithheldByPolicy` clearsBy documented
+
+`Ready=False/CreateWithheldByPolicy` on the composition controller is now recorded as cleared by editing `krateo.io/management-policy` (metadata) or by a release installed outside Krateo under the composition's release name.
+
+### Registry: released `clearsBy` routes are immutable without `Rerouted`
+
+A released condition row's route (`clearsBy`) can only change via an explicit `Doc.Rerouted` declaration. `TestReleasedRoutesAreUnchanged` enforces this.
+
+### Other
+
+- `unstructured-runtime` bumped to v1.50.0 in `composition-dynamic-controller` and `chart-inspector` (observe-only refusal retraction, UR#182).
+- CI: release-notes reusable workflow bumped from 2.0.0 to 3.8.0; feed and Slack failures are now announced rather than silently swallowed.
+- `#nosec G204` comments added to two `exec.Command` lines in `envtestreap` (code unchanged).
+
+
 ## 2.13.157 — 2026-12-02
 
 ## 2.13.157
