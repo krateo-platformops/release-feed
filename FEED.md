@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.289](https://github.com/krateo-platformops/portal/releases/tag/1.8.289) — 2026-12-08
+
+Three commits add opt-in support for contract v2 in the blueprint onboarding flow.
+A new **Contract** row appears on the blueprint card and on the Approve facts panel once a blueprint is registered. Approvers can opt a blueprint in to contract v2 (sets `contract.version: "v2"` in the record) or switch it back off (a merge-patch with `null` removes the key). The toggle is disabled for non-approvers, with a visible reason. Switching off asks for confirmation first; opting in goes through the same shared-write confirmation dialog used elsewhere, naming the blueprint. Blueprints not yet opted in have no `contract.version` key.
+For blueprints opted in to v2, the sandbox card now reads `<bp>.tested-contract` from the rollout ConfigMap and reports the proof state:
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.164](https://github.com/krateo-platformops/observability/releases/tag/3.1.164) — 2026-12-08
 
 `defaultAlerts.alerts` is a Helm array, so any `values.yaml` override that added a single alert silently dropped all the built-in defaults. Two new keys fix this:

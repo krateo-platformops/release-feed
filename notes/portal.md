@@ -1,3 +1,34 @@
+## 1.8.289 — 2026-12-08
+
+## 1.8.289
+
+### Blueprint contract v2 support
+
+Three commits add opt-in support for contract v2 in the blueprint onboarding flow.
+
+#### Opt-in toggle
+
+A new **Contract** row appears on the blueprint card and on the Approve facts panel once a blueprint is registered. Approvers can opt a blueprint in to contract v2 (sets `contract.version: "v2"` in the record) or switch it back off (a merge-patch with `null` removes the key). The toggle is disabled for non-approvers, with a visible reason. Switching off asks for confirmation first; opting in goes through the same shared-write confirmation dialog used elsewhere, naming the blueprint. Blueprints not yet opted in have no `contract.version` key.
+
+#### Contract proof read and displayed
+
+For blueprints opted in to v2, the sandbox card now reads `<bp>.tested-contract` from the rollout ConfigMap and reports the proof state:
+
+- **Absent** — blueprint has never been tested against the contract.
+- **Empty** — the last contract test failed.
+- **`v2`** — contract proved for the tested digest.
+
+`install:contract:*` failures surface in the sandbox card with the platform's own sentence.
+
+#### Approve gated on proof
+
+For opted-in blueprints, **Approve is blocked until a passing contract proof exists** for the current digest. After Approve, the Contract row reflects the proven state and Re-run test reruns the sandbox on the same digest.
+
+### Files changed
+
+New widget templates: `button.blueprint-contract-{optin,off,disabled,rerun,rerun-off}`, `flex.blueprint-contract-{box,rerun-box}`, `paragraph.blueprint-{contract-note,approve-explain}`, `alert.blueprint-approve-contract-{failed,info}`. The register form gains the opt-in checkbox (off by default). `restaction.blueprint-onboard-state` extended significantly. Two new test scripts: `test-blueprint-contract.py`, `test-blueprint-contract-proof.py`.
+
+
 ## 1.8.288 — 2026-12-08
 
 ## 1.8.288
