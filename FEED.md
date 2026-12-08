@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.13.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.13.0) — 2026-12-08
+
+**findby envelope resolution now considers declared identifiers (issue 1223)**
+A findby whose 200 response was a single object wrapping exactly one array was always unwrapped to that array's items — even when the wrapper object itself carried every declared identifier. This caused an envelope like `{id, name, tags:[...]}` to be treated as a list of tag strings, nothing matched, and the reconciler created duplicates.
+The rule is now: if the wrapper carries all declared identifiers (and at least one is declared), the wrapper is the item. If its single array holds objects but the wrapper does not carry the identifiers, the array is unwrapped as before. Two or more arrays still produce the existing `ErrAmbiguousCollection` error. The same logic applies in both the generator (`unwrapFindByItems`) and the reconcile-time runtime (`ExtractItemsFromResponse`), which now takes the declared identifier fields as a parameter.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.161](https://github.com/krateo-platformops/observability/releases/tag/3.1.161) — 2026-12-08
 
 **`rbacScoping.enabled` now defaults to `true`.**  Previously the default left every signed-in user's notification stream carrying events from every namespace. The chart now enables RBAC event scoping by default, adds the `-event-scoping` ClusterRole and binding to the default render, and gates `/audit` on a new `auditScoping` permission (`get auditrecords.audit.krateo.io`). Cluster-wide admins continue to pass; a tenant reads a namespace's audit rows only after a RoleBinding is granted there. The permission fails closed.

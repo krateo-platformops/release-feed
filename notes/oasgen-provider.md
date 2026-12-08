@@ -1,3 +1,30 @@
+## 1.13.0 — 2026-12-08
+
+## 1.13.0
+
+### Fixes
+
+**findby envelope resolution now considers declared identifiers (issue 1223)**
+
+A findby whose 200 response was a single object wrapping exactly one array was always unwrapped to that array's items — even when the wrapper object itself carried every declared identifier. This caused an envelope like `{id, name, tags:[...]}` to be treated as a list of tag strings, nothing matched, and the reconciler created duplicates.
+
+The rule is now: if the wrapper carries all declared identifiers (and at least one is declared), the wrapper is the item. If its single array holds objects but the wrapper does not carry the identifiers, the array is unwrapped as before. Two or more arrays still produce the existing `ErrAmbiguousCollection` error. The same logic applies in both the generator (`unwrapFindByItems`) and the reconcile-time runtime (`ExtractItemsFromResponse`), which now takes the declared identifier fields as a parameter.
+
+**Schema warnings now include their machine-readable code (issue 1235)**
+
+`SchemaGenerationError`, `SchemaValidationError`, and all `codedError`-wrapped warnings dropped their `Code` field when formatted, leaving only prose in `status.schemaWarnings`, the controller log, and Warning events. Code is now rendered in brackets (e.g. `[CodeFieldNotFound]`), matching the form `ParserError` already used. `SchemaValidationError` also gains the empty-path guard that `SchemaGenerationError` had, so a whole-schema validation warning no longer renders `"validation error at : ..."`.
+
+A new code `CodeParameterOmittedByMapping` is introduced for the case where a parameter is intentionally absent because a request-direction `fieldMapping` supplies it; previously this shared `CodeFieldNotFound` with genuine defects. The CRD's `SchemaWarnings` field description is updated to document the code as the stable key to key on.
+
+**Two sibling-route warning messages state the admission cost of their remedy (issues 1184, 1239)**
+
+Two warnings — `observe_addressed_by_status` and `observe_addressed_without_recovery` — tell the author to add a findby on a stable key. That key must go into `spec.resource.identifiers`, which carries `self == oldSelf` in the shipped CRD. On an already-deployed kind, adding a key to `identifiers` is refused at admission without a delete-and-recreate migration. Both messages now say so and point at issue 1201 for the per-verb match set that would avoid the migration.
+
+### Known issue
+
+A findby whose vendor paginates by offset + limit cannot declare pagination. Only `continuationToken` and `pageNumber` are supported; the CRD's enum refuses any other strategy. `pageNumber` does not substitute — its counter advances by one per page and would send overlapping windows against an offset parameter. Such a findby reads one page; a not-found causes the reconciler to create a duplicate. `lookupIsComplete: true` is not a workaround: on a genuinely paginated collection it promotes a silent miss to an authoritative absence. This gap predates 1.13.0 and is recorded here because it was measured against this release.
+
+
 ## 1.12.0 — 2026-12-08
 
 ## 1.12.0
