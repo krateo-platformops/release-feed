@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.14.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.14.0) — 2026-12-08
+
+`pageNumber.response` is now required to declare **exactly one** of `header` or `body` as an end signal (CEL rule: `has(header) != has(body)`). A response block present with neither signal is now refused at construction time; previously it was admitted. Existing `RestDefinition` resources that have a `pageNumber` block with no end signal will fail reconciliation. The CRD field is kept optional in the schema to avoid breaking updates of stored objects, but the runtime guard enforces the rule and the generator emits a `PageNumberWithoutEndSignal` warning.
+**Required action:** add a `response.header` or `response.body` end-signal to any `pageNumber` verb declaration that lacks one.
+**pageNumber: short-page rule removed — walk now stops only on a declared signal** (#1244)
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.288](https://github.com/krateo-platformops/portal/releases/tag/1.8.288) — 2026-12-08
 
 The onboarding flow gains step 3 (`?step=sandbox`), implementing the full sandbox run and approve gate:

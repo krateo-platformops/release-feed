@@ -1,3 +1,41 @@
+## 1.14.0 — 2026-12-08
+
+## 1.14.0
+
+### Breaking
+
+`pageNumber.response` is now required to declare **exactly one** of `header` or `body` as an end signal (CEL rule: `has(header) != has(body)`). A response block present with neither signal is now refused at construction time; previously it was admitted. Existing `RestDefinition` resources that have a `pageNumber` block with no end signal will fail reconciliation. The CRD field is kept optional in the schema to avoid breaking updates of stored objects, but the runtime guard enforces the rule and the generator emits a `PageNumberWithoutEndSignal` warning.
+
+**Required action:** add a `response.header` or `response.body` end-signal to any `pageNumber` verb declaration that lacks one.
+
+### Fixes
+
+**pageNumber: short-page rule removed — walk now stops only on a declared signal** (#1244)
+
+The paginator previously stopped with `Exhausted` when a page returned fewer items than the client requested. Because that compares against what the _client_ asked for, a server that clamps its page size (e.g., returns 50 when 100 were requested) ended the walk on the first page and reported the collection complete. The reconciler then created a duplicate on not-found. The short-page comparison is deleted entirely; without a declared end signal, `hasMore` now yields `Indeterminate` with an error rather than `Exhausted`.
+
+**pageNumber: `absentMeans` added to `response.header`** (#1244)
+
+Servers that omit the next-page header on the final page (or on a single-page result) had no admissible declaration after the short-page rule was removed. `response.header` gains `absentMeans: lastPage | indeterminate` (default: `indeterminate`). Setting `lastPage` makes an absent header resolve as `Exhausted`; the default retains the existing error. Note: an intermediary stripping the header from page one of a multi-page collection will cause `lastPage` to report the collection complete prematurely.
+
+**pageNumber: ambiguous first-page shape probed instead of concluded** (#1250)
+
+A `findby` walk using `totalItemsPath` stopped after one page when the declared total equalled the first-page item count — a shape consistent with a vendor that reports a _per-page_ count rather than a collection total. The paginator now returns `MorePages` for this shape and resolves it on the next page: a non-empty next page yields `Indeterminate` naming the contradiction; an empty next page yields `Exhausted`.
+
+**pageNumber: `totalItems` now counts items read, not page size requested** (#1253)
+
+The `totalItems` branch compared the declared total against `request.pageSize` (what the client asked for). A server serving fewer items than requested caused `pagesFetched × size` to overestimate progress: a collection declared as 1175, served 50 per page, stopped at page 12 with 600 of 1175 items read. The paginator now accumulates `len(page.Items)` per walk and compares that against the total. `request.pageSize` is removed from the verdict path entirely.
+
+### Known issues (logged against this release)
+
+- Offset strategy: the settled stop rule for the offset strategy is tracked in issue 1240.
+- Predicate flattening: a gap in predicate flattening is tracked in issue 1245.
+
+### Chore
+
+CI workflow `uses:` comments normalised to the bare version tag with the `see #909` pointer on its own line. No functional change.
+
+
 ## 1.13.0 — 2026-12-08
 
 ## 1.13.0
