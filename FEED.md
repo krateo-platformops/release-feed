@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.189](https://github.com/krateo-platformops/frontend/releases/tag/1.8.189) — 2026-12-08
+
+Fields that previously fell back to a raw JSON box now get purpose-built controls:
+- **Chip input** — string and number lists; each chip is validated against the item schema before it is added.
+- **Object grid** — arrays of objects with up to four scalar fields rendered as an editable table.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.165](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.165) — 2026-12-08
 
 **CDC RBAC admission policies now match the dedicated controller's real ServiceAccount** (#875)

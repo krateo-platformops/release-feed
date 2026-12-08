@@ -1,3 +1,31 @@
+## 1.8.189 — 2026-12-08
+
+## 1.8.189
+
+### Form: dedicated controls for lists, maps, and short choices
+
+Fields that previously fell back to a raw JSON box now get purpose-built controls:
+
+- **Chip input** — string and number lists; each chip is validated against the item schema before it is added.
+- **Object grid** — arrays of objects with up to four scalar fields rendered as an editable table.
+- **Key/value rows** — maps rendered as labelled pairs with an "Edit as YAML" escape hatch for values the row editor cannot express; YAML that does not parse blocks submission.
+- **Segments** — short enums rendered as a segmented control instead of a dropdown.
+- **Switch row** — boolean fields rendered as a labelled toggle that shows its current state.
+
+The Controller Builder preview and the Create Widget modal are updated to use these controls. The modal also renames "Add Items" → "Add item" and "Edit as JSON" → "Edit as YAML".
+
+### Bug fixes
+
+- **Disabled form state not respected by new controls** — the Controller Builder preview (read-only mode) now disables chip inputs, the object grid, map rows, the YAML box, segments, and switch rows, matching the existing behaviour of Select and the JSON box.
+- **Error message spacing** — antd was rendering a field's error message over its bottom margin, causing the next field label to visually touch the sentence. A single CSS rule on the explain element now preserves the full field gap. The object grid's list also drops a redundant top margin so section-grouped rows sit flush under their title.
+
+### Internal
+
+- Two `minimatch` overrides in `ui/package.json` are now covered by tests that fail when the underlying constraint they compensate for is resolved, preventing silent staleness. `semver` and `@types/semver` are promoted to explicit devDependencies.
+- Fixed a lockfile rejection (`npm ci` refused since minimatch 11.0.11 published) caused by npm/arborist leaking a scoped `minimatch` override into eslint's dependency edges; eslint now has its own override pinned to its declared range.
+- Release-notes workflow pinned to reusable workflow 3.8.0.
+
+
 ## 1.8.170 — 2026-12-02
 
 ### i18n: run timeline step labels now use the message catalog
