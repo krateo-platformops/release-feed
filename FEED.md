@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.190](https://github.com/krateo-platformops/frontend/releases/tag/1.8.190) — 2026-12-08
+
+Fields whose options depend on another field now give clearer feedback at every stage:
+- **Placeholder** tells the user what to pick in the parent field before this one is usable.
+- **Inline loading state** appears inside the field itself while its options are fetched, rather than replacing the whole form area.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.162](https://github.com/krateo-platformops/observability/releases/tag/3.1.162) — 2026-12-08
 
 **Bug fix:** `auditScoping.verb` now defaults to `list` instead of `get`. The portal's audit pages use the `list` verb to gate access, so the previous default (`get`) meant a caller needed two separate grants to use both the portal pages and the `/audit` endpoint. With this fix, one `list auditrecords.audit.krateo.io` grant covers both. No image change — Helm chart and schema update only.

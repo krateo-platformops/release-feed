@@ -1,3 +1,31 @@
+## 1.8.190 — 2026-12-08
+
+## 1.8.190
+
+### Form: dependent field UX improvements
+
+Fields whose options depend on another field now give clearer feedback at every stage:
+
+- **Placeholder** tells the user what to pick in the parent field before this one is usable.
+- **Inline loading state** appears inside the field itself while its options are fetched, rather than replacing the whole form area.
+- **Load errors** name the field and the HTTP status, with Retry and "Type it" fallback options.
+- Fields revealed by a `displayingDependencies` rule (equals / notEmpty) now show a short explanation of why they appeared.
+
+Reveal-rule tests that lacked an option registry have been fixed; a rule with no wording no longer emits a visible note.
+
+### RUM export: batch capped at 128 spans to avoid 413 errors
+
+The span export batch size is now capped at 128 (down from the library default of 512). The library's default fits 360–520 KiB against Snowplow's 512 KiB body limit, and a 413 is never retried. 128 spans leaves a 4× per-span margin. The span processor has been moved to `exportLimits.ts`, with Snowplow's limits and the retry behaviour documented and covered by tests.
+
+### i18n: dashboard catalog keys (English and Italian)
+
+Adds 31 `app.dashboard.*` i18n keys matching the portal's dashboard-page field names (`portal#524`). Both `en.json` and `it.json` are populated. These are chart-side keys; no code in `ui/src` references them directly — `chromeKeys.test.ts` now exempts the `app.dashboard.` prefix from the unused-key check and asserts Italian coverage. The Italian translation has been reviewed by the product owner.
+
+### i18n: gender-neutral Italian dashboard welcome header
+
+The Italian welcome header is now "Ti diamo il benvenuto in Krateo: cosa vuoi creare?" — reviewed and approved by the product owner.
+
+
 ## 1.8.189 — 2026-12-08
 
 ## 1.8.189
