@@ -1,3 +1,10 @@
+## 3.1.162 — 2026-12-08
+
+### krateo-sse-proxy 0.1.32
+
+**Bug fix:** `auditScoping.verb` now defaults to `list` instead of `get`. The portal's audit pages use the `list` verb to gate access, so the previous default (`get`) meant a caller needed two separate grants to use both the portal pages and the `/audit` endpoint. With this fix, one `list auditrecords.audit.krateo.io` grant covers both. No image change — Helm chart and schema update only.
+
+
 ## 3.1.161 — 2026-12-08
 
 ## 3.1.161

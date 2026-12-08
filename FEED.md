@@ -1,3 +1,11 @@
+### [krateo-platformops/observability 3.1.162](https://github.com/krateo-platformops/observability/releases/tag/3.1.162) — 2026-12-08
+
+**Bug fix:** `auditScoping.verb` now defaults to `list` instead of `get`. The portal's audit pages use the `list` verb to gate access, so the previous default (`get`) meant a caller needed two separate grants to use both the portal pages and the `/audit` endpoint. With this fix, one `list auditrecords.audit.krateo.io` grant covers both. No image change — Helm chart and schema update only.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.13.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.13.0) — 2026-12-08
 
 **findby envelope resolution now considers declared identifiers (issue 1223)**
