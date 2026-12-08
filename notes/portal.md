@@ -1,3 +1,31 @@
+## 1.8.288 — 2026-12-08
+
+## 1.8.288
+
+### Blueprint onboarding: sandbox test step
+
+The onboarding flow gains step 3 (`?step=sandbox`), implementing the full sandbox run and approve gate:
+
+- **Run** creates the `run-<blueprint>` ConfigMap in the sandbox namespace as the calling user. Phase is derived from the request, the runner Job, and `krateo-system/blueprint-rollout` (queued → running → done → expired). A failed run surfaces its recorded reason.
+- Viewers who are not approvers see Run disabled with an explanation.
+- **Approve** (step 4) is gated: the button is enabled only when `last-test` starts with `Passed` and `tested-digest` matches the digest being approved. Refusal messages are shown from their `blueprint-rollout:` / `blueprint-sandbox:` prefix. The gate alert now replaces the separate "tested check" row and "Why it failed" box on the Approve form.
+- An absent `blueprint-rollout` ConfigMap is treated as _unavailable_; an empty one is _not tested yet_.
+
+**Security fix:** The sandbox Job read was previously eligible to be included in the `admins-read` ClusterRole (which has no namespace). It is now explicitly excluded from that role; the read runs only in `krateo-sandbox` under the `krateo-sandbox-requester` Role.
+
+### Observability SLOs
+
+The SLO tab gains a link to the HyperDX deep-dive for each SLO series, and the UI availability objective is now rendered.
+
+### Dashboard page: i18n catalog keys
+
+35 static on-screen text literals in `dashboard-page` now carry a `<field>Key` sibling populated from the `app.dashboard.*` frontend catalog (frontend PR #964). The literals are kept as fallbacks. Requires **frontend >= 1.8.190** (shipped).
+
+### Lint tooling
+
+`lint-dashboard-keys.py` is replaced by `lint-chart-keys.py`, which is fixture-driven and covers every chart under `helm/`. Each chart opts in by adding a fixture under `scripts/fixtures/chart-keys/<chart>.json`. Fixtures can now declare multiple named renders (with their own Helm values) to cover flag-gated widgets; failures name the chart and the render. `lint.yaml` runs the lint once per fixture.
+
+
 ## 1.8.287 — 2026-12-08
 
 ## 1.8.287

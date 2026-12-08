@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.288](https://github.com/krateo-platformops/portal/releases/tag/1.8.288) — 2026-12-08
+
+The onboarding flow gains step 3 (`?step=sandbox`), implementing the full sandbox run and approve gate:
+- **Run** creates the `run-<blueprint>` ConfigMap in the sandbox namespace as the calling user. Phase is derived from the request, the runner Job, and `krateo-system/blueprint-rollout` (queued → running → done → expired). A failed run surfaces its recorded reason.
+- Viewers who are not approvers see Run disabled with an explanation.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/authn 0.63.0](https://github.com/krateo-platformops/authn/releases/tag/0.63.0) — 2026-12-08
 
 `OIDCConfig` gains a `spec.listed` boolean (CRD default `true`; a missing field reads as `true`). Set it to `false` to hide a config from the `GET /strategies` discovery endpoint and its step-up advertisement, while keeping `/oidc/login` and `/oidc/stepup` fully functional for that config by name. This is not a security control — it only affects discoverability.
