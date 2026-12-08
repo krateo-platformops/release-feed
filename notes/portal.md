@@ -1,3 +1,28 @@
+## 1.8.287 — 2026-12-08
+
+## 1.8.287
+
+### Blueprint alerts — three new failed reasons from core-provider 2.13.164/2.13.165
+
+The portal now surfaces alerts for three `CompositionDefinition` failure reasons added in core-provider 2.13.164:
+
+- **`ChartDigestNotEnforceable`** — shown for both owner and follower blueprints. The alert title was corrected: for a follower, the controller keeps running and may still enforce pins, so the title now reads "This blueprint can't be offered: its chart pin can't be enforced" rather than implying the controller has stopped.
+- **`ManagementPolicyInvalid`** — the reconciler keeps running but acts in observe-only mode, so the title now reads "Changes to this blueprint aren't applied: its management policy can't be read" instead of the previously over-stated "is not being reconciled".
+- **`DeletionPolicyInvalid`** — new alert with title and action sourced from core-provider's reason table.
+
+### `ReconcilePaused` treated as Paused, not Unobserved
+
+A blueprint with `Ready=Unknown/ReconcilePaused` and no `Synced` condition was previously shown as an orange "unobserved" pill. It is now shown as Paused.
+
+### Reason-definition pin moved to core-provider 2.13.165
+
+`CORE_PROVIDER_REF` advances from 2.13.162 → 2.13.165. The 2.13.164 and 2.13.165 reason JSON files are byte-identical; the generated reason tables are unchanged from 2.13.162 except for the three new rows above.
+
+### CI: release-notes workflow pinned to 3.8.0
+
+The reusable release-notes workflow was re-pinned. Previously, a failed feed push or Slack post could leave the release run green; 3.8.0 fixes that.
+
+
 ## 1.8.267 — 2026-12-02
 
 ### Blueprints: warning when number|string type check fails

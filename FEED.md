@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.287](https://github.com/krateo-platformops/portal/releases/tag/1.8.287) — 2026-12-08
+
+The portal now surfaces alerts for three `CompositionDefinition` failure reasons added in core-provider 2.13.164:
+- **`ChartDigestNotEnforceable`** — shown for both owner and follower blueprints. The alert title was corrected: for a follower, the controller keeps running and may still enforce pins, so the title now reads "This blueprint can't be offered: its chart pin can't be enforced" rather than implying the controller has stopped.
+- **`ManagementPolicyInvalid`** — the reconciler keeps running but acts in observe-only mode, so the title now reads "Changes to this blueprint aren't applied: its management policy can't be read" instead of the previously over-stated "is not being reconciled".
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.166](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.166) — 2026-12-08
 
 `krateoEval` in the composition-dynamic-controller now classifies child health by reading `conditions.IsTerminalReadyReason` (failed) and `IsDeliberateReadyReason` (healthy) from plumbing's shared reason tables (`plumbingTableClass`) instead of one switch arm per reason. Output is identical across all 156 reason/status combinations; the only arms kept explicitly are those where plumbing's table differs (`Unavailable`, `ChildrenForbidden` at False, `ZeroEviction`). `DispatchedButNotObserved` was removed from the table in plumbing v1.135.0 and is handled accordingly.
