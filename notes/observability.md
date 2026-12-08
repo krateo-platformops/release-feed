@@ -1,3 +1,28 @@
+## 3.1.160 — 2026-12-08
+
+### Fixes
+
+- **Paused CompositionDefinitions no longer fire definition alerts** (0.1.93). The three alerts `sre-krateo-definition-not-ready`, `-stuck-converging`, and `-converging-too-long` now exclude rows whose conditions carry a pause witness: `Synced/False/ReconcilePaused` (core-provider ≤ 2.13.163) or `Ready/Unknown/ReconcilePaused` (core-provider ≥ 2.13.164 when a spec change is pending). The witness token `%NOT_PAUSED%` is defined once in `default-alerts.yaml` and referenced in all three alert `where` clauses.
+
+  Known edge case: `converging-too-long` reads Ready's original `lastTransitionTime`, so a definition paused while still Creating can fire on the first unpaused pull if it has exceeded the bound.
+
+- **`values.schema.json` corrected for clickstack 3.8.0** (0.1.94). The schema previously declared `clickstack.clickhouse.image`, `.persistence`, and `.resources`; clickstack 3.8.0 rejects all three at render time, meaning a values file could pass schema validation and then fail `helm template`. Those keys are removed. The keys that 3.8.0 actually reads are now declared: `clickhouse.cluster.spec.dataVolumeClaimSpec.resources.requests.storage`, `containerTemplate.resources`, `containerTemplate.image.tag`, and `clickstack.clickstack.deployment.readinessProbe`. The deprecated `clickstack.hyperdx.deployment` key remains, as 3.8.0 still reads it.
+
+### Chores
+
+- **core-provider pin updated to 2.13.164** (0.1.96). The reason gate accepts a healthy non-True Ready row only when the `where` holds the `%NOT_PAUSED%` token and the pair is a Ready triple matching the token's expansion. Comments, docs, and CI scripts updated; the rendered output is unchanged.
+
+- **Pause witness authorship documented** (0.1.95). `Synced/False/ReconcilePaused` is written by provider-runtime's reconciler (since before v1.27.0), not by core-provider's own code. From core-provider 2.13.164 (provider-runtime v1.31.0), provider-runtime also writes `Ready/Unknown/ReconcilePaused` when a spec change is pending. Comments in `default-alerts.yaml`, `values.yaml`, `docs/alerts.md`, and the definition alert test now reflect this. No SQL, expression, or values key changed.
+
+- **Ready-reason checks follow core-provider 2.13.162** (0.1.92). `CompositionDefinition` moves `Ready/Unknown/NotObserved` to converging and adds five failed reasons. The checker passes unchanged; comments in `values.yaml` updated to reference the new tag.
+
+### Tests
+
+- Checkpoint exporter test reads output document by document.
+- Tenant-shipper kind test pinned to `otel-collector-daemonset` 0.1.49.
+- Definition-alerts test gains paused, 2.13.164, negative-control, and unpause cases for each alert.
+
+
 ## 3.1.140 — 2026-12-02
 
 ## 3.1.140

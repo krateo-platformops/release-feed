@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.160](https://github.com/krateo-platformops/observability/releases/tag/3.1.160) — 2026-12-08
+
+- **Paused CompositionDefinitions no longer fire definition alerts** (0.1.93). The three alerts `sre-krateo-definition-not-ready`, `-stuck-converging`, and `-converging-too-long` now exclude rows whose conditions carry a pause witness: `Synced/False/ReconcilePaused` (core-provider ≤ 2.13.163) or `Ready/Unknown/ReconcilePaused` (core-provider ≥ 2.13.164 when a spec change is pending). The witness token `%NOT_PAUSED%` is defined once in `default-alerts.yaml` and referenced in all three alert `where` clauses.
+  Known edge case: `converging-too-long` reads Ready's original `lastTransitionTime`, so a definition paused while still Creating can fire on the first unpaused pull if it has exceeded the bound.
+- **`values.schema.json` corrected for clickstack 3.8.0** (0.1.94). The schema previously declared `clickstack.clickhouse.image`, `.persistence`, and `.resources`; clickstack 3.8.0 rejects all three at render time, meaning a values file could pass schema validation and then fail `helm template`. Those keys are removed. The keys that 3.8.0 actually reads are now declared: `clickhouse.cluster.spec.dataVolumeClaimSpec.resources.requests.storage`, `containerTemplate.resources`, `containerTemplate.image.tag`, and `clickstack.clickstack.deployment.readinessProbe`. The deprecated `clickstack.hyperdx.deployment` key remains, as 3.8.0 still reads it.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.189](https://github.com/krateo-platformops/frontend/releases/tag/1.8.189) — 2026-12-08
 
 Fields that previously fell back to a raw JSON box now get purpose-built controls:
