@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.63.0](https://github.com/krateo-platformops/authn/releases/tag/0.63.0) — 2026-12-08
+
+`OIDCConfig` gains a `spec.listed` boolean (CRD default `true`; a missing field reads as `true`). Set it to `false` to hide a config from the `GET /strategies` discovery endpoint and its step-up advertisement, while keeping `/oidc/login` and `/oidc/stepup` fully functional for that config by name. This is not a security control — it only affects discoverability.
+The validator that guards `retracted-versions.yaml` now:
+- rejects a `use` value that matches a retracted version
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.163](https://github.com/krateo-platformops/observability/releases/tag/3.1.163) — 2026-12-08
 
 The SLO dashboard now opens with a full-width markdown tile that directs operators to the portal's **Observability > SLOs tab** (available in portal 1.8.281 and later, visible to platform admins). That tab is the primary SLO view; the HyperDX dashboard remains the operators' deep-dive tool.
