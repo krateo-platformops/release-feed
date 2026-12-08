@@ -1,3 +1,25 @@
+## 0.2.11 — 2026-12-08
+
+## 0.2.11
+
+### Bug fixes
+
+- **Drift check: `krateo-portal-rollup` now has a destination.** The installer pinned this new component but the drift check had no mapping for it, causing failures on every run. It is now mapped to `krateo-platformops/observability` (`charts/krateo-portal-rollup`).
+- **Drift check: `access-requests-page` now has a destination.** Same issue — newly pinned component with no destination mapping. Mapped to `krateo-platformops/portal` with `pathPrefix docs`, matching other page charts.
+- **Drift check: `agentiko-mcp-server` now has a destination.** The installer pins this component from `oci://ghcr.io/krateo-agentiko/charts`; it is now mapped to `krateo-agentiko/agentiko-mcp-server`.
+
+### CI
+
+- All four org reusable-workflow calls (`release-oci`, `release-notes`, `component-image-build`, `security`) pinned to `krateo-platformops/.github` tag 3.10.2 (commit `2be040f`).
+- `CODEOWNERS` now names the maintainers team instead of individual logins.
+
+### Dependency updates
+
+- `actions/checkout` bumped from v4 to v7.
+- `azure/setup-helm` bumped from v4 to v5.
+- `krateo-platformops/.github` reusable workflows (`release-notes`, `component-image-build`, `security`) bumped from 2.2.0 to 2.3.2.
+
+
 ## 0.1.31 — 2026-10-07
 
 ## 0.1.31
