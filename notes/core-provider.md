@@ -1,3 +1,20 @@
+## 2.13.166 — 2026-12-08
+
+### CDC: child classification refactored to plumbing reason tables (plumbing v1.136.0)
+
+`krateoEval` in the composition-dynamic-controller now classifies child health by reading `conditions.IsTerminalReadyReason` (failed) and `IsDeliberateReadyReason` (healthy) from plumbing's shared reason tables (`plumbingTableClass`) instead of one switch arm per reason. Output is identical across all 156 reason/status combinations; the only arms kept explicitly are those where plumbing's table differs (`Unavailable`, `ChildrenForbidden` at False, `ZeroEviction`). `DispatchedButNotObserved` was removed from the table in plumbing v1.135.0 and is handled accordingly.
+
+`go/composition-dynamic-controller` bumps plumbing `v1.134.0 → v1.136.0`; `core-provider` and `chart-inspector` remain on v1.134.0.
+
+### Dependency: unstructured-runtime v1.50.1 in CDC and chart-inspector
+
+Picks up unstructured-runtime fix #184: a status write is now refused (returning `ErrStatusConflict`) when the live object's generation differs from the generation the write was based on. `core-provider` itself does not import unstructured-runtime directly.
+
+### Test improvements
+
+Improved diagnostics for the flaky 826 workload-generation control test: the harness now records every non-GET request that names a Deployment (method, path, response code, resourceVersion, generation, pass marker), printed alongside the Deployment watch history on failure. No production behaviour changed.
+
+
 ## 2.13.165 — 2026-12-08
 
 ## 2.13.165

@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.166](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.166) — 2026-12-08
+
+`krateoEval` in the composition-dynamic-controller now classifies child health by reading `conditions.IsTerminalReadyReason` (failed) and `IsDeliberateReadyReason` (healthy) from plumbing's shared reason tables (`plumbingTableClass`) instead of one switch arm per reason. Output is identical across all 156 reason/status combinations; the only arms kept explicitly are those where plumbing's table differs (`Unavailable`, `ChildrenForbidden` at False, `ZeroEviction`). `DispatchedButNotObserved` was removed from the table in plumbing v1.135.0 and is handled accordingly.
+`go/composition-dynamic-controller` bumps plumbing `v1.134.0 → v1.136.0`; `core-provider` and `chart-inspector` remain on v1.134.0.
+Picks up unstructured-runtime fix #184: a status write is now refused (returning `ErrStatusConflict`) when the live object's generation differs from the generation the write was based on. `core-provider` itself does not import unstructured-runtime directly.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/nightly-review 0.2.11](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.11) — 2026-12-08
 
 - **Drift check: `krateo-portal-rollup` now has a destination.** The installer pinned this new component but the drift check had no mapping for it, causing failures on every run. It is now mapped to `krateo-platformops/observability` (`charts/krateo-portal-rollup`).
