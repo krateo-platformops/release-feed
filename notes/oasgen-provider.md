@@ -1,3 +1,32 @@
+## 1.12.0 — 2026-12-08
+
+## 1.12.0
+
+### Generator tightenings — may add new findings on existing definitions
+
+Two generator checks are stricter in this release. Existing definitions that generated cleanly may now produce warnings.
+
+- **`findby` as recovery route requires positive identity evidence.** Previously a `findby` that bound a spec field not carried by any update body was inferred as a recovery route. It now qualifies only when it can also recognise the object by a declared identifier (via `matchability()` + a carriage check under the `findby`'s own `identifiersMatchPolicy`). A sort or filter parameter no longer satisfies this. (#1222)
+- **`dependentLookup` path validated against its own document.** The comment in `types.go` claimed this check existed; it did not. `ValidateLookupPaths` now warns (does not refuse) when a lookup's path or method is absent from the lookup's own document. A lookup that declares `oasPath` but has no registered document-set override is now a hard error rather than a silent fallback to the default document. (#1220)
+
+### rest-dynamic-controller
+
+- **Status writes no longer lost on 409 conflict.** A conflicted status write now refetches the object and re-applies the caller's conditions, up to three attempts. Previously the condition computed by the reconcile was silently dropped. (#1216)
+- **Generation guard on status retry.** The retry captures the baseline `metadata.generation` once. If a refetch returns a different generation (caused by a concurrent spec edit), the write is skipped and the runtime defers instead of persisting a verdict computed against the old spec. `resourceVersion` was deliberately not used as the signal — a status-only write bumps `resourceVersion` but not `generation`. (#1230)
+- **New condition: `RequestBodyAddressable / SpecFieldNotSendable`.** When a top-level object spec field has no destination in the update body (not a path/query/header/cookie parameter, not in the update body allowlist), the controller now sets this condition False. It clears when a later update finds nothing unsendable. Scalar (create-only) fields are excluded. (#1221)
+- **`UpdateBodyComplete` no longer reports True when a spec field is unsendable.** The prune counted only assembled body keys; a section that was never assembled read as zero pruned and the condition reported complete. The clean arm now takes the sendability result and emits `UpdateBodyFieldsUnsendable` (False) on its own condition type. (#1227)
+- **Updates that cannot carry any edited spec field are now suppressed.** A spec edit dispatched straight to Update with every changed field outside the update body produced a write that contained none of the edit. Update now returns without writing in this case; the digest is not adopted, so the edit is still reported by the next Observe. (#1226)
+
+### oasgen render
+
+- **`SpecFieldNotSendableByUpdate` warning.** One per update verb, naming every unsendable field with an N-of-M count. Counterpart to the RDC condition above. (#1221)
+
+### hack/ audit tooling
+
+- **New `hack/findby-resolution.py`.** Audits `oasPath` and verb-path resolution across RestDefinitions and their OAS ConfigMaps. Exits 2 on unresolved paths, 1 on ambiguity; definitions without `oasPath` are reported as N/A. (#1214)
+- **`hack/findby-exposure.py` now exits 2 on empty input.** Running the script against a composition chart (which renders zero RestDefinitions) previously gave the same exit-0 result as a healthy fleet. Zero findby verbs found across all readable files is now exit 2. (#1212)
+
+
 ## 1.11.0 — 2026-12-07
 
 ## 1.11.0

@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.12.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.12.0) — 2026-12-08
+
+Two generator checks are stricter in this release. Existing definitions that generated cleanly may now produce warnings.
+- **`findby` as recovery route requires positive identity evidence.** Previously a `findby` that bound a spec field not carried by any update body was inferred as a recovery route. It now qualifies only when it can also recognise the object by a declared identifier (via `matchability()` + a carriage check under the `findby`'s own `identifiersMatchPolicy`). A sort or filter parameter no longer satisfies this. (#1222)
+- **`dependentLookup` path validated against its own document.** The comment in `types.go` claimed this check existed; it did not. `ValidateLookupPaths` now warns (does not refuse) when a lookup's path or method is absent from the lookup's own document. A lookup that declares `oasPath` but has no registered document-set override is now a hard error rather than a silent fallback to the default document. (#1220)
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.160](https://github.com/krateo-platformops/observability/releases/tag/3.1.160) — 2026-12-08
 
 - **Paused CompositionDefinitions no longer fire definition alerts** (0.1.93). The three alerts `sre-krateo-definition-not-ready`, `-stuck-converging`, and `-converging-too-long` now exclude rows whose conditions carry a pause witness: `Synced/False/ReconcilePaused` (core-provider ≤ 2.13.163) or `Ready/Unknown/ReconcilePaused` (core-provider ≥ 2.13.164 when a spec change is pending). The witness token `%NOT_PAUSED%` is defined once in `default-alerts.yaml` and referenced in all three alert `where` clauses.
