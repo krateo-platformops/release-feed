@@ -1,3 +1,22 @@
+## 3.1.161 — 2026-12-08
+
+## 3.1.161
+
+### krateo-sse-proxy 0.1.31
+
+**`rbacScoping.enabled` now defaults to `true`.**  Previously the default left every signed-in user's notification stream carrying events from every namespace. The chart now enables RBAC event scoping by default, adds the `-event-scoping` ClusterRole and binding to the default render, and gates `/audit` on a new `auditScoping` permission (`get auditrecords.audit.krateo.io`). Cluster-wide admins continue to pass; a tenant reads a namespace's audit rows only after a RoleBinding is granted there. The permission fails closed.
+
+To preserve the old open behaviour set `rbacScoping.enabled: false` in your values. Setting all three scoping keys to `null` falls back to sharing the events permission for `/audit` (see sse-proxy#29). No image change.
+
+### CI
+
+Shared workflow pins bumped from 3.10.1 to 3.10.2 (`2be040f`). Interfaces are unchanged.
+
+### Tests
+
+Fixture dates in the `llm-usage-writer` and `otel-dedup-window` Docker tests are now derived from the current UTC date rather than hard-coded values, preventing rows from ageing out of ClickHouse's 7-day TTL and causing spurious failures.
+
+
 ## 3.1.160 — 2026-12-08
 
 ### Fixes
