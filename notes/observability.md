@@ -1,3 +1,29 @@
+## 3.1.164 — 2026-12-08
+
+### krateo-observability 0.1.98
+
+#### Alert customisation without losing defaults
+
+`defaultAlerts.alerts` is a Helm array, so any `values.yaml` override that added a single alert silently dropped all the built-in defaults. Two new keys fix this:
+
+- **`defaultAlerts.extraAlerts`** — add alerts in the same item shape as the defaults (tier, signal, `NOT_PAUSED`, `metricRef`, checks) without touching the defaults list. The render fails if an extra alert shares a name with a default or appears twice.
+- **`defaultAlerts.disabled`** — remove individual default alerts by name. The render fails if a listed name matches no default. `disabled` does not apply to extras.
+
+The default render (no extra config) is unchanged.
+
+Both keys are declared in `values.schema.json`, sharing a single item schema with `defaultAlerts.alerts`.
+
+#### Documentation
+
+- `docs/alerts.md` documents `extraAlerts` and `disabled` with examples.
+- `docs/SLO.md` adds a note on `observedGeneration` for `oasgen`-generated kinds.
+- `docs/configuration.md` and `docs/log.md` add guidance on confirming a dashboard change reached HyperDX.
+
+#### CI
+
+The render-comparison workflow step now baselines against the 0.1.97 release commit (previously 0.1.96) and asserts that at both default and extended values every object is identical — including the SLO dashboard ConfigMap and the ClickHouseCluster — and no Secret gains or loses a key. A new test file (`tests/default-alerts-customise.py`) covers the extraAlerts/disabled logic.
+
+
 ## 3.1.163 — 2026-12-08
 
 ### krateo-observability 0.1.97

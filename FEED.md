@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.164](https://github.com/krateo-platformops/observability/releases/tag/3.1.164) — 2026-12-08
+
+`defaultAlerts.alerts` is a Helm array, so any `values.yaml` override that added a single alert silently dropped all the built-in defaults. Two new keys fix this:
+- **`defaultAlerts.extraAlerts`** — add alerts in the same item shape as the defaults (tier, signal, `NOT_PAUSED`, `metricRef`, checks) without touching the defaults list. The render fails if an extra alert shares a name with a default or appears twice.
+- **`defaultAlerts.disabled`** — remove individual default alerts by name. The render fails if a listed name matches no default. `disabled` does not apply to extras.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.14.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.14.0) — 2026-12-08
 
 `pageNumber.response` is now required to declare **exactly one** of `header` or `body` as an end signal (CEL rule: `has(header) != has(body)`). A response block present with neither signal is now refused at construction time; previously it was admitted. Existing `RestDefinition` resources that have a `pageNumber` block with no end signal will fail reconciliation. The CRD field is kept optional in the schema to avoid breaking updates of stored objects, but the runtime guard enforces the rule and the generator emits a `PageNumberWithoutEndSignal` warning.
