@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.165](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.165) — 2026-12-08
+
+**CDC RBAC admission policies now match the dedicated controller's real ServiceAccount** (#875)
+The admission policies required a ServiceAccount named `<resource>-v<version>-controller`, but a dedicated controller's ServiceAccount is actually rendered as `<resource>-<apiVersion>` (e.g. `fireworksapps-v1-0-0`) — no `-controller` suffix. Only the Deployment carries that suffix. As a result, the policies bounded only pooled controllers, not dedicated ones.
+The policy's version expression now uses `deploy.CompositionVersionExpr` (the same discriminator `danglingrbac.go` already uses), so `modelconfigs-v1alpha2` and similar resources remain correctly excluded. `deploy.ControllerServiceAccount` renders the ServiceAccount name through `createRBACResources`, matching what the chart deploys. Associated docs (`values.yaml`, `docs/configuration.md`, `rbac-grant-contract.md`) corrected. Test added.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.164](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.164) — 2026-12-08
 
 `CompositionDefinition` gains an optional `spec.chart.digest` field (OCI-only, `sha256:<64 hex chars>`, CRD-validated). When set, every chart-fetch site — `ChartFromSpec`, `chartfs.ForSpec`, the composition controller's three Helm `ActionConfigs`, and chart-inspector — fetches by that digest and refuses if it cannot honour the pin. There is no fallback to a version fetch.

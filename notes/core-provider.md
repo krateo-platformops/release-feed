@@ -1,3 +1,24 @@
+## 2.13.165 — 2026-12-08
+
+## 2.13.165
+
+### Bug fixes
+
+**CDC RBAC admission policies now match the dedicated controller's real ServiceAccount** (#875)
+
+The admission policies required a ServiceAccount named `<resource>-v<version>-controller`, but a dedicated controller's ServiceAccount is actually rendered as `<resource>-<apiVersion>` (e.g. `fireworksapps-v1-0-0`) — no `-controller` suffix. Only the Deployment carries that suffix. As a result, the policies bounded only pooled controllers, not dedicated ones.
+
+The policy's version expression now uses `deploy.CompositionVersionExpr` (the same discriminator `danglingrbac.go` already uses), so `modelconfigs-v1alpha2` and similar resources remain correctly excluded. `deploy.ControllerServiceAccount` renders the ServiceAccount name through `createRBACResources`, matching what the chart deploys. Associated docs (`values.yaml`, `docs/configuration.md`, `rbac-grant-contract.md`) corrected. Test added.
+
+**CD Observe no longer acts on a stale cached object when a live read fails** (#871)
+
+When Observe's live read of the CompositionDefinition failed, the freshness check introduced in 2.13.163 could not run, causing Observe to fall back to the cached object. Create and Update could then act on stale data. Observe now returns the read error directly (sets `Ready: Unknown/NotObserved`, `Synced: False/ReconcileError`; no external write). A `NotFound` result is treated as a runtime Conflict and silently requeued.
+
+**CD Observe evaluates the remote seed refusal before every pass to Update** (#872)
+
+Previously, the first refused pass after a chart bump was not reflected as `ReadyAssessed` and did not record `observedGeneration`. Observe now checks the remote seed refusal (a cluster-local chart URL string test, no reads or writes) before every return that hands off to Update. A refused pass also now computes the full condition set from the current render rather than stored values.
+
+
 ## 2.13.164 — 2026-12-08
 
 ## 2.13.164
