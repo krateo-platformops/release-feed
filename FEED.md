@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.163](https://github.com/krateo-platformops/observability/releases/tag/3.1.163) — 2026-12-08
+
+The SLO dashboard now opens with a full-width markdown tile that directs operators to the portal's **Observability > SLOs tab** (available in portal 1.8.281 and later, visible to platform admins). That tab is the primary SLO view; the HyperDX dashboard remains the operators' deep-dive tool.
+The 12 existing SLI tiles are unchanged in content; their `y` positions each shift by +3 to accommodate the new tile. The dashboard's `slo` and `cmp` tags are a stable contract that the portal uses to locate it.
+`docs/SLO.md` and `ops/slo-alert/README.md` are updated to reflect that the dashboard is chart-provisioned (13 tiles) and the portal tab is live, not future work. Tests that counted 12 tiles now count 13 and assert the first tile is the markdown type.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.190](https://github.com/krateo-platformops/frontend/releases/tag/1.8.190) — 2026-12-08
 
 Fields whose options depend on another field now give clearer feedback at every stage:
