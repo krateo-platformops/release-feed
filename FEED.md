@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.177](https://github.com/krateo-platformops/observability/releases/tag/3.1.177) — 2026-12-14
+
+The `Alert` CRD gains an optional `spec.severity` field (accepted values: `Critical`, `High`, `Medium`, `Low`; no default). Incidents created from an alert copy its severity. The field is validated by the schema and omitted from rendered Alert CRs when not set, so existing alerts without it are unaffected.
+All 48 default alerts now carry an assigned severity, documented with a one-line rationale in `values.yaml` and in `docs/alerts.md`. Final distribution: 11 Critical, 15 High, 17 Medium, 5 Low.
+Notable severity assignments:
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.94](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.94) — 2026-12-14
 
 `Alert.spec.severity` is a new optional enum field (`Critical`, `High`, `Medium`, `Low`). The provider mirrors it on `status.severity`. When an Alert opens an incident, the severity is copied once into the incident's `status.severity` and the label `observability.krateo.io/severity`. It is written at incident creation only — reanalysis, Alert severity changes, and later firings attaching to an existing incident do not update it. Alerts without a severity yield incidents with no severity field or label. Existing incidents are not backfilled.

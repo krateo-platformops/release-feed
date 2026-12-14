@@ -1,3 +1,30 @@
+## 3.1.177 — 2026-12-14
+
+### krateo-observability 0.1.107
+
+#### Severity field on alerts
+
+The `Alert` CRD gains an optional `spec.severity` field (accepted values: `Critical`, `High`, `Medium`, `Low`; no default). Incidents created from an alert copy its severity. The field is validated by the schema and omitted from rendered Alert CRs when not set, so existing alerts without it are unaffected.
+
+All 48 default alerts now carry an assigned severity, documented with a one-line rationale in `values.yaml` and in `docs/alerts.md`. Final distribution: 11 Critical, 15 High, 17 Medium, 5 Low.
+
+Notable severity assignments:
+- **Critical**: credential-leak rules (`sre-jwt-in-telemetry`, `sre-jwt-in-traces`, `sre-credential-header-in-traces`), `sre-alert-provider-stalled`, and the two relay credit-state rules (missing, corrupt).
+- **High**: `sre-krateo-composition-reconcile-error`, `sre-krateo-composition-observe-failure`, `sre-krateo-provider-connection-failure`.
+
+`defaultAlerts.alerts` and `extraAlerts` items accept the same optional `severity` field.
+
+No ClickHouse CR, user, grant, or setting changes.
+
+#### Docs fix
+
+Alert counts in `docs/alerts.md` front matter corrected: 40 default, 47 with extended, 48 with session-relay enabled (previous text omitted `sre-session-relay-silent` and carried stale container-log counts).
+
+#### Test
+
+Tenant-shipper kind test pins `otel-collector-daemonset` to `0.1.52` to match the last published release.
+
+
 ## 3.1.164 — 2026-12-08
 
 ### krateo-observability 0.1.98
