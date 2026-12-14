@@ -1,3 +1,11 @@
+### [krateo-platformops/showback 0.12.1](https://github.com/krateo-platformops/showback/releases/tag/0.12.1) — 2026-12-14
+
+- Writer sources whose names look like typos of built-in names (e.g. `ledger_reader` instead of `ledger-reader`) are now logged as warnings at startup. Previously such a misconfiguration was silent and only surfaced as a 403 at runtime. No requests are rejected; custom names that don't resemble built-in names are unaffected.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.10.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.10.0) — 2026-12-14
 
 Deciders now have read access to the resources required by the redesigned Access Requests page:
