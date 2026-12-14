@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.822](https://github.com/krateo-platformops/installer/releases/tag/0.3.822) — 2026-12-14
+
+- **child-platform-profile** line pinned to **0.2.138** (crd + profile + blueprint-rollout).
+  Fixes a live `ChartRenderable=False / UnservedKind (HTTP 422)`: 0.2.134 shipped a CRD and a CR of that kind in one template pass. The CRD is now its own sibling chart (`child-platform-profile-crd`) so it lands before the CR. Several intermediate pins (0.2.135–0.2.137) were needed to satisfy the `values.yaml` and `values.schema.json` gates; this commit lands at the stable 0.2.138.
+- **otel-collector-deployment** moved 0.3.28 → **0.3.31**, carrying a vcluster synced-Job readiness fix (behaviour change, no new keys).
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.289](https://github.com/krateo-platformops/portal/releases/tag/1.8.289) — 2026-12-08
 
 Three commits add opt-in support for contract v2 in the blueprint onboarding flow.

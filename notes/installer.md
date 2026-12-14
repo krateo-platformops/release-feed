@@ -1,3 +1,32 @@
+## 0.3.822 — 2026-12-14
+
+## 0.3.822
+
+### Pins
+
+- **child-platform-profile** line pinned to **0.2.138** (crd + profile + blueprint-rollout).
+  Fixes a live `ChartRenderable=False / UnservedKind (HTTP 422)`: 0.2.134 shipped a CRD and a CR of that kind in one template pass. The CRD is now its own sibling chart (`child-platform-profile-crd`) so it lands before the CR. Several intermediate pins (0.2.135–0.2.137) were needed to satisfy the `values.yaml` and `values.schema.json` gates; this commit lands at the stable 0.2.138.
+- **otel-collector-deployment** moved 0.3.28 → **0.3.31**, carrying a vcluster synced-Job readiness fix (behaviour change, no new keys).
+- **frontend / frontend-crd / builder-gate** pinned to **1.8.212**, **agentiko** to **0.8.18** (screen-sharing switch).
+
+### Schema declarations (declare-early, no pins moved)
+
+- `childKrateo.voiceUi` declared in the installer schema ahead of the child-platform-profile 0.2.138 pin. The node is closed (`additionalProperties: false`); without this declaration the apiserver silently prunes the key on apply. Fields: `enabled`, `chartVersion`, `provider`, `routePath`, `maxSessionSeconds`, `voice`.
+- `componentValues.showback` extended with keys added in showback 0.12.0: `compositionShowback`, `auth.adminGroups`, `auth.jwt`, `portal.composition` (credit, enabled, nav, platformBlueprints). `portal.composition.aiCredit` removed (dropped by the chart in 0.12.0).
+- `componentValues.portal.docs` declared with optional string keys `installSettingsUrl`, `platformReviewUrl`, `builderGuideUrl`.
+- `krateo-observability.defaultAlerts`: `sessionRelay.enabled`, `sessionRelay.serviceName`, and `gate` added to alert/extraAlert item shapes.
+- `krateo-llm-usage-writer`: `observed.enabled`, `tenants.namespaceSelector`, `tenants.userLabel` (chart 0.2.0) and `costSources` (chart 0.3.0).
+- `otel-collector-daemonset.opentelemetry-collector.config.extraOtlpLogSources` (chart 0.1.51).
+- `selfservicePlatform`: `llm-budget-daily-usd-standard` and `llm-budget-daily-usd-trial` declared as named string properties.
+
+### Retraction coverage
+
+- `cmp-usage-collector` and `zendesk-provider-kog` added as retraction publishers; moves 3 pinned charts (cmp-usage-collector 0.8.0, zendesk-kog and zendesk-organisations 0.3.5) from unchecked to checked. Publishers 24 → 26.
+- `krateo-agentiko` repos added: `authn-agent`, `core-provider-agent`, `config-refs-mcp-server` (preparation; no released chart carries an annotation yet).
+- `team-environment` blueprint added (preparation; no release yet).
+- `gcp-virtual-machine-stack` added to the GCP blueprint publisher chart list.
+
+
 ## 0.3.443 — 2026-10-21
 
 ## 0.3.443
