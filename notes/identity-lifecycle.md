@@ -1,3 +1,27 @@
+## 0.10.0 — 2026-12-14
+
+## 0.10.0
+
+### Decider RBAC expansion for Access Requests page redesign
+
+Deciders now have read access to the resources required by the redesigned Access Requests page:
+
+- **Descriptions, Alerts, Inputs, Segmenteds** — readable by deciders regardless of whether `agentClientRequests.enabled` is set. Previously, `inputs` access was conditional on that flag.
+- **Tabs** — access remains conditional on `agentClientRequests.enabled` (no change).
+
+### Decider delete permission — Rejected requests only
+
+Deciders can now delete `AccessRequest` resources, subject to a narrowed policy:
+
+- Delete is permitted only on **Rejected** requests.
+- Deleting a **Pending** request is refused — doing so would constitute a silent rejection that bypasses the decided-by audit trail.
+- Deleting an **Approved** request is refused — it would erase the approval record and free the one-request-per-email guard.
+- The DELETE rule is on `accessrequests` only; `agentclientrequests` are unaffected.
+- ServiceAccounts remain outside the `isDecider` check.
+
+The `NamespacedValidatingPolicy` for decided-by validation is extended to handle `DELETE` operations when deciders are configured.
+
+
 ## 0.7.4 — 2026-12-07
 
 ## 0.7.4

@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.10.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.10.0) — 2026-12-14
+
+Deciders now have read access to the resources required by the redesigned Access Requests page:
+- **Descriptions, Alerts, Inputs, Segmenteds** — readable by deciders regardless of whether `agentClientRequests.enabled` is set. Previously, `inputs` access was conditional on that flag.
+- **Tabs** — access remains conditional on `agentClientRequests.enabled` (no change).
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.822](https://github.com/krateo-platformops/installer/releases/tag/0.3.822) — 2026-12-14
 
 - **child-platform-profile** line pinned to **0.2.138** (crd + profile + blueprint-rollout).
