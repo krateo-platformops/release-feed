@@ -1,3 +1,46 @@
+## 0.2.94 — 2026-12-14
+
+## 0.2.94
+
+### Alert and incident severity
+
+`Alert.spec.severity` is a new optional enum field (`Critical`, `High`, `Medium`, `Low`). The provider mirrors it on `status.severity`. When an Alert opens an incident, the severity is copied once into the incident's `status.severity` and the label `observability.krateo.io/severity`. It is written at incident creation only — reanalysis, Alert severity changes, and later firings attaching to an existing incident do not update it. Alerts without a severity yield incidents with no severity field or label. Existing incidents are not backfilled.
+
+**The Incident CRD must add `status.severity` with the same enum before this is fully operational.**
+
+### Alert `status.observedAnnotationsDigest`
+
+Alert implements `resource.AnnotationsDigestObserver` (provider-runtime v1.31), adding `status.observedAnnotationsDigest` to the Alert CRD. The controller now also reconciles on annotation changes via `JudgedAnnotationsChangedPredicate`. provider-runtime is bumped to v1.32.0.
+
+### Alert `status.observedGeneration`
+
+Alert now reports `status.observedGeneration` (provider-runtime v1.30). A refused Alert (`Ready=False, BlockedUntilSpecChange`) is no longer seen as stale by a parent composition rollup.
+
+### RCA answer schema and parser alignment
+
+`docs/rca-answer.schema.json` (JSON Schema draft 2020-12) documents the contract for the RCA agent's structured answer. A new lockstep test suite (`internal/report/schema_test.go`) holds the schema in sync with the sanitizers, covering every enum, limit, and boundary case.
+
+Parser alignment fixes shipped across three commits:
+- Non-finite `rootCause.confidence` values (NaN, infinity — as a number or string) are now dropped.
+- Enum nodes carry explicit types so null/boolean/list/object values are classified as wrong-type rather than out-of-range.
+- A number appearing in a string field is coerced rather than rejected.
+- `rootCause.confidence` strings that are not finite numbers are dropped; finite strings outside [0,1] are coerced.
+- `x-on-wrong-type` and `x-on-invalid` markers are now present on all nodes the parser reads, including inside `applyAction`'s conditional constraints.
+
+### Retraction of 0.2.93
+
+0.2.93 is retracted. It reported a refused Alert as `Ready=False / BlockedUntilSpecChange`, which `core-provider` compositions below 2.13.162 had no handling for. `retracted-versions.yaml` now pins 0.2.92 as the fallback, and `make check` enforces this.
+
+### CI workflow bump
+
+Shared reusable-workflow calls (`release-oci`, `release-notes`, `component-image-build`, `security`) move from `.github` 3.5.1 to 3.10.2 (pinned at commit `2be040f`).
+
+### Documentation
+
+- LLM spend usage example updated to read the agentgateway OTLP access log (ScopeName, ServiceName, tenant and cost_usd attributes) rather than parsing gateway stdout. `cost_usd` uses `toFloat64OrNull`; an absent value means the model is unpriced, not free.
+- Production cluster references in comments and docs renamed to a generic name.
+
+
 ## 0.2.49 — 2026-10-09
 
 ### 0.2.49

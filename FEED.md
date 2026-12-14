@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.94](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.94) — 2026-12-14
+
+`Alert.spec.severity` is a new optional enum field (`Critical`, `High`, `Medium`, `Low`). The provider mirrors it on `status.severity`. When an Alert opens an incident, the severity is copied once into the incident's `status.severity` and the label `observability.krateo.io/severity`. It is written at incident creation only — reanalysis, Alert severity changes, and later firings attaching to an existing incident do not update it. Alerts without a severity yield incidents with no severity field or label. Existing incidents are not backfilled.
+**The Incident CRD must add `status.severity` with the same enum before this is fully operational.**
+Alert implements `resource.AnnotationsDigestObserver` (provider-runtime v1.31), adding `status.observedAnnotationsDigest` to the Alert CRD. The controller now also reconciles on annotation changes via `JudgedAnnotationsChangedPredicate`. provider-runtime is bumped to v1.32.0.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/showback 0.12.1](https://github.com/krateo-platformops/showback/releases/tag/0.12.1) — 2026-12-14
 
 - Writer sources whose names look like typos of built-in names (e.g. `ledger_reader` instead of `ledger-reader`) are now logged as warnings at startup. Previously such a misconfiguration was silent and only surfaced as a 403 at runtime. No requests are rejected; custom names that don't resemble built-in names are unaffected.
