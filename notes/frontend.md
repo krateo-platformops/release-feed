@@ -1,3 +1,52 @@
+## 1.8.214 — 2026-12-15
+
+## 1.8.214
+
+### Actions
+
+- **Row-built targets for rest actions.** A `rest` action can now declare `target {apiVersion, resource, name, namespace}` with `${field}` placeholders that are filled from the clicked row at runtime. This overrides the path of the named ref while keeping its verb and payload. Rows missing any required field silently suppress the action rather than firing with an incomplete target.
+- **Typed-name confirmation.** A rest action's confirmation can require the user to type a specific value (`confirmation.typeToConfirm.value`) before the OK button is enabled. The value, alert text, and confirmation copy may also use `${field}` placeholders filled from the clicked row or submitting form.
+- **Row-aware confirmation text.** `${field}` placeholders in confirmation copy are resolved from the row or form at click time. A list field formats as "a, b and c" or "a, b, c and N more" in the viewer's language.
+- **`disabledReason` for buttons and row actions.** A `Button`'s `disabledReason` and row actions' `disabledWhenKey` + `disabledReason` now render the reason accessibly: disabled buttons are wrapped in a focusable note; disabled menu items show the reason beneath their label.
+- **Refused writes always show one plain sentence.** The `plainRefusal` opt-in is removed — every refused write now shows a plain title and one sentence (the action's `errorMessage` or a catalog default), with the HTTP status and server detail behind a collapsed "Details" disclosure. Any chart that relied on `plainRefusal` being absent (verbose toast) will now see the compact form.
+- **Copy action.** `actions.copy[{id, type: copy, text, successMessage}]` copies a data-driven value to the clipboard from a Button, Table, Listy, or Collapse row action. `text` supports `${field}` placeholders; a placeholder with no resolved value copies nothing and shows a toast. Works on plain-HTTP pages via the `execCommand` fallback.
+
+### Error messages
+
+- Raw error text is no longer shown on the widget render-error card, the session-expired modal, or the sign-in and callback pages. Each surface now shows a plain sentence (EN + IT). Closes #1087.
+- The server-reported reason on shell write errors is collapsed behind a "Details" disclosure instead of printed inline.
+
+### i18n — 344 new catalog keys (EN + IT)
+
+Both `en.json` and `it.json` now carry 4 208 keys. Areas covered:
+
+- Agents: registration journey, tabs, tool-server drawer, list columns, Edit / Duplicate / Delete actions (AGT-1, AGT-2, AGT-3)
+- Blueprints: list empty / refused / not-ready / certification states, Builder hub columns and next-step labels, Onboard entry, detail inputs, About and certification evidence (BP-1, BP-2, BLD-2, ONB-2, BPD-1, BPD-2)
+- Clusters: diagnosis button, empty-registry checklist, cluster cards, Show all, Open in Compositions, Re-check now (CLU-1, CLU-2)
+- Compositions: empty state, blueprint picker, failed state, conditions, status evidence, values, upgrade signal and resources graph (CMP-2, DET-1, DET-2, DET-3)
+- Incidents: next-step header, Delete incident confirmation, refused-Apply sentence (replaces Discard; old discard keys retained for existing charts)
+- Marketplace: install form summary and prerequisites (MKT-2)
+- Observability: failed-tab results and action buttons (OBS-2)
+- Resource page: Events card, failure states, owners, namespace link (RES-2, RES-3)
+- Service desk: empty queue and unavailable states (SD-1)
+- Dashboard: first-composition card, returning-page copy
+- Namespace activity history: no-access message
+- The `app.observability.state.<tab>.*` keys that were renamed before this release (never shipped) are removed.
+
+### Fixes
+
+- The row-built target example in the demo data now carries `allowedResources` correctly.
+- Upgrade-signal i18n keys aligned to core-provider's approval contract (DET-2).
+- Unused Krateo-certified evidence keys removed (no row is rendered until there is data).
+- One unused catalog key removed.
+- The typed-name input no longer shows placeholder text that looks like already-typed content.
+- A rest action target with only a verb (no `resourceRefId`) no longer declares a placeholder ref for filtering.
+
+### Internal
+
+- gitleaks false-positive on `PASSWORD_ALPHABET` (a character set constant, not a credential) suppressed by fingerprint; the constant itself is now computed rather than a literal string.
+
+
 ## 1.8.190 — 2026-12-08
 
 ## 1.8.190

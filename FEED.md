@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.214](https://github.com/krateo-platformops/frontend/releases/tag/1.8.214) — 2026-12-15
+
+- **Row-built targets for rest actions.** A `rest` action can now declare `target {apiVersion, resource, name, namespace}` with `${field}` placeholders that are filled from the clicked row at runtime. This overrides the path of the named ref while keeping its verb and payload. Rows missing any required field silently suppress the action rather than firing with an incomplete target.
+- **Typed-name confirmation.** A rest action's confirmation can require the user to type a specific value (`confirmation.typeToConfirm.value`) before the OK button is enabled. The value, alert text, and confirmation copy may also use `${field}` placeholders filled from the clicked row or submitting form.
+- **Row-aware confirmation text.** `${field}` placeholders in confirmation copy are resolved from the row or form at click time. A list field formats as "a, b and c" or "a, b, c and N more" in the viewer's language.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/authn 0.68.0](https://github.com/krateo-platformops/authn/releases/tag/0.68.0) — 2026-12-15
 
 authn can now record each person's last and previous sign-in times in a ConfigMap they can read but not write. The feature is **off by default** and activates only when `loginTimes.namespace` is set in values.
