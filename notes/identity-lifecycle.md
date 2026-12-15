@@ -1,3 +1,36 @@
+## 0.11.0 — 2026-12-15
+
+## 0.11.0
+
+### AccessRequest: reject reason
+
+Deciders can now set an optional `spec.rejectReason` (plain text, max 500 characters) when rejecting a request. The value is visible in the portal and copied to `status.rejectReason`. The validating policy refuses it on creates, on any decision other than Rejected, from non-deciders, and as a change without a simultaneous decision change. No rejection email is sent.
+
+### AccessRequest: confirmation resend
+
+`POST /request-access/api/v1/resend` lets a requester ask for another confirmation mail on a pending submission. A resend writes a second token slot (`status.nextTokenHash` / `nextExpiresAt`) rather than replacing the existing link, so a failed resend mail or a stranger's resend request cannot kill the link already in the requester's inbox. The first use of either live link promotes or clears the other. Rate limits are enforced per client, per address, and per request; the interval and budget are persisted on the resource.
+
+`GET /request-access/api/v1/config` now includes `confirmation.ttl` so public pages can display link lifetime.
+
+`accessRequest.intake.resendEnabled` (default `true`) retracts the resend route (404) and makes the controller drop resend tickets when set to `false`.
+
+### AccessRequest: Conflict retry
+
+A conflicting-username re-check now uses bounded exponential backoff with jitter (`accessRequest.conflictRetry`). Progress is visible in `status.conflict`. When retries are exhausted the Ready reason becomes `ConflictRetriesExhausted` and one Warning event is emitted; the regular poll still resolves a freed name.
+
+### UserLifecycle: foreground binding deletion
+
+The Deprovisioned phase now deletes RoleBindings and ClusterRoleBindings with `propagationPolicy: Foreground`, so the phase is not completed until all objects that name a binding as owner with `blockOwnerDeletion` are gone. Remaining bindings continue to appear in `status.remainingGrants`. New status field `pendingDependentDeletions` lists what is waiting; a binding that waits longer than `controller.foregroundDeletionWarnAfter` (default `10m`) gets one Warning event.
+
+### UserLifecycle: bounded label selection
+
+The `identity.krateo.io/user` label is now matched with `in (plain, bounded)`, where the bounded form is `usernames.Bounded(username, 56)` (requires **plumbing v1.58.0** or later). Objects carrying the hashed form are deleted only when their `identity.krateo.io/username` annotation matches the exact username; mismatches are skipped, counted in `status.skippedForeignMatches`, and warned about once. `UsernameNotLabelSafe` now fires only when neither form is a valid label value.
+
+### Chart fix: `networkPolicy.extraFrom` schema
+
+`intake.networkPolicy.extraFrom` items were an open object; typos (e.g. `podselector`) passed Helm validation and were refused by the API server. The schema now follows `networking.k8s.io/v1 NetworkPolicyPeer` and rejects unknown fields at every level. Valid rendered NetworkPolicies are unchanged.
+
+
 ## 0.10.0 — 2026-12-14
 
 ## 0.10.0

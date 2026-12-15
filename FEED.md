@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.11.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.11.0) — 2026-12-15
+
+Deciders can now set an optional `spec.rejectReason` (plain text, max 500 characters) when rejecting a request. The value is visible in the portal and copied to `status.rejectReason`. The validating policy refuses it on creates, on any decision other than Rejected, from non-deciders, and as a change without a simultaneous decision change. No rejection email is sent.
+`POST /request-access/api/v1/resend` lets a requester ask for another confirmation mail on a pending submission. A resend writes a second token slot (`status.nextTokenHash` / `nextExpiresAt`) rather than replacing the existing link, so a failed resend mail or a stranger's resend request cannot kill the link already in the requester's inbox. The first use of either live link promotes or clears the other. Rate limits are enforced per client, per address, and per request; the interval and budget are persisted on the resource.
+`GET /request-access/api/v1/config` now includes `confirmation.ttl` so public pages can display link lifetime.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.214](https://github.com/krateo-platformops/frontend/releases/tag/1.8.214) — 2026-12-15
 
 - **Row-built targets for rest actions.** A `rest` action can now declare `target {apiVersion, resource, name, namespace}` with `${field}` placeholders that are filled from the clicked row at runtime. This overrides the path of the named ref while keeping its verb and payload. Rows missing any required field silently suppress the action rather than firing with an incomplete target.
