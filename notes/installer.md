@@ -1,3 +1,16 @@
+## 0.3.825 — 2026-12-15
+
+### 0.3.825
+
+#### Component pin bumps
+
+- **showback 0.12.0 → 0.12.2** — chart 0.12.2 adds `compositionShowback.alert.unattributed.severity` and `compositionShowback.alert.stale.severity` (Alert `spec.severity`). Both keys are declared in the schema as a four-value enum with no default; a schema default would be materialised into every Installer CR by crdgen and would permanently override the chart's own Low/Medium defaults. The schema declares these as a closed node, so the pin alone would have been blocked by the coverage gate without the matching schema change.
+
+- **cmp-usage-collector 0.8.0 → 0.8.1** — the 0.8.1 chart drops the root-level `required` list, which made installer-emitted CRs unsatisfiable (the installer emits only keys named in `componentValues`; a chart value becomes a CRD default only where the schema declares one). The image default tag in `values.schema.json` is updated to 0.8.1 to match; running the old default would have silently deployed the previous image.
+
+- **frontend / frontend-crd / builder-gate 1.8.212 → 1.8.213** — adds a new-chat keyboard shortcut.
+
+
 ## 0.3.824 — 2026-12-15
 
 ## 0.3.824
