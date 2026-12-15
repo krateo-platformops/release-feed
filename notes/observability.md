@@ -1,3 +1,17 @@
+## 3.1.178 — 2026-12-15
+
+### krateo-audit-worm 0.1.14
+
+Both Alerts in `krateo-audit-worm` now carry a `severity` field, using the optional `spec.severity` added to the Alert CRD in `alert-provider-crd` 0.2.94.
+
+- `chain-not-ok` (audit chain integrity check failed — log may have been tampered with) is **Critical**.
+- `verifier-silent` (no verification for over an hour, not yet showing as broken) is **High**.
+
+Severity values are hardcoded literals in the template; no new values key is required. The `check-audit-verify` CI job enforces that every Alert in this chart declares one of the four valid severities (`Critical`, `High`, `Medium`, `Low`).
+
+Only the two Alert objects and the chart version label change in the rendered output.
+
+
 ## 3.1.177 — 2026-12-14
 
 ### krateo-observability 0.1.107

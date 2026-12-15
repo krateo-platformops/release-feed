@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.178](https://github.com/krateo-platformops/observability/releases/tag/3.1.178) — 2026-12-15
+
+Both Alerts in `krateo-audit-worm` now carry a `severity` field, using the optional `spec.severity` added to the Alert CRD in `alert-provider-crd` 0.2.94.
+- `chain-not-ok` (audit chain integrity check failed — log may have been tampered with) is **Critical**.
+- `verifier-silent` (no verification for over an hour, not yet showing as broken) is **High**.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.8.1](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.8.1) — 2026-12-15
 
 - **CRD admission: installer-shaped CRs are now accepted.** The root `required` constraint in `values.schema.json` caused the Helm chart to reject a valid CR that contained only the `collector`, `hostMeter`, `childReader`, and `showback.url` fields. Because Helm merges `values.yaml` before schema validation, the constraint provided no real protection at render time. It has been removed.
