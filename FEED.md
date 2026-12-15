@@ -1,3 +1,13 @@
+### [krateo-platformops/cmp-usage-collector 0.8.1](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.8.1) — 2026-12-15
+
+- **CRD admission: installer-shaped CRs are now accepted.** The root `required` constraint in `values.schema.json` caused the Helm chart to reject a valid CR that contained only the `collector`, `hostMeter`, `childReader`, and `showback.url` fields. Because Helm merges `values.yaml` before schema validation, the constraint provided no real protection at render time. It has been removed.
+- **At-least-one-enabled validation moved to a Helm unittest check.** A CEL rule on the root was intended to enforce that at least one component is enabled, but the CRD generator silently drops root-level `x-kubernetes-validations` when the root also carries a conditional `allOf`. That ineffective rule has been removed; the minimal-installer admission case and the planted control remain in the test suite.
+- Added a Helm unittest case covering the minimal installer CR (`installer-minimal_test.yaml`).
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.824](https://github.com/krateo-platformops/installer/releases/tag/0.3.824) — 2026-12-15
 
 **New pin key: `edgeInternalOnly`** (`chart/templates/_helpers.tpl`, `chart/values.schema.json`)
