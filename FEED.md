@@ -1,3 +1,12 @@
+### [krateo-platformops/showback 0.12.2](https://github.com/krateo-platformops/showback/releases/tag/0.12.2) — 2026-12-15
+
+The `showback-unattributed` and `showback-feed-stale` Prometheus alerts now carry a `spec.severity` field. `unattributed` defaults to `Low`; `feed-stale` defaults to `Medium`. Both values are configurable via `compositionShowback.alert.unattributed.severity` and `.stale.severity` in `values.yaml`, constrained to the alert-provider enum. A new CI step fails the build if any rendered observability Alert is missing a severity.
+The e2e "corrupted signature" token test was flaking roughly 1 run in 4. It previously corrupted a JWT by replacing the last base64url character, but the last character of a 342-character RS256 signature encodes only 2 significant bits; when those bits matched the replacement character `x`, the decoded signature was byte-identical and the token remained valid, causing the expected 401 to not appear. The test now flips a character in the middle of the signature and aborts if the resulting token is unchanged. A deterministic unit test for single-byte signature corruption was also added.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.178](https://github.com/krateo-platformops/observability/releases/tag/3.1.178) — 2026-12-15
 
 Both Alerts in `krateo-audit-worm` now carry a `severity` field, using the optional `spec.severity` added to the Alert CRD in `alert-provider-crd` 0.2.94.
