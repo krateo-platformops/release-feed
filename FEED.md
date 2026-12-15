@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.824](https://github.com/krateo-platformops/installer/releases/tag/0.3.824) — 2026-12-15
+
+**New pin key: `edgeInternalOnly`** (`chart/templates/_helpers.tpl`, `chart/values.schema.json`)
+A new boolean pin key `edgeInternalOnly` is now read by `inst.isExposed`, the chart's single definition of "browser-exposed through the Gateway". When set to `true` on a component, the HTTPRoute, the Gateway listener, and the certificate SAN are all withheld together — preventing the drift that caused #1542 (a route with no matching listener). The key is declared in `values.schema.json` (components[] grows from 49 to 50 declared keys); `components[]` is a closed schema, so an undeclared key would be pruned silently through the CR path.
+No pinned component sets `edgeInternalOnly` yet. This release ships the mechanism only so that future internal-only components can declare their intent in data rather than earning a hardcoded name exception in the chart.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.823](https://github.com/krateo-platformops/installer/releases/tag/0.3.823) — 2026-12-15
 
 - **`cdcPool` is now a real map.** `childKrateo.coreProvider.cdcPool` was previously a closed object accepting only `pages`; any other pool name (e.g. `observability`, `agentiko`) was silently pruned by the apiserver. It is now `additionalProperties`-keyed by pool name, with `pages` required on each entry. CRs that already set only `pages` are byte-identical after the change. (#1744)

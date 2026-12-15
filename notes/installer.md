@@ -1,3 +1,28 @@
+## 0.3.824 — 2026-12-15
+
+## 0.3.824
+
+### Chart
+
+**New pin key: `edgeInternalOnly`** (`chart/templates/_helpers.tpl`, `chart/values.schema.json`)
+
+A new boolean pin key `edgeInternalOnly` is now read by `inst.isExposed`, the chart's single definition of "browser-exposed through the Gateway". When set to `true` on a component, the HTTPRoute, the Gateway listener, and the certificate SAN are all withheld together — preventing the drift that caused #1542 (a route with no matching listener). The key is declared in `values.schema.json` (components[] grows from 49 to 50 declared keys); `components[]` is a closed schema, so an undeclared key would be pruned silently through the CR path.
+
+No pinned component sets `edgeInternalOnly` yet. This release ships the mechanism only so that future internal-only components can declare their intent in data rather than earning a hardcoded name exception in the chart.
+
+### Schema
+
+**keycloak-config-kog: declare `restDefinitions.userrealmrolemapping`**
+
+`restDefinitions` is `additionalProperties: false`. The upcoming `keycloak-config-kog` 0.21.1 adds `restDefinitions.userrealmrolemapping` and defaults it `enabled: true`. The key is now declared in `values.schema.json` ahead of the pin so the componentvalues coverage check passes and so that `enabled: false` can be set through the Installer CR without being pruned silently. No default is added; no pin is changed.
+
+### Dependency pins
+
+- **alert-provider / alert-provider-crd 0.2.92 → 0.2.94**: adds `spec.severity` and `status.severity` (enum: Critical, High, Medium, Low) to the Alert CRD. No chart values changed; no componentValues schema update required. The enum aligns with `incidents.status.severity` from incident-provider-crd 0.19.0.
+
+- **krateo-observability 0.1.104 → 0.1.107**: adds `defaultAlerts.sessionRelay.{enabled,serviceName}`. Both keys were already declared in the installer schema. `sessionRelay.enabled` is absent from the chart's `values.yaml`, so the heartbeat-silence alert ships disabled. No new defaults added.
+
+
 ## 0.3.823 — 2026-12-15
 
 ## 0.3.823
