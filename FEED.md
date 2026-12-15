@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.68.0](https://github.com/krateo-platformops/authn/releases/tag/0.68.0) — 2026-12-15
+
+authn can now record each person's last and previous sign-in times in a ConfigMap they can read but not write. The feature is **off by default** and activates only when `loginTimes.namespace` is set in values.
+What it does at each successful sign-in (basic, OIDC, LDAP, OAuth):
+- Creates `ConfigMap login-times-<h>` (where `<h>` is the first 16 hex digits of SHA-256 of the username) in `loginTimes.namespace` with fields `lastLogin` and `previousLogin` (RFC 3339 UTC). `previousLogin` is empty on a first sign-in.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.177](https://github.com/krateo-platformops/observability/releases/tag/3.1.177) — 2026-12-14
 
 The `Alert` CRD gains an optional `spec.severity` field (accepted values: `Critical`, `High`, `Medium`, `Low`; no default). Incidents created from an alert copy its severity. The field is validated by the schema and omitted from rendered Alert CRs when not set, so existing alerts without it are unaffected.

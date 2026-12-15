@@ -1,3 +1,31 @@
+## 0.68.0 — 2026-12-15
+
+## 0.68.0
+
+### Sign-in timestamp recording
+
+authn can now record each person's last and previous sign-in times in a ConfigMap they can read but not write. The feature is **off by default** and activates only when `loginTimes.namespace` is set in values.
+
+What it does at each successful sign-in (basic, OIDC, LDAP, OAuth):
+
+- Creates `ConfigMap login-times-<h>` (where `<h>` is the first 16 hex digits of SHA-256 of the username) in `loginTimes.namespace` with fields `lastLogin` and `previousLogin` (RFC 3339 UTC). `previousLogin` is empty on a first sign-in.
+- Creates a `Role` and `RoleBinding` giving the person `get` access to that one ConfigMap and nothing else.
+- All three objects carry an `ownerReference` (with `blockOwnerDeletion`) to the RoleBinding, so deleting the RoleBinding with foreground propagation removes the ConfigMap and Role together.
+- Objects are labelled `identity.krateo.io/user=<username>` (bounded to 56 characters for label validity) and annotated `identity.krateo.io/username=<username>` (full value, always present).
+- The ConfigMap stores a digest of the identity claim, so a new identity under the same username does not inherit the previous holder's `previousLogin`.
+- A write failure is logged without exposing the username and never causes the sign-in itself to fail.
+
+**New RBAC requirements for the authn service account:**
+- `update` on `rolebindings/finalizers`
+- `delete` on `Roles` (used only to clean up an orphaned Role when its RoleBinding creation fails)
+
+New Helm values: `loginTimes.namespace` (string, empty = disabled) plus the full schema in `values.schema.json`. A new template `helm/authn/templates/login-times.yaml` provisions the supporting RBAC.
+
+### Documentation
+
+Internal cluster and tenant names were removed from docs while keeping the commit provenance intact.
+
+
 ## 0.63.0 — 2026-12-08
 
 ## 0.63.0
