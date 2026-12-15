@@ -1,3 +1,36 @@
+## 0.3.823 — 2026-12-15
+
+## 0.3.823
+
+### Schema changes
+
+- **`cdcPool` is now a real map.** `childKrateo.coreProvider.cdcPool` was previously a closed object accepting only `pages`; any other pool name (e.g. `observability`, `agentiko`) was silently pruned by the apiserver. It is now `additionalProperties`-keyed by pool name, with `pages` required on each entry. CRs that already set only `pages` are byte-identical after the change. (#1744)
+
+- **Alert severity enum declared in both `alerts[]` and `extraAlerts[]`.** `componentValues.krateo-observability.defaultAlerts.alerts[].severity` and `.extraAlerts[].severity` now carry `enum: [Critical, High, Medium, Low]`. Values are case-sensitive; `critical` is refused. (#1744)
+
+- **`identity-lifecycle` gains `conflictRetry` and `foregroundDeletionWarnAfter`.** Four new keys under `componentValues['identity-lifecycle']`: `accessRequest.conflictRetry.{backoffBase, backoffMax, maxAttempts}` and `controller.foregroundDeletionWarnAfter`. All are optional; nothing needs setting on existing clusters. (#1743)
+
+- **`gatedActions.validationActions` declared** (node-level and per-entry) for `child-platform-profile`. `entryValidationActions`, which does not exist in the upstream chart, is removed. (#1741)
+
+- **`identity-lifecycle` `accessRequest` gains `repeatNotice` and resend keys.** Nine new keys declared so closed objects do not prune them silently. Duration fields carry the `^([0-9]+(\.[0-9]+)?(h|m|s))+$` pattern. (#1739)
+
+- **Per-component `workers` key added.** `spec.controller.workers` (integer ≥ 1) is now a valid pin key on each component. No rendered output changes until a component sets it. (#1738)
+
+### Pins
+
+- **`child-platform-profile-crd`, `child-platform-profile`, `blueprint-rollout` → 0.2.140.** Key changes in this chart version: step-up gating defaults to on (13 Deny / 2 Audit); `cdcPool` becomes a map in the CRD; the child installer moves 0.3.806 → 0.3.822. The `access-requests-page` component requires `identityLifecycle`; children without that feature will have its `CompositionDefinition` pruned and instances uninstalled — this is deliberate, as tenant platforms do not expose access requests and no data or PVC was involved. (#1745)
+
+- **`incident-provider` and `incident-provider-crd` → 0.19.0.** The Incident CRD gains `status.severity` (optional enum Critical|High|Medium|Low). This is tag 1 of the severity chain; `alert-provider` 0.2.94 waits behind a gate that must confirm the new CRD field is served before that pin lands. (#1742)
+
+- **`showback` 0.9.0 → 0.12.0 and `krateo-llm-usage-writer` 0.1.6 → 0.3.1.** Schema already covered both; version-only change. `clickhouse.password` is intentionally left undeclared — use `clickhouse.existingSecret` instead. (#1736)
+
+- **`identity-lifecycle` and `identity-lifecycle-crd` → 0.10.0.** Crosses 0.9.0 (adds `accessRequest.repeatNotice`) and 0.10.0 (decider Role reads more widgets, `DELETE` added to decided-by policy). `repeatNotice` ships disabled on demo to avoid sending mail with an empty `signInUrl`. (#1740)
+
+### Tooling / gates
+
+- **`check-cdc-resources-contract.py`** now allows `spec.chart.digest` and `spec.chart.archiveDigest`, which core-provider has supported since #846/#867. The RULE 1b falsifier now plants `zzzNeverAField` instead of a real field, making the control unrottable. (#1737)
+
+
 ## 0.3.822 — 2026-12-14
 
 ## 0.3.822

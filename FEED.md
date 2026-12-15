@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.823](https://github.com/krateo-platformops/installer/releases/tag/0.3.823) — 2026-12-15
+
+- **`cdcPool` is now a real map.** `childKrateo.coreProvider.cdcPool` was previously a closed object accepting only `pages`; any other pool name (e.g. `observability`, `agentiko`) was silently pruned by the apiserver. It is now `additionalProperties`-keyed by pool name, with `pages` required on each entry. CRs that already set only `pages` are byte-identical after the change. (#1744)
+- **Alert severity enum declared in both `alerts[]` and `extraAlerts[]`.** `componentValues.krateo-observability.defaultAlerts.alerts[].severity` and `.extraAlerts[].severity` now carry `enum: [Critical, High, Medium, Low]`. Values are case-sensitive; `critical` is refused. (#1744)
+- **`identity-lifecycle` gains `conflictRetry` and `foregroundDeletionWarnAfter`.** Four new keys under `componentValues['identity-lifecycle']`: `accessRequest.conflictRetry.{backoffBase, backoffMax, maxAttempts}` and `controller.foregroundDeletionWarnAfter`. All are optional; nothing needs setting on existing clusters. (#1743)
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.11.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.11.0) — 2026-12-15
 
 Deciders can now set an optional `spec.rejectReason` (plain text, max 500 characters) when rejecting a request. The value is visible in the portal and copied to `status.rejectReason`. The validating policy refuses it on creates, on any decision other than Rejected, from non-deciders, and as a change without a simultaneous decision change. No rejection email is sent.
