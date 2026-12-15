@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.826](https://github.com/krateo-platformops/installer/releases/tag/0.3.826) — 2026-12-15
+
+- **selfservice-status 0.2.132 → 0.2.142** — chart gains `childAccess.enabled`, which adds a `childAccess` stage to the selfservice-status RESTAction. `componentValues.selfservice-status.childAccess` is now declared in the schema; no installer default is set to avoid the CR overriding the chart's own `values.yaml`.
+- **trial-reaper 0.2.116 → 0.2.142** — chart gains `creditSync.enabled` and `creditSync.rbac.aggregateToKyverno` (4 new keys, nothing removed). `componentValues.trial-reaper.creditSync` is now declared in the schema; no installer default is set for the same reason.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.825](https://github.com/krateo-platformops/installer/releases/tag/0.3.825) — 2026-12-15
 
 - **showback 0.12.0 → 0.12.2** — chart 0.12.2 adds `compositionShowback.alert.unattributed.severity` and `compositionShowback.alert.stale.severity` (Alert `spec.severity`). Both keys are declared in the schema as a four-value enum with no default; a schema default would be materialised into every Installer CR by crdgen and would permanently override the chart's own Low/Medium defaults. The schema declares these as a closed node, so the pin alone would have been blocked by the coverage gate without the matching schema change.
