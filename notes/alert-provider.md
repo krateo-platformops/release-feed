@@ -1,3 +1,12 @@
+## 0.2.103 — 2026-12-21
+
+## 0.2.103
+
+### Bug fixes
+
+- **Incident analysis no longer fails mid-run with 401 errors.** The service JWT used for A2A calls was cached until one minute before expiry, but long analysis runs could outlast it once it was forwarded to the agent. The JWT is now reused only if it will remain valid for the full duration of the call; otherwise a fresh one is fetched. A failed exchange falls back to the still-valid cached JWT rather than failing immediately.
+
+
 ## 0.2.94 — 2026-12-14
 
 ## 0.2.94

@@ -1,3 +1,11 @@
+### [krateo-platformops/alert-provider 0.2.103](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.103) — 2026-12-21
+
+- **Incident analysis no longer fails mid-run with 401 errors.** The service JWT used for A2A calls was cached until one minute before expiry, but long analysis runs could outlast it once it was forwarded to the agent. The JWT is now reused only if it will remain valid for the full duration of the call; otherwise a fresh one is fetched. A failed exchange falls back to the still-valid cached JWT rather than failing immediately.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.188](https://github.com/krateo-platformops/observability/releases/tag/3.1.188) — 2026-12-21
 
 **Fix: kubelet metrics collection fails on clusters where node names do not resolve in DNS.**
