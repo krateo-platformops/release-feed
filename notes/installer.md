@@ -1,3 +1,17 @@
+## 0.3.937 — 2026-12-21
+
+## 0.3.937
+
+### Bug fixes
+
+**Fresh installs now carry all composition-relevant top-level keys onto the Installer CR.**
+Previously, values passed via `helm install -f values.yaml` for `adminsGroups`, `authn`, `externalDns`, `groupsFullPath`, `groupsFullPathTransition`, `localModel`, and `selfservicePlatform` were accepted by Helm but silently dropped — they never appeared on the resulting CR (#1187). This is now fixed: all seven keys are written through on a fresh install. Where none are set, the CR receives only the chart's own defaults.
+
+A new CI check (`check-self-cr-carries-keys.yaml`) fails the build whenever a top-level schema key is added without being either carried or explicitly excluded with a documented reason, preventing this class of regression going forward.
+
+**Note:** the upgrade path is handled separately (#1945) and is not part of this release.
+
+
 ## 0.3.936 — 2026-12-21
 
 ### Schema: new optional `selfservicePlatform` keys

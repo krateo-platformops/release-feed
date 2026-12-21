@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.937](https://github.com/krateo-platformops/installer/releases/tag/0.3.937) — 2026-12-21
+
+**Fresh installs now carry all composition-relevant top-level keys onto the Installer CR.**
+Previously, values passed via `helm install -f values.yaml` for `adminsGroups`, `authn`, `externalDns`, `groupsFullPath`, `groupsFullPathTransition`, `localModel`, and `selfservicePlatform` were accepted by Helm but silently dropped — they never appeared on the resulting CR (#1187). This is now fixed: all seven keys are written through on a fresh install. Where none are set, the CR receives only the chart's own defaults.
+A new CI check (`check-self-cr-carries-keys.yaml`) fails the build whenever a top-level schema key is added without being either carried or explicitly excluded with a documented reason, preventing this class of regression going forward.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.11.4](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.11.4) — 2026-12-21
 
 **Rolling showback and cmp-usage-collector together no longer causes a crash loop.**
