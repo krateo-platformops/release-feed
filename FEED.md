@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.18.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.18.0) — 2026-12-21
+
+**Transport-failure URLs leaked into audit records (issue 543).** When `http.Client.Do` encountered a transport error (connection refused, TLS failure, DNS error), Go's `*url.Error` embedded the full request URL — including path and query — in the rendered error string. Because transport failures carry no HTTP status code, they bypassed the provenance split that keeps vendor response text out of internal error text. `emitAudit` wrote this string directly into `Event.Message`, which is retained for 730 days and not reduced by the existing `ServerAddress` sanitisation.
+A new `restclient.StripURL` helper unwraps `*url.Error` structurally (by Op and underlying cause, not by matching text) and is applied centrally in `emitAudit`, so no individual call site has to remember. The transport cause retains host:port, which the audit contract permits.
+Every `rest.write` audit event with a failure outcome and `status_code 0` between releases 0.41.0 and 1.17.0 inclusive may contain a URL in `Event.Message`. `StripURL` cannot clean already-written records because it operates on the error value, not on rendered text.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.936](https://github.com/krateo-platformops/installer/releases/tag/0.3.936) — 2026-12-21
 
 Three optional keys are added to the `selfservicePlatform` section of `values.schema.json`. None has a default value and none is required unless OpenStack sign-in federation is enabled in the selfservice chart.
