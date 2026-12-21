@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.104](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.104) — 2026-12-21
+
+The observer ClusterRole previously granted `get`, `list`, and `watch` on every resource across every API group, including Secrets and exec/attach/portforward/proxy subresources. It now grants those verbs only on the core group's named resources and on the groups listed in `observer.apiGroups`, plus any rules in the new `observer.extraRules` field.
+A new admission guard rejects `extraRules` entries at Helm render time if they would grant access to Secrets, session/proxy/token subresources (including wildcard forms), wildcard API groups, non-resource URL wildcards (bare `/*` or `*`), any verb other than `get`/`list`/`watch`, `resourceNames` restrictions, or incomplete entries. The guard can be lifted by setting `observer.allowSensitiveRules: true` (default `false`).
+A prefix non-resource URL such as `/healthz/*` is permitted; only bare wildcard paths (`/*`, `*`) are blocked.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.941](https://github.com/krateo-platformops/installer/releases/tag/0.3.941) — 2026-12-21
 
 - Removed internal cluster names from `docs/` and `README.md`; all performance measurements are now described generically as "the measured GKE cluster". A new CI check (`check-no-internal-cluster-names-in-docs`) fails the build if any numbered internal cluster name is re-introduced.

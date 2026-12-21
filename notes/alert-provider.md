@@ -1,3 +1,20 @@
+## 0.2.104 — 2026-12-21
+
+## 0.2.104
+
+### Chart / RBAC
+
+The observer ClusterRole previously granted `get`, `list`, and `watch` on every resource across every API group, including Secrets and exec/attach/portforward/proxy subresources. It now grants those verbs only on the core group's named resources and on the groups listed in `observer.apiGroups`, plus any rules in the new `observer.extraRules` field.
+
+A new admission guard rejects `extraRules` entries at Helm render time if they would grant access to Secrets, session/proxy/token subresources (including wildcard forms), wildcard API groups, non-resource URL wildcards (bare `/*` or `*`), any verb other than `get`/`list`/`watch`, `resourceNames` restrictions, or incomplete entries. The guard can be lifted by setting `observer.allowSensitiveRules: true` (default `false`).
+
+A prefix non-resource URL such as `/healthz/*` is permitted; only bare wildcard paths (`/*`, `*`) are blocked.
+
+Refused reads are recorded in `missingContext` and reduce confidence as before.
+
+**Required action:** review your `values.yaml` and populate `observer.apiGroups` with the API groups the analysis actually needs to read. Any previously implicit access to Secrets or sensitive subresources will no longer be granted.
+
+
 ## 0.2.103 — 2026-12-21
 
 ## 0.2.103
