@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.939](https://github.com/krateo-platformops/installer/releases/tag/0.3.939) — 2026-12-21
+
+- **krateo-capability-roles** 0.7.15 → 0.7.18 and **krateo-tag-governance** 0.7.16 → 0.7.18 (same release for both).
+Both charts now accept full-path group names as page readers and add a new key: `portal.tenantGroups`. This is a deny list of groups that may never read the administration page (chart default: `["tenants"]`). The key is declared in the installer schema; no value is set by the installer itself, so the chart default applies unless you override it.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.189](https://github.com/krateo-platformops/observability/releases/tag/3.1.189) — 2026-12-21
 
 The default OTel collector image now comes from GHCR (the upstream registry) instead of the previous registry. Any deployment that does not pin `image.repository` will pull from the new location after upgrade.
