@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.941](https://github.com/krateo-platformops/installer/releases/tag/0.3.941) — 2026-12-21
+
+- Removed internal cluster names from `docs/` and `README.md`; all performance measurements are now described generically as "the measured GKE cluster". A new CI check (`check-no-internal-cluster-names-in-docs`) fails the build if any numbered internal cluster name is re-introduced.
+- Removed `docs/runbooks/demo-parity-plan.md` (internal document, no longer relevant publicly).
+- Marked `docs/design/audit5-admission-webhook.md` as `publish: false` — the design is still under review.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.940](https://github.com/krateo-platformops/installer/releases/tag/0.3.940) — 2026-12-21
 
 New optional keys in `values.schema.json` — no defaults, no breaking changes:
