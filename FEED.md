@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.938](https://github.com/krateo-platformops/installer/releases/tag/0.3.938) — 2026-12-21
+
+**`vertexAI.enabled` now defaults to `false`.**
+Enabling Vertex AI now requires an explicit credential choice:
+- **`vertexAI.secretName`** — a Kubernetes Secret containing a JSON credential file, or
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.937](https://github.com/krateo-platformops/installer/releases/tag/0.3.937) — 2026-12-21
 
 **Fresh installs now carry all composition-relevant top-level keys onto the Installer CR.**

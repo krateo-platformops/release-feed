@@ -1,3 +1,25 @@
+## 0.3.938 — 2026-12-21
+
+### Breaking
+
+**`vertexAI.enabled` now defaults to `false`.**
+
+Enabling Vertex AI now requires an explicit credential choice:
+
+- **`vertexAI.secretName`** — a Kubernetes Secret containing a JSON credential file, or
+- **`vertexAI.ambient: true`** — opt in to using the pod's workload identity.
+
+Installs that previously relied on node identity (i.e. `enabled: true` with no `secretName`) must add `vertexAI.ambient: true` before upgrading. Without one of these two settings, the chart render is refused.
+
+### Changes
+
+- Added a credential guard in `feature-dependencies.yaml` that blocks rendering when Vertex AI is enabled but no credential source is provided.
+- Added helm tests covering the new default-off behaviour and credential guard (`vertexai_default_off_test.yaml`, `vertexai_credential_guard_test.yaml`).
+- Updated `values.yaml`, `values-agent-only.yaml`, and example values files to reflect the new defaults.
+- Schema (`values.schema.json`) updated to describe `vertexAI.ambient` and `vertexAI.secretName`.
+- Documentation in `docs/configuration.md` and `docs/usage.md` updated to explain the new credential options.
+
+
 ## 0.3.937 — 2026-12-21
 
 ## 0.3.937
