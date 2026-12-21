@@ -1,3 +1,12 @@
+### [krateo-platformops/frontend 1.8.231](https://github.com/krateo-platformops/frontend/releases/tag/1.8.231) — 2026-12-21
+
+- Added translations (EN + IT) for service desk reply strings and the audit page's privileged-access user label (keys requests 95 and 101).
+- Added translations (EN + IT) for the alerts and incidents pages' scope line covering every-namespace and no-namespace states (keys request 102).
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/authn 0.79.0](https://github.com/krateo-platformops/authn/releases/tag/0.79.0) — 2026-12-21
 
 **Fix: renewal loop busy-looped and demanded unnecessary OTPs once the grant neared its end**

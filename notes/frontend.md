@@ -1,3 +1,11 @@
+## 1.8.231 — 2026-12-21
+
+### i18n
+
+- Added translations (EN + IT) for service desk reply strings and the audit page's privileged-access user label (keys requests 95 and 101).
+- Added translations (EN + IT) for the alerts and incidents pages' scope line covering every-namespace and no-namespace states (keys request 102).
+
+
 ## 1.8.214 — 2026-12-15
 
 ## 1.8.214
