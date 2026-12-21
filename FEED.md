@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.940](https://github.com/krateo-platformops/installer/releases/tag/0.3.940) — 2026-12-21
+
+New optional keys in `values.schema.json` — no defaults, no breaking changes:
+- **`demo-pricing.priceSet`** — selects which price set the chart uses; required by the demo-pricing chart from its 0.2.0 release. Without this key, that chart version will reject the values.
+- **`identity-lifecycle.accessRequest.crm`** — new location for the Hubspot access-request config (previously `identity-lifecycle.accessRequest.hubspot`, read from 0.19.0 of that chart).
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/snowplow 1.12.96](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.96) — 2026-12-21
 
 **Owned Secret with no credential is now rejected, not passed through anonymously** (#1801)

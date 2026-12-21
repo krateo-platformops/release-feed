@@ -1,3 +1,21 @@
+## 0.3.940 — 2026-12-21
+
+## 0.3.940
+
+### Schema additions
+
+New optional keys in `values.schema.json` — no defaults, no breaking changes:
+
+- **`demo-pricing.priceSet`** — selects which price set the chart uses; required by the demo-pricing chart from its 0.2.0 release. Without this key, that chart version will reject the values.
+- **`identity-lifecycle.accessRequest.crm`** — new location for the Hubspot access-request config (previously `identity-lifecycle.accessRequest.hubspot`, read from 0.19.0 of that chart).
+- **`krateo-keycloak-realm.realm.smtp.credentialsSecret.externalSecret`** — allows the realm chart to provision the SMTP mail Secret from an external secret store (supported in the chart's next release).
+- **`backup-copy jobs[].source.externalSecret.accessKeyIdRemoteProperty`**, **`secretAccessKeyRemoteProperty`**, and **`git-provider-token.privateKeyStore.remoteProperty`** — specify which field to read when an external store returns a JSON blob.
+
+### Tests
+
+Five new Helm unit tests covering the above additions, plus a test pinning that an empty `otel-collector-daemonset` tolerations list is passed through correctly to the component.
+
+
 ## 0.3.939 — 2026-12-21
 
 ### Dependency pins
