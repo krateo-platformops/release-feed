@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.189](https://github.com/krateo-platformops/observability/releases/tag/3.1.189) — 2026-12-21
+
+The default OTel collector image now comes from GHCR (the upstream registry) instead of the previous registry. Any deployment that does not pin `image.repository` will pull from the new location after upgrade.
+The `otel-collector-daemonset` chart now deploys the collector as a true DaemonSet, placing one agent pod on every node. Previously the chart did not guarantee per-node placement.
+The ClickHouse TTL for the `krateo_audit` table has been raised from its previous value to 730 days (2 years). The TTL is applied at deploy time; no manual ClickHouse migration is required, but be aware that the table will now retain data for longer, which increases disk usage over time.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/openbao 0.1.0](https://github.com/krateo-platformops/openbao/releases/tag/0.1.0) — 2026-12-21
 
 Helm chart for deploying OpenBao as a Raft HA cluster on Kubernetes, with declarative unseal, transit key management, and consumer policy provisioning.

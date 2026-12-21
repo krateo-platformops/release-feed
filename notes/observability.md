@@ -1,3 +1,32 @@
+## 3.1.189 — 2026-12-21
+
+## otel-collector-daemonset 0.1.56
+
+### Changed default collector image registry
+
+The default OTel collector image now comes from GHCR (the upstream registry) instead of the previous registry. Any deployment that does not pin `image.repository` will pull from the new location after upgrade.
+
+### DaemonSet mode: node agent on every node
+
+The `otel-collector-daemonset` chart now deploys the collector as a true DaemonSet, placing one agent pod on every node. Previously the chart did not guarantee per-node placement.
+
+### `krateo_audit` TTL extended to 730 days
+
+The ClickHouse TTL for the `krateo_audit` table has been raised from its previous value to 730 days (2 years). The TTL is applied at deploy time; no manual ClickHouse migration is required, but be aware that the table will now retain data for longer, which increases disk usage over time.
+
+### Toleration schema fix
+
+The DaemonSet chart's `values.schema.json` toleration field previously included enum constraints that were too restrictive. These have been removed so arbitrary toleration values validate correctly.
+
+### Other
+
+- All four collector charts (`daemonset`, `export`, `gateway`, `tailsampling`) bump their collector image reference to the GHCR default.
+- Docs updated: `configuration.md`, `overview.md`, `gateway.md`, `export.md`, `log.md`, `clickhouse-disk-full.md`, `audit-reconcile-join/README.md`.
+- New render tests for collector priority (`collector-priority-render.py`) and expanded sender render tests (`export-senders-render.py`).
+- OTLP log routing test significantly expanded.
+- Tenant-shipper tests pin to the 0.1.55 published artifact.
+
+
 ## 3.1.188 — 2026-12-21
 
 ### otel-collector-daemonset 0.1.55
