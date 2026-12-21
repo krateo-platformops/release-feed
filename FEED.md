@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.942](https://github.com/krateo-platformops/installer/releases/tag/0.3.942) — 2026-12-21
+
+Fifteen dependency pins updated for a fresh install. No value or schema key that an install must set has been added, removed, or changed.
+- **alert-provider + crd** → 0.2.103
+- **keycloak + keycloak-operator** → 0.12.0 (`gkeEnvironment: true` is now rejected by name)
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.104](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.104) — 2026-12-21
 
 The observer ClusterRole previously granted `get`, `list`, and `watch` on every resource across every API group, including Secrets and exec/attach/portforward/proxy subresources. It now grants those verbs only on the core group's named resources and on the groups listed in `observer.apiGroups`, plus any rules in the new `observer.extraRules` field.

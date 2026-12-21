@@ -1,3 +1,20 @@
+## 0.3.942 — 2026-12-21
+
+## 0.3.942
+
+### Component pin updates
+
+Fifteen dependency pins updated for a fresh install. No value or schema key that an install must set has been added, removed, or changed.
+
+- **alert-provider + crd** → 0.2.103
+- **keycloak + keycloak-operator** → 0.12.0 (`gkeEnvironment: true` is now rejected by name)
+- **frontend, frontend-crd, builder-gate** → 1.8.231 (one optional Form field added)
+- **agentiko-mcp-server** → 0.3.4 (accepts full-path group names)
+- **authn + crd** → 0.79.0
+- **oasgen-provider + crd, controller-render-service** → 1.18.0 (failed calls no longer write their URL into the audit record)
+- **snowplow + crd** → 1.12.96
+
+
 ## 0.3.941 — 2026-12-21
 
 ## 0.3.941
