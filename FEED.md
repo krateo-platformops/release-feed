@@ -1,3 +1,13 @@
+### [krateo-platformops/openbao 0.1.0](https://github.com/krateo-platformops/openbao/releases/tag/0.1.0) — 2026-12-21
+
+Helm chart for deploying OpenBao as a Raft HA cluster on Kubernetes, with declarative unseal, transit key management, and consumer policy provisioning.
+- **shamir** — init and unseal driven by the chart; shares are distributed to waiting followers after the leader unseals. A periodic CronJob re-reconciles a Shamir cluster after operators unseal it manually. The root token is published as PGP ciphertext.
+- **kmip** — OpenBao's built-in KMIP seal; client certificate and private key supplied via Secret reference. Certificate expiry is published to a status ConfigMap (days remaining, `notAfter`); the status Job fails when fewer than `unseal.kmip.clientCertificate.warnDays` days remain.
+
+[full note](notes/openbao.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.938](https://github.com/krateo-platformops/installer/releases/tag/0.3.938) — 2026-12-21
 
 **`vertexAI.enabled` now defaults to `false`.**

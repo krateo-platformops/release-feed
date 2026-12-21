@@ -1,0 +1,37 @@
+## 0.1.0 — 2026-12-21
+
+## 0.1.0 — first release
+
+Helm chart for deploying OpenBao as a Raft HA cluster on Kubernetes, with declarative unseal, transit key management, and consumer policy provisioning.
+
+### Unseal modes
+
+- **shamir** — init and unseal driven by the chart; shares are distributed to waiting followers after the leader unseals. A periodic CronJob re-reconciles a Shamir cluster after operators unseal it manually. The root token is published as PGP ciphertext.
+- **kmip** — OpenBao's built-in KMIP seal; client certificate and private key supplied via Secret reference. Certificate expiry is published to a status ConfigMap (days remaining, `notAfter`); the status Job fails when fewer than `unseal.kmip.clientCertificate.warnDays` days remain.
+- **custom** — generic seal with plain settings, Secret-sourced files or env vars, and an optional plugin. Settings that look like credentials or key material are rejected.
+
+Provider modes (AWS, GCP, Azure) and S3 backup refuse an empty credential reference unless `ambientIdentity` is set explicitly or a workload-identity value is provided. This prevents accidental unauthenticated calls.
+
+### Transit key management
+
+Declarative transit keys with consumer policies. Notable defaults:
+
+- `transit.disableUpsert` defaults to **true** — `disable_upsert` is set on `transit/config/keys` at reconcile time, so `encrypt` will not silently re-create a deleted key. Set to `false` to restore the OpenBao default.
+- `consumers[].policy.listKeys` is **opt-in** — consumers do not get `list` on `transit/keys` unless explicitly enabled.
+
+### KV v2 (opt-in)
+
+An optional KV v2 mount (`kv`) can be enabled. Consumer KV policies (`consumers[].policy.kv`) accept exact paths only; globs and `..` are rejected by the schema. Capabilities are limited to create/read/update on `data/<path>` and read on `metadata/<path>`.
+
+### Network policy
+
+`networkPolicy.egress` is **off by default**. Enable it to allow egress to external endpoints; the KMIP seal endpoint port is included automatically when KMIP is active.
+
+### Other
+
+- A missing reconciler capability fails with an explicit message describing the fix; the chart never self-widens a policy.
+- CA distribution to consumer namespaces is handled by the chart.
+- kind-based e2e suite covers Shamir HA, KMIP auto-unseal, certificate rotation, KV, and consumer policies.
+- Third-party images pinned by digest; CI actions bumped to current stable.
+
+
