@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.19.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.19.0) — 2026-12-21
+
+**`accessRequest.hubspot` is replaced by `accessRequest.crm`** (affects installs that had `accessRequest.hubspot.enabled: true`).
+The HubSpot copy feature is now behind a provider interface. Rename the values block and add a `provider` field:
+```yaml
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.939](https://github.com/krateo-platformops/installer/releases/tag/0.3.939) — 2026-12-21
 
 - **krateo-capability-roles** 0.7.15 → 0.7.18 and **krateo-tag-governance** 0.7.16 → 0.7.18 (same release for both).

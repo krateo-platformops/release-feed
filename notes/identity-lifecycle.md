@@ -1,3 +1,68 @@
+## 0.19.0 — 2026-12-21
+
+## 0.19.0
+
+### Breaking
+
+**`accessRequest.hubspot` is replaced by `accessRequest.crm`** (affects installs that had `accessRequest.hubspot.enabled: true`).
+
+The HubSpot copy feature is now behind a provider interface. Rename the values block and add a `provider` field:
+
+```yaml
+# before
+accessRequest:
+  hubspot:
+    enabled: true
+    formsUrl: https://...
+    formId: abc
+    formUsernameProperty: username
+
+# after
+accessRequest:
+  crm:
+    enabled: true
+    provider: hubspot
+    hubspot:
+      formsUrl: https://...
+      formId: abc
+      formUsernameProperty: username
+```
+
+If `accessRequest.hubspot.enabled` was `false` or absent (the default for every release before 0.18.0), no change is required.
+
+**Status conditions and audit actions are renamed:**
+
+| Old | New |
+|-----|-----|
+| `status.hubspot.formSubmittedAt` | `status.crm.copiedAt` |
+| `HubSpotSynced` | `CRMSynced` |
+| `HubSpotCleanupPending` | `CRMCleanupPending` |
+| audit action `hubspot.*` | `crm.request_copy`, `crm.outcome_update`, `accessrequest.crm_cleanup` |
+
+The CRM provider is now recorded in `krateo.audit.crm.provider`.
+
+**`crm.hubspot.formsUrl` has no regional default and is required** when the HubSpot provider is enabled.
+
+### Changes
+
+#### CRM-neutral access-request copy (#117)
+
+The opt-in copy of an access request to a CRM is no longer HubSpot-specific. Configuration moves to `accessRequest.crm { enabled, provider, hubspot: { … } }`. HubSpot remains the only supported provider. The feature is off by default; deployments that never enabled it are unaffected.
+
+The new `crm.hubspot.formUsernameProperty` sends the requested username to a form property and clears it when retention cleanup retains the contact.
+
+CI now renders the chart against values from every release back to 0.13.0 and runs end-to-end upgrade tests from 0.17.0 and 0.18.0.
+
+#### Chart nil-safety on upgrade (#120)
+
+An upgrade that reused a previous release's values verbatim with `accessRequest.crm.enabled: true` but no `crm` block failed to render. An absent `crm` block now correctly means the copy is disabled.
+
+### Internal
+
+- e2e retention test now waits (bounded, 60 s) for both deletion audit records before comparing their order, preventing a race with the collector's batched file writes (#118).
+- All e2e audit-record checks use a bounded wait, eliminating a class of timing-dependent failures (#119).
+
+
 ## 0.11.0 — 2026-12-15
 
 ## 0.11.0
