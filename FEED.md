@@ -1,3 +1,13 @@
+### [krateo-platformops/cmp-usage-collector 0.11.4](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.11.4) — 2026-12-21
+
+**Rolling showback and cmp-usage-collector together no longer causes a crash loop.**
+Previously, the child-reader and sandbox-meter exited immediately when showback had not yet
+announced its capabilities (`usagePieces`, `usagePieceEpoch`, `usageSamples`). This caused
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.311](https://github.com/krateo-platformops/portal/releases/tag/1.8.311) — 2026-12-21
 
 **Announcements slot** (`blueprints`, `compositions-page`): the slot was drawing a "Data source unavailable" error card whenever the configured source RESTAction did not exist in the portal namespace. The slot now reads through a portal-owned `announcements-slot` RESTAction that resolves the source in-process (`resolve: true`, with `continueOnError`), so a missing (404), refused (403), or failing source renders as nothing instead of an error card.

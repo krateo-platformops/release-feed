@@ -1,3 +1,35 @@
+## 0.11.4 — 2026-12-21
+
+## 0.11.4
+
+### Bug fixes
+
+**Rolling showback and cmp-usage-collector together no longer causes a crash loop.**
+Previously, the child-reader and sandbox-meter exited immediately when showback had not yet
+announced its capabilities (`usagePieces`, `usagePieceEpoch`, `usageSamples`). This caused
+the pod to restart repeatedly until showback was fully ready. Both components now remain up
+(but not ready), post nothing, and retry with a bounded jittered backoff. A single log line
+is emitted when waiting begins and another when the wait ends. The capability check runs
+before the sampling Lease is requested. For the OpenStack collector only the sample loop and
+readiness probe wait. A showback that cannot be queried at all is still abandoned after 30 s
+and logged as an error.
+
+**`showback.url` left unset in `values.yaml` now fails at install time with a clear error.**
+The chart previously shipped `showback.url: ""`, which passed schema validation (the field
+was `required` but an empty string satisfies that) and failed later during template
+rendering. The default has been removed so the JSON schema rejects an empty or absent value
+immediately, naming the key. An explicit empty value is still rejected by the template.
+
+### What changed
+
+- New `internal/capwait` package implements the capability-wait loop with tests.
+- `internal/collector/samples.go` gates sample collection behind capability availability.
+- Helm templates for `child-reader` and `host-meter` updated; new Helm unit tests cover the
+  `showback.url` schema rejection.
+- `cmd/host-meter/main.go` refactored alongside the wait-loop changes; test coverage
+  expanded.
+
+
 ## 0.8.1 — 2026-12-15
 
 ## 0.8.1
