@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.188](https://github.com/krateo-platformops/observability/releases/tag/3.1.188) — 2026-12-21
+
+**Fix: kubelet metrics collection fails on clusters where node names do not resolve in DNS.**
+The `kubeletstats` receiver was configured to reach the kubelet via the node's hostname, which many cloud providers do not make resolvable. The chart now uses `status.hostIP` from the downward API instead — matching upstream's approach. The kind-based CI test no longer overrides this value, so CI now exercises the same default that ships to users.
+Files changed: `charts/otel-collector-daemonset/` templates and values, related render tests.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.231](https://github.com/krateo-platformops/frontend/releases/tag/1.8.231) — 2026-12-21
 
 - Added translations (EN + IT) for service desk reply strings and the audit page's privileged-access user label (keys requests 95 and 101).

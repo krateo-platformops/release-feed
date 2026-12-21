@@ -1,3 +1,18 @@
+## 3.1.188 — 2026-12-21
+
+### otel-collector-daemonset 0.1.55
+
+**Fix: kubelet metrics collection fails on clusters where node names do not resolve in DNS.**
+
+The `kubeletstats` receiver was configured to reach the kubelet via the node's hostname, which many cloud providers do not make resolvable. The chart now uses `status.hostIP` from the downward API instead — matching upstream's approach. The kind-based CI test no longer overrides this value, so CI now exercises the same default that ships to users.
+
+Files changed: `charts/otel-collector-daemonset/` templates and values, related render tests.
+
+### Tests
+
+The showback-migration gate now also accepts a full commit SHA as a candidate identifier, so a showback build can be validated before its release tag exists.
+
+
 ## 3.1.178 — 2026-12-15
 
 ### krateo-audit-worm 0.1.14
