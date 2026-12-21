@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.311](https://github.com/krateo-platformops/portal/releases/tag/1.8.311) — 2026-12-21
+
+**Announcements slot** (`blueprints`, `compositions-page`): the slot was drawing a "Data source unavailable" error card whenever the configured source RESTAction did not exist in the portal namespace. The slot now reads through a portal-owned `announcements-slot` RESTAction that resolves the source in-process (`resolve: true`, with `continueOnError`), so a missing (404), refused (403), or failing source renders as nothing instead of an error card.
+**Announcements slot** — the slot's filter was reading `.source.items` from the resolved envelope. An in-process resolve returns the full envelope (`{kind, apiVersion, metadata, spec, status}`), not the bare answer, so a source that returned data drew nothing. The filter now reads `.source.status`.
+**Composition detail page**: every page view triggered a full live resolve because `composition-detail` contained the catalog steps (ConfigMap + blueprints index via an `endpointRef`). Those steps move to a new `composition-detail-catalog` RESTAction; `composition-detail` now reads only the Kubernetes apiserver and is eligible for caching (snowplow #1861). A catalog that cannot be reached leaves the rest of the page unaffected.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.18.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.18.0) — 2026-12-21
 
 **Transport-failure URLs leaked into audit records (issue 543).** When `http.Client.Do` encountered a transport error (connection refused, TLS failure, DNS error), Go's `*url.Error` embedded the full request URL — including path and query — in the rendered error string. Because transport failures carry no HTTP status code, they bypassed the provenance split that keeps vendor response text out of internal error text. `emitAudit` wrote this string directly into `Event.Message`, which is retained for 730 days and not reduced by the existing `ServerAddress` sanitisation.

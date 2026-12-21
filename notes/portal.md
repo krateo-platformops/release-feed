@@ -1,3 +1,34 @@
+## 1.8.311 — 2026-12-21
+
+## 1.8.311
+
+### Bug fixes
+
+**Announcements slot** (`blueprints`, `compositions-page`): the slot was drawing a "Data source unavailable" error card whenever the configured source RESTAction did not exist in the portal namespace. The slot now reads through a portal-owned `announcements-slot` RESTAction that resolves the source in-process (`resolve: true`, with `continueOnError`), so a missing (404), refused (403), or failing source renders as nothing instead of an error card.
+
+**Announcements slot** — the slot's filter was reading `.source.items` from the resolved envelope. An in-process resolve returns the full envelope (`{kind, apiVersion, metadata, spec, status}`), not the bare answer, so a source that returned data drew nothing. The filter now reads `.source.status`.
+
+**Composition detail page**: every page view triggered a full live resolve because `composition-detail` contained the catalog steps (ConfigMap + blueprints index via an `endpointRef`). Those steps move to a new `composition-detail-catalog` RESTAction; `composition-detail` now reads only the Kubernetes apiserver and is eligible for caching (snowplow #1861). A catalog that cannot be reached leaves the rest of the page unaffected.
+
+**builder-publish**: `values.yaml` held example values for `name`, `builder`, `branch`, `target.namespace`, `target.repo`, and `files`. Because core-provider does not mark a field required when `values.yaml` supplies it, a claim missing any of these was rendered against the placeholder values. Those defaults are removed; the examples move to `ci/ci-values.yaml` (excluded from the package via `.helmignore`). A claim with neither `files` nor `filesBundle` now fails the render instead of committing a placeholder README.
+
+**compositions-page**: the verdict lead no longer includes a Kubernetes reason code (a code is never shown to the reader; the next-step line already explains it).
+
+### Features
+
+**Blueprints detail page**: the announcements slot (the compact alert strip already on the dashboard and compositions pages) is now available on the blueprint detail page. Configure it with `announcements.apiRef` (`{name, namespace}` of the serving RESTAction). Off by default; unset leaves the page unchanged. The strip's cache is partitioned by blueprint name and namespace.
+
+**compositions-page**: the Status card's verdict sentence is now a catalog i18n key (`app.compositions.status.*`) with figures and dates as parameters, so the sentence renders in the user's language. `pausedAt` is added alongside `pausedSince` in the shared helper. Keys: keys-requests/76.
+
+**Filters — active-filter chips**: chip labels are now catalog messages (`fx_chips` / `fx_facet` wired to `labelKey` / `labelParams`), enabling translation. Applies across dashboard, portal, portal-agents, and reviews-page. Keys: keys-requests/66.
+
+**Filters — agents status chip**: the status chip reads human-readable labels ("Not registered" / "Not accepted") instead of raw status codes. Keys: keys-requests/67.
+
+### CI / scripts
+
+`scripts/_chart_values.py` centralises the logic for picking a chart's values file (preferring `ci/ci-values.yaml` when present), matching what `lint.yaml` already does. All render/lint scripts now use it. `lint-search-chips` now errors (instead of skipping) when a chart render fails.
+
+
 ## 1.8.289 — 2026-12-08
 
 ## 1.8.289
