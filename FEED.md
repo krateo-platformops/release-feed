@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.936](https://github.com/krateo-platformops/installer/releases/tag/0.3.936) — 2026-12-21
+
+Three optional keys are added to the `selfservicePlatform` section of `values.schema.json`. None has a default value and none is required unless OpenStack sign-in federation is enabled in the selfservice chart.
+- `os-interface` — accepted values: `public`, `internal`, `admin`.
+- `underlay-mtu` — MTU of the nodes' network interface; a string-encoded integer in the range 1280–9216.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.103](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.103) — 2026-12-21
 
 - **Incident analysis no longer fails mid-run with 401 errors.** The service JWT used for A2A calls was cached until one minute before expiry, but long analysis runs could outlast it once it was forwarded to the agent. The JWT is now reused only if it will remain valid for the full duration of the call; otherwise a fresh one is fetched. A failed exchange falls back to the still-valid cached JWT rather than failing immediately.

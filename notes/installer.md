@@ -1,3 +1,16 @@
+## 0.3.936 — 2026-12-21
+
+### Schema: new optional `selfservicePlatform` keys
+
+Three optional keys are added to the `selfservicePlatform` section of `values.schema.json`. None has a default value and none is required unless OpenStack sign-in federation is enabled in the selfservice chart.
+
+- `os-interface` — accepted values: `public`, `internal`, `admin`.
+- `underlay-mtu` — MTU of the nodes' network interface; a string-encoded integer in the range 1280–9216.
+- `admin-groups` — comma-separated list of groups the child portal treats as administrators; empty string is rejected.
+
+No pin changes, no runtime behaviour changes.
+
+
 ## 0.3.935 — 2026-12-21
 
 ## 0.3.935
