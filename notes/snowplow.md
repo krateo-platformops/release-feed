@@ -1,3 +1,28 @@
+## 1.12.96 — 2026-12-21
+
+## 1.12.96
+
+### Bug fixes
+
+**Owned Secret with no credential is now rejected, not passed through anonymously** (#1801)
+
+A session or step-up Secret that the caller owns but that carries no credential material (no client certificate/key, token, password, or AWS keys — e.g. a Secret left by authn after credential expiry containing only a CA or server URL) was previously treated as held. The request proceeded with no credential, effectively as the anonymous user. `credsecret.Check` now returns a `NoCredential` outcome in this case. Every code path that previously handled `NotFound` now handles `NoCredential` identically: a 401 with the same cause, challenge, and audit reason, and nothing sent upstream.
+
+Additionally, a credential value consisting only of white space is now treated as empty (`credsecret.Blank`) for all credential types (token, password, certificate, key, AWS keys). The apiserver reads `Bearer   ` as no credential, so snowplow now agrees.
+
+The `snowplow_learned_classes_secrets_stripped` gauge is added to count session Secrets marked with `authn.krateo.io/credential-stripped-at` that carry no certificate, distinguishing them from format-drift (`unparseable`) Secrets.
+
+**`objects.Get` error details now name the requested object, not the upstream body's object** (#1811)
+
+On a 403 or 404 from `objects.Get`, the error details (name, group, kind) were taken from the upstream apiserver's decoded `Status` body, allowing an upstream to control these coordinates. Under the existing rule that upstream body coordinates are dropped (#1681), `objects.Get` now builds details from the request itself — using the GVR's group, its resource as kind, and the requested name — consistent with how `regateForbidden` and the apiref wrapper already behave. The 500 path carries no details.
+
+**`errorKey` entries now include the object's details** (#1811)
+
+A `RESTAction` stage item that fails with a `Status` snowplow constructs from a typed apiserver error now records, under its `errorKey`, the object the `Status` is about (name, group, kind, and uid where available). Identity coordinates (per-user credential Secret names, users, groups, service accounts, UIDs, userextras) are never included. Upstream bodies continue to follow the existing #1681 rule.
+
+The identity exclusion in `per_identity_forbidden` now also matches subject kinds (`User`, `Group`, `ServiceAccount`, `UserExtra`, `UID`), case-insensitively, in any group.
+
+
 ## 1.12.51 — 2026-10-20
 
 ### Security

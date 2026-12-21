@@ -1,3 +1,13 @@
+### [krateo-platformops/snowplow 1.12.96](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.96) — 2026-12-21
+
+**Owned Secret with no credential is now rejected, not passed through anonymously** (#1801)
+A session or step-up Secret that the caller owns but that carries no credential material (no client certificate/key, token, password, or AWS keys — e.g. a Secret left by authn after credential expiry containing only a CA or server URL) was previously treated as held. The request proceeded with no credential, effectively as the anonymous user. `credsecret.Check` now returns a `NoCredential` outcome in this case. Every code path that previously handled `NotFound` now handles `NoCredential` identically: a 401 with the same cause, challenge, and audit reason, and nothing sent upstream.
+Additionally, a credential value consisting only of white space is now treated as empty (`credsecret.Blank`) for all credential types (token, password, certificate, key, AWS keys). The apiserver reads `Bearer   ` as no credential, so snowplow now agrees.
+
+[full note](notes/snowplow.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.19.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.19.0) — 2026-12-21
 
 **`accessRequest.hubspot` is replaced by `accessRequest.crm`** (affects installs that had `accessRequest.hubspot.enabled: true`).
