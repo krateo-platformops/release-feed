@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.935](https://github.com/krateo-platformops/installer/releases/tag/0.3.935) — 2026-12-21
+
+- `tenantStore.enabled` now gates the tenant store objects (chart default: `true`, preserving existing behaviour). Three new keys are declared in `componentValues.git-provider-token` without defaults: `tenantStore.enabled`, and two new permission enums — `repository_custom_properties` and `organization_custom_properties`.
+- Authorization denials now return HTTP 403 instead of 422; every admission validation carries an explicit reason. No values changes required.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.826](https://github.com/krateo-platformops/installer/releases/tag/0.3.826) — 2026-12-15
 
 - **selfservice-status 0.2.132 → 0.2.142** — chart gains `childAccess.enabled`, which adds a `childAccess` stage to the selfservice-status RESTAction. `componentValues.selfservice-status.childAccess` is now declared in the schema; no installer default is set to avoid the CR overriding the chart's own `values.yaml`.

@@ -1,3 +1,16 @@
+## 0.3.935 — 2026-12-21
+
+## 0.3.935
+
+### git-provider-token 0.2.144 → 0.2.163
+
+- `tenantStore.enabled` now gates the tenant store objects (chart default: `true`, preserving existing behaviour). Three new keys are declared in `componentValues.git-provider-token` without defaults: `tenantStore.enabled`, and two new permission enums — `repository_custom_properties` and `organization_custom_properties`.
+
+### break-glass 0.2.161 → 0.2.163
+
+- Authorization denials now return HTTP 403 instead of 422; every admission validation carries an explicit reason. No values changes required.
+
+
 ## 0.3.826 — 2026-12-15
 
 ## 0.3.826
