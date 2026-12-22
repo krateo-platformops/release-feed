@@ -1,3 +1,25 @@
+## 3.1.193 — 2026-12-22
+
+### Breaking Changes and Required Actions
+
+*   **krateo-llm-usage-writer:** The CronJob `suspend` field is now `false`. If you manually suspended this job for a restore, it will run again after this upgrade. Pause the composition instead to keep it suspended.
+*   **krateo-store-backup alerts:** After upgrading, the "no recent successful backup" alert remains red until the first successful run with the new version completes. You can trigger a run from the CronJob to clear it immediately.
+*   **krateo-store-backup 0.1.0 withdrawn:** This version is retracted because backups contained a database password. Use 0.1.1 or later.
+
+### New Features
+
+*   **krateo-page-monitor 0.1.0:** A new optional chart that monitors portal response times by opening configured pages in a real browser. It requires a Secret with user credentials and does not expose passwords in logs or environment variables.
+*   **krateo-store-backup 0.1.2:** Restore instructions now include steps for pausing compositions, identifying showback versions, and ending resources marked as running to prevent billing during outages.
+
+### Fixes
+
+*   **krateo-store-backup:** Backup alerts now function correctly on real installations where the release name differs from the chart name.
+*   **krateo-store-backup:** Failed backup runs are now reported within 15 minutes instead of at the end of the day.
+*   **krateo-store-backup:** The "last run failed" alert threshold is now valid; alerts previously stuck in `Invalid` phase will become `Synced`.
+*   **krateo-llm-usage-writer 0.3.3:** ClickHouse login credentials are now passed via environment variables instead of process arguments.
+*   **krateo-store-backup:** The `alerting.failedWindow` configuration no longer has an effect, though it is still accepted.
+
+
 ## 3.1.192 — 2026-12-22
 
 ### Breaking

@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.193](https://github.com/krateo-platformops/observability/releases/tag/3.1.193) — 2026-12-22
+
+*   **krateo-llm-usage-writer:** The CronJob `suspend` field is now `false`. If you manually suspended this job for a restore, it will run again after this upgrade. Pause the composition instead to keep it suspended.
+*   **krateo-store-backup alerts:** After upgrading, the "no recent successful backup" alert remains red until the first successful run with the new version completes. You can trigger a run from the CronJob to clear it immediately.
+*   **krateo-store-backup 0.1.0 withdrawn:** This version is retracted because backups contained a database password. Use 0.1.1 or later.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.976](https://github.com/krateo-platformops/installer/releases/tag/0.3.976) — 2026-12-22
 
 Updates the `krateo-keycloak-realm` chart to version 0.25.0: realm sign-in flow records levels (off by default), enabling `realmFlow: true` requires `keycloak-config-kog` 0.28.0+ on the cluster (otherwise renders as 0.24.0), and existing config keys remain unchanged.
