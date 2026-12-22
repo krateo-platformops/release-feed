@@ -1,3 +1,13 @@
+### [krateo-platformops/access-review 0.2.7](https://github.com/krateo-platformops/access-review/releases/tag/0.2.7) — 2026-12-22
+
+The controller now prevents reviews where the evidence report would exceed Kubernetes ConfigMap size limits (1 MiB).
+- Campaigns that would exceed the limit are blocked before review starts (`status.blockedReason`), with instructions to split the scope by namespace or subject.
+- Running campaigns that exceed the limit during execution stop safely without losing snapshot data or decisions.
+
+[full note](notes/access-review.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.954](https://github.com/krateo-platformops/installer/releases/tag/0.3.954) — 2026-12-22
 
 - `childKrateo.ssoFederation.keystoneImage` default is now empty string (previously `ghcr.io/krateo-blueprints/keystone-oidc:2025.1-ubuntu_jammy`).
