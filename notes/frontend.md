@@ -1,3 +1,66 @@
+## 1.8.233 — 2026-12-22
+
+## 1.8.233
+
+### Auth & Login
+
+- After an automatic sign-in the shell shows "You're signed in as {name}. Not you? Sign out" until the person answers it. The note clears when a different sign-in begins, so a session that the page did not start does not leave the wrong name. (#78eb7946, #1cd7298a, #92c5affd)
+- A return from a provider this browser did not initiate (e.g. a password-reset email link landing on `/auth?code=…`) now starts one fresh ordinary sign-in instead of showing an error. A second mismatch still shows the error. (#8d217ca5)
+- The "Request access" link on the login form is now shown only when the target public page is actually served by this portal; a 401 hides it, any other failure keeps it. (#a19eba4c)
+- The public-page settings call is made once per config object, not on every render. (#967696a8)
+- A sign-in begun in a second tab, while the first already holds a valid session, leaves the existing session alone and shows a short page rather than starting an exchange. (#78eb7946)
+- The sign-in note's buttons now wrap to a row below the sentence on narrow screens (390 px, long translations). (#f34e536e)
+
+### Security / nginx
+
+- Security headers (`X-Content-Type-Options`, `Content-Security-Policy frame-ancestors`, `Referrer-Policy`, `Permissions-Policy`) are now sent on every response, including error pages. The nginx version is not disclosed. (#33217c42)
+- `frame-ancestors` defaults to `'none'` with `X-Frame-Options: DENY`. The chart's `frameAncestors` field lists origins that may embed the portal; an invalid origin stops the container at start. (#33217c42)
+- `.mjs` files are now served as `application/javascript`. Previously they answered `application/octet-stream`, which a browser with `nosniff` refuses as a module. (#595269dd, #84c0b541)
+- Frame-origin validation now runs before the listen port is substituted, so a bad origin stops nginx rather than leaving an unresolved placeholder. (#cb155636)
+
+### Navigate action — query keys
+
+- A `navigate` action may now give query parameters by catalog key (`queryKeys`). On click, each key is resolved to the viewer's translated text and appended to the address URL-encoded. A key the catalog does not have adds nothing; a parameter already in the path keeps the path's value. (#7e76c7df)
+
+### `causeLinks` labels
+
+- A `causeLinks` entry may now carry `label` / `labelKey` / `labelParams` to show a formatted sentence (e.g. "Declared by ${name} in ${namespace}") instead of the raw field. Placeholders are filled from the cause object as plain text. (#67f7ac34)
+
+### Blueprint Builder publish stages
+
+- The publish panel now shows four stages (claim, repository, files, change request) with their state and the platform's reason when stuck. The headline and colour reflect the actual stage states: a running or failed stage is no longer shown as Published. (#d956c8bc, #bd99e1ca, #700abc7f, #d28520ca)
+- The "Open change request" button moved below the stages so narrow screens are not squeezed. (#700abc7f)
+
+### `disabledOnTabs`
+
+- `Segmented`, `Select`, and `Button` accept a new `disabledOnTabs` property: a list of tab keys that, when open in any ancestor `Tabs`, disable the control with an optional reason. (#4aa688ec)
+
+### Flowchart / architecture nodes
+
+- A node whose health cannot be evaluated (no readiness, not observed, `ready` not set) is now drawn with a dashed outline, in addition to muted ink, so it is visually distinct from a node with a known health state. (#d55916c5)
+
+### App links
+
+- Links to pages the signed-in person cannot open now render as text ("This page isn't available to you") instead of a broken link. External links and app routes (login, profile, builders, public) stay as links. (#0680b88c)
+- Refused pages are no longer considered offerable routes, so link checks and the notification drawer agree. (#073556f2)
+
+### Path hardening
+
+- Control characters (tab, CR, LF) are now rejected everywhere a same-origin path is accepted; previously they were silently removed by the URL parser, allowing `/<tab>/host/x` to become `//host/x`. A backslash inside a query string or hash value is now accepted. (#fb34475a)
+
+### i18n
+
+- Italian strings corrected for two sentences that were not substituting their parameters. (#70ff2292)
+- Alert card namespace parameter renamed to avoid a name reserved by the i18n library. (#316655bc)
+- New catalog keys: audit-page actions and people, service-desk card titles, Alerts page (signal, no-incident copy), Agents pages (assistant not installed), confirmations for Sync/Resume/Delete, pinned-version card, non-automatic fix. (#bface0ce, #e81cb980, #d2e810b0, #5f677142)
+
+### Bug fixes
+
+- A `Select`'s registered page default no longer causes its parent containers to reload in a loop. Containers above any registrant now read without page defaults for the lifetime of the page. (#15c92e09)
+- Nested `Tabs`: only the outermost `Tabs` publishes the open tab; a `Tabs` widget only clears what it published. (#110e1739)
+- Blueprint Builder: "Go to {page}" in the shell now names the declared landing page, or the first non-refused page. (#e6bc9ceb)
+
+
 ## 1.8.232 — 2026-12-22
 
 ## 1.8.232

@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.233](https://github.com/krateo-platformops/frontend/releases/tag/1.8.233) — 2026-12-22
+
+- After an automatic sign-in the shell shows "You're signed in as {name}. Not you? Sign out" until the person answers it. The note clears when a different sign-in begins, so a session that the page did not start does not leave the wrong name. (#78eb7946, #1cd7298a, #92c5affd)
+- A return from a provider this browser did not initiate (e.g. a password-reset email link landing on `/auth?code=…`) now starts one fresh ordinary sign-in instead of showing an error. A second mismatch still shows the error. (#8d217ca5)
+- The "Request access" link on the login form is now shown only when the target public page is actually served by this portal; a 401 hides it, any other failure keeps it. (#a19eba4c)
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.963](https://github.com/krateo-platformops/installer/releases/tag/0.3.963) — 2026-12-22
 
 - The `access-requests-page` component now only installs when access requests are explicitly enabled via the feature flag or `componentValues.identity-lifecycle.accessRequest.enabled`. Previously, the page could install while disabled, targeting a missing namespace and preventing the Installer from reaching a Ready state.
