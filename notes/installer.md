@@ -1,3 +1,16 @@
+## 0.3.957 — 2026-12-22
+
+### Breaking
+
+*   **vCluster Image:** New tenants run on the open-source vCluster image (`loft-sh vcluster-oss`). Existing tenants restart control plane once. Vendor-specific keys cause render failures.
+*   **Tenant Network:** Where tenant edges are used, new LoadBalancer Services and `externalIPs` are refused. Existing Services remain functional.
+*   **Tenant Immutability:** `childKrateo.openstackSso.enabled` and `.project` cannot be changed after tenant creation.
+
+### Changes
+
+*   Updated 18 selfservice components from `0.2.166` to `0.2.168`; added schema keys for `tenant-admission` and `restore-check`. `restore-check` remains disabled until `features.restoreCheck` is true.
+
+
 ## 0.3.956 — 2026-12-22
 
 ### Schema and Validation

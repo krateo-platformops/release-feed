@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.957](https://github.com/krateo-platformops/installer/releases/tag/0.3.957) — 2026-12-22
+
+*   **vCluster Image:** New tenants run on the open-source vCluster image (`loft-sh vcluster-oss`). Existing tenants restart control plane once. Vendor-specific keys cause render failures.
+*   **Tenant Network:** Where tenant edges are used, new LoadBalancer Services and `externalIPs` are refused. Existing Services remain functional.
+*   **Tenant Immutability:** `childKrateo.openstackSso.enabled` and `.project` cannot be changed after tenant creation.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/showback 0.15.0](https://github.com/krateo-platformops/showback/releases/tag/0.15.0) — 2026-12-22
 
 - The Helm chart Deployment strategy is now `Recreate`. Two releases must never share a schema.
