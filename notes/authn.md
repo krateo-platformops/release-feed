@@ -1,3 +1,33 @@
+## 0.81.0 — 2026-12-22
+
+## 0.81.0
+
+### Breaking
+
+Two group names are now unconditionally reserved and will be refused from any identity source (LDAP, OAuth, OIDC, basic auth, service accounts, delegation):
+
+- **`kubeadm:`** (prefix) — groups beginning with `kubeadm:` from an identity source are rejected with `403 GroupNameNotAllowed`. This matches the existing treatment of `system:` and `krateo:`.
+- **`authn`** (exact name) — this is authn's own identity group; an LDAP group or token claim of that exact name is now refused. Note that `/authn` (with leading slash) is unaffected.
+
+If your identity provider returns groups matching either of these, sign-in for affected users will fail after upgrade.
+
+### Groups: configurable name reservation
+
+A new `groups.reserved` chart field lets operators block additional group names from identity sources. An entry ending in `:` is treated as a prefix; any other entry is an exact match (case-sensitive, compared verbatim — no slash trimming). An invalid entry prevents authn from starting.
+
+The check runs in every sign-in path, on step-up, and on `/delegate` (both authn's own token and an identity provider's token). The scoped delegation's own group is exempt. Violations return `403 GroupNameNotAllowed`; audit records are written with reason `platform_group`.
+
+New `groups.requireFullPath` (opt-in) rejects any group returned by an identity source that does not start with `/`. authn's own internal markers are exempt.
+
+### LDAP: group prefix
+
+`LDAPConfig.spec.groupPrefix` (CRD pattern `^/([A-Za-z0-9._:-]+/)+$`) is prepended to every group name returned by an LDAP group search, before any reservation check runs. This makes it straightforward to namespace LDAP groups into a path that satisfies `requireFullPath`.
+
+### Tests
+
+Chart-CRD validation tests were added to cover the conditional and negated constraints introduced in 0.80.0. The CRD converter drops `if/then` schemas (and warns); tests confirm both halves of that behaviour along with normal accept/refuse cases.
+
+
 ## 0.80.0 — 2026-12-22
 
 ## 0.80.0

@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.81.0](https://github.com/krateo-platformops/authn/releases/tag/0.81.0) — 2026-12-22
+
+Two group names are now unconditionally reserved and will be refused from any identity source (LDAP, OAuth, OIDC, basic auth, service accounts, delegation):
+- **`kubeadm:`** (prefix) — groups beginning with `kubeadm:` from an identity source are rejected with `403 GroupNameNotAllowed`. This matches the existing treatment of `system:` and `krateo:`.
+- **`authn`** (exact name) — this is authn's own identity group; an LDAP group or token claim of that exact name is now refused. Note that `/authn` (with leading slash) is unaffected.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.105](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.105) — 2026-12-22
 
 - **Set `config.compareModelSecretName`** if the ModelConfig named by `config.compareModelConfig` uses a key Secret (`apiKeySecret`). Without it, the comparison step produces no verdict and tells you which value to set. Leave it empty when using `apiKeyPassthrough`.
