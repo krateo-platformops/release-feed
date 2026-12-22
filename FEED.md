@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.82.0](https://github.com/krateo-platformops/authn/releases/tag/0.82.0) — 2026-12-22
+
+*   **Second Factor Authentication:** OIDC configurations can now require a second factor (OTP, security key, or external) for specific groups via `secondFactor.requiredGroups` and `spec.secondFactor`. Sign-ins without the required assurance return 403 `SecondFactorRequired`.
+*   **Username Reservation:** New `POST /usernames/reserve` and `POST /usernames/release` endpoints allow reserving a username for an identity before its first sign-in. Requires `spec.usernameReserve.allowed` on the ServiceAccount mapping.
+*   **Delegated Credentials:** Delegated credentials now carry the `krateo:principal:delegated` group, enabling admission policies to select them explicitly. Secret names for delegated credentials now hash the groups; existing credentials retain their names until the next exchange.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.973](https://github.com/krateo-platformops/installer/releases/tag/0.3.973) — 2026-12-22
 
 *   Pin `core-provider` and `core-provider-crds` to `2.13.184`.

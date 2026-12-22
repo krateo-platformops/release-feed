@@ -1,3 +1,25 @@
+## 0.82.0 — 2026-12-22
+
+### Features
+
+*   **Second Factor Authentication:** OIDC configurations can now require a second factor (OTP, security key, or external) for specific groups via `secondFactor.requiredGroups` and `spec.secondFactor`. Sign-ins without the required assurance return 403 `SecondFactorRequired`.
+*   **Username Reservation:** New `POST /usernames/reserve` and `POST /usernames/release` endpoints allow reserving a username for an identity before its first sign-in. Requires `spec.usernameReserve.allowed` on the ServiceAccount mapping.
+*   **Delegated Credentials:** Delegated credentials now carry the `krateo:principal:delegated` group, enabling admission policies to select them explicitly. Secret names for delegated credentials now hash the groups; existing credentials retain their names until the next exchange.
+*   **Username Check:** `POST /usernames/check` now includes `signedIn: true/false` when `claimedBy` is "you", distinguishing between reserved names and active sessions.
+
+### Audit
+
+*   Refused sign-ins are now recorded with a flood limit (5 records per minute per group, then summary).
+*   Username reserve and release actions are recorded.
+*   Updated to audit library v0.27.0.
+
+### Fixes
+
+*   End-to-end tests now locate sweep log lines by certificate end time rather than name.
+*   Claim comparison updated to handle three-string arrays strictly by order and content.
+*   Reservation logic now identifies reservations by Secret shape rather than markers, ensuring hand-made reservations behave correctly.
+
+
 ## 0.81.0 — 2026-12-22
 
 ## 0.81.0
