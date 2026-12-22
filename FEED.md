@@ -1,3 +1,13 @@
+### [krateo-platformops/showback 0.15.0](https://github.com/krateo-platformops/showback/releases/tag/0.15.0) — 2026-12-22
+
+- The Helm chart Deployment strategy is now `Recreate`. Two releases must never share a schema.
+- Migration 024 drops the `price_dict` ClickHouse dictionary.
+- `grants.smaller.sql` removes `CREATE DICTIONARY`, `dictGet`, and `SYSTEM RELOAD DICTIONARY` permissions.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.956](https://github.com/krateo-platformops/installer/releases/tag/0.3.956) — 2026-12-22
 
 *   Typos inside the nine `guardrails.regex` classes are now refused when the component is rendered instead of when the value is saved. Errors include the exact path.

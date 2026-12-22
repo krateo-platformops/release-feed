@@ -1,3 +1,25 @@
+## 0.15.0 — 2026-12-22
+
+## 0.15.0
+
+### Breaking
+
+- The Helm chart Deployment strategy is now `Recreate`. Two releases must never share a schema.
+- Migration 024 drops the `price_dict` ClickHouse dictionary.
+- `grants.smaller.sql` removes `CREATE DICTIONARY`, `dictGet`, and `SYSTEM RELOAD DICTIONARY` permissions.
+
+### Security
+
+- ClickHouse user credentials are no longer stored in server metadata files or backups. Previously, the `price_dict` definition contained the showback user and password.
+
+### Changes
+
+- Prices are now read directly from the `price_periods` table during insertion instead of via a ClickHouse dictionary.
+- Removed requirement for `SYSTEM RELOAD DICTIONARY`.
+- Rating view and lifecycle filter logic updated to query `price_periods` directly (four levels, half-open periods, latest `valid_from` wins).
+- Upgrade paths tested from 0.12.9, 0.13.3, and 0.14.0 with verified row-for-row equality.
+
+
 ## 0.14.0 — 2026-12-22
 
 ## Breaking
