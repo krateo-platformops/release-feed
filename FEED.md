@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.970](https://github.com/krateo-platformops/installer/releases/tag/0.3.970) — 2026-12-22
+
+- Updates `access-review` and `access-review-crd` to 0.2.8, adding review report pages, result downloads with checksums, blocking status reasons, and a 256-character limit on review comments.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.969](https://github.com/krateo-platformops/installer/releases/tag/0.3.969) — 2026-12-22
 
 *   Charts now preset `alerts-page` and `incidents-page` for group tenants. The installer maintains `readerGroups [admins]` for both pages by default; platforms with tenants set `readerGroups` for both pages and `portal.readerGroups`.

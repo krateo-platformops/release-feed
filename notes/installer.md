@@ -1,3 +1,10 @@
+## 0.3.970 — 2026-12-22
+
+## 0.3.970
+
+- Updates `access-review` and `access-review-crd` to 0.2.8, adding review report pages, result downloads with checksums, blocking status reasons, and a 256-character limit on review comments.
+
+
 ## 0.3.969 — 2026-12-22
 
 ### Breaking
