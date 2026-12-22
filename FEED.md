@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.969](https://github.com/krateo-platformops/installer/releases/tag/0.3.969) — 2026-12-22
+
+*   Charts now preset `alerts-page` and `incidents-page` for group tenants. The installer maintains `readerGroups [admins]` for both pages by default; platforms with tenants set `readerGroups` for both pages and `portal.readerGroups`.
+*   Updates portal dependency to 1.8.313.
+*   Declares `alerts-page.creatorGroups` as published.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/access-review 0.2.8](https://github.com/krateo-platformops/access-review/releases/tag/0.2.8) — 2026-12-22
 
 *   **Report Download:** Closed campaign reports are now available as a real download. The report text renders as a Markdown widget with `plain: true`, enabling Copy and Download (.json) actions. The downloaded file hashes to the checksum displayed on the page.

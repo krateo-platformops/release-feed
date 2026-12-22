@@ -1,3 +1,14 @@
+## 0.3.969 — 2026-12-22
+
+### Breaking
+*   Charts now preset `alerts-page` and `incidents-page` for group tenants. The installer maintains `readerGroups [admins]` for both pages by default; platforms with tenants set `readerGroups` for both pages and `portal.readerGroups`.
+
+### Changes
+*   Updates portal dependency to 1.8.313.
+*   Declares `alerts-page.creatorGroups` as published.
+*   Adds `krateo-page-monitor` to retraction sources.
+
+
 ## 0.3.968 — 2026-12-22
 
 - Bumps `zendesk-kog` to 0.5.1.
