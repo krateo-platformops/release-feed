@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.973](https://github.com/krateo-platformops/installer/releases/tag/0.3.973) — 2026-12-22
+
+*   Pin `core-provider` and `core-provider-crds` to `2.13.184`.
+*   Declare the `core-provider.otel` root block as published, closed, and without defaults.
+*   Update the retraction check script to read a publisher's chart list from `published-charts.yaml`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.20.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.20.0) — 2026-12-22
 
 - Helm install now fails if an `endpointAllowlist` entry contains userinfo (`@`). In 1.19.0, this configuration was accepted but caused the controller to refuse all requests. Existing values files with this pattern must be corrected before upgrading.

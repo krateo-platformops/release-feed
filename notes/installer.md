@@ -1,3 +1,10 @@
+## 0.3.973 — 2026-12-22
+
+*   Pin `core-provider` and `core-provider-crds` to `2.13.184`.
+*   Declare the `core-provider.otel` root block as published, closed, and without defaults.
+*   Update the retraction check script to read a publisher's chart list from `published-charts.yaml`.
+
+
 ## 0.3.972 — 2026-12-22
 
 ### Breaking
