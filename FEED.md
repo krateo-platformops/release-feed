@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.234](https://github.com/krateo-platformops/frontend/releases/tag/1.8.234) — 2026-12-22
+
+The step-up flow now handles `SecondFactorRequired` from `POST /oidc/stepup` the same way sign-in does. A second-factor prompt is shown for a second round; the typed code and the waiting action are preserved across the redirect. A second consecutive refusal explains that each code works once and offers a fresh start — there is no loop.
+Previously the step-up exchange treated `SecondFactorRequired` as a generic failure.
+The sign-in flow gains a "One more step" page for `SecondFactorRequired` (authn#255). A `SignInMethodNotAllowed` response names the providers that can satisfy the second factor, sourced from `/strategies`. No page hints that an account is locked.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.967](https://github.com/krateo-platformops/installer/releases/tag/0.3.967) — 2026-12-22
 
 Pins `krateo-keycloak-realm` to version `0.24.0`, declares `groupsClient` as published, adds three optional `stepUpLadder` keys for realm sign-in flow levels, includes `krateo-store-backup` in retraction sources, and keeps management of the built-in password reset flow (`resetCredentials`) off by default.

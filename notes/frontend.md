@@ -1,3 +1,40 @@
+## 1.8.234 — 2026-12-22
+
+### Step-up authentication: second-factor round at the step-up exchange
+
+The step-up flow now handles `SecondFactorRequired` from `POST /oidc/stepup` the same way sign-in does. A second-factor prompt is shown for a second round; the typed code and the waiting action are preserved across the redirect. A second consecutive refusal explains that each code works once and offers a fresh start — there is no loop.
+
+Previously the step-up exchange treated `SecondFactorRequired` as a generic failure.
+
+### Sign-in: second factor and redesigned result pages
+
+The sign-in flow gains a "One more step" page for `SecondFactorRequired` (authn#255). A `SignInMethodNotAllowed` response names the providers that can satisfy the second factor, sourced from `/strategies`. No page hints that an account is locked.
+
+The not-found, forbidden, sign-in outcome and compact widget-state pages now share a single `IconTile` component (soft tint, glyph in the accent colour, no border). `WidgetForbidden` and `WidgetNotFound` gain **Go back** and **Copy details** actions; a 401/403 on a write names the resource, namespace and verb in the refusal message. Widget parts (non-full-page) use ordinary buttons; only whole pages keep the primary way-out button.
+
+An import cycle (`WidgetStates → RoutesContext → WidgetPage → WidgetRenderer`) that deadlocked module loading in tests is broken: the routes context object moves to `context/routesContextObject.ts` and `isPublicPath` to `public/publicPath.ts`.
+
+### Result page titles
+
+Result titles now use the theme's bold weight to match page titles; previously they were in the display face at regular weight.
+
+### i18n
+
+- **Tenancy-word keys**: every sentence that says "tenant" gains a `-organization` counterpart for installations that call their customers organisations. Existing keys are unchanged; a lint rule refuses a new "tenant" sentence without a counterpart.
+- **Add user by invitation** (request 154): 73 keys for the add-user page, its follow-up page, Users table states and the Grant access sentence.
+- **Blueprint refusal texts** (request 156): six reworded blueprint refusal texts; forty keys under `app.blueprint-onboarding.refuse.` and `.approve.`; usage and gate-box lines keyed per line.
+- **Showback and announcements** (184 keys): showback list and announcement texts in English and Italian. The never-released plural key `app.showback.admin.tenants.lines` is replaced by `.line-one` and `.line-other`; two keys added (`admin.form.created`, `admin.form.label.reason`).
+- **Cost pages**: nine sentences gain `-organization` counterparts; the enable-all confirmation for an organisation omits the namespace.
+- **Audit groups**: lines for unknown sources (plural-aware), what a group is, and the state without a groups service.
+- **Detail pages**: refused, gone and not-known texts for composition, alert, incident, blueprint, cluster and agent pages; being-deleted notice for a composition held by its finalizer.
+- **Agent gateway** (5 keys): not-installed notice, reason Add policy is disabled, policy-list read failure.
+- **Alerts/incidents scope line** (4 keys): one or several namespaces chosen from Dashboard or header picker.
+- **Policies page**: purpose text and uncountable-figures sentence.
+- **Marketplace**: `version-where` and `detail.where-value` sentences built with ICU select; filter value names; `sandbox-values` not-plain-yaml refusal key.
+- Italian corrections: showback product noun ("composition"), gate sentence wording, full stop on unit text.
+- Invitation page: two joining texts removed (request 154).
+
+
 ## 1.8.233 — 2026-12-22
 
 ## 1.8.233
