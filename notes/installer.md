@@ -1,3 +1,16 @@
+## 0.3.972 — 2026-12-22
+
+### Breaking
+
+- `trial-reaper` now requires `trial.defaultPlan` and `trial.durationHours` configuration keys; no defaults are provided.
+
+### Changes
+
+- Pins selfservice components to version 0.2.169.
+- `break-glass` creates a read-only ClusterRole for the view scope.
+- Tenant `snowplow` and `authn` components now send telemetry to the tenant's own collector.
+
+
 ## 0.3.971 — 2026-12-22
 
 ## Breaking

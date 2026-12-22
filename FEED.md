@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.972](https://github.com/krateo-platformops/installer/releases/tag/0.3.972) — 2026-12-22
+
+- `trial-reaper` now requires `trial.defaultPlan` and `trial.durationHours` configuration keys; no defaults are provided.
+- Pins selfservice components to version 0.2.169.
+- `break-glass` creates a read-only ClusterRole for the view scope.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.971](https://github.com/krateo-platformops/installer/releases/tag/0.3.971) — 2026-12-22
 
 - **Default controller pooling changed:** 27 pinned components now run in shared `crds` and `platform` CDC pools instead of dedicated controllers. This alters the default memory profile and scheduling behavior.
