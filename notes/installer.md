@@ -1,3 +1,18 @@
+## 0.3.950 — 2026-12-22
+
+## Breaking
+
+- Existing installations will have ClickHouse passwords for users `otelcollector` and `app` replaced with generated values during upgrade. ClickHouse restarts once.
+- The ClickHouse `default` user is now closed to network connections.
+- You must restart the three collectors manually after the upgrade completes.
+- Do not set `otelCredentials.password` or the specific user passwords in configuration.
+
+## Changes
+
+- Pins `krateo-observability` to 0.1.112.
+- Adds optional configuration key `clickstack.hyperdx.dashboards.sidecarImage`.
+
+
 ## 0.3.949 — 2026-12-22
 
 ## Updates

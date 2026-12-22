@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.950](https://github.com/krateo-platformops/installer/releases/tag/0.3.950) — 2026-12-22
+
+- Existing installations will have ClickHouse passwords for users `otelcollector` and `app` replaced with generated values during upgrade. ClickHouse restarts once.
+- The ClickHouse `default` user is now closed to network connections.
+- You must restart the three collectors manually after the upgrade completes.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.949](https://github.com/krateo-platformops/installer/releases/tag/0.3.949) — 2026-12-22
 
 - Bumps `core-provider` and `core-provider-crds` to 2.13.182 and portal components to 1.8.312.
