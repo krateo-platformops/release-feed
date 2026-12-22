@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.949](https://github.com/krateo-platformops/installer/releases/tag/0.3.949) — 2026-12-22
+
+- Bumps `core-provider` and `core-provider-crds` to 2.13.182 and portal components to 1.8.312.
+- `core-provider` no longer requires a field previously supplied by the chart's `values.yaml`.
+- Portal registry fetcher supports allowing the API server by port via `marketplace.registries.apiServerEgress` and `apiServerPorts`. Default is unchanged. Requires Kubernetes 1.36 or later.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.948](https://github.com/krateo-platformops/installer/releases/tag/0.3.948) — 2026-12-22
 
 *   **identity-lifecycle**: `accessRequest.hubspot.*` configuration keys are replaced by `accessRequest.crm.*`. Renders using the old block are refused.

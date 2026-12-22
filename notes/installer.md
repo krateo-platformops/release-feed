@@ -1,3 +1,13 @@
+## 0.3.949 — 2026-12-22
+
+## Updates
+- Bumps `core-provider` and `core-provider-crds` to 2.13.182 and portal components to 1.8.312.
+
+## Changes
+- `core-provider` no longer requires a field previously supplied by the chart's `values.yaml`.
+- Portal registry fetcher supports allowing the API server by port via `marketplace.registries.apiServerEgress` and `apiServerPorts`. Default is unchanged. Requires Kubernetes 1.36 or later.
+
+
 ## 0.3.948 — 2026-12-22
 
 ### Breaking
