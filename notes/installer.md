@@ -1,3 +1,10 @@
+## 0.3.975 — 2026-12-22
+
+### Features
+
+- Updates `keycloak-config-kog` to 0.28.0, introducing the `KeycloakRealmFlowBinding` kind and new optional fields for client flows, identity providers, and realms.
+
+
 ## 0.3.974 — 2026-12-22
 
 ## Schema Validation and Structure Updates

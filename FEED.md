@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.975](https://github.com/krateo-platformops/installer/releases/tag/0.3.975) — 2026-12-22
+
+- Updates `keycloak-config-kog` to 0.28.0, introducing the `KeycloakRealmFlowBinding` kind and new optional fields for client flows, identity providers, and realms.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.974](https://github.com/krateo-platformops/installer/releases/tag/0.3.974) — 2026-12-22
 
 The schema structure for the `global` node across 72 components has been simplified. These nodes now use a single map of strings instead of eleven closed keys. Every key remains settable with the same type, and existing values do not require changes.
