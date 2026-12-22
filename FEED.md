@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.946](https://github.com/krateo-platformops/installer/releases/tag/0.3.946) — 2026-12-22
+
+- Updates `access-review` and `access-review-crds` to 0.2.6, fixing installation failures where Kubernetes rejected Role names containing slashes (e.g., `/admins`); installs using full-path group names should configure the new optional `access-review.portal.tenantGroups` key (default: `tenants`).
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/showback 0.14.0](https://github.com/krateo-platformops/showback/releases/tag/0.14.0) — 2026-12-22
 
 - `clickhouse.address` is now required. The chart previously defaulted this value to a host it does not install. You must now provide this address in your values configuration.

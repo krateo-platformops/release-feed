@@ -1,3 +1,8 @@
+## 0.3.946 — 2026-12-22
+
+- Updates `access-review` and `access-review-crds` to 0.2.6, fixing installation failures where Kubernetes rejected Role names containing slashes (e.g., `/admins`); installs using full-path group names should configure the new optional `access-review.portal.tenantGroups` key (default: `tenants`).
+
+
 ## 0.3.945 — 2026-12-22
 
 # Breaking
