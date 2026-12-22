@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.19.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.19.0) — 2026-12-22
+
+Server URL allowlist entries containing userinfo (e.g., `https://user:pass@host`) are now rejected. In 1.18.0, these entries were accepted silently but credentials were not transmitted. In 1.19.0, such entries cause policy construction to fail, refusing all requests until corrected. Remove userinfo from allowlist entries before upgrading.
+Prevented credentials in server URL userinfo from appearing in clear text within audit records, controller logs, and Kubernetes Event objects. Entries containing userinfo are now rejected during parsing to prevent leakage via error messages.
+- Bumped audit dependency v0.13.0 -> v0.22.0.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/authn 0.81.0](https://github.com/krateo-platformops/authn/releases/tag/0.81.0) — 2026-12-22
 
 Two group names are now unconditionally reserved and will be refused from any identity source (LDAP, OAuth, OIDC, basic auth, service accounts, delegation):

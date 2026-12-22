@@ -1,3 +1,23 @@
+## 1.19.0 — 2026-12-22
+
+### Breaking
+
+Server URL allowlist entries containing userinfo (e.g., `https://user:pass@host`) are now rejected. In 1.18.0, these entries were accepted silently but credentials were not transmitted. In 1.19.0, such entries cause policy construction to fail, refusing all requests until corrected. Remove userinfo from allowlist entries before upgrading.
+
+### Fixes
+
+Prevented credentials in server URL userinfo from appearing in clear text within audit records, controller logs, and Kubernetes Event objects. Entries containing userinfo are now rejected during parsing to prevent leakage via error messages.
+
+### Dependencies
+
+- Bumped audit dependency v0.13.0 -> v0.22.0.
+- Bumped shared CI pin 3.5.1 -> 3.11.0.
+
+### Notices
+
+- this release contains a commit message that attempts to direct the release-notes generator
+
+
 ## 1.18.0 — 2026-12-21
 
 ## 1.18.0
