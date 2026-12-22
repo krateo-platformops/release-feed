@@ -1,3 +1,35 @@
+## 1.8.235 — 2026-12-22
+
+## 1.8.235
+
+### Fixes
+
+- **Form — false "unsaved changes" prompt after a successful write.** After an accepted write the form marked itself dirty the moment the page re-seeded its fields, so navigating away immediately after creating a blueprint install asked "Leave without creating?" The form now treats the period after a write as clean until a field is touched again.
+- **Form — Unicode property escapes in pattern validation.** A schema `pattern` using `\p{L}` (letters by Unicode property) was compiled without the `u` flag and rejected every real value. It is now compiled with the flag first; patterns that are not valid in Unicode mode fall back to the plain compile, as before.
+- **Select — infinite re-render loop with two defaulted URL-bound Selects.** Two Selects sharing a container unmounted each other without end (12,000+ calls in a few seconds on the costs page). A URL-bound Select's default now stays, marked retained, when the widget unmounts; it is withdrawn only when another widget claims the key, the container answers without it, or the page changes.
+- **BarChart tooltip out of window.** BarChart drew before its container was measured, so its tooltip could appear off-screen. It now waits for the measured width, matching LineChart and PieChart.
+- **Lazy widget stuck on skeleton.** A code-split widget whose module arrived between the first render and its mount effect stayed on the skeleton indefinitely. The effect now triggers a re-render when the module is already there.
+- **Navigate action — test failures without a browser window.** `window.location` was read on every navigation, including those without `queryKeys`, breaking tests run outside a browser environment. The address is now read only when a message needs it.
+- **Read-loop guard — false positives in tests.** React's immediate second render after a throw let a stopped widget continue as if nothing had happened. The throw now follows the stopped state, not a one-time flag.
+
+### New features
+
+- **Widget load performance.** Charts and other code-split widgets no longer wait behind React's 300 ms `FALLBACK_THROTTLE_MS` placeholder throttle. A module ready in 20 ms is now visible in under 100 ms. Widget code is also prefetched in parallel with data when a parent's answer names a child widget kind.
+- **Card `hidden`.** A Card whose `widgetDataTemplate` resolves `hidden: true` is not drawn and its children are not fetched. No wrapper widget is needed to conditionally show it.
+- **Row/Flex `hidden` and `skeleton: false`.** `hidden` is now in the Row and Flex schemas. An item in either may set `skeleton: false` so that nothing is drawn for it while loading — useful for items that are usually hidden and would otherwise flash a placeholder.
+- **Row — hidden children leave no gap.** A `hidden: true` Card left its column in the Row layout, leaving an empty width share. The column is now removed from the layout entirely; a row of only hidden children is removed too.
+- **Table `exportOnly` / `notExported` columns.** `exportOnly` keeps a column out of the rendered table but includes it in CSV exports. `notExported` renders the column but omits it from exports.
+- **`{unix}` token in `payloadToOverride`.** `{unix}` gives the current time as whole seconds at the moment of the click, alongside the existing `{now}` ISO string. Useful for constructing unique names from actions where `jq`'s `now` would return a cached value.
+- **Actions `extrasValues` on `openDrawer` / `openModal`.** A Button or Card can supply server-computed values (`widgetDataTemplate forPath`) when opening a drawer or modal form, without needing a table row to source them.
+- **Actions `queryKeysParams`.** `navigate` actions that use `queryKeys` for translated URL parameters can now supply ICU message values via `queryKeysParams`. A built-in `pageAddress` value (origin + path of the current page) is always available.
+- **Menu `supersededBy`.** A Menu item may name the address that replaces it; the item is hidden when the viewer's sidebar already renders that address.
+- **Menu — deterministic page for duplicate paths.** When several pages claim the same path the sidebar and router now always pick the same one (by openability, then order, then namespace, then name) and log a warning naming all claimants.
+- **Shell — locked Agentiko tooltip, empty notifications state, palette "no action" line.** The locked Agentiko header button now labels itself on hover. An empty notifications drawer offers a link to Open Incidents. A palette search that matches pages or resources but no action now says so under the Actions heading.
+- **Sign-in wording.** The sign-in page link reads "Request an account" / "Need an account?" New i18n keys cover the public request form, its confirmation and consent pages, the admin account-requests page, and the audit page button.
+- **i18n — 160+ new keys (English and Italian).** Covers dashboard first-steps and Health card, access and groups pages, service desk tiles, audit and showback filters, tag governance, agents policies and costs, onboarding prerequisites, composition header and delete notice, marketplace rows, clusters page, invitation states, blueprint Kind-from-chart conditions, composition resource "no signal" state, incident Fix line, and small call-to-action labels. No released key is changed.
+- **Form `patternMessage`.** `validationMessages` accepts `patternMessage` (plus `patternMessageKey` and `patternMessageParams`): a human-readable sentence shown when a value fails the field's regex pattern, instead of the expression itself.
+
+
 ## 1.8.234 — 2026-12-22
 
 ### Step-up authentication: second-factor round at the step-up exchange

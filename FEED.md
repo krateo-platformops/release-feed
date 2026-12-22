@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.235](https://github.com/krateo-platformops/frontend/releases/tag/1.8.235) — 2026-12-22
+
+- **Form — false "unsaved changes" prompt after a successful write.** After an accepted write the form marked itself dirty the moment the page re-seeded its fields, so navigating away immediately after creating a blueprint install asked "Leave without creating?" The form now treats the period after a write as clean until a field is touched again.
+- **Form — Unicode property escapes in pattern validation.** A schema `pattern` using `\p{L}` (letters by Unicode property) was compiled without the `u` flag and rejected every real value. It is now compiled with the flag first; patterns that are not valid in Unicode mode fall back to the plain compile, as before.
+- **Select — infinite re-render loop with two defaulted URL-bound Selects.** Two Selects sharing a container unmounted each other without end (12,000+ calls in a few seconds on the costs page). A URL-bound Select's default now stays, marked retained, when the widget unmounts; it is withdrawn only when another widget claims the key, the container answers without it, or the page changes.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.977](https://github.com/krateo-platformops/installer/releases/tag/0.3.977) — 2026-12-22
 
 - `keycloak.networkPolicy` is now published in the schema without a default. No network policy resources are rendered unless this value is explicitly set.
