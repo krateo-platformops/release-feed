@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.963](https://github.com/krateo-platformops/installer/releases/tag/0.3.963) — 2026-12-22
+
+- The `access-requests-page` component now only installs when access requests are explicitly enabled via the feature flag or `componentValues.identity-lifecycle.accessRequest.enabled`. Previously, the page could install while disabled, targeting a missing namespace and preventing the Installer from reaching a Ready state.
+- When access requests are enabled, missing Keycloak configuration values (URL, realm, and issuer) are now automatically derived from the rendered Keycloak hostname. Explicitly set values take precedence.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.962](https://github.com/krateo-platformops/installer/releases/tag/0.3.962) — 2026-12-22
 
 *   Declared values keys for `agentgateway-policies` version 0.8.28 under `componentValues.agentgateway-policies`. No defaults are set; functionality changes only when values are explicitly set and the matching chart is pinned.

@@ -1,3 +1,11 @@
+## 0.3.963 — 2026-12-22
+
+### Fixes
+
+- The `access-requests-page` component now only installs when access requests are explicitly enabled via the feature flag or `componentValues.identity-lifecycle.accessRequest.enabled`. Previously, the page could install while disabled, targeting a missing namespace and preventing the Installer from reaching a Ready state.
+- When access requests are enabled, missing Keycloak configuration values (URL, realm, and issuer) are now automatically derived from the rendered Keycloak hostname. Explicitly set values take precedence.
+
+
 ## 0.3.962 — 2026-12-22
 
 ## 0.3.962
