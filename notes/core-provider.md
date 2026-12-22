@@ -1,3 +1,15 @@
+## 2.13.184 — 2026-12-22
+
+### Fixed
+*   Leaked controller reclaim now reads the CRD live from the apiserver. Previously, reclaim could fail to run after a served-version prune if the manager's cached CRD still listed the pruned version. Observe now drives the reclaim to completion without requiring an edit to the definition.
+
+### Changed
+*   `crdcheck` reports schema defaults that are dropped or replaced and lists values.yaml values refused by the schema. Text output lists refused paths once.
+*   `ParentDefaulted` is dropped at `GeneratedFromChart` for objects where the values.yaml rule removed the default `{}`.
+*   Documentation no longer includes internal cluster names.
+*   CI workflows generate feature test reports, check docs bundles, and render architecture diagrams. Interrupted-install and upgrade-templates exercises are now opt-in.
+
+
 ## 2.13.183 — 2026-12-22
 
 ### Breaking

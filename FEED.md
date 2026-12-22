@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.184](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.184) — 2026-12-22
+
+*   Leaked controller reclaim now reads the CRD live from the apiserver. Previously, reclaim could fail to run after a served-version prune if the manager's cached CRD still listed the pruned version. Observe now drives the reclaim to completion without requiring an edit to the definition.
+*   `crdcheck` reports schema defaults that are dropped or replaced and lists values.yaml values refused by the schema. Text output lists refused paths once.
+*   `ParentDefaulted` is dropped at `GeneratedFromChart` for objects where the values.yaml rule removed the default `{}`.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.972](https://github.com/krateo-platformops/installer/releases/tag/0.3.972) — 2026-12-22
 
 - `trial-reaper` now requires `trial.defaultPlan` and `trial.durationHours` configuration keys; no defaults are provided.
