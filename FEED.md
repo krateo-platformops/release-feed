@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.961](https://github.com/krateo-platformops/installer/releases/tag/0.3.961) — 2026-12-22
+
+*   Added optional `resetCredentials.disableOtpReset` and `resetCredentials.forceLogin` fields to the `krateo-keycloak-realm` values schema. These accept `true`, `false`, or `null` and have no defaults. Only configure these when using a compatible chart version.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.960](https://github.com/krateo-platformops/installer/releases/tag/0.3.960) — 2026-12-22
 
 *   ClickHouse restarts during this upgrade. Do not restart collectors simultaneously to prevent loss of unsent data held in memory.
