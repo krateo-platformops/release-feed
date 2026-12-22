@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.965](https://github.com/krateo-platformops/installer/releases/tag/0.3.965) — 2026-12-22
+
+- The authn edge listener remains inactive until `edge.clientAddress.enabled` is set.
+- Group names reserved by the installation (`authn.groups.reserved`) are refused from identity sources.
+- `componentValues.authn.groups` and `componentValues.authn.edge` are published without defaults.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.964](https://github.com/krateo-platformops/installer/releases/tag/0.3.964) — 2026-12-22
 
 *   The portal now defaults to `frame-ancestors 'none'` and `X-Frame-Options DENY`. Installations embedding the portal inside another page must set `componentValues.frontend.frameAncestors` before upgrading.

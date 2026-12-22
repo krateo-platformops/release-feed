@@ -1,3 +1,15 @@
+## 0.3.965 — 2026-12-22
+
+### Breaking
+- The authn edge listener remains inactive until `edge.clientAddress.enabled` is set.
+- Group names reserved by the installation (`authn.groups.reserved`) are refused from identity sources.
+- `componentValues.authn.groups` and `componentValues.authn.edge` are published without defaults.
+- The authn service restarts once during this upgrade.
+
+### Dependencies
+- Pins `authn` and `authn-crd` to 0.81.0.
+
+
 ## 0.3.964 — 2026-12-22
 
 ### Breaking
