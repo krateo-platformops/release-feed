@@ -1,3 +1,13 @@
+## 0.15.1 — 2026-12-22
+
+## 0.15.1
+
+### Fixes
+
+*   **Portal stability:** The Costs page and admin Showback page no longer freeze the browser tab. Previously, multiple URL-bound Selects with presets on a single page caused parameter conflicts and continuous remounting. Pages now enforce one preset per page, retaining only the month's preset.
+*   **Restore process:** Open ledger rows now correctly end at the feed's last observation after a restore. Documentation (`docs/restore.md`) and SQL scripts have been updated to support this logic.
+
+
 ## 0.15.0 — 2026-12-22
 
 ## 0.15.0

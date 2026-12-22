@@ -1,3 +1,12 @@
+### [krateo-platformops/showback 0.15.1](https://github.com/krateo-platformops/showback/releases/tag/0.15.1) — 2026-12-22
+
+*   **Portal stability:** The Costs page and admin Showback page no longer freeze the browser tab. Previously, multiple URL-bound Selects with presets on a single page caused parameter conflicts and continuous remounting. Pages now enforce one preset per page, retaining only the month's preset.
+*   **Restore process:** Open ledger rows now correctly end at the feed's last observation after a restore. Documentation (`docs/restore.md`) and SQL scripts have been updated to support this logic.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.235](https://github.com/krateo-platformops/frontend/releases/tag/1.8.235) — 2026-12-22
 
 - **Form — false "unsaved changes" prompt after a successful write.** After an accepted write the form marked itself dirty the moment the page re-seeded its fields, so navigating away immediately after creating a blueprint install asked "Leave without creating?" The form now treats the period after a write as clean until a field is touched again.
