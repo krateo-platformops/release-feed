@@ -1,3 +1,11 @@
+## 0.3.960 — 2026-12-22
+
+### Breaking
+*   ClickHouse restarts during this upgrade. Do not restart collectors simultaneously to prevent loss of unsent data held in memory.
+
+*   Updates `krateo-observability` to 0.1.114 and `krateo-audit-worm` to 0.1.16; declares optional `defaultAlerts.gates.gatewayRejectsMetric`.
+
+
 ## 0.3.959 — 2026-12-22
 
 ### Breaking

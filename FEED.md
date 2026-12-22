@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.960](https://github.com/krateo-platformops/installer/releases/tag/0.3.960) — 2026-12-22
+
+*   ClickHouse restarts during this upgrade. Do not restart collectors simultaneously to prevent loss of unsent data held in memory.
+*   Updates `krateo-observability` to 0.1.114 and `krateo-audit-worm` to 0.1.16; declares optional `defaultAlerts.gates.gatewayRejectsMetric`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.959](https://github.com/krateo-platformops/installer/releases/tag/0.3.959) — 2026-12-22
 
 *   Requires Kubernetes 1.30.
