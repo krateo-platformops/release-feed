@@ -1,3 +1,22 @@
+## 3.1.194 — 2026-12-22
+
+### Breaking
+
+- **krateo-audit-worm**: Requires `krateo-observability` 0.1.108 or later. Containers now run with the default seccomp profile and group 65534. `export.alerting.failedWindow` defaults to 2d; values under one day are refused.
+- **otel-collector-daemonset**: Public visitor addresses are stored as networks (/24 IPv4, /48 IPv6) by default. Audit records omit client addresses for most events. Set `config.addressMinimisation.enabled` to false to keep full addresses. If using PROXY protocol, install this version on all platforms and tenants first.
+
+### Changes
+
+- **krateo-audit-worm** 0.2.0: Optional signed head (`checkpoint.enabled`) and signed export (`export.signing`) verify audit trail integrity. Alerts evaluate every 15 minutes and function when the release name differs from the chart name. New value `verify.silentAfterSeconds` (default 5400).
+- **krateo-sse-proxy** 0.1.38: Tenants see audit records and events from namespace creation onwards. New value `auditNamespaceSince` allows setting a start time for named namespaces.
+- **krateo-store-backup** 0.1.3: Backups fail immediately with reason `table_missing` if databases or tables do not exist. Restore instructions updated to include `CHECK TABLE`.
+
+### Fixes
+
+- **krateo-audit-worm**: Verifier reports `store_unreachable` when ClickHouse is unavailable. Database passwords starting with a dash are now supported.
+- **krateo-store-backup**: Restore reports success even if the backup is damaged; `CHECK TABLE` detects corruption.
+
+
 ## 3.1.193 — 2026-12-22
 
 ### Breaking Changes and Required Actions

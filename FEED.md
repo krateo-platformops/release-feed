@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.194](https://github.com/krateo-platformops/observability/releases/tag/3.1.194) — 2026-12-22
+
+- **krateo-audit-worm**: Requires `krateo-observability` 0.1.108 or later. Containers now run with the default seccomp profile and group 65534. `export.alerting.failedWindow` defaults to 2d; values under one day are refused.
+- **otel-collector-daemonset**: Public visitor addresses are stored as networks (/24 IPv4, /48 IPv6) by default. Audit records omit client addresses for most events. Set `config.addressMinimisation.enabled` to false to keep full addresses. If using PROXY protocol, install this version on all platforms and tenants first.
+- **krateo-audit-worm** 0.2.0: Optional signed head (`checkpoint.enabled`) and signed export (`export.signing`) verify audit trail integrity. Alerts evaluate every 15 minutes and function when the release name differs from the chart name. New value `verify.silentAfterSeconds` (default 5400).
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.978](https://github.com/krateo-platformops/installer/releases/tag/0.3.978) — 2026-12-22
 
 - Child control plane resource requests changed to 750m CPU and 3Gi memory (previously 2 CPU and 256Mi).
