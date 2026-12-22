@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.182](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.182) — 2026-12-22
+
+A new `crdcheck` subcommand lets you validate a chart's generated composition CRD without a cluster or kubeconfig:
+```
+manager crdcheck --chart <dir|.tgz|oci://|https://> [--version v] [--output text|json]
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.20.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.20.0) — 2026-12-22
 
 - `tenantId` is retired and will be refused.

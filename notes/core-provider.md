@@ -1,3 +1,30 @@
+## 2.13.182 — 2026-12-22
+
+### `manager crdcheck` — new offline CRD validation subcommand
+
+A new `crdcheck` subcommand lets you validate a chart's generated composition CRD without a cluster or kubeconfig:
+
+```
+manager crdcheck --chart <dir|.tgz|oci://|https://> [--version v] [--output text|json]
+```
+
+The command runs the same chart-to-CRD path the `CompositionDefinition` controller uses. Exit codes: `0` valid, `1` generation/validation failed, `2` usage or input error.
+
+Pass `--definition <file>` to inject the `CompositionDefinition`'s `statusDataTemplate` and cost-check the final CRD (including CEL rules in status schemas) against the apiserver's own CRD validation. The definition must reference the same chart name and version, or the command exits `2`. JSON output includes `coreProviderVersion` and a `definition` block reporting which status fields were applied.
+
+Note: the chart files must be readable by UID 65532.
+
+### Behaviour change: invalid `statusDataTemplate` is now rejected before any CRD write
+
+Previously, a `statusDataTemplate` with a reserved `forPath` was injected unvalidated and the CRD was written. Now `Observe` validates declared status fields first (`crdutils.ApplyDeclaredStatusFields`) and returns `"invalid statusDataTemplate"` without writing anything. This aligns controller behaviour with what `crdcheck --definition` enforces offline.
+
+### CRD generation uses chart `values.yaml` as defaults
+
+Generated `if/then` rules and structural `required` fields are now evaluated against the CR merged with the chart's root `values.yaml`, matching how Helm itself resolves values. The generation cache key includes the values, so `Observe`, `Create`, `Update`, and the schema-contradiction check all share one cache entry.
+
+Plumbing bumped `v1.142.0 → v1.146.2` (includes the fix that `ValuesDefaults` never adds a parent default, and strips server-owned metadata from the three-way merge).
+
+
 ## 2.13.166 — 2026-12-08
 
 ### CDC: child classification refactored to plumbing reason tables (plumbing v1.136.0)
