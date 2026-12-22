@@ -1,3 +1,21 @@
+## 2.13.183 — 2026-12-22
+
+### Breaking
+
+*   `KubernetesTarget` kubeconfigs using `exec`, `auth-provider`, or file-path credentials (e.g., `tokenFile`, `client-certificate`) are now refused with the reason `CredentialsNotExplicit`. Credentials must be carried inline within the Secret (static token or client-certificate-data).
+
+### Fixes
+
+*   Plumbing v1.146.4: Dead HTTP/2 connections are now pinged and closed if unresponsive. This prevents silent connection failures from blocking chart downloads and definition requests for up to 18 minutes.
+*   Failed live and subresource lookups in Helm v3 merges are now reported.
+
+### Changes
+
+*   Added `docs/features.yaml` and `docs/architecture.yaml` documenting features, test coverage, and architecture flows.
+*   E2E scripts are now provider-neutral and accept kubeconfig inputs directly rather than provisioning cloud clusters.
+*   Documentation wording generalized to remove internal cluster names.
+
+
 ## 2.13.182 — 2026-12-22
 
 ### `manager crdcheck` — new offline CRD validation subcommand

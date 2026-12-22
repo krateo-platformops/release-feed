@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.183](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.183) — 2026-12-22
+
+*   `KubernetesTarget` kubeconfigs using `exec`, `auth-provider`, or file-path credentials (e.g., `tokenFile`, `client-certificate`) are now refused with the reason `CredentialsNotExplicit`. Credentials must be carried inline within the Secret (static token or client-certificate-data).
+*   Plumbing v1.146.4: Dead HTTP/2 connections are now pinged and closed if unresponsive. This prevents silent connection failures from blocking chart downloads and definition requests for up to 18 minutes.
+*   Failed live and subresource lookups in Helm v3 merges are now reported.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.191](https://github.com/krateo-platformops/observability/releases/tag/3.1.191) — 2026-12-22
 
 All three collector charts (daemonset, deployment, tailsampling) now carry a pod annotation that fingerprints the ClickHouse login Secret. Pods roll automatically when the Secret's password or uid changes; a reconcile that changes nothing changes nothing.
