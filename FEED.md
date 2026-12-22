@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.190](https://github.com/krateo-platformops/observability/releases/tag/3.1.190) — 2026-12-22
+
+Previously the chart shipped with well-known default passwords for the ClickHouse `app` and `otelcollector` users. Those credentials are now generated at deploy time and injected via Kubernetes Secrets (`clickhouse-app-credentials`, `otel-clickhouse-credentials`). The two formerly-published keys in `clickstack-secret` are now empty. HyperDX's ClickHouse connection is likewise moved to a Secret, and its pod rewrites any stored connection string on startup. The ClickHouse `default` user is closed (no login) unless explicitly re-opened via the new `clickhouse.defaultUser.open` switch. Any deployment that relies on the old published passwords will need to supply credentials through the new Secret mechanism after upgrade.
+A new test (`tests/no-published-passwords.py`) scans every chart render for credentials published by vendored dependencies.
+A dedicated ClickHouse user `backup` is provisioned via Secret `clickhouse-backup-credentials` with `BACKUP` and `SELECT` on `showback.*` and the four audit tables, plus S3 `READ`/`WRITE`. Its resource profile caps sessions at 6 h, 2 GiB, 4 threads, and 2 concurrent queries.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.947](https://github.com/krateo-platformops/installer/releases/tag/0.3.947) — 2026-12-22
 
 - `childKrateo.serviceDesk.platform.baseUrl` now defaults to `""` (previously a Zendesk URL).

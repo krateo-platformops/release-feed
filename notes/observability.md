@@ -1,3 +1,33 @@
+## 3.1.190 — 2026-12-22
+
+## 3.1.190
+
+### krateo-observability 0.1.112
+
+#### Security: no published ClickHouse passwords
+
+Previously the chart shipped with well-known default passwords for the ClickHouse `app` and `otelcollector` users. Those credentials are now generated at deploy time and injected via Kubernetes Secrets (`clickhouse-app-credentials`, `otel-clickhouse-credentials`). The two formerly-published keys in `clickstack-secret` are now empty. HyperDX's ClickHouse connection is likewise moved to a Secret, and its pod rewrites any stored connection string on startup. The ClickHouse `default` user is closed (no login) unless explicitly re-opened via the new `clickhouse.defaultUser.open` switch. Any deployment that relies on the old published passwords will need to supply credentials through the new Secret mechanism after upgrade.
+
+A new test (`tests/no-published-passwords.py`) scans every chart render for credentials published by vendored dependencies.
+
+#### New: ClickHouse backup user
+
+A dedicated ClickHouse user `backup` is provisioned via Secret `clickhouse-backup-credentials` with `BACKUP` and `SELECT` on `showback.*` and the four audit tables, plus S3 `READ`/`WRITE`. Its resource profile caps sessions at 6 h, 2 GiB, 4 threads, and 2 concurrent queries.
+
+#### New: analyst reads SLO tables
+
+The analyst sidecar can now query the SLO tables in ClickHouse.
+
+#### Sidecar image source
+
+The krateo-observability sidecar image is now pulled from `quay.io` instead of its previous registry.
+
+### CI / tests
+
+- The tenant-shipper kind test pins `otel-collector-daemonset` to 0.1.56.
+- One gitleaks finding (a planted test HTTP header containing no real key) is accepted by fingerprint in `.gitleaksignore`.
+
+
 ## 3.1.189 — 2026-12-21
 
 ## otel-collector-daemonset 0.1.56
