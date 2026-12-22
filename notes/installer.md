@@ -1,3 +1,19 @@
+## 0.3.954 — 2026-12-22
+
+### Breaking
+
+- `childKrateo.ssoFederation.keystoneImage` default is now empty string (previously `ghcr.io/krateo-blueprints/keystone-oidc:2025.1-ubuntu_jammy`).
+- `vcluster.telemetry.enabled` defaults to `false`.
+- For `agents-tenants` and `openstack-sso-tenants`, an explicit empty string now means no tenant.
+
+### Changes
+
+- Updates 17 selfservice components from 0.2.165 to 0.2.166, including `restore-check` (0.2.164 to 0.2.166).
+- Adds schema keys for `backup-copy` egress, `restore-check` sets, and `selfservicePlatform` tenant lists.
+- Existing installs will see each tenant's control plane restart once; automatic upgrades are not enabled.
+- `restore-check` remains opt-in via `features.restoreCheck`.
+
+
 ## 0.3.953 — 2026-12-22
 
 ### Breaking

@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.954](https://github.com/krateo-platformops/installer/releases/tag/0.3.954) — 2026-12-22
+
+- `childKrateo.ssoFederation.keystoneImage` default is now empty string (previously `ghcr.io/krateo-blueprints/keystone-oidc:2025.1-ubuntu_jammy`).
+- `vcluster.telemetry.enabled` defaults to `false`.
+- For `agents-tenants` and `openstack-sso-tenants`, an explicit empty string now means no tenant.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.953](https://github.com/krateo-platformops/installer/releases/tag/0.3.953) — 2026-12-22
 
 - The `identity-lifecycle` schema key `accessRequest.hubspot` has been renamed to `accessRequest.crm.hubspot`. Configurations actively using the old path will now be rejected with an error message specifying the new keys.
