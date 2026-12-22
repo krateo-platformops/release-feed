@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.232](https://github.com/krateo-platformops/frontend/releases/tag/1.8.232) — 2026-12-22
+
+- **`app.settings.install.how-to-change` renamed to `app.settings.install.row-how-to-change`** (request 120). The old key is released with new text; update any custom translation overrides.
+- **Service action free-form payload removed.** A service action's body is now `payloadToOverride` with named, typed entries — no open-ended node. The schema also rejects a service entry whose `path` is absolute. Regenerated types, CRDs, and API reference ship with this release.
+New action kind on every widget that supports actions. A service action calls a configured back-end service with the signed-in user's token:
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.955](https://github.com/krateo-platformops/installer/releases/tag/0.3.955) — 2026-12-22
 
 Updates core-provider to 2.13.183 and OpenTelemetry collectors to latest versions, fixing a registry connection leak where dead connections persisted for 15 minutes instead of 45 seconds and preventing credentials in web addresses from reaching the log store; existing log rows remain until the 7-day retention period expires. All controllers and collectors will restart once with no configuration changes required.

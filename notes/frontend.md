@@ -1,3 +1,58 @@
+## 1.8.232 — 2026-12-22
+
+## 1.8.232
+
+### Breaking
+
+- **`app.settings.install.how-to-change` renamed to `app.settings.install.row-how-to-change`** (request 120). The old key is released with new text; update any custom translation overrides.
+- **Service action free-form payload removed.** A service action's body is now `payloadToOverride` with named, typed entries — no open-ended node. The schema also rejects a service entry whose `path` is absolute. Regenerated types, CRDs, and API reference ship with this release.
+
+### Service actions (`actions.service[]`)
+
+New action kind on every widget that supports actions. A service action calls a configured back-end service with the signed-in user's token:
+
+- Only services listed in `SERVICE_ACTIONS` in `values.yaml` are permitted; the address is validated against the declared prefix before the token is attached.
+- An entry that names an `audience` exchanges the session token at the sign-in service and uses the result for that one request; the exchanged token is never stored.
+- A 502/504 with no `Status`, or an `OutcomeUnknown` response, reads as "Not sure this was done": the page rereads, nothing is resent, and no wait is offered. An `errorMessageCases` entry can supply a custom sentence.
+- Each operation in an ops set reports its own failure via `errorMessage`, `errorMessageCases`, and `onErrorSetExtras`.
+- A Form can submit through a service action; the submit button is disabled with a reason when the service is unavailable, and a refusal shows in the form with its causes while keeping what was typed.
+- Agentiko now always dispatches through a service action; a change is never triggered on mount.
+
+### Shell and navigation
+
+- **Refused pages** (identity returned `allowed: false`) now show a "not available to you" page with the details to send, instead of 404. These pages are excluded from the command palette, next-step links, notification links, and the landing.
+- **Sign-in timeouts:** after 5 s without an answer the login, callback, and session-resume surfaces say the sign-in service is not responding yet; after 30 s the read is aborted and the existing unreachable-service failure is shown with "Try again". The OAuth callback's code exchange is now covered by the same limit.
+- Account menu fits at 320 px: the language line wraps, the dot stays on its word, groups appear as pills, and the panel stays within the window.
+- When the sign-in service cannot be reached the session dialog shows the HTTP status code and time, and offers "Try again".
+
+### Form
+
+- **`secondaryActions` in drawer forms** (e.g. "Test connection") were never drawn. They now appear in the drawer footer before Cancel, including while the form is edited, and the footer wraps on narrow screens. Fixes #1439.
+- **Concurrent-edit race condition fixed.** An edit form that was open while another user saved the same resource was sending the newer `resourceVersion` and silently overwriting their change. The write now comes from the same answer the form was opened with.
+
+### Markdown
+
+- Images are restricted to the same origin; external image URLs are dropped.
+- The widget and chat now share one renderer.
+- A plain-text mode is available.
+
+### Alert widget
+
+- `rowItems[].href` makes an open-list item a link (portal paths go through the router; external URLs open in a new tab).
+
+### Other fixes
+
+- **Search:** a widget whose status is a plain error string no longer contributes hit counts.
+- **Profile:** the page now reports that the header scope selector has no effect on it.
+- **Command palette:** "See all results" now shows the actual count ("See all 11 results").
+- **Agentiko:** a locked (not enabled) entry point stays visible and clickable; clicking it opens the licence panel and a canvas note explains why it is unavailable.
+
+### i18n
+
+- New keys covering: administration pages, onboarding, marketplace (requests 109–121), catalog, groups page, sandbox test values (requests 106–107), and new reason codes (`CredentialsNotExplicit`, agents/gateway not installed, incident action refused for lack of permission).
+- Missing Italian accents corrected across multiple strings; a test now rejects unaccented words that only exist with their accent.
+
+
 ## 1.8.231 — 2026-12-21
 
 ### i18n
