@@ -1,3 +1,9 @@
+## 0.3.979 — 2026-12-22
+
+- Updated `frontend`, `frontend-crd`, and `builder-gate` charts to version 1.8.235.
+- Corrected the description for `componentValues.krateo-sse-proxy.rbacScoping` in the values schema to accurately reflect that it is enabled by default.
+
+
 ## 0.3.978 — 2026-12-22
 
 ### Breaking

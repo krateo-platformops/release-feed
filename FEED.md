@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.979](https://github.com/krateo-platformops/installer/releases/tag/0.3.979) — 2026-12-22
+
+- Updated `frontend`, `frontend-crd`, and `builder-gate` charts to version 1.8.235.
+- Corrected the description for `componentValues.krateo-sse-proxy.rbacScoping` in the values schema to accurately reflect that it is enabled by default.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/authn 0.85.0](https://github.com/krateo-platformops/authn/releases/tag/0.85.0) — 2026-12-22
 
 This release introduces an optional `Person` custom resource definition (CRD) to track user state. One `Person` object is maintained per username with states: Reserved, Active, or Blocked.
