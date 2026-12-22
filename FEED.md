@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.20.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.20.0) — 2026-12-22
+
+- Helm install now fails if an `endpointAllowlist` entry contains userinfo (`@`). In 1.19.0, this configuration was accepted but caused the controller to refuse all requests. Existing values files with this pattern must be corrected before upgrading.
+- Added `conflictNotCreatedBody`, a JQ predicate that identifies 409 responses where the error message is JSON-encoded. This prevents resources from stranding in `CreateOutcomeUnknown` when providers like OpenStack Ironic return transient lock errors inside the response body.
+- Generated controller pods now include the full set of `app.kubernetes.io` labels plus `ogen.krateo.io/api-group`. Previously, pods carried only the name label, making them indistinguishable for selection or reporting. Existing controllers will roll out once to apply the new labels.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/audit v0.27.0](https://github.com/krateo-platformops/audit/releases/tag/v0.27.0) — 2026-12-22
 
 - The actions `authn.username.reserve` and `authn.username.release` now require the key `krateo.audit.reserved_for.claim`. In v0.26.0 these were accepted as unknown actions without this key.

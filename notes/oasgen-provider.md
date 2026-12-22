@@ -1,3 +1,16 @@
+## 1.20.0 — 2026-12-22
+
+## Breaking
+
+- Helm install now fails if an `endpointAllowlist` entry contains userinfo (`@`). In 1.19.0, this configuration was accepted but caused the controller to refuse all requests. Existing values files with this pattern must be corrected before upgrading.
+
+## Features and Fixes
+
+- Added `conflictNotCreatedBody`, a JQ predicate that identifies 409 responses where the error message is JSON-encoded. This prevents resources from stranding in `CreateOutcomeUnknown` when providers like OpenStack Ironic return transient lock errors inside the response body.
+- Generated controller pods now include the full set of `app.kubernetes.io` labels plus `ogen.krateo.io/api-group`. Previously, pods carried only the name label, making them indistinguishable for selection or reporting. Existing controllers will roll out once to apply the new labels.
+- Documentation clarifies that `OTEL_TRACING_ENABLED` must be set for audit rows to include trace context. Enabling logs alone exports rows without trace correlation.
+
+
 ## 1.19.0 — 2026-12-22
 
 ### Breaking
