@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.967](https://github.com/krateo-platformops/installer/releases/tag/0.3.967) — 2026-12-22
+
+Pins `krateo-keycloak-realm` to version `0.24.0`, declares `groupsClient` as published, adds three optional `stepUpLadder` keys for realm sign-in flow levels, includes `krateo-store-backup` in retraction sources, and keeps management of the built-in password reset flow (`resetCredentials`) off by default.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.313](https://github.com/krateo-platformops/portal/releases/tag/1.8.313) — 2026-12-22
 
 - `alerts-page` and `incidents-page` require `frontend 1.8.233` and `snowplow`/`snowplow-crd >= 1.12.92`.
