@@ -1,3 +1,29 @@
+## 0.84.0 — 2026-12-22
+
+### Breaking
+
+*   The generated CRD now strictly requires `networkPolicy` and `managedExternally` keys within the edge rule's managed branch. Previously, configurations omitting these blocks were accepted.
+
+### Telemetry Logging
+
+*   Failed OTLP exports (audit, metrics, traces) are now recorded as JSON lines in authn's own log, including signal, endpoint, and error class.
+*   Export failures no longer block sign-ins.
+*   Logs indicate recovery status after an outage, including downtime duration and count of lost audit records.
+*   Dropped records from full queues are logged by count.
+*   Partial success scenarios (where a collector rejects some records) are logged with the rejection count.
+*   Startup logs display the default telemetry endpoint (`localhost:4318`) if no endpoint variable is configured.
+
+### Chart and Schema
+
+*   Conditional schema rules for edge peers and ServiceAccount names are now expressed as `anyOf` to ensure compatibility with generated CRDs.
+*   Validation rules are applied to the generated CRD via `x-kubernetes-validations`.
+*   Startup logs include a summary of group rules (counts of reserved entries and required groups) without revealing names.
+
+### Fixes
+
+*   Telemetry rejected counts are stored in 64 bits to prevent overflow.
+
+
 ## 0.83.0 — 2026-12-22
 
 ### Features

@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.84.0](https://github.com/krateo-platformops/authn/releases/tag/0.84.0) — 2026-12-22
+
+*   The generated CRD now strictly requires `networkPolicy` and `managedExternally` keys within the edge rule's managed branch. Previously, configurations omitting these blocks were accepted.
+*   Failed OTLP exports (audit, metrics, traces) are now recorded as JSON lines in authn's own log, including signal, endpoint, and error class.
+*   Export failures no longer block sign-ins.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/sse-proxy 1.10.0](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.10.0) — 2026-12-22
 
 *   **RBAC Scoping Refinement:** When RBAC scoping is enabled, tenants now see audit records and events only from their namespace's creation time onwards (with a 5-second tolerance for clock differences) on `/audit`, `/events`, and the `/notifications` stream. Namespaces with unreadable creation times are excluded from results. Callers allowed everywhere and usage of the `X-Krateo-Event-Scope` header remain unchanged.
