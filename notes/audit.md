@@ -1,3 +1,24 @@
+## v0.27.0 — 2026-12-22
+
+### Breaking
+
+- The actions `authn.username.reserve` and `authn.username.release` now require the key `krateo.audit.reserved_for.claim`. In v0.26.0 these were accepted as unknown actions without this key.
+
+### New Features
+
+- **Identity Provider Writer:** A new writer `identity_provider` records events such as signin, signout, credential changes, and admin actions. Records require a valid event time provided by the provider; `EmitChecked` returns `ErrTimeRequired` or `ErrTimeInFuture` if invalid.
+- **Reserved Usernames:** The `authn` writer now supports `authn.username.reserve` and `authn.username.release` with the key `krateo.audit.reserved_for.claim`. New failure reasons `username_reserve_not_allowed` and `name_in_use` are available.
+- **Source Addresses:** A new format `ip_address_or_network` supports CIDR notation (e.g., `192.0.2.0/24`). No keys currently use this format.
+
+### Bug Fixes
+
+- `audittest.AssertRequiredKeysDetected` no longer reports a false failure on a correct refused exchange without a caller.
+
+### Known Limits
+
+- Live queries for the new `identity_provider` writer count only the scope `github.com/krateo-platformops/identity-lifecycle/audit/idp`.
+
+
 ## v0.26.0 — 2026-12-22
 
 ## Breaking

@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.27.0](https://github.com/krateo-platformops/audit/releases/tag/v0.27.0) — 2026-12-22
+
+- The actions `authn.username.reserve` and `authn.username.release` now require the key `krateo.audit.reserved_for.claim`. In v0.26.0 these were accepted as unknown actions without this key.
+- **Identity Provider Writer:** A new writer `identity_provider` records events such as signin, signout, credential changes, and admin actions. Records require a valid event time provided by the provider; `EmitChecked` returns `ErrTimeRequired` or `ErrTimeInFuture` if invalid.
+- **Reserved Usernames:** The `authn` writer now supports `authn.username.reserve` and `authn.username.release` with the key `krateo.audit.reserved_for.claim`. New failure reasons `username_reserve_not_allowed` and `name_in_use` are available.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.184](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.184) — 2026-12-22
 
 *   Leaked controller reclaim now reads the CRD live from the apiserver. Previously, reclaim could fail to run after a served-version prune if the manager's cached CRD still listed the pruned version. Observe now drives the reclaim to completion without requiring an edit to the definition.
