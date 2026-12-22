@@ -1,3 +1,15 @@
+## 0.3.971 — 2026-12-22
+
+## Breaking
+
+- **Default controller pooling changed:** 27 pinned components now run in shared `crds` and `platform` CDC pools instead of dedicated controllers. This alters the default memory profile and scheduling behavior.
+
+## Changes
+
+- Reduced default controller memory requests by approximately 2.4 GiB.
+- Added `spec.controller.pool` override for pinned components. Values files can now move pinned components into shared pools to accommodate smaller clusters without pausing the installer.
+
+
 ## 0.3.970 — 2026-12-22
 
 ## 0.3.970

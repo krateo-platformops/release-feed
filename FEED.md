@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.971](https://github.com/krateo-platformops/installer/releases/tag/0.3.971) — 2026-12-22
+
+- **Default controller pooling changed:** 27 pinned components now run in shared `crds` and `platform` CDC pools instead of dedicated controllers. This alters the default memory profile and scheduling behavior.
+- Reduced default controller memory requests by approximately 2.4 GiB.
+- Added `spec.controller.pool` override for pinned components. Values files can now move pinned components into shared pools to accommodate smaller clusters without pausing the installer.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.970](https://github.com/krateo-platformops/installer/releases/tag/0.3.970) — 2026-12-22
 
 - Updates `access-review` and `access-review-crd` to 0.2.8, adding review report pages, result downloads with checksums, blocking status reasons, and a 256-character limit on review comments.
