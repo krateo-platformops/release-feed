@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.80.0](https://github.com/krateo-platformops/authn/releases/tag/0.80.0) — 2026-12-22
+
+A third listener — **edge** (port 8092, always on, exposed via a `<fullname>-edge` Service) — now serves the public routes. When `edge.clientAddress.enabled` is true, the edge listener reads a single header to record the caller's IP as `krateo.request.client_address` in the audit log. Only an exact bare IP address is accepted; anything else is silently omitted. The public and internal listeners never read the header; `X-Forwarded-For` is never used.
+**Configuration required to use client-address recording:**
+- Set `edge.clientAddress.enabled: true` in values.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.232](https://github.com/krateo-platformops/frontend/releases/tag/1.8.232) — 2026-12-22
 
 - **`app.settings.install.how-to-change` renamed to `app.settings.install.row-how-to-change`** (request 120). The old key is released with new text; update any custom translation overrides.

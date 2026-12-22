@@ -1,3 +1,41 @@
+## 0.80.0 — 2026-12-22
+
+## 0.80.0
+
+### New: edge listener with trusted client-address recording
+
+A third listener — **edge** (port 8092, always on, exposed via a `<fullname>-edge` Service) — now serves the public routes. When `edge.clientAddress.enabled` is true, the edge listener reads a single header to record the caller's IP as `krateo.request.client_address` in the audit log. Only an exact bare IP address is accepted; anything else is silently omitted. The public and internal listeners never read the header; `X-Forwarded-For` is never used.
+
+**Configuration required to use client-address recording:**
+
+- Set `edge.clientAddress.enabled: true` in values.
+- Set `edge.networkPolicy.from` to the CIDR or peer that your load balancer / ingress uses. An empty value fails the Helm render; set `managedExternally: true` to skip rendering the rule.
+
+The chart adds the edge `Service`, a `NetworkPolicy` for the edge port, and a CI kind test that verifies the policy is enforced and that forged headers from other namespaces are rejected.
+
+Dependencies bumped: `audit` v0.20.0 → v0.24.0, `plumbing` v1.145.0 → v1.146.4.
+
+### New: cluster-check preflight script
+
+`hack/cluster-check/cluster-check.sh` checks whether a cluster can run authn before it is installed: client-certificate signing and lifetime caps, whether the apiserver accepts the certificate, the apiserver's in-cluster DNS name, NetworkPolicy enforcement, and audience-bound TokenReviews. A check that cannot run counts as FAIL. The script now also:
+
+- Reports immediately when no node accepts ordinary pods, with the scheduler's reason.
+- Tests NetworkPolicy on the same node and between nodes, naming which it tested.
+- Retries the apiserver's DNS name while cluster DNS is starting.
+- Notes whether an egress `ipBlock` can reach the apiserver (informational; never changes the verdict).
+
+CI proves three scenarios on kind: a passing cluster, a signer capped at 1 h, and a network that ignores policies.
+
+### Tests and fixes
+
+- **e2e (leaver):** `leaver.sh` measures how long access survives after a person is disabled in Keycloak. It disables the leaver, ends their Keycloak sessions, then polls the token and kubeconfig until each is refused, asserting status, cause, and elapsed time. It also checks whether `kubectl exec` and `kubectl logs -f` opened before certificate expiry keep streaming afterwards.
+- **e2e (break-glass):** Pinned break-glass to 0.2.164, which creates the grant binding before marking it Active. The test now fails immediately if an Active grant is not already bound.
+- **e2e (Keycloak image load):** Fixed a failure on runners with Docker's containerd image store, where `kind load` could not find the host-platform digest for the multi-platform Keycloak image. kind now pulls Keycloak directly.
+- **e2e (T6):** T6 now reports "no pod found" clearly instead of issuing an empty-name exec request that obscured the real error.
+- **CI:** macOS credential-plugin job switched to an Intel (`macos-13`) runner after the arm64 runner was unavailable repeatedly.
+- **docs:** Noted that Keycloak shows a logout confirmation page when no `id_token_hint` is provided.
+
+
 ## 0.79.0 — 2026-12-21
 
 ## 0.79.0
