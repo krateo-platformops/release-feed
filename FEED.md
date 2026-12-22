@@ -1,3 +1,13 @@
+### [krateo-platformops/access-review 0.2.8](https://github.com/krateo-platformops/access-review/releases/tag/0.2.8) — 2026-12-22
+
+*   **Report Download:** Closed campaign reports are now available as a real download. The report text renders as a Markdown widget with `plain: true`, enabling Copy and Download (.json) actions. The downloaded file hashes to the checksum displayed on the page.
+*   **Compatibility Fallback:** The chart now looks up the Markdown CRD during rendering. If the CRD is absent, lacks the `plain` field, or cannot be queried (offline render), the portal displays a fenced form without the Download option and indicates the limitation.
+*   Helm templates now render with `--dry-run=server` to enable CRD lookup.
+
+[full note](notes/access-review.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.968](https://github.com/krateo-platformops/installer/releases/tag/0.3.968) — 2026-12-22
 
 - Bumps `zendesk-kog` to 0.5.1.

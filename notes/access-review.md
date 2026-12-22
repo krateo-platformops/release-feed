@@ -1,3 +1,17 @@
+## 0.2.8 — 2026-12-22
+
+### Features
+
+*   **Report Download:** Closed campaign reports are now available as a real download. The report text renders as a Markdown widget with `plain: true`, enabling Copy and Download (.json) actions. The downloaded file hashes to the checksum displayed on the page.
+*   **Compatibility Fallback:** The chart now looks up the Markdown CRD during rendering. If the CRD is absent, lacks the `plain` field, or cannot be queried (offline render), the portal displays a fenced form without the Download option and indicates the limitation.
+
+### Tests and Documentation
+
+*   Helm templates now render with `--dry-run=server` to enable CRD lookup.
+*   Added end-to-end scripts for validating the report form under core-provider.
+*   README updated to clarify that the form aligns with the portal's CRD automatically, effective at the next Helm upgrade.
+
+
 ## 0.2.7 — 2026-12-22
 
 ## Campaign Report Size Limits
