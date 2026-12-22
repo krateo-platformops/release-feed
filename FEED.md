@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.106](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.106) — 2026-12-22
+
+*   Upgrade the `alert-provider-crds` chart together with this release.
+*   To enable automatic incident closing, `incident-provider` must accept `alert-provider` as a writer of the reason (`closedReason.writers`). Configure both in the same step.
+*   **Automatic Incident Closing:** Incidents without an analysis can close automatically after their alert recovers. This is off by default (`config.recoveredAfter: "0"`).
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/authn 0.82.0](https://github.com/krateo-platformops/authn/releases/tag/0.82.0) — 2026-12-22
 
 *   **Second Factor Authentication:** OIDC configurations can now require a second factor (OTP, security key, or external) for specific groups via `secondFactor.requiredGroups` and `spec.secondFactor`. Sign-ins without the required assurance return 403 `SecondFactorRequired`.

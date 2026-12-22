@@ -1,3 +1,26 @@
+## 0.2.106 — 2026-12-22
+
+## Breaking
+
+*   Upgrade the `alert-provider-crds` chart together with this release.
+*   To enable automatic incident closing, `incident-provider` must accept `alert-provider` as a writer of the reason (`closedReason.writers`). Configure both in the same step.
+
+## Features
+
+*   **Automatic Incident Closing:** Incidents without an analysis can close automatically after their alert recovers. This is off by default (`config.recoveredAfter: "0"`).
+    *   Critical incidents, human-touched incidents, and incidents with an analysis never close this way.
+    *   Requires evidence that data arrived during the recovery period (via HyperDX).
+    *   If enabled incorrectly, `alert-provider` logs an error and stops closing incidents until settings are corrected and the service restarted.
+*   **Alert Evidence:** New optional field `spec.evidenceWhere` on Alerts specifies which rows of the source prove collection works (log and span alerts).
+*   **Status Tracking:** New status field `status.lastPushedAt`.
+
+## Fixes
+
+*   **False Incidents on Install:** Alerts firing when nothing arrives (e.g., "below") now wait one interval longer after their first sync before opening an incident.
+*   **CI Registry Checks:** Registry errors (429, 5xx, timeout) are retried up to four times instead of failing as missing references. Unavailable registries are reported as SKIP (exit 2).
+*   **CI Concurrency:** New pushes to pull requests cancel superseded workflow runs.
+
+
 ## 0.2.105 — 2026-12-22
 
 ## 0.2.105
