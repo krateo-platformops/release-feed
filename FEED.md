@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.20.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.20.0) — 2026-12-22
+
+- `tenantId` is retired and will be refused.
+- `host` is now required when `accessRequest.enabled` is true.
+- No default SMTP host or provider remains; configuration must be explicit.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.945](https://github.com/krateo-platformops/installer/releases/tag/0.3.945) — 2026-12-22
 
 - Gateway API bundle upgraded from v1.3.0 to v1.7.1. The admission policy now refuses older bundles; downgrades to earlier pins are not supported.

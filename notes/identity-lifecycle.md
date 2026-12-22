@@ -1,3 +1,17 @@
+## 0.20.0 — 2026-12-22
+
+### Breaking
+- `tenantId` is retired and will be refused.
+- `host` is now required when `accessRequest.enabled` is true.
+- No default SMTP host or provider remains; configuration must be explicit.
+
+### Changes
+- The mail client now supports any SMTP provider via basic auth or OAuth2, with STARTTLS or implicit TLS.
+- A private CA can be trusted for mail servers and token endpoints via `caBundle`. TLS verification cannot be disabled.
+- Outgoing requests carrying secrets (Keycloak, authn, HubSpot, mail) no longer follow HTTP redirects. This prevents credentials from being sent to unintended addresses.
+- README clarifies that deactivating a user does not immediately expire platform session tokens or Kubernetes client certificates.
+
+
 ## 0.19.0 — 2026-12-21
 
 ## 0.19.0
