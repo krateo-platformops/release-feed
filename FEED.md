@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.948](https://github.com/krateo-platformops/installer/releases/tag/0.3.948) — 2026-12-22
+
+*   **identity-lifecycle**: `accessRequest.hubspot.*` configuration keys are replaced by `accessRequest.crm.*`. Renders using the old block are refused.
+*   **krateo-keycloak-realm**: `realm.smtp.token.scope` is now required when `authType` is `token`; no default is provided.
+*   **demo-pricing**: `componentValues.demo-pricing.priceSet` is required when showback is enabled.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.190](https://github.com/krateo-platformops/observability/releases/tag/3.1.190) — 2026-12-22
 
 Previously the chart shipped with well-known default passwords for the ClickHouse `app` and `otelcollector` users. Those credentials are now generated at deploy time and injected via Kubernetes Secrets (`clickhouse-app-credentials`, `otel-clickhouse-credentials`). The two formerly-published keys in `clickstack-secret` are now empty. HyperDX's ClickHouse connection is likewise moved to a Secret, and its pod rewrites any stored connection string on startup. The ClickHouse `default` user is closed (no login) unless explicitly re-opened via the new `clickhouse.defaultUser.open` switch. Any deployment that relies on the old published passwords will need to supply credentials through the new Secret mechanism after upgrade.

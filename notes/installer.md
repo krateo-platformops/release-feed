@@ -1,3 +1,14 @@
+## 0.3.948 — 2026-12-22
+
+### Breaking
+
+*   **identity-lifecycle**: `accessRequest.hubspot.*` configuration keys are replaced by `accessRequest.crm.*`. Renders using the old block are refused.
+*   **krateo-keycloak-realm**: `realm.smtp.token.scope` is now required when `authType` is `token`; no default is provided.
+*   **demo-pricing**: `componentValues.demo-pricing.priceSet` is required when showback is enabled.
+
+Updates component pins: identity-lifecycle 0.19.0, realm 0.22.0, demo-pricing 0.2.0, usage collector 0.11.4, and otel collectors. otel-collector images now source from `ghcr.io`.
+
+
 ## 0.3.947 — 2026-12-22
 
 ### Breaking
