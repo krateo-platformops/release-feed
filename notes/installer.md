@@ -1,3 +1,17 @@
+## 0.3.978 — 2026-12-22
+
+### Breaking
+
+- Child control plane resource requests changed to 750m CPU and 3Gi memory (previously 2 CPU and 256Mi).
+- `git-provider-token` permissions are now empty by default and must be named where no tenant store is used.
+
+### Changes
+
+- Selfservice line components updated from 0.2.169 to 0.2.170.
+- Declared new keys without defaults: `childKrateo.auditRecords`, `gatedActions`, `tenancy`, `deletePolicy`.
+- `trial-reaper` includes an admission policy that only denies.
+
+
 ## 0.3.977 — 2026-12-22
 
 ### Breaking

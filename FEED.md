@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.978](https://github.com/krateo-platformops/installer/releases/tag/0.3.978) — 2026-12-22
+
+- Child control plane resource requests changed to 750m CPU and 3Gi memory (previously 2 CPU and 256Mi).
+- `git-provider-token` permissions are now empty by default and must be named where no tenant store is used.
+- Selfservice line components updated from 0.2.169 to 0.2.170.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/audit v0.28.0](https://github.com/krateo-platformops/audit/releases/tag/v0.28.0) — 2026-12-22
 
 *   **Error Classification:** Events with outcome `failure` or `unknown` now support an optional `error.type` field. This field uses a closed list of classes rather than free text.
