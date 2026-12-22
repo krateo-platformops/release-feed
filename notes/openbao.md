@@ -1,3 +1,22 @@
+## 0.2.0 — 2026-12-22
+
+## Features
+
+- **KMIP CSR Unseal:** You can now generate the KMIP client key inside the cluster using a CertificateSigningRequest (CSR). The private key is created in a memory volume and stored in a Secret, while the public certificate is stored in a separate ConfigMap. This workflow ensures the private key is never printed or read from existing Secrets.
+- **NetworkPolicy API Server Egress:** NetworkPolicy templates now support an `apiServer` mode, allowing you to configure how egress traffic reaches the Kubernetes API.
+
+## Fixes
+
+- Installation scripts no longer fail on reruns when Secrets already exist.
+- Certificate patching during installation now uses raw API requests to prevent permission errors with restricted ServiceAccounts.
+- Admission policy names exceeding 63 characters are now correctly validated and refused.
+- E2E tests now correctly handle `kubectl` output messages for existing resources.
+
+## Dependencies
+
+- The snapshot agent and KMS plugin images are now pinned by digest.
+
+
 ## 0.1.0 — 2026-12-21
 
 ## 0.1.0 — first release

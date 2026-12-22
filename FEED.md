@@ -1,3 +1,13 @@
+### [krateo-platformops/openbao 0.2.0](https://github.com/krateo-platformops/openbao/releases/tag/0.2.0) — 2026-12-22
+
+- **KMIP CSR Unseal:** You can now generate the KMIP client key inside the cluster using a CertificateSigningRequest (CSR). The private key is created in a memory volume and stored in a Secret, while the public certificate is stored in a separate ConfigMap. This workflow ensures the private key is never printed or read from existing Secrets.
+- **NetworkPolicy API Server Egress:** NetworkPolicy templates now support an `apiServer` mode, allowing you to configure how egress traffic reaches the Kubernetes API.
+- Installation scripts no longer fail on reruns when Secrets already exist.
+
+[full note](notes/openbao.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.312](https://github.com/krateo-platformops/portal/releases/tag/1.8.312) — 2026-12-22
 
 **Registry fetcher blocked from reaching the API server on managed clusters** — On clusters where the network treats the API server address as the node itself (e.g. managed clusters with a per-node proxy), no `ipBlock` rule — including `0.0.0.0/0` — matched the API server, so the fetcher's NetworkPolicy cut it off and the Marketplace stayed empty.
