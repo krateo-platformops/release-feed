@@ -1,3 +1,13 @@
+### [krateo-platformops/sse-proxy 1.10.0](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.10.0) — 2026-12-22
+
+*   **RBAC Scoping Refinement:** When RBAC scoping is enabled, tenants now see audit records and events only from their namespace's creation time onwards (with a 5-second tolerance for clock differences) on `/audit`, `/events`, and the `/notifications` stream. Namespaces with unreadable creation times are excluded from results. Callers allowed everywhere and usage of the `X-Krateo-Event-Scope` header remain unchanged.
+*   **New Configuration `NAMESPACE_SINCE`:** Adds a setting to define a custom start time for audit records and events for specific namespaces. This is useful in scenarios such as cluster restores.
+    *   Default: Empty (disabled).
+
+[full note](notes/sse-proxy.md)
+
+---
+
 ### [krateo-platformops/showback 0.15.1](https://github.com/krateo-platformops/showback/releases/tag/0.15.1) — 2026-12-22
 
 *   **Portal stability:** The Costs page and admin Showback page no longer freeze the browser tab. Previously, multiple URL-bound Selects with presets on a single page caused parameter conflicts and continuous remounting. Pages now enforce one preset per page, retaining only the month's preset.

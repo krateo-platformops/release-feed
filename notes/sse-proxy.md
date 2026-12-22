@@ -1,3 +1,15 @@
+## 1.10.0 — 2026-12-22
+
+## Features
+
+*   **RBAC Scoping Refinement:** When RBAC scoping is enabled, tenants now see audit records and events only from their namespace's creation time onwards (with a 5-second tolerance for clock differences) on `/audit`, `/events`, and the `/notifications` stream. Namespaces with unreadable creation times are excluded from results. Callers allowed everywhere and usage of the `X-Krateo-Event-Scope` header remain unchanged.
+*   **New Configuration `NAMESPACE_SINCE`:** Adds a setting to define a custom start time for audit records and events for specific namespaces. This is useful in scenarios such as cluster restores.
+    *   Default: Empty (disabled).
+    *   Format: JSON object mapping namespace name to UTC time (e.g., `{"tenant-a":"2026-12-01T00:00:00Z"}`).
+    *   Validation: The proxy will fail to start if an entry is malformed or specifies a time in the future.
+    *   Maintenance: Entries should be removed when the corresponding namespace is deleted.
+
+
 ## 1.1.9 — 2026-10-14
 
 ## 1.1.9
