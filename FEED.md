@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.976](https://github.com/krateo-platformops/installer/releases/tag/0.3.976) — 2026-12-22
+
+Updates the `krateo-keycloak-realm` chart to version 0.25.0: realm sign-in flow records levels (off by default), enabling `realmFlow: true` requires `keycloak-config-kog` 0.28.0+ on the cluster (otherwise renders as 0.24.0), and existing config keys remain unchanged.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/authn 0.83.0](https://github.com/krateo-platformops/authn/releases/tag/0.83.0) — 2026-12-22
 
 *   **OIDC Group Filtering:** Added `spec.onlyAllowedGroups` to `OIDCConfig`. When enabled, the identity issued contains only groups listed in `spec.allowedGroups` that match the user's final groups. Filtering occurs before system groups, reserved groups, `requireFullPath`, or second-factor checks.

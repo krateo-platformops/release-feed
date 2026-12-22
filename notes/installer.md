@@ -1,3 +1,8 @@
+## 0.3.976 — 2026-12-22
+
+Updates the `krateo-keycloak-realm` chart to version 0.25.0: realm sign-in flow records levels (off by default), enabling `realmFlow: true` requires `keycloak-config-kog` 0.28.0+ on the cluster (otherwise renders as 0.24.0), and existing config keys remain unchanged.
+
+
 ## 0.3.975 — 2026-12-22
 
 ### Features
