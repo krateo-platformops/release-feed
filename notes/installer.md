@@ -1,3 +1,16 @@
+## 0.3.964 — 2026-12-22
+
+### Breaking
+
+*   The portal now defaults to `frame-ancestors 'none'` and `X-Frame-Options DENY`. Installations embedding the portal inside another page must set `componentValues.frontend.frameAncestors` before upgrading.
+
+### Changes
+
+*   Fixes an issue where a page would reload its data indefinitely.
+*   Pins frontend, frontend-crd, and builder-gate to 1.8.233.
+*   Declares `componentValues.frontend.frameAncestors` and `config.SERVICE_ACTIONS` in the values schema without defaults.
+
+
 ## 0.3.963 — 2026-12-22
 
 ### Fixes

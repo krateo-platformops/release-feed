@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.964](https://github.com/krateo-platformops/installer/releases/tag/0.3.964) — 2026-12-22
+
+*   The portal now defaults to `frame-ancestors 'none'` and `X-Frame-Options DENY`. Installations embedding the portal inside another page must set `componentValues.frontend.frameAncestors` before upgrading.
+*   Fixes an issue where a page would reload its data indefinitely.
+*   Pins frontend, frontend-crd, and builder-gate to 1.8.233.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.19.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.19.0) — 2026-12-22
 
 Server URL allowlist entries containing userinfo (e.g., `https://user:pass@host`) are now rejected. In 1.18.0, these entries were accepted silently but credentials were not transmitted. In 1.19.0, such entries cause policy construction to fail, refusing all requests until corrected. Remove userinfo from allowlist entries before upgrading.
