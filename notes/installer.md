@@ -1,3 +1,13 @@
+## 0.3.980 — 2026-12-22
+
+### Breaking
+*   New keys `closedReason.writers` and `checks.networkPolicy.apiServerEgress` (value `cilium`) are declared without defaults. Set `closedReason.writers` in the same update that brings the controller. The controller restarts once.
+
+### Changes
+*   Updated `incident-provider` and `incident-provider-crd` from 0.21.0 to 0.22.0.
+*   Removed stale entry from `schema-removals.yaml`.
+
+
 ## 0.3.979 — 2026-12-22
 
 - Updated `frontend`, `frontend-crd`, and `builder-gate` charts to version 1.8.235.
