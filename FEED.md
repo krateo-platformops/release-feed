@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.959](https://github.com/krateo-platformops/installer/releases/tag/0.3.959) — 2026-12-22
+
+*   Requires Kubernetes 1.30.
+*   Stored incidents with old-style scripts are marked `ScriptsRefused` instead of running.
+*   Pins `incident-provider` and `incident-provider-crd` to 0.21.0.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.958](https://github.com/krateo-platformops/installer/releases/tag/0.3.958) — 2026-12-22
 
 - The alert provider's read access is now restricted to an explicit list of API groups instead of all groups. The default `componentValues.alert-provider.observer.apiGroups` covers 30 API groups but excludes two groups whose objects can carry credentials. Installations requiring access to these excluded groups must configure their own list, which replaces the default completely.

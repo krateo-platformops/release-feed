@@ -1,3 +1,14 @@
+## 0.3.959 — 2026-12-22
+
+### Breaking
+*   Requires Kubernetes 1.30.
+*   Stored incidents with old-style scripts are marked `ScriptsRefused` instead of running.
+
+*   Pins `incident-provider` and `incident-provider-crd` to 0.21.0.
+*   Declares nine new optional values under `componentValues.incident-provider`.
+*   Incident checks outside the release namespace now run under a namespace-limited identity.
+
+
 ## 0.3.958 — 2026-12-22
 
 ## Breaking
