@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.85.0](https://github.com/krateo-platformops/authn/releases/tag/0.85.0) — 2026-12-22
+
+This release introduces an optional `Person` custom resource definition (CRD) to track user state. One `Person` object is maintained per username with states: Reserved, Active, or Blocked.
+The feature is disabled by default. When enabled via chart values:
+*   Authn writes `Person` objects at sign-in, step-up, and reserve.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.194](https://github.com/krateo-platformops/observability/releases/tag/3.1.194) — 2026-12-22
 
 - **krateo-audit-worm**: Requires `krateo-observability` 0.1.108 or later. Containers now run with the default seccomp profile and group 65534. `export.alerting.failedWindow` defaults to 2d; values under one day are refused.

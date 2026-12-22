@@ -1,3 +1,36 @@
+## 0.85.0 — 2026-12-22
+
+### New Person CRD and Reconciliation
+
+This release introduces an optional `Person` custom resource definition (CRD) to track user state. One `Person` object is maintained per username with states: Reserved, Active, or Blocked.
+
+### Configuration
+
+The feature is disabled by default. When enabled via chart values:
+*   Authn writes `Person` objects at sign-in, step-up, and reserve.
+*   Objects are deleted upon release when Reserved.
+*   Failed writes do not block sign-in (2s deadline).
+*   A leader reconciler syncs objects from session Secrets every 5 minutes.
+*   Credential Secrets receive the `authn.krateo.io/issued-at` label.
+*   New Roles and admission policies are applied to restrict writes to authn's ServiceAccount.
+
+### Groups
+
+Setting `people.includeGroups` enables writing `status.issuedGroups` to the `Person` object. Failed writes are retried at 5, 15, and 45 seconds.
+
+### Identification
+
+Person objects are named using the username annotation or certificate CommonName, never the Secret's name.
+
+### Fixes
+
+*   The telemetry metric `authn.audit.export.failed` now counts only records rejected by a collector, rather than all export attempts.
+
+### Documentation
+
+Updates include API references, behavior descriptions, configuration options, and gotchas regarding the new `Person` resources.
+
+
 ## 0.84.0 — 2026-12-22
 
 ### Breaking
