@@ -1,3 +1,12 @@
+## 0.3.962 — 2026-12-22
+
+## 0.3.962
+
+### Schema Updates
+*   Declared values keys for `agentgateway-policies` version 0.8.28 under `componentValues.agentgateway-policies`. No defaults are set; functionality changes only when values are explicitly set and the matching chart is pinned.
+*   Updated validation to allow `pamHop.networkPolicy.apiserverPorts` to be empty. Existing configurations remain valid.
+
+
 ## 0.3.961 — 2026-12-22
 
 *   Added optional `resetCredentials.disableOtpReset` and `resetCredentials.forceLogin` fields to the `krateo-keycloak-realm` values schema. These accept `true`, `false`, or `null` and have no defaults. Only configure these when using a compatible chart version.
