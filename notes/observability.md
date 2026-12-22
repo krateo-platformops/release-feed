@@ -1,3 +1,44 @@
+## 3.1.191 — 2026-12-22
+
+### otel-collector: credential fingerprint and URL masking (0.1.57 / 0.3.33 / 0.1.26)
+
+All three collector charts (daemonset, deployment, tailsampling) now carry a pod annotation that fingerprints the ClickHouse login Secret. Pods roll automatically when the Secret's password or uid changes; a reconcile that changes nothing changes nothing.
+
+**Bug fixed:** the fingerprint read the fixed key `password` instead of the key named by `CH_PASSWORD`. With a non-default key name the annotation stayed unset and pods never rolled.
+
+URL masking is extended across all three charts:
+
+- OIDC sign-in codes (`code`, `code_verifier`, `SAMLResponse`, `assertion`, `client_assertion`) in URLs are now redacted; the agent gateway's callback path (`/cb?code=…`) was previously stored in otel_logs.
+- For the deployment collector: URLs quoted inside Kubernetes Events are masked the same way the node agent masks them.
+- For the daemonset collector: the agent gateway's own access-log rows lose their entire query string; `url.query` becomes `<REDACTED>`.
+
+### otel-collector-export: ExternalSecrets support (0.1.3)
+
+`externalSecrets` (default empty list) renders one `external-secrets.io/v1 ExternalSecret` per item, creating the Secret that a destination's `secretKeyRef`, `caSecretRef`, or `clientCertSecretRef` references. The render validates that each item is complete, not duplicated, and that any referenced key is actually produced by the item.
+
+### krateo-store-backup: new chart (0.1.0)
+
+Runs ClickHouse backups to any S3-compatible store. Key properties:
+
+- One CronJob per named set of databases/tables; supports full and incremental backups (incremental against the latest full).
+- Credentials come from an existing Secret or from an ExternalSecret rendered from values; the secret key reaches ClickHouse on stdin, where ClickHouse masks it.
+- Two Prometheus Alerts per set: last run failed; no successful backup within `maxAge`.
+- `metadata.json` written beside each good backup: per-table row counts (before/after, with `FINAL` counts for merging engines and TTL tables), engine, and an `exact` flag.
+- Automatic new-chain start when the ClickHouse server version differs from the base backup's version.
+- Store writes are retried up to three times with growing pauses; each failed attempt is logged.
+- The render refuses a bucket name that is not a DNS label (prevents path-style/virtual-hosted-style mismatch between the AWS CLI and ClickHouse).
+- **Requires krateo-observability 0.1.113 or later.**
+
+### krateo-observability: backup profile and new ClickHouse users (0.1.113)
+
+- The `backup` profile now allows 8 concurrent queries (up from 4) to accommodate overlapping hourly and nightly sets that each poll `system.backups` and count rows.
+- New ClickHouse users added for the evidence export's independent verification: `audit_export_verifier` and `audit_export_reader`, each with a generated credential Secret and minimal grants. The `backup` user gains `BACKUP` and `SELECT` on both audit export tables.
+
+### preflight
+
+Fixed: registries that answer an anonymous manifest request with `401` and a standard Bearer challenge (e.g. `public.ecr.aws`) are now followed once (HTTPS realm only, no credentials sent), so public images on such registries resolve correctly while missing tags still fail.
+
+
 ## 3.1.190 — 2026-12-22
 
 ## 3.1.190

@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.191](https://github.com/krateo-platformops/observability/releases/tag/3.1.191) — 2026-12-22
+
+All three collector charts (daemonset, deployment, tailsampling) now carry a pod annotation that fingerprints the ClickHouse login Secret. Pods roll automatically when the Secret's password or uid changes; a reconcile that changes nothing changes nothing.
+**Bug fixed:** the fingerprint read the fixed key `password` instead of the key named by `CH_PASSWORD`. With a non-default key name the annotation stayed unset and pods never rolled.
+URL masking is extended across all three charts:
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/access-review 0.2.7](https://github.com/krateo-platformops/access-review/releases/tag/0.2.7) — 2026-12-22
 
 The controller now prevents reviews where the evidence report would exceed Kubernetes ConfigMap size limits (1 MiB).
