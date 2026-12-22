@@ -1,3 +1,15 @@
+## 0.3.947 — 2026-12-22
+
+### Breaking
+- `childKrateo.serviceDesk.platform.baseUrl` now defaults to `""` (previously a Zendesk URL).
+- `blueprint-contract`: `podIdentity.enabled` and `resourceRequests.enabled` now default to `true`.
+- `backup-copy`: `networkPolicy.apiServerEgress` now defaults to `address`.
+- Tenant load balancers no longer receive visitors when a tenant gateway is in use.
+
+### Updates
+- Selfservice charts pinned to 0.2.165 (17 components) with updated images and schema keys for `child-platform-profile`, `backup-copy`, and `blueprint-contract`.
+
+
 ## 0.3.946 — 2026-12-22
 
 - Updates `access-review` and `access-review-crds` to 0.2.6, fixing installation failures where Kubernetes rejected Role names containing slashes (e.g., `/admins`); installs using full-path group names should configure the new optional `access-review.portal.tenantGroups` key (default: `tenants`).

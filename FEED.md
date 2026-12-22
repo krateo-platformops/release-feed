@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.947](https://github.com/krateo-platformops/installer/releases/tag/0.3.947) — 2026-12-22
+
+- `childKrateo.serviceDesk.platform.baseUrl` now defaults to `""` (previously a Zendesk URL).
+- `blueprint-contract`: `podIdentity.enabled` and `resourceRequests.enabled` now default to `true`.
+- `backup-copy`: `networkPolicy.apiServerEgress` now defaults to `address`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/openbao 0.2.0](https://github.com/krateo-platformops/openbao/releases/tag/0.2.0) — 2026-12-22
 
 - **KMIP CSR Unseal:** You can now generate the KMIP client key inside the cluster using a CertificateSigningRequest (CSR). The private key is created in a memory volume and stored in a Secret, while the public certificate is stored in a separate ConfigMap. This workflow ensures the private key is never printed or read from existing Secrets.
