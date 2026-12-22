@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.26.0](https://github.com/krateo-platformops/audit/releases/tag/v0.26.0) — 2026-12-22
+
+- To view refused sign-in records in the portal, the Audit page must read the scope `github.com/krateo-platformops/authn/audit`. Existing records remain valid, but new refused sign-in records will not appear without this scope.
+- Refused sign-ins can now be written as audit records.
+- Supports eight denial reasons, including `bad_credentials`, `unknown_account`, `policy_refused`, and `reserved_group`.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.965](https://github.com/krateo-platformops/installer/releases/tag/0.3.965) — 2026-12-22
 
 - The authn edge listener remains inactive until `edge.clientAddress.enabled` is set.
