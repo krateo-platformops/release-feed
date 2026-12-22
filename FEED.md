@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.951](https://github.com/krateo-platformops/installer/releases/tag/0.3.951) — 2026-12-22
+
+- Updated `agentgateway-controller` and `agentgateway-policies` to 0.8.27 to enforce stricter identity checks on agent routes.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.950](https://github.com/krateo-platformops/installer/releases/tag/0.3.950) — 2026-12-22
 
 - Existing installations will have ClickHouse passwords for users `otelcollector` and `app` replaced with generated values during upgrade. ClickHouse restarts once.

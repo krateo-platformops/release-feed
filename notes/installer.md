@@ -1,3 +1,8 @@
+## 0.3.951 — 2026-12-22
+
+- Updated `agentgateway-controller` and `agentgateway-policies` to 0.8.27 to enforce stricter identity checks on agent routes.
+
+
 ## 0.3.950 — 2026-12-22
 
 ## Breaking
