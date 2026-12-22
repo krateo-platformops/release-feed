@@ -1,3 +1,18 @@
+## v0.28.0 — 2026-12-22
+
+### New Features
+
+*   **Error Classification:** Events with outcome `failure` or `unknown` now support an optional `error.type` field. This field uses a closed list of classes rather than free text.
+*   **Available Classes:** `delegated_refused`, `delegated_failed`, `vendor_refused`, `vendor_failed`, `rate_limited`, `transport`, `no_answer`, `validation`, and `_OTHER`. "Vendor" refers to external systems.
+*   **PAM Writer Semantics:** For the PAM writer, `transport` and `no_answer` apply only to request records with outcome `failure`.
+    *   `transport`: No connection was made; nothing happened.
+    *   `no_answer`: Request sent but no complete answer received; the change may have occurred.
+*   **Validation:** Invalid values are omitted during emit and reported during check.
+*   **Documentation:** The `idp.account.setup_link_used` event documentation now states it is written only as a failure in practice.
+
+Existing audit records valid in v0.27.0 remain valid with the same result.
+
+
 ## v0.27.0 — 2026-12-22
 
 ### Breaking

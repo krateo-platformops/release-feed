@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.28.0](https://github.com/krateo-platformops/audit/releases/tag/v0.28.0) — 2026-12-22
+
+*   **Error Classification:** Events with outcome `failure` or `unknown` now support an optional `error.type` field. This field uses a closed list of classes rather than free text.
+*   **Available Classes:** `delegated_refused`, `delegated_failed`, `vendor_refused`, `vendor_failed`, `rate_limited`, `transport`, `no_answer`, `validation`, and `_OTHER`. "Vendor" refers to external systems.
+*   **PAM Writer Semantics:** For the PAM writer, `transport` and `no_answer` apply only to request records with outcome `failure`.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/authn 0.84.0](https://github.com/krateo-platformops/authn/releases/tag/0.84.0) — 2026-12-22
 
 *   The generated CRD now strictly requires `networkPolicy` and `managedExternally` keys within the edge rule's managed branch. Previously, configurations omitting these blocks were accepted.
