@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.25.0](https://github.com/krateo-platformops/audit/releases/tag/v0.25.0) — 2026-12-22
+
+*   Before enabling a service that writes group records, install the portal version that reads the action scope before switching on the group service. Older portal versions will not display these changes on the Audit page.
+This release adds schema support for group management and membership actions.
+*   **New Actions:** `group.create`, `group.describe`, `group.delete`, `membership.join`, and `membership.leave`.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.183](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.183) — 2026-12-22
 
 *   `KubernetesTarget` kubeconfigs using `exec`, `auth-provider`, or file-path credentials (e.g., `tokenFile`, `client-certificate`) are now refused with the reason `CredentialsNotExplicit`. Credentials must be carried inline within the Secret (static token or client-certificate-data).

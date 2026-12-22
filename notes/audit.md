@@ -1,3 +1,33 @@
+## v0.25.0 — 2026-12-22
+
+## Breaking
+
+*   Before enabling a service that writes group records, install the portal version that reads the action scope before switching on the group service. Older portal versions will not display these changes on the Audit page.
+
+## New Group Audit Actions
+
+This release adds schema support for group management and membership actions.
+
+*   **New Actions:** `group.create`, `group.describe`, `group.delete`, `membership.join`, and `membership.leave`.
+*   **Action Phases:** Actions support `intent` (written before change) and `result` (written after change) phases. Both carry a `krateo.audit.request_id`.
+*   **Outcome Tracking:** Results may indicate an unknown outcome if the call was sent without a response.
+*   **User Identity:** `krateo.audit.affected_user.uid` records the identity provider's unchanging ID. This is required for join/leave actions except on refusals before the person is known or on `group_protected`.
+*   **Group Metadata:** `krateo.audit.group.member_count` is recorded on `group.delete`.
+*   **Record Key:** A new key structure (request id, phase, action, person) allows exporters to match acknowledgements and recognize repeated deliveries.
+*   **Denial Reasons:** Ten new denial reasons are available, including `group_protected`, `not_administrator`, and `human_required`.
+*   **Self-Management:** Administrators adding or removing themselves generates valid `membership.join` or `membership.leave` records.
+
+## Controller Changes
+
+*   For controller writers, `intent` and `result` fields are optional.
+*   A `membership.leave` action without a person's ID is marked `affected_user_uid`.
+
+## Compatibility
+
+*   Records valid in v0.24.0 remain valid.
+*   Six complete examples are available in `examples/group-records`.
+
+
 ## v0.24.0 — 2026-12-22
 
 ## v0.24.0
