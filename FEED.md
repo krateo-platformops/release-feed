@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.981](https://github.com/krateo-platformops/installer/releases/tag/0.3.981) — 2026-12-22
+
+- Updated `values.schema.json` to declare keys required by the upcoming `restore-check` component. `componentValues.restore-check` now includes definitions for `sets.audit.sealChain`, `sets.billing.sealChain`, `scratchStore`, and `networkPolicy`. This prepares the schema ahead of the chart implementation without altering defaults or existing values.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.980](https://github.com/krateo-platformops/installer/releases/tag/0.3.980) — 2026-12-22
 
 *   New keys `closedReason.writers` and `checks.networkPolicy.apiServerEgress` (value `cilium`) are declared without defaults. Set `closedReason.writers` in the same update that brings the controller. The controller restarts once.

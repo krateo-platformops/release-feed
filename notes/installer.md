@@ -1,3 +1,8 @@
+## 0.3.981 — 2026-12-22
+
+- Updated `values.schema.json` to declare keys required by the upcoming `restore-check` component. `componentValues.restore-check` now includes definitions for `sets.audit.sealChain`, `sets.billing.sealChain`, `scratchStore`, and `networkPolicy`. This prepares the schema ahead of the chart implementation without altering defaults or existing values.
+
+
 ## 0.3.980 — 2026-12-22
 
 ### Breaking
