@@ -1,3 +1,13 @@
+### [krateo-platformops/showback 0.14.0](https://github.com/krateo-platformops/showback/releases/tag/0.14.0) — 2026-12-22
+
+- `clickhouse.address` is now required. The chart previously defaulted this value to a host it does not install. You must now provide this address in your values configuration.
+- Authentication refusals now log the specific reason for the denial.
+- Added verification for application grants against usage samples.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.182](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.182) — 2026-12-22
 
 A new `crdcheck` subcommand lets you validate a chart's generated composition CRD without a cluster or kubeconfig:

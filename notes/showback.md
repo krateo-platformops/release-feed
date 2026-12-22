@@ -1,3 +1,20 @@
+## 0.14.0 — 2026-12-22
+
+## Breaking
+
+- `clickhouse.address` is now required. The chart previously defaulted this value to a host it does not install. You must now provide this address in your values configuration.
+
+## Features
+
+- Authentication refusals now log the specific reason for the denial.
+
+## Tests
+
+- Added verification for application grants against usage samples.
+- Guard tests now enforce that `clickhouse.address` has no default during render.
+- CI workflows updated for release note generation.
+
+
 ## 0.12.2 — 2026-12-15
 
 ## 0.12.2
