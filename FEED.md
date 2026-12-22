@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.956](https://github.com/krateo-platformops/installer/releases/tag/0.3.956) — 2026-12-22
+
+*   Typos inside the nine `guardrails.regex` classes are now refused when the component is rendered instead of when the value is saved. Errors include the exact path.
+*   The nine `guardrails.regex` classes are now open objects in the installer schema.
+*   The shipped schema size is reduced by 10,521 bytes.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/authn 0.80.0](https://github.com/krateo-platformops/authn/releases/tag/0.80.0) — 2026-12-22
 
 A third listener — **edge** (port 8092, always on, exposed via a `<fullname>-edge` Service) — now serves the public routes. When `edge.clientAddress.enabled` is true, the edge listener reads a single header to record the caller's IP as `krateo.request.client_address` in the audit log. Only an exact bare IP address is accepted; anything else is silently omitted. The public and internal listeners never read the header; `X-Forwarded-For` is never used.

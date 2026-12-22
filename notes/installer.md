@@ -1,3 +1,13 @@
+## 0.3.956 — 2026-12-22
+
+### Schema and Validation
+
+*   Typos inside the nine `guardrails.regex` classes are now refused when the component is rendered instead of when the value is saved. Errors include the exact path.
+*   The nine `guardrails.regex` classes are now open objects in the installer schema.
+*   The shipped schema size is reduced by 10,521 bytes.
+*   The `check-open-verified-against-chart` verification now confirms against the published chart on every run that such nodes are closed there.
+
+
 ## 0.3.955 — 2026-12-22
 
 Updates core-provider to 2.13.183 and OpenTelemetry collectors to latest versions, fixing a registry connection leak where dead connections persisted for 15 minutes instead of 45 seconds and preventing credentials in web addresses from reaching the log store; existing log rows remain until the 7-day retention period expires. All controllers and collectors will restart once with no configuration changes required.
