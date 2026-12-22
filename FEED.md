@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.952](https://github.com/krateo-platformops/installer/releases/tag/0.3.952) — 2026-12-22
+
+When `features.coreAgents` is disabled, the installer no longer configures gateway routes or authentication identities for agents. This affects the following components:
+- `agentgateway-policies`: `kagent.enabled` and `uiTokenHop.enabled` are set to false, preventing agent routes and dashboard token hops from rendering.
+- `alert-provider`: `config.authnUrl` is empty, so its authn identity is not created or is retired on upgrade.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.951](https://github.com/krateo-platformops/installer/releases/tag/0.3.951) — 2026-12-22
 
 - Updated `agentgateway-controller` and `agentgateway-policies` to 0.8.27 to enforce stricter identity checks on agent routes.
