@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.958](https://github.com/krateo-platformops/installer/releases/tag/0.3.958) — 2026-12-22
+
+- The alert provider's read access is now restricted to an explicit list of API groups instead of all groups. The default `componentValues.alert-provider.observer.apiGroups` covers 30 API groups but excludes two groups whose objects can carry credentials. Installations requiring access to these excluded groups must configure their own list, which replaces the default completely.
+- Pins `alert-provider` and `alert-provider-crd` to 0.2.104.
+- Updates `check-do-not-pin` to fail if alert-provider is pinned at 0.2.105 or later while the API group list remains set in this repository.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.192](https://github.com/krateo-platformops/observability/releases/tag/3.1.192) — 2026-12-22
 
 **krateo-store-backup**: Do not use 0.1.0. A backup of the showback database made with it would contain the database password in plaintext. Use 0.1.1 or later.

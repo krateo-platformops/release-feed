@@ -1,3 +1,15 @@
+## 0.3.958 — 2026-12-22
+
+## Breaking
+
+- The alert provider's read access is now restricted to an explicit list of API groups instead of all groups. The default `componentValues.alert-provider.observer.apiGroups` covers 30 API groups but excludes two groups whose objects can carry credentials. Installations requiring access to these excluded groups must configure their own list, which replaces the default completely.
+
+## Changes
+
+- Pins `alert-provider` and `alert-provider-crd` to 0.2.104.
+- Updates `check-do-not-pin` to fail if alert-provider is pinned at 0.2.105 or later while the API group list remains set in this repository.
+
+
 ## 0.3.957 — 2026-12-22
 
 ### Breaking
