@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.944](https://github.com/krateo-platformops/installer/releases/tag/0.3.944) — 2026-12-22
+
+Three optional keys have been added without defaults:
+- `blueprint-sandbox.networkPolicy.apiServerEgress`
+- `portal.marketplace` (mirrored from the chart; includes `registries.apiServerEgress` and `apiServerPorts`)
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.943](https://github.com/krateo-platformops/installer/releases/tag/0.3.943) — 2026-12-22
 
 `krateo-secret-stores` upgraded from 0.7.11 to 0.9.0. The chart now requires a new store shape and **rejects the old one at render time** — the two shapes cannot coexist.

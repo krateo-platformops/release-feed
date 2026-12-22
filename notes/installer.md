@@ -1,3 +1,22 @@
+## 0.3.944 — 2026-12-22
+
+### New Schema Keys
+
+Three optional keys have been added without defaults:
+
+- `blueprint-sandbox.networkPolicy.apiServerEgress`
+- `portal.marketplace` (mirrored from the chart; includes `registries.apiServerEgress` and `apiServerPorts`)
+- `blueprints-page.announcements.apiRef`
+
+### Schema Cleanup
+
+617 titles that duplicated their property names have been removed from the schema, reducing the shipped file size by approximately 14 KB. Forms that label fields using titles will now display the key name instead.
+
+### Workflows
+
+- The release-notes workflow now uses shared workflow version 3.11.0.
+
+
 ## 0.3.943 — 2026-12-22
 
 ### Breaking
