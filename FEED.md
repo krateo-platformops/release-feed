@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.313](https://github.com/krateo-platformops/portal/releases/tag/1.8.313) — 2026-12-22
+
+- `alerts-page` and `incidents-page` require `frontend 1.8.233` and `snowplow`/`snowplow-crd >= 1.12.92`.
+- `service-desk-page` requires `frontend 1.8.231` and `zendesk-kog 0.5.1`.
+- Lists now show incidents and alerts from every namespace the caller may read, rather than only the release namespace.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.966](https://github.com/krateo-platformops/installer/releases/tag/0.3.966) — 2026-12-22
 
 - The installer no longer sets `componentValues.alert-provider.observer.apiGroups`. Existing Installer objects carrying this key will lose it upon upgrade.

@@ -1,3 +1,32 @@
+## 1.8.313 — 2026-12-22
+
+### Breaking
+- `alerts-page` and `incidents-page` require `frontend 1.8.233` and `snowplow`/`snowplow-crd >= 1.12.92`.
+- `service-desk-page` requires `frontend 1.8.231` and `zendesk-kog 0.5.1`.
+
+### Alerts and Incidents
+- Lists now show incidents and alerts from every namespace the caller may read, rather than only the release namespace.
+- The tenant filter (`?projects=`) now correctly narrows counts, lists, and dashboard figures.
+- Composition links appear on alert and incident pages only if the caller may read the composition.
+- Actions such as Close, Discard, and Re-analyse are hidden or disabled based on access reviews.
+- Empty states indicate visible namespaces and disable "New alert" if creation is not permitted.
+- Incident analysis states display specific messages for known reasons.
+
+### Service Desk
+- Reply threads load correctly using `ZendeskRequestConversation` kinds; tenants can now reply.
+- Reply forms include confirmation dialogs and localized refusal messages.
+- Status, priority, and kind labels are localized via the catalog.
+- 404 errors distinguish between unsupported kinds and missing objects.
+
+### Audit
+- Pages display only people's sign-ins and step-ups, excluding service sign-ins and token exchanges.
+- Fixed evaluation errors in the audit record drawer.
+
+### CI
+- New translatable fields in the frontend no longer block portal changes during linting.
+- Release notes are now generated using OVHcloud AI Endpoints.
+
+
 ## 1.8.312 — 2026-12-22
 
 ## 1.8.312
