@@ -1,3 +1,16 @@
+## 0.3.953 — 2026-12-22
+
+### Breaking
+
+- The `identity-lifecycle` schema key `accessRequest.hubspot` has been renamed to `accessRequest.crm.hubspot`. Configurations actively using the old path will now be rejected with an error message specifying the new keys.
+
+### Changes
+
+- The legacy `accessRequest.hubspot` node remains in the schema as an open tombstone to prevent silent pruning of legacy configurations.
+- Reduced shipped schema size by approximately 1 KB.
+- Added tests covering the tombstone behavior and key renaming enforcement.
+
+
 ## 0.3.952 — 2026-12-22
 
 ### Breaking
