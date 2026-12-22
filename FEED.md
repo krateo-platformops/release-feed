@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.955](https://github.com/krateo-platformops/installer/releases/tag/0.3.955) — 2026-12-22
+
+Updates core-provider to 2.13.183 and OpenTelemetry collectors to latest versions, fixing a registry connection leak where dead connections persisted for 15 minutes instead of 45 seconds and preventing credentials in web addresses from reaching the log store; existing log rows remain until the 7-day retention period expires. All controllers and collectors will restart once with no configuration changes required.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/audit v0.25.0](https://github.com/krateo-platformops/audit/releases/tag/v0.25.0) — 2026-12-22
 
 *   Before enabling a service that writes group records, install the portal version that reads the action scope before switching on the group service. Older portal versions will not display these changes on the Audit page.

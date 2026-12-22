@@ -1,3 +1,8 @@
+## 0.3.955 — 2026-12-22
+
+Updates core-provider to 2.13.183 and OpenTelemetry collectors to latest versions, fixing a registry connection leak where dead connections persisted for 15 minutes instead of 45 seconds and preventing credentials in web addresses from reaching the log store; existing log rows remain until the 7-day retention period expires. All controllers and collectors will restart once with no configuration changes required.
+
+
 ## 0.3.954 — 2026-12-22
 
 ### Breaking
