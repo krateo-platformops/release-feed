@@ -1,3 +1,13 @@
+## 0.83.0 — 2026-12-22
+
+### Features
+
+*   **OIDC Group Filtering:** Added `spec.onlyAllowedGroups` to `OIDCConfig`. When enabled, the identity issued contains only groups listed in `spec.allowedGroups` that match the user's final groups. Filtering occurs before system groups, reserved groups, `requireFullPath`, or second-factor checks.
+*   **Validation:** The CRD schema rejects configurations where `onlyAllowedGroups` is `true` without `allowedGroups` entries. Runtime validation returns `OIDCConfigInvalid` for objects bypassing schema checks.
+*   **Logging:** Logs record the count of excluded groups without revealing specific names.
+*   **Documentation:** Updated API, behavior, configuration, gotchas, and logging documentation.
+
+
 ## 0.82.0 — 2026-12-22
 
 ### Features

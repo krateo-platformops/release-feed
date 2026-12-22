@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.83.0](https://github.com/krateo-platformops/authn/releases/tag/0.83.0) — 2026-12-22
+
+*   **OIDC Group Filtering:** Added `spec.onlyAllowedGroups` to `OIDCConfig`. When enabled, the identity issued contains only groups listed in `spec.allowedGroups` that match the user's final groups. Filtering occurs before system groups, reserved groups, `requireFullPath`, or second-factor checks.
+*   **Validation:** The CRD schema rejects configurations where `onlyAllowedGroups` is `true` without `allowedGroups` entries. Runtime validation returns `OIDCConfigInvalid` for objects bypassing schema checks.
+*   **Logging:** Logs record the count of excluded groups without revealing specific names.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.975](https://github.com/krateo-platformops/installer/releases/tag/0.3.975) — 2026-12-22
 
 - Updates `keycloak-config-kog` to 0.28.0, introducing the `KeycloakRealmFlowBinding` kind and new optional fields for client flows, identity providers, and realms.
