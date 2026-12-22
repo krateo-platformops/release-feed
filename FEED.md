@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.945](https://github.com/krateo-platformops/installer/releases/tag/0.3.945) — 2026-12-22
+
+- Gateway API bundle upgraded from v1.3.0 to v1.7.1. The admission policy now refuses older bundles; downgrades to earlier pins are not supported.
+- `agentgateway-controller` and `agentgateway-policies` pinned to 0.8.26.
+- Added optional configuration keys under `agentgateway-policies.pamHop`: `parentRef`, `refusedSubresources`, `shutdownGrace`, `audit`, `metrics`, and `networkPolicy.dnsPeers`. `pamHop` remains disabled by default.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/audit v0.24.0](https://github.com/krateo-platformops/audit/releases/tag/v0.24.0) — 2026-12-22
 
 *   Added `krateo.request.client_address` to the audit schema (#62). This field records the client's IP address only when a trusted edge in front of the writer vouches for it. Absence indicates the address was not established. The value is never populated from headers writable by the client.

@@ -1,3 +1,15 @@
+## 0.3.945 — 2026-12-22
+
+# Breaking
+
+- Gateway API bundle upgraded from v1.3.0 to v1.7.1. The admission policy now refuses older bundles; downgrades to earlier pins are not supported.
+
+## Changes
+
+- `agentgateway-controller` and `agentgateway-policies` pinned to 0.8.26.
+- Added optional configuration keys under `agentgateway-policies.pamHop`: `parentRef`, `refusedSubresources`, `shutdownGrace`, `audit`, `metrics`, and `networkPolicy.dnsPeers`. `pamHop` remains disabled by default.
+
+
 ## 0.3.944 — 2026-12-22
 
 ### New Schema Keys
