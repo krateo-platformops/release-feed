@@ -1,3 +1,21 @@
+## 1.8.312 — 2026-12-22
+
+## 1.8.312
+
+### Fixes
+
+**Registry fetcher blocked from reaching the API server on managed clusters** — On clusters where the network treats the API server address as the node itself (e.g. managed clusters with a per-node proxy), no `ipBlock` rule — including `0.0.0.0/0` — matched the API server, so the fetcher's NetworkPolicy cut it off and the Marketplace stayed empty.
+
+A new option `marketplace.registries.apiServerEgress` controls how the fetcher's egress policy is written:
+
+- `address` (default, existing behaviour) — targets the API server by IP address in an `ipBlock`.
+- `port` — opens the configured `apiServerPorts` with no `to` block, allowing egress to any address. Use this on clusters where `address` mode fails. Note: a port-based rule reaches all addresses, so ports below 1024 are refused by this policy.
+
+Setting an unrecognised value fails the Helm render with an explanatory message.
+
+**Files changed:** `helm/portal/templates/_registries.tpl`, `helm/portal/templates/marketplace-registries.fetcher.yaml`, `helm/portal/values.schema.json`, `helm/portal/values.yaml`, `scripts/test-registry-kyverno.py`.
+
+
 ## 1.8.311 — 2026-12-21
 
 ## 1.8.311

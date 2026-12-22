@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.312](https://github.com/krateo-platformops/portal/releases/tag/1.8.312) — 2026-12-22
+
+**Registry fetcher blocked from reaching the API server on managed clusters** — On clusters where the network treats the API server address as the node itself (e.g. managed clusters with a per-node proxy), no `ipBlock` rule — including `0.0.0.0/0` — matched the API server, so the fetcher's NetworkPolicy cut it off and the Marketplace stayed empty.
+A new option `marketplace.registries.apiServerEgress` controls how the fetcher's egress policy is written:
+- `address` (default, existing behaviour) — targets the API server by IP address in an `ipBlock`.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.946](https://github.com/krateo-platformops/installer/releases/tag/0.3.946) — 2026-12-22
 
 - Updates `access-review` and `access-review-crds` to 0.2.6, fixing installation failures where Kubernetes rejected Role names containing slashes (e.g., `/admins`); installs using full-path group names should configure the new optional `access-review.portal.tenantGroups` key (default: `tenants`).
