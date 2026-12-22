@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.192](https://github.com/krateo-platformops/observability/releases/tag/3.1.192) — 2026-12-22
+
+**krateo-store-backup**: Do not use 0.1.0. A backup of the showback database made with it would contain the database password in plaintext. Use 0.1.1 or later.
+**krateo-store-backup**: A backup of the showback database taken at schema version ≤ 0.13.3 requires `sets[].exceptTables: [showback.price_dict]` to avoid capturing the credential that lives in that table.
+**otel-collector-daemonset 0.1.57** has a known gap: a pod inside a child cluster could forge its identity by setting `vcluster.loft.sh/name`/`namespace` annotations before the syncer ran. Upgrade to 0.1.58.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.957](https://github.com/krateo-platformops/installer/releases/tag/0.3.957) — 2026-12-22
 
 *   **vCluster Image:** New tenants run on the open-source vCluster image (`loft-sh vcluster-oss`). Existing tenants restart control plane once. Vendor-specific keys cause render failures.

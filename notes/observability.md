@@ -1,3 +1,52 @@
+## 3.1.192 — 2026-12-22
+
+### Breaking
+
+**krateo-store-backup**: Do not use 0.1.0. A backup of the showback database made with it would contain the database password in plaintext. Use 0.1.1 or later.
+
+**krateo-store-backup**: A backup of the showback database taken at schema version ≤ 0.13.3 requires `sets[].exceptTables: [showback.price_dict]` to avoid capturing the credential that lives in that table.
+
+**otel-collector-daemonset 0.1.57** has a known gap: a pod inside a child cluster could forge its identity by setting `vcluster.loft.sh/name`/`namespace` annotations before the syncer ran. Upgrade to 0.1.58.
+
+---
+
+### krateo-store-backup 0.1.1
+
+- New field `sets[].exceptTables` (list of `database.table` strings): named tables are excluded from an otherwise whole-database backup set. Required workaround for tables that hold credentials (see above).
+- New preflight check: a backup run is refused with reason `secret_in_definition` if a definition in the set carries a credential, because ClickHouse would write it unmasked. Use `exceptTables` to exclude the offending table.
+- The chart README now documents a step-by-step procedure for restoring into a freshly installed platform, with every database statement verified in CI. The billing/showback restore step is marked incomplete: showback must not be started until it is finished.
+
+### krateo-observability 0.1.114
+
+Four new default alerts covering agentgateway configuration loss:
+
+- `sre-gateway-config-rejected` — fires when the controller logs an `ADS: ACK ERROR` line (xDS config rejected by the gateway). Window: 1 day (the line is written once; the alert clears after a day, leaving the incident as the durable record).
+- `sre-gateway-config-skipped` — fires on `ADS: CONFIG WARNING` (config accepted but partially dropped).
+- Two xDS counter metrics (`agentgateway_xds_*`) complement the log-based alerts.
+
+The rejects-metric alert is shipped disabled until its counter name can be confirmed from a live instance.
+
+### otel-collector-daemonset 0.1.58
+
+- **Bug fix (tenant shipper):** Pod identity is now read from `vcluster.loft.sh/object-name` and `vcluster.loft.sh/object-namespace`, which the syncer always overwrites. The previous annotations (`vcluster.loft.sh/name`/`namespace`) were only filled when empty, so a pod could set them before the syncer and appear under another pod's identity. Pods without the new annotations are dropped rather than misidentified.
+- New Prometheus scrape job (`prometheus/agentgateway`) targets the agentgateway controller (`app.kubernetes.io/name=agentgateway`, excluding proxy pods) and collects `agentgateway_xds_*` metrics.
+- Gateway `SERVER` spans now have the full query string removed (consistent with how log rows are masked).
+
+### otel-collector-gateway 0.1.5
+
+- Child collector peers now require the syncer's namespace label. Previously the label was absent from peer configuration, so a pod from another child namespace could send telemetry through the wrong child collector.
+
+### krateo-audit-worm 0.1.16
+
+New optional feature: daily write-once export of sealed audit records to S3-compatible object storage with Object Lock retention.
+
+- Two writer modes: `readBack` (default — uploads then reads back to verify) and `writeOnly` (exactly `PutObject` + `PutObjectRetention`, no reads; suited for a least-privilege write-only key).
+- Separate verifier CronJob (reader key, its own database login and table) that checks object lock dates and hash integrity; runs repair uploads on findings; alerts only on new findings.
+- Lock date is bounded by the server's real clock in both the producer and the store helper independently — a wrong clock or a stolen sealer login cannot push a lock date into the future.
+- `covers_until` is recorded per exported day; `retentionDays` defaults to 730. Raising `retentionDays` extends the retention of every day already exported.
+- Auditors' verification script selects the object version the database recorded by hash.
+
+
 ## 3.1.191 — 2026-12-22
 
 ### otel-collector: credential fingerprint and URL masking (0.1.57 / 0.3.33 / 0.1.26)
