@@ -1,3 +1,14 @@
+## 0.3.974 — 2026-12-22
+
+## Schema Validation and Structure Updates
+
+The schema structure for the `global` node across 72 components has been simplified. These nodes now use a single map of strings instead of eleven closed keys. Every key remains settable with the same type, and existing values do not require changes.
+
+Validation logic for misspelt keys under `global` and `gracefullyPaused` values other than `true` or `false` has moved. Errors are now refused by the component's chart during rendering rather than by the installer.
+
+Redundant schema titles and `minLength` constraints where patterns already refuse empty strings have been removed. The shipped schema size is reduced from 475,850 to approximately 442,800 bytes.
+
+
 ## 0.3.973 — 2026-12-22
 
 *   Pin `core-provider` and `core-provider-crds` to `2.13.184`.
