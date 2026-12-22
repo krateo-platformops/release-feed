@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.943](https://github.com/krateo-platformops/installer/releases/tag/0.3.943) — 2026-12-22
+
+`krateo-secret-stores` upgraded from 0.7.11 to 0.9.0. The chart now requires a new store shape and **rejects the old one at render time** — the two shapes cannot coexist.
+**Migration required.** Each entry under `componentValues.krateo-secret-stores.stores` must now have three fields:
+- `name` — store name
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.942](https://github.com/krateo-platformops/installer/releases/tag/0.3.942) — 2026-12-21
 
 Fifteen dependency pins updated for a fresh install. No value or schema key that an install must set has been added, removed, or changed.

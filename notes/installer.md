@@ -1,3 +1,20 @@
+## 0.3.943 — 2026-12-22
+
+### Breaking
+
+`krateo-secret-stores` upgraded from 0.7.11 to 0.9.0. The chart now requires a new store shape and **rejects the old one at render time** — the two shapes cannot coexist.
+
+**Migration required.** Each entry under `componentValues.krateo-secret-stores.stores` must now have three fields:
+
+- `name` — store name
+- `provider` — an object containing exactly one External Secrets provider, passed through unchanged
+- `conditions`
+
+The previous shape (`provider: gcpsm` as a scalar plus a sibling `gcpsm:` block) is refused with a migration message. There is no default provider.
+
+The JSON schema (`chart/values.schema.json`) has been updated to match and will reject the old shape during `helm install`/`helm upgrade`. Schema tests cover the new shape and the passthrough behaviour.
+
+
 ## 0.3.942 — 2026-12-21
 
 ## 0.3.942
