@@ -1,3 +1,14 @@
+## 0.3.977 — 2026-12-22
+
+### Breaking
+- `keycloak.networkPolicy` is now published in the schema without a default. No network policy resources are rendered unless this value is explicitly set.
+
+### Changes
+- Updated `keycloak` and `keycloak-operator` pins from 0.12.0 to 0.14.0.
+- Sign-in and second-factor authentication pages have been updated.
+- Keycloak restarts once during rollout.
+
+
 ## 0.3.976 — 2026-12-22
 
 Updates the `krateo-keycloak-realm` chart to version 0.25.0: realm sign-in flow records levels (off by default), enabling `realmFlow: true` requires `keycloak-config-kog` 0.28.0+ on the cluster (otherwise renders as 0.24.0), and existing config keys remain unchanged.

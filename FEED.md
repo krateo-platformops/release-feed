@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.977](https://github.com/krateo-platformops/installer/releases/tag/0.3.977) — 2026-12-22
+
+- `keycloak.networkPolicy` is now published in the schema without a default. No network policy resources are rendered unless this value is explicitly set.
+- Updated `keycloak` and `keycloak-operator` pins from 0.12.0 to 0.14.0.
+- Sign-in and second-factor authentication pages have been updated.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.193](https://github.com/krateo-platformops/observability/releases/tag/3.1.193) — 2026-12-22
 
 *   **krateo-llm-usage-writer:** The CronJob `suspend` field is now `false`. If you manually suspended this job for a restore, it will run again after this upgrade. Pause the composition instead to keep it suspended.
