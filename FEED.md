@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.966](https://github.com/krateo-platformops/installer/releases/tag/0.3.966) — 2026-12-22
+
+- The installer no longer sets `componentValues.alert-provider.observer.apiGroups`. Existing Installer objects carrying this key will lose it upon upgrade.
+- The alert-provider service reads no Secret by default.
+- Pins `alert-provider` and `alert-provider-crd` to `0.2.105`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/audit v0.26.0](https://github.com/krateo-platformops/audit/releases/tag/v0.26.0) — 2026-12-22
 
 - To view refused sign-in records in the portal, the Audit page must read the scope `github.com/krateo-platformops/authn/audit`. Existing records remain valid, but new refused sign-in records will not appear without this scope.

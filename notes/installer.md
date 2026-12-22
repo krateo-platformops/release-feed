@@ -1,3 +1,15 @@
+## 0.3.966 — 2026-12-22
+
+### Breaking
+- The installer no longer sets `componentValues.alert-provider.observer.apiGroups`. Existing Installer objects carrying this key will lose it upon upgrade.
+- The alert-provider service reads no Secret by default.
+
+### Changes
+- Pins `alert-provider` and `alert-provider-crd` to `0.2.105`.
+- `config.compareModelSecretName` may name exactly one Secret.
+- The HyperDX token job uses a dedicated ServiceAccount restricted to patching that Secret.
+
+
 ## 0.3.965 — 2026-12-22
 
 ### Breaking
