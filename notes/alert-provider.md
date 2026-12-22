@@ -1,3 +1,29 @@
+## 0.2.105 — 2026-12-22
+
+## 0.2.105
+
+### Before you upgrade
+
+- **Set `config.compareModelSecretName`** if the ModelConfig named by `config.compareModelConfig` uses a key Secret (`apiKeySecret`). Without it, the comparison step produces no verdict and tells you which value to set. Leave it empty when using `apiKeyPassthrough`.
+- **Review `observer.apiGroups`** if you set it yourself. It still replaces the default entirely; remove `composition.krateo.io` and `external-secrets.io` from it, or drop the override and use `observer.extraRules` to add composition kinds back in.
+
+### RBAC tightened: pod and bootstrap Job now hold only named Secrets
+
+The Role for alert-provider previously allowed both the running pod and the key-bootstrap Job to read, create, and modify every Secret in the namespace. Both are now scoped to exactly what they need:
+
+- The pod reads no Secret by default, or the single Secret named by the new `config.compareModelSecretName` value.
+- The bootstrap Job runs under its own ServiceAccount (`krateo-alert-provider-bootstrap`) with permission only to patch `hyperdx-api-token`. The chart creates that Secret empty on install; an existing Secret is left untouched and is not removed on uninstall.
+
+### Analysis reads less by default
+
+The root-cause analysis scope was narrowed to reduce what is sent to the language model:
+
+- `composition.krateo.io` is removed from `observer.apiGroups` (older compositions can carry credentials in their spec).
+- For `external-secrets.io`, only `ExternalSecrets`, `ClusterExternalSecrets`, and `PushSecrets` are watched — not the store types.
+
+To allow the analysis to read a composition kind, add it to `observer.extraRules`.
+
+
 ## 0.2.104 — 2026-12-21
 
 ## 0.2.104

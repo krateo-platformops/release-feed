@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.105](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.105) — 2026-12-22
+
+- **Set `config.compareModelSecretName`** if the ModelConfig named by `config.compareModelConfig` uses a key Secret (`apiKeySecret`). Without it, the comparison step produces no verdict and tells you which value to set. Leave it empty when using `apiKeyPassthrough`.
+- **Review `observer.apiGroups`** if you set it yourself. It still replaces the default entirely; remove `composition.krateo.io` and `external-secrets.io` from it, or drop the override and use `observer.extraRules` to add composition kinds back in.
+The Role for alert-provider previously allowed both the running pod and the key-bootstrap Job to read, create, and modify every Secret in the namespace. Both are now scoped to exactly what they need:
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.233](https://github.com/krateo-platformops/frontend/releases/tag/1.8.233) — 2026-12-22
 
 - After an automatic sign-in the shell shows "You're signed in as {name}. Not you? Sign out" until the person answers it. The note clears when a different sign-in begins, so a session that the page did not start does not leave the wrong name. (#78eb7946, #1cd7298a, #92c5affd)
