@@ -1,3 +1,17 @@
+## 0.87.0 — 2026-12-23
+
+### Features
+
+*   Added internal listener endpoints `POST /sessions/end` and `POST /sessions/unblock`. Access requires the service's ServiceAccount mapping to set `spec.sessionEnd.allowed` (default `no`).
+*   Ending a session immediately invalidates stored credentials; previously issued tokens are rejected at authn's endpoints.
+*   Blocking a person prevents sign-in until the block is lifted.
+*   Session end and unblock calls generate audit records (requires audit v0.29.0).
+
+### Bug Fixes
+
+*   Fixed a race condition where two sign-ins for the same person at the same moment could both succeed.
+
+
 ## 0.86.0 — 2026-12-23
 
 ### Fixes

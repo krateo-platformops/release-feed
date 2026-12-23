@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.87.0](https://github.com/krateo-platformops/authn/releases/tag/0.87.0) — 2026-12-23
+
+*   Added internal listener endpoints `POST /sessions/end` and `POST /sessions/unblock`. Access requires the service's ServiceAccount mapping to set `spec.sessionEnd.allowed` (default `no`).
+*   Ending a session immediately invalidates stored credentials; previously issued tokens are rejected at authn's endpoints.
+*   Blocking a person prevents sign-in until the block is lifted.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.986](https://github.com/krateo-platformops/installer/releases/tag/0.3.986) — 2026-12-23
 
 - Requires portal 1.8.314 or later.
