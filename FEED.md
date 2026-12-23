@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.989](https://github.com/krateo-platformops/installer/releases/tag/0.3.989) — 2026-12-23
+
+- Updates `krateo-audit-worm` to 0.2.1, exposing new component values (`checkpoint`, `status`, `timeZone`, `verify.silentAfterSeconds`) without requiring restarts.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.21.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.21.0) — 2026-12-23
 
 *   Upgrading restarts all generated controllers. `rdc.image.tag` now derives from the chart's `appVersion` instead of a hand-maintained pin.

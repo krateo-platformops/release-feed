@@ -1,3 +1,8 @@
+## 0.3.989 — 2026-12-23
+
+- Updates `krateo-audit-worm` to 0.2.1, exposing new component values (`checkpoint`, `status`, `timeZone`, `verify.silentAfterSeconds`) without requiring restarts.
+
+
 ## 0.3.988 — 2026-12-23
 
 ### Breaking
