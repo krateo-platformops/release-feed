@@ -1,3 +1,21 @@
+## 0.2.9 — 2026-12-23
+
+### Breaking
+
+- Audit records are now enabled by default via typed Helm values (`otel.auditLogs`, `otel.endpoint`, `otel.tracing`).
+
+### Changes
+
+- Reviews close immediately after their deadline passes instead of waiting for the next poll interval.
+- Approval dialog titles now match the action button ("Approve" instead of "Keep").
+- Revocation records reference the specific `AccessReviewDecision` causing them.
+- Decision dialogs display the person, role, and scope (namespace or cluster-wide) being reviewed.
+- Admission refusal messages describe the invalid field and reason instead of echoing user-provided values.
+- OpenTelemetry export errors are logged at most once every ten minutes to reduce noise.
+- CI preflight checks use the shared reference check workflow (3.13.0).
+- Bump `krateo-platformops/.github` actions and workflows to 3.10.8.
+
+
 ## 0.2.8 — 2026-12-22
 
 ### Features

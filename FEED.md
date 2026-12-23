@@ -1,3 +1,13 @@
+### [krateo-platformops/access-review 0.2.9](https://github.com/krateo-platformops/access-review/releases/tag/0.2.9) — 2026-12-23
+
+- Audit records are now enabled by default via typed Helm values (`otel.auditLogs`, `otel.endpoint`, `otel.tracing`).
+- Reviews close immediately after their deadline passes instead of waiting for the next poll interval.
+- Approval dialog titles now match the action button ("Approve" instead of "Keep").
+
+[full note](notes/access-review.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.11.5](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.11.5) — 2026-12-23
 
 - **Ledger:** Corrected an issue where changed rows incorrectly reused the start timestamp of an open revision.
