@@ -1,3 +1,12 @@
+### [krateo-platformops/authn 0.88.0](https://github.com/krateo-platformops/authn/releases/tag/0.88.0) — 2026-12-23
+
+Fixed a defect where blocking a user session did not immediately invalidate existing credentials. Previously, tokens issued shortly before a block event could remain valid, allowing blocked users to continue accessing services. This release ensures that when a block is applied, all prior sessions end and no tokens issued at the boundary bypass the restriction.
+Added `Record` mode to `OIDCConfig spec.secondFactor.stepUp`. This configuration allows the system to record which second factor methods a provider sends without enforcing them immediately. This enables administrators to observe available methods before switching enforcement to `Require`, which remains the default behavior.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.236](https://github.com/krateo-platformops/frontend/releases/tag/1.8.236) — 2026-12-23
 
 - **Form Nullable Objects:** Objects defined as `type: ["object", "null"]` now edit correctly. Previously, existing objects displayed `[object Object]` and could not be edited.

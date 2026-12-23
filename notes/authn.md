@@ -1,3 +1,14 @@
+## 0.88.0 — 2026-12-23
+
+### Session Blocking Enforcement
+
+Fixed a defect where blocking a user session did not immediately invalidate existing credentials. Previously, tokens issued shortly before a block event could remain valid, allowing blocked users to continue accessing services. This release ensures that when a block is applied, all prior sessions end and no tokens issued at the boundary bypass the restriction.
+
+### OIDC Second Factor Recording
+
+Added `Record` mode to `OIDCConfig spec.secondFactor.stepUp`. This configuration allows the system to record which second factor methods a provider sends without enforcing them immediately. This enables administrators to observe available methods before switching enforcement to `Require`, which remains the default behavior.
+
+
 ## 0.87.0 — 2026-12-23
 
 ### Features
