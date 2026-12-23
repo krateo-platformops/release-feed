@@ -1,3 +1,16 @@
+## 0.3.988 — 2026-12-23
+
+### Breaking
+*   LDAP sign-ins no longer produce a picture address at an outside service.
+*   `componentValues` schema is now closed for `people.namespace` and `people.includeGroups`; previously undocumented values may be rejected.
+
+### Changes
+*   Updated `authn` and `authn-crds` components from 0.83.0 to 0.89.0.
+*   The `authn` pod will restart once during upgrade due to an image move.
+*   Added CRD for Person objects.
+*   Added optional fields `spec.sessionEnd` (ServiceAccount) and `spec.secondFactor.stepUp` (OIDCConfig).
+
+
 ## 0.3.987 — 2026-12-23
 
 ## Keycloak and keycloak-operator 0.16.0
