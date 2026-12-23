@@ -1,3 +1,23 @@
+## 0.2.12 — 2026-12-23
+
+### Breaking
+
+- `secrets.clickhouse.name` now defaults to `clickhouse-nightly-reader-credentials` instead of empty. The review job no longer relies on another chart's Secret by default. Missing Secrets cause graceful query failures rather than preventing job startup.
+
+### Fixes
+
+- The scheduled drift check passes again. Destinations were mapped for components pinned by the installer since mid-December, including `backup-copy`, `restore-check`, `break-glass`, `announcements`, `otel-collector-export`, `child-platform-profile`, `git-provider-token`, `blueprint-onboarding-page`, and `web-search-mcp-server`. `plugin-barman-cloud` and `demo-pricing` are recorded as deliberately unmapped. Destinations for `krateo-certificate-probe`, `krateo-store-backup`, and `krateo-page-monitor` were also added.
+
+### CI
+
+- Pushes to pull requests now cancel superseded workflow runs. Groups are defined per file to prevent unrelated workflows from cancelling each other.
+- Release notes generation pipeline updated to use OVHcloud AI Endpoints.
+
+### Documentation
+
+- Production cluster references in comments and CRD descriptions are now generic.
+
+
 ## 0.2.11 — 2026-12-08
 
 ## 0.2.11
