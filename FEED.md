@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.994](https://github.com/krateo-platformops/installer/releases/tag/0.3.994) — 2026-12-23
+
+*   Updated `access-review` and `access-review-crds` component pins from 0.2.8 to 0.2.9. The CRDs are identical.
+*   Declared `otel.auditLogs`, `otel.tracing`, and `otel.endpoint` in the chart values. These fields are declared without defaults; the chart's own defaults apply when they are not set.
+*   Consolidated 65 short CI workflows into six shared jobs in `checks.yaml`. Pull requests now start approximately 37 checks instead of 94. Failed steps mark the job as failed but other steps still run.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.238](https://github.com/krateo-platformops/frontend/releases/tag/1.8.238) — 2026-12-23
 
 - Redirect-based sign-in methods (OIDC, OAuth) now open in a small window, keeping the current page open instead of navigating away.

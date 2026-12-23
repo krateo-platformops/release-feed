@@ -1,3 +1,13 @@
+## 0.3.994 — 2026-12-23
+
+### Changes
+
+*   Updated `access-review` and `access-review-crds` component pins from 0.2.8 to 0.2.9. The CRDs are identical.
+*   Declared `otel.auditLogs`, `otel.tracing`, and `otel.endpoint` in the chart values. These fields are declared without defaults; the chart's own defaults apply when they are not set.
+*   Consolidated 65 short CI workflows into six shared jobs in `checks.yaml`. Pull requests now start approximately 37 checks instead of 94. Failed steps mark the job as failed but other steps still run.
+*   Added `KindFromOneChart` condition to `hack/ready-reasons.yaml`, reported by core-provider 2.13.187.
+
+
 ## 0.3.993 — 2026-12-23
 
 - Updated `krateo-secret-stores` component from 0.9.0 to 0.11.0 and declared new optional keys: `stores[].providerAccess`, `secretReaders[]`, and `externalSecrets[]`.
