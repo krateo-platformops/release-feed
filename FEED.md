@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.236](https://github.com/krateo-platformops/frontend/releases/tag/1.8.236) — 2026-12-23
+
+- **Form Nullable Objects:** Objects defined as `type: ["object", "null"]` now edit correctly. Previously, existing objects displayed `[object Object]` and could not be edited.
+- **List Card Cues:** Clicks on card footer cues (e.g., "Open incident →") now navigate correctly. Previously, only the title was clickable.
+- **Table Layout:** Stacked lines now wrap within the visible width on mobile. Folded action columns keep the main action visible instead of moving it to the menu.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.195](https://github.com/krateo-platformops/observability/releases/tag/3.1.195) — 2026-12-23
 
 *   `krateo-store-backup 0.1.4` requires Kubernetes 1.27 or later.

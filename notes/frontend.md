@@ -1,3 +1,36 @@
+## 1.8.236 — 2026-12-23
+
+### Fixes
+
+- **Form Nullable Objects:** Objects defined as `type: ["object", "null"]` now edit correctly. Previously, existing objects displayed `[object Object]` and could not be edited.
+- **List Card Cues:** Clicks on card footer cues (e.g., "Open incident →") now navigate correctly. Previously, only the title was clickable.
+- **Table Layout:** Stacked lines now wrap within the visible width on mobile. Folded action columns keep the main action visible instead of moving it to the menu.
+- **FileInput Visibility:** Native file input controls are properly hidden within Forms to prevent duplicate UI elements.
+- **Auth Messaging:** Blocked account sign-in attempts show a single page message without duplicate toasts.
+- **i18n Formatting:** Messages with missing arguments now show literal text instead of raw ICU patterns.
+
+### Features
+
+- **FileInput Widget:** New form control for uploading single files as data addresses.
+- **Table Stacking:** Columns can now stack below the first text column on narrow screens using `stackBelow`.
+- **Select Widget:** Supports standalone options pinned below the list, group notes, and improved search filtering.
+- **Branding:** Portal branding (logo, symbol) can now be customized via a `portal-brand` ConfigMap mounted at `/config/brand.json`.
+- **Agentiko:** Conversation list supports rename and delete actions. Rail is resizable via keyboard. Header icons adapt to narrow widths.
+
+### Internationalization
+
+- Added and updated over 140 texts across Marketplace, Operators, Dashboard, and Forms (English and Italian).
+- Fixed request table reading offset when params column was empty.
+
+### Dependencies
+
+- Snowplow tracker pinned to 1.12.97.
+
+### CI
+
+- Release notes generation now uses shared preflight reference check (3.13.0).
+
+
 ## 1.8.235 — 2026-12-22
 
 ## 1.8.235
