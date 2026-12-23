@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.985](https://github.com/krateo-platformops/installer/releases/tag/0.3.985) — 2026-12-23
+
+- **LLM Provider:** `llm.provider: auto` no longer defaults to Gemini. Set `componentValues.agentgateway-policies.llm.provider: gemini` or `llm.enabled: false`.
+- **Voice:** `exposure.voice` requires `componentValues.agentgateway-policies.tts.host`.
+- **Cloud Backends:** Google or AWS backends require explicit credentials or `ambient: true`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.984](https://github.com/krateo-platformops/installer/releases/tag/0.3.984) — 2026-12-23
 
 - `snowplow-crd` now validates `RESTAction` stages: `access` and `verb` cannot both be set in `spec.api[]`. Resources violating this will be refused on write. Review existing resources before upgrading.

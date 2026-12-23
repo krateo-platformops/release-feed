@@ -1,3 +1,28 @@
+## 0.3.985 — 2026-12-23
+
+### Breaking
+
+- **LLM Provider:** `llm.provider: auto` no longer defaults to Gemini. Set `componentValues.agentgateway-policies.llm.provider: gemini` or `llm.enabled: false`.
+- **Voice:** `exposure.voice` requires `componentValues.agentgateway-policies.tts.host`.
+- **Cloud Backends:** Google or AWS backends require explicit credentials or `ambient: true`.
+- **PII Filtering:** `guardrails.regex.pii.builtins` defaults to `[Email]`. Restore `[CreditCard, Ssn, Email, CaSin]` for previous behavior.
+- **Defaults:** Several region, host, and secret reference keys are now empty by default.
+
+### Changes
+
+- Updated `agentgateway-policies` and `agentgateway-controller` to 0.8.30.
+- Updated `authn` and `authn-crds` to 0.83.0.
+- Refused sign-ins now write audit records.
+- Delegated tokens include the reserved group `krateo:principal:delegated`.
+- Installer refuses renders missing model providers, voice hosts, or required cloud credentials.
+- `authn` pod restarts once during upgrade; existing sign-ins remain valid.
+
+### CRD Updates
+
+- `OIDCConfig` supports `spec.onlyAllowedGroups` and `spec.secondFactor`.
+- `ServiceAccount` supports `usernameReserve`.
+
+
 ## 0.3.984 — 2026-12-23
 
 ### Breaking
