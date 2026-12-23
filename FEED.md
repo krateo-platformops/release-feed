@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.109](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.109) — 2026-12-23
+
+*   Alerts deleted during warm-up now terminate immediately. Previously, the deletion finalizer remained until the warm-up period expired.
+*   Alert recovery history is now persisted and read back on restart (up to 32 closes). Previously, only the first close was recorded after a restart, causing verified closes to be lost.
+*   Alerts that recover simultaneously now close in the next pass instead of waiting up to ten minutes.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/authn 0.88.0](https://github.com/krateo-platformops/authn/releases/tag/0.88.0) — 2026-12-23
 
 Fixed a defect where blocking a user session did not immediately invalidate existing credentials. Previously, tokens issued shortly before a block event could remain valid, allowing blocked users to continue accessing services. This release ensures that when a block is applied, all prior sessions end and no tokens issued at the boundary bypass the restriction.

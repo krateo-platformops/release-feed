@@ -1,3 +1,19 @@
+## 0.2.109 — 2026-12-23
+
+## 0.2.109
+
+### Fixes
+
+*   Alerts deleted during warm-up now terminate immediately. Previously, the deletion finalizer remained until the warm-up period expired.
+*   Alert recovery history is now persisted and read back on restart (up to 32 closes). Previously, only the first close was recorded after a restart, causing verified closes to be lost.
+*   Alerts that recover simultaneously now close in the next pass instead of waiting up to ten minutes.
+*   A wrong-value line in the recovery logic now triggers an error immediately.
+
+### CI
+
+*   Preflight workflow updated to use the shared reference check (3.16.0).
+
+
 ## 0.2.107 — 2026-12-23
 
 ### Breaking
