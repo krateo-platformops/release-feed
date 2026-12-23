@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.22.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.22.0) — 2026-12-23
+
+The controller now distinguishes between the identity provider's username and the platform username assigned by authn. Grants are removed only if the platform username belongs to the specific account (issuer and ID) recorded in `status.accountID`. This prevents grants from being deleted if a username is reused by a different account.
+`status.deprovisionedAt` is now cleared when a user returns to Active status.
+Cleanup results are no longer lost due to resource conflicts. The controller now updates only `status.crm.retention*` fields without a resource-version precondition. Interrupted cleanups no longer write duplicate retention intents under the same request ID. A new status field `status.crm.retentionIntentAt` tracks when the intent was accepted. The `retentionResult` status now includes a `removedearlier` state for contacts gone before cleanup.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.315](https://github.com/krateo-platformops/portal/releases/tag/1.8.315) — 2026-12-23
 
 *   Kyverno ClusterRoles for the `admins-read` policy are renamed. Platforms with `cdcRBACPolicy: Deny` exceptions listing the old names (`*-admins-read-kyverno`) must update to the new names (`*-kyverno-background-role-writer`, `*-kyverno-apiservice-reader`).

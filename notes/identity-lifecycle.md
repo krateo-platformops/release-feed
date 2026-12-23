@@ -1,3 +1,20 @@
+## 0.22.0 — 2026-12-23
+
+### UserLifecycle
+
+The controller now distinguishes between the identity provider's username and the platform username assigned by authn. Grants are removed only if the platform username belongs to the specific account (issuer and ID) recorded in `status.accountID`. This prevents grants from being deleted if a username is reused by a different account.
+
+`status.deprovisionedAt` is now cleared when a user returns to Active status.
+
+### CRM Cleanup
+
+Cleanup results are no longer lost due to resource conflicts. The controller now updates only `status.crm.retention*` fields without a resource-version precondition. Interrupted cleanups no longer write duplicate retention intents under the same request ID. A new status field `status.crm.retentionIntentAt` tracks when the intent was accepted. The `retentionResult` status now includes a `removedearlier` state for contacts gone before cleanup.
+
+### Mail
+
+The SMTP server and token endpoint now refuse sign-in if the secret begins or ends with white space, providing a hint in the error message.
+
+
 ## 0.21.0 — 2026-12-23
 
 ### Breaking
