@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.21.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.21.0) — 2026-12-23
+
+- Requires `keycloak-config-kog` 0.29.0 or later. `GroupMembership` now validates `spec.expectedUserId`; older providers will error.
+- Keycloak 26.8.2+ requires the `kc-admin-api` client scope.
+- UserLifecycle `Ready` condition now reports `GrantsChecked` status. To report "fully de-provisioned" accurately, list all namespaces in spec or label every RoleBinding.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.982](https://github.com/krateo-platformops/installer/releases/tag/0.3.982) — 2026-12-23
 
 - The `global.storageClassName` key has been removed. The chart now fails to render if this key is present because the subchart no longer reads it. Remove this key from your Installer CR.

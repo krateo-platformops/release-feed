@@ -1,3 +1,28 @@
+## 0.21.0 — 2026-12-23
+
+### Breaking
+
+- Requires `keycloak-config-kog` 0.29.0 or later. `GroupMembership` now validates `spec.expectedUserId`; older providers will error.
+- Keycloak 26.8.2+ requires the `kc-admin-api` client scope.
+- UserLifecycle `Ready` condition now reports `GrantsChecked` status. To report "fully de-provisioned" accurately, list all namespaces in spec or label every RoleBinding.
+- Disabling `AccountInvitation` requires withdrawing open invitations first.
+
+### New Features
+
+- **AccountInvitation**: Administrators can invite users directly. Creates account, groups, and sends password mail. Off by default.
+- **Groups Service**: List and change identity provider groups from the portal. Off by default.
+- **NetworkPolicy**: Configurable metrics scraper access via `groups.networkPolicy.metrics` and `accessRequest.intake.networkPolicy.metrics`. Empty `podLabels` are refused. Off by default.
+- **Username Reservation**: Reserve usernames at authn via `accessRequest.authn.usernameReserve`. Requires authn 0.82.0. Off by default.
+
+### Fixes and Improvements
+
+- Intake rate limiters now forget idle clients after 10 minutes instead of waiting for pod restart.
+- Refused confirmation emails are retried with a stored, growing delay.
+- GroupMembership carries the account ID; if a username is reassigned before joining, the invitation fails safely.
+- AccountInvitation passes end correctly if the invitation is deleted or replaced before the account exists.
+- User-facing text standardized to "account request" instead of "access request".
+
+
 ## 0.20.0 — 2026-12-22
 
 ### Breaking
