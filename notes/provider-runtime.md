@@ -1,3 +1,14 @@
+## v1.35.0 — 2026-12-23
+
+### Bug Fixes
+
+*   Fixed a defect where `UpdateCriticalAnnotations` could write onto a different object sharing the same name during credential-use re-reads. The reconciliation pass now terminates when another object matches the name.
+
+### Improvements
+
+*   API descriptions for `SecretKeySelector` and `ConfigMapKeySelector` now specify the name and namespace of the referenced Secret or ConfigMap to clarify configuration requirements.
+
+
 ## v1.28.0 — 2026-12-02
 
 ## v1.28.0 — 2026-12-02

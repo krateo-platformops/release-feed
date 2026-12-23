@@ -1,3 +1,12 @@
+### [krateo-platformops/provider-runtime v1.35.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.35.0) — 2026-12-23
+
+*   Fixed a defect where `UpdateCriticalAnnotations` could write onto a different object sharing the same name during credential-use re-reads. The reconciliation pass now terminates when another object matches the name.
+*   API descriptions for `SecretKeySelector` and `ConfigMapKeySelector` now specify the name and namespace of the referenced Secret or ConfigMap to clarify configuration requirements.
+
+[full note](notes/provider-runtime.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.995](https://github.com/krateo-platformops/installer/releases/tag/0.3.995) — 2026-12-23
 
 - Bumped `cmp-usage-collector` from 0.11.4 to 0.11.5.
