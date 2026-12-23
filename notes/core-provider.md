@@ -1,3 +1,23 @@
+## 2.13.185 — 2026-12-23
+
+### Breaking
+
+- Audit logs are now exported by default when telemetry is enabled (`otel.auditLogs` defaults to `true`).
+
+### Features
+
+- Added `KindFromOneChart` condition to detect when two definitions share a Kind from different charts.
+- Condition display now includes specific reasons (info, warning, error) for non-Ready states.
+- CRD descriptions updated to provide help text for portal forms; engineering notes moved to Go comments.
+
+### Fixes
+
+- Namespace schema ConfigMaps now correctly publish the owner's schema, preventing followers in the owner's namespace from appearing out of date.
+- RBAC granter no longer stalls startup when definitions are deployed and reacts immediately to release name markers.
+- Composition controller pods now include correct Deployment labels (instance, version, component, managed-by).
+- Test infrastructure updated to read feature reports directly from source.
+
+
 ## 2.13.184 — 2026-12-22
 
 ### Fixed

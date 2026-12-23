@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.185](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.185) — 2026-12-23
+
+- Audit logs are now exported by default when telemetry is enabled (`otel.auditLogs` defaults to `true`).
+- Added `KindFromOneChart` condition to detect when two definitions share a Kind from different charts.
+- Condition display now includes specific reasons (info, warning, error) for non-Ready states.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.985](https://github.com/krateo-platformops/installer/releases/tag/0.3.985) — 2026-12-23
 
 - **LLM Provider:** `llm.provider: auto` no longer defaults to Gemini. Set `componentValues.agentgateway-policies.llm.provider: gemini` or `llm.enabled: false`.
