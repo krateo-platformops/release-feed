@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.987](https://github.com/krateo-platformops/installer/releases/tag/0.3.987) — 2026-12-23
+
+- Updates Keycloak and keycloak-operator from 0.14.0 to 0.16.0 (skipping 0.15.0). Sign-in is unavailable during pod restart. Adds optional `componentValues.keycloak.db.cloudnativepg.walStorage` configuration; once set, it cannot be removed.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/authn 0.89.0](https://github.com/krateo-platformops/authn/releases/tag/0.89.0) — 2026-12-23
 
 *   Delegated tokens now correctly align their expiration with the source token. Previously, the remaining validity period was recalculated incorrectly after waiting for the credential's certificate.

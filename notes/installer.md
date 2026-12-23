@@ -1,3 +1,10 @@
+## 0.3.987 — 2026-12-23
+
+## Keycloak and keycloak-operator 0.16.0
+
+- Updates Keycloak and keycloak-operator from 0.14.0 to 0.16.0 (skipping 0.15.0). Sign-in is unavailable during pod restart. Adds optional `componentValues.keycloak.db.cloudnativepg.walStorage` configuration; once set, it cannot be removed.
+
+
 ## 0.3.986 — 2026-12-23
 
 ### Breaking
