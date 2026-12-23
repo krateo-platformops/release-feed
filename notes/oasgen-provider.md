@@ -1,3 +1,28 @@
+## 1.21.0 — 2026-12-23
+
+### Breaking
+
+*   Upgrading restarts all generated controllers. `rdc.image.tag` now derives from the chart's `appVersion` instead of a hand-maintained pin.
+*   Downgrading the CRD chart silently prunes the new `omitUnchanged` field from `RestDefinition` resources. Re-upgrading does not restore it.
+
+### Features
+
+*   Audit records now include named actor, verb, resource, and cause fields. The audit writer is declared, preventing `error.type` from being silently deleted.
+*   Endpoint policy refusals are classified as "denied" with a specific reason rather than "failed".
+*   RestDefinitions support an `omitUnchanged` field to exclude agreed, unchanged fields from update bodies.
+*   W3C traceparent headers are now sent on calls to Snowplow.
+
+### Fixes
+
+*   Pending async updates no longer overwrite resource identity in status, preventing duplicate resource creation during failures.
+*   Dispatch audit records now accurately reflect pre-send failures.
+*   CI build gates now verify packages under individual build tags.
+
+### Dependencies
+
+*   Audit dependency bumped to v0.29.0.
+
+
 ## 1.20.0 — 2026-12-22
 
 ## Breaking

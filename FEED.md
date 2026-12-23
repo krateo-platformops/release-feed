@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.21.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.21.0) — 2026-12-23
+
+*   Upgrading restarts all generated controllers. `rdc.image.tag` now derives from the chart's `appVersion` instead of a hand-maintained pin.
+*   Downgrading the CRD chart silently prunes the new `omitUnchanged` field from `RestDefinition` resources. Re-upgrading does not restore it.
+*   Audit records now include named actor, verb, resource, and cause fields. The audit writer is declared, preventing `error.type` from being silently deleted.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.988](https://github.com/krateo-platformops/installer/releases/tag/0.3.988) — 2026-12-23
 
 *   LDAP sign-ins no longer produce a picture address at an outside service.
