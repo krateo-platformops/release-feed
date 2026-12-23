@@ -1,3 +1,24 @@
+## 0.3.986 — 2026-12-23
+
+### Breaking
+
+- Requires portal 1.8.314 or later.
+- If `otel.enabled` is true, `otel.auditLogs` is now enabled by default. Ensure your OTLP endpoint accepts logs.
+- Namespaces are no longer created or labelled if a chart only looks them up.
+
+### Changes
+
+- Updated `core-provider` and `core-provider-crds` to 2.13.186.
+- Secret error messages no longer include details.
+- Controller Deployments now include `app.kubernetes.io` labels.
+- Fixed a startup issue when the RBAC granter is enabled.
+- CRDs include optional `status.chart.contentDigest` and `status.chart.sourceDigest` fields.
+
+### Upgrade
+
+- Composition controllers and pools will restart once.
+
+
 ## 0.3.985 — 2026-12-23
 
 ### Breaking

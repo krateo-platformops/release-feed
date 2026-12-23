@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.986](https://github.com/krateo-platformops/installer/releases/tag/0.3.986) — 2026-12-23
+
+- Requires portal 1.8.314 or later.
+- If `otel.enabled` is true, `otel.auditLogs` is now enabled by default. Ensure your OTLP endpoint accepts logs.
+- Namespaces are no longer created or labelled if a chart only looks them up.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/authn 0.86.0](https://github.com/krateo-platformops/authn/releases/tag/0.86.0) — 2026-12-23
 
 *   **LDAP Avatar URLs:** LDAP sign-ins previously constructed an avatar URL using the user's name. This behavior has been removed. The `user.avatarURL` field is now empty for LDAP users, and the portal renders initials instead.
