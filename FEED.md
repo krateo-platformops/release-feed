@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.197](https://github.com/krateo-platformops/observability/releases/tag/3.1.197) — 2026-12-23
+
+- The diagnostic log field `error_full` is removed at intake and dropped on export. Queries or alerts depending on this field will fail.
+- **krateo-observability 0.1.118**: Adds `defaultAlerts.foreignWorkloads` to exclude hosted platform workloads (e.g., virtual cluster syncs) from workload alerts like `sre-pod-crashloop`.
+- **Alert Updates**: `sre-volume-attach-failure` ignores missing Secret or ConfigMap volumes for foreign pods. `sre-gateway-config-skipped` now triggers on `udp_route/` warnings.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/nightly-review 0.2.12](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.12) — 2026-12-23
 
 - `secrets.clickhouse.name` now defaults to `clickhouse-nightly-reader-credentials` instead of empty. The review job no longer relies on another chart's Secret by default. Missing Secrets cause graceful query failures rather than preventing job startup.

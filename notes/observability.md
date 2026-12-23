@@ -1,3 +1,23 @@
+## 3.1.197 — 2026-12-23
+
+### Breaking
+
+- The diagnostic log field `error_full` is removed at intake and dropped on export. Queries or alerts depending on this field will fail.
+
+### Changes
+
+- **krateo-observability 0.1.118**: Adds `defaultAlerts.foreignWorkloads` to exclude hosted platform workloads (e.g., virtual cluster syncs) from workload alerts like `sre-pod-crashloop`.
+- **Alert Updates**: `sre-volume-attach-failure` ignores missing Secret or ConfigMap volumes for foreign pods. `sre-gateway-config-skipped` now triggers on `udp_route/` warnings.
+- **Audit Logging**: Nine additional sign-in and administration actions retain the exact address by default.
+- **Upgrade Test**: Fails if ClickHouse Keeper configuration sends crash reports.
+
+### Versions
+
+- `krateo-observability`: 0.1.118
+- `otel-collector-daemonset`: 0.1.61
+- `otel-collector-export`: 0.1.6
+
+
 ## 3.1.196 — 2026-12-23
 
 ### Breaking
