@@ -1,3 +1,8 @@
+## 0.3.993 — 2026-12-23
+
+- Updated `krateo-secret-stores` component from 0.9.0 to 0.11.0 and declared new optional keys: `stores[].providerAccess`, `secretReaders[]`, and `externalSecrets[]`.
+
+
 ## 0.3.992 — 2026-12-23
 
 ### New Features
