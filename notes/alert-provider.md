@@ -1,3 +1,19 @@
+## 0.2.107 — 2026-12-23
+
+### Breaking
+
+*   Requires `incident-provider` 0.22.0 or later.
+
+### Fixes and Changes
+
+*   Critical incidents are never automatically closed by the program, even if severity cannot be read.
+*   Leftovers from earlier refused closes no longer block subsequent closes indefinitely.
+*   The first close attempt is read back before a second is made.
+*   Empty resolutions wait and log once daily; closed incidents without resolutions are not adopted.
+*   Errors from failed calls no longer include raw text.
+*   `config.recoveredAfter` remains disabled by default.
+
+
 ## 0.2.106 — 2026-12-22
 
 ## Breaking

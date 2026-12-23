@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.107](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.107) — 2026-12-23
+
+*   Requires `incident-provider` 0.22.0 or later.
+*   Critical incidents are never automatically closed by the program, even if severity cannot be read.
+*   Leftovers from earlier refused closes no longer block subsequent closes indefinitely.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/snowplow 1.12.97](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.97) — 2026-12-23
 
 - Invalid RESTActions now return 500 errors instead of 200 OK.
