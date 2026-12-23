@@ -1,3 +1,32 @@
+## 3.1.195 — 2026-12-23
+
+### Breaking
+
+*   `krateo-store-backup 0.1.4` requires Kubernetes 1.27 or later.
+*   Install `otel-collector-daemonset 0.1.60` before or with `krateo-observability 0.1.115`; volume alerts will not fire without the new agents.
+*   Existing audit seal tables require `ALTER MODIFY SETTING` to avoid `seal_unguarded` warnings and ensure chain integrity.
+*   CronJobs now default to `timeZone: Etc/UTC`.
+*   ClickHouse operator disables external version checks by default; operator pods restart.
+
+### New Features
+
+*   **Certificate Probe:** Optional CronJob verifies certificates on public addresses (Gateway API listeners and HTTPRoutes), logging validity and expiry.
+*   **New Alerts:** Seven default alerts added, covering volume filling, refused alerts, audit export failures, collector data loss, and widget request loops.
+*   **Collector Telemetry:** Collectors report their own data losses via `config.selfTelemetry`.
+
+### Fixes
+
+*   **Audit Worm:** Prevents chain breakage when two seals are written in the same second.
+*   **Gateway Config Alerts:** Evaluation frequency increased from once daily to every 15 minutes.
+*   **Snowplow Credential Alert:** Threshold corrected so the alert now exists.
+*   **Audit Roles:** `user.roles` in gateway audit records now correctly handles group names containing commas.
+*   **Log Lookback:** Alerts looking back one day now use the `otel_logs` text index, reducing data read by over 99%.
+
+### Components
+
+*   Updated `otel-collector-daemonset` (0.1.60), `otel-collector-gateway` (0.1.6), `otel-collector-tailsampling` (0.1.27), `otel-collector-deployment` (0.3.34), `krateo-observability` (0.1.115), `krateo-store-backup` (0.1.4), and `clickhouse-operator` (0.1.6).
+
+
 ## 3.1.194 — 2026-12-22
 
 ### Breaking

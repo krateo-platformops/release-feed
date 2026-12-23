@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.195](https://github.com/krateo-platformops/observability/releases/tag/3.1.195) — 2026-12-23
+
+*   `krateo-store-backup 0.1.4` requires Kubernetes 1.27 or later.
+*   Install `otel-collector-daemonset 0.1.60` before or with `krateo-observability 0.1.115`; volume alerts will not fire without the new agents.
+*   Existing audit seal tables require `ALTER MODIFY SETTING` to avoid `seal_unguarded` warnings and ensure chain integrity.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/authn 0.87.0](https://github.com/krateo-platformops/authn/releases/tag/0.87.0) — 2026-12-23
 
 *   Added internal listener endpoints `POST /sessions/end` and `POST /sessions/unblock`. Access requires the service's ServiceAccount mapping to set `spec.sessionEnd.allowed` (default `no`).
