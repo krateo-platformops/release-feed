@@ -1,3 +1,35 @@
+## 1.8.314 — 2026-12-23
+
+### Breaking
+*   Multiple charts now require `frontend` and `frontend-crds` 1.8.235.
+*   `blueprint-onboarding-page` requires `snowplow` and `snowplow-crd` 1.12.92.
+*   `clusters-page` requires `core-provider` 2.13.183.
+*   `compositions-page` requires `core-provider` 2.13.180.
+*   `observability-page` requires `krateo-observability` 0.1.110.
+
+### Access Control
+Detail pages for Compositions, Blueprints, Alerts, Incidents, Clusters, and Agents now distinguish between access denied and missing resources. Users without read rights see a refusal message rather than a "not found" error.
+
+### Dashboard
+New users see a first-steps guide upon login. Composition cards display two per row on large screens. The "Recent changes" card filters by the selected tenant and excludes internal page actions.
+
+### Compositions
+A "Sync now" button allows manual reconciliation requests. Resources lacking health signals explicitly display "No health signal" with the reason in the tooltip. Version drift detection differentiates between older running versions and newer ones.
+
+### Observability
+SLO calculations now exclude maintenance windows. The Scale button displays as disabled with a reason when users lack patch permissions.
+
+### Settings
+User invitations can be managed via an identity provider. The theme customization form layout has been optimized to reduce vertical space.
+
+### Fixes
+*   Maintenance notes now appear under the Availability card title.
+*   Incident fix steps without scripts no longer show a "Last run" line.
+*   Alert pages no longer mislabel state observation times as "last checked".
+*   Invitation widgets validate correctly against frontend CRDs.
+*   The `portal-agents` namespace is preserved when the release is removed.
+
+
 ## 1.8.313 — 2026-12-22
 
 ### Breaking

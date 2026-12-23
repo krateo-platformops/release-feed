@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.314](https://github.com/krateo-platformops/portal/releases/tag/1.8.314) — 2026-12-23
+
+*   Multiple charts now require `frontend` and `frontend-crds` 1.8.235.
+*   `blueprint-onboarding-page` requires `snowplow` and `snowplow-crd` 1.12.92.
+*   `clusters-page` requires `core-provider` 2.13.183.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.981](https://github.com/krateo-platformops/installer/releases/tag/0.3.981) — 2026-12-22
 
 - Updated `values.schema.json` to declare keys required by the upcoming `restore-check` component. `componentValues.restore-check` now includes definitions for `sets.audit.sealChain`, `sets.billing.sealChain`, `scratchStore`, and `networkPolicy`. This prepares the schema ahead of the chart implementation without altering defaults or existing values.
