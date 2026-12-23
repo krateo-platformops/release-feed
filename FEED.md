@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.186](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.186) — 2026-12-23
+
+Charts that only look up a Namespace no longer cause the controller to create or label it. Only observations that may create the object (verbs empty, containing "*", or "create") add a Namespace to the set the controller creates and marks for Helm. Read-only named observations yield their read rule only.
+Errors on Secrets and ConfigMaps no longer include details of the object. A transport on the rest.Config replaces the body of every answer >= 400 on core/v1 secrets and configmaps with a fresh Status. This keeps code, reason, details kind/name/uid, retry delay, and the type and top-level field of each cause, and nothing else. This change is installed in composition-dynamic-controller, core-provider (hub and remote-cluster clients), and chart-inspector.
+Admission webhook denial messages now keep the name of the denying webhook, though the webhook's own text stays out. Retry delays too large for the field are left out.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.185](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.185) — 2026-12-23
 
 - Audit logs are now exported by default when telemetry is enabled (`otel.auditLogs` defaults to `true`).

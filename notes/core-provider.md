@@ -1,3 +1,20 @@
+## 2.13.186 — 2026-12-23
+
+### Namespace Creation Behavior
+Charts that only look up a Namespace no longer cause the controller to create or label it. Only observations that may create the object (verbs empty, containing "*", or "create") add a Namespace to the set the controller creates and marks for Helm. Read-only named observations yield their read rule only.
+
+### Error Responses for Secrets and ConfigMaps
+Errors on Secrets and ConfigMaps no longer include details of the object. A transport on the rest.Config replaces the body of every answer >= 400 on core/v1 secrets and configmaps with a fresh Status. This keeps code, reason, details kind/name/uid, retry delay, and the type and top-level field of each cause, and nothing else. This change is installed in composition-dynamic-controller, core-provider (hub and remote-cluster clients), and chart-inspector.
+
+Admission webhook denial messages now keep the name of the denying webhook, though the webhook's own text stays out. Retry delays too large for the field are left out.
+
+### Logging
+The tracer request log line carries no request or response bodies. The line keeps method, path without the query string, status, duration, and content type. The recorded resource list is unchanged.
+
+### Tests
+Test features for #984 and #991 are now written where the feature report reads them. Previously 33 tests named features through a constant, causing the report for the release commit to fail.
+
+
 ## 2.13.185 — 2026-12-23
 
 ### Breaking
