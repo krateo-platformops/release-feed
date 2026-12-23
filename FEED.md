@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.315](https://github.com/krateo-platformops/portal/releases/tag/1.8.315) — 2026-12-23
+
+*   Kyverno ClusterRoles for the `admins-read` policy are renamed. Platforms with `cdcRBACPolicy: Deny` exceptions listing the old names (`*-admins-read-kyverno`) must update to the new names (`*-kyverno-background-role-writer`, `*-kyverno-apiservice-reader`).
+*   Service Desk request forms no longer accept `?subject=` or `?body=` URL parameters to prefill text.
+*   **Service Desk:** Zendesk references no longer include the user name (`zr-<unix seconds>`). User identity remains in platform labels. "Need attention" counts now include requests marked "Not filed" due to missing Zendesk configuration.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.109](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.109) — 2026-12-23
 
 *   Alerts deleted during warm-up now terminate immediately. Previously, the deletion finalizer remained until the warm-up period expired.

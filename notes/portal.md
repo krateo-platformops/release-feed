@@ -1,3 +1,24 @@
+## 1.8.315 — 2026-12-23
+
+### Breaking
+*   Kyverno ClusterRoles for the `admins-read` policy are renamed. Platforms with `cdcRBACPolicy: Deny` exceptions listing the old names (`*-admins-read-kyverno`) must update to the new names (`*-kyverno-background-role-writer`, `*-kyverno-apiservice-reader`).
+*   Service Desk request forms no longer accept `?subject=` or `?body=` URL parameters to prefill text.
+
+### Changes
+*   **Service Desk:** Zendesk references no longer include the user name (`zr-<unix seconds>`). User identity remains in platform labels. "Need attention" counts now include requests marked "Not filed" due to missing Zendesk configuration.
+*   **Widgets:** Double-clicking action buttons (restart, apply, request) now correctly triggers separate actions instead of reusing the previous timestamp. Requires frontend 1.8.235.
+*   **Compositions:** The Values card masks secret settings (passwords, `writeOnly`) and omits values if the blueprint schema cannot be read.
+*   **Users:** Deleting a user now removes their exclusive access grants before deleting the account.
+*   **Agents:** Platforms not serving agent kinds no longer show "failed read" errors; pages indicate the kind is not installed.
+*   **Tenancy:** Empty `tenancy.label` values now consistently resolve to `krateo.io/tenant=true` across all lists and dashboards.
+*   **Security:** Built-in and new users default to empty picture addresses to prevent fetching assets from outside services.
+
+### CI and Linting
+*   Rendering lints and blueprint checks now run in parallel.
+*   New lints verify jq syntax, access stage shapes, template catalog keys, and absence of outside asset URLs.
+*   Download scripts retry on network errors (429, 5xx, connection reset).
+
+
 ## 1.8.314 — 2026-12-23
 
 ### Breaking
