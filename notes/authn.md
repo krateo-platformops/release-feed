@@ -1,3 +1,15 @@
+## 0.89.0 — 2026-12-23
+
+## Fixes
+
+*   Delegated tokens now correctly align their expiration with the source token. Previously, the remaining validity period was recalculated incorrectly after waiting for the credential's certificate.
+*   Stripped credentials now retain username information. Users were previously refused access to their own session secrets when `exactUsernames` was enabled, as the stripping process removed the username before the certificate was processed.
+
+## Documentation
+
+*   Updated `docs/behavior.md` and `docs/log.md` regarding credential stripping and delegation behavior.
+
+
 ## 0.88.0 — 2026-12-23
 
 ### Session Blocking Enforcement

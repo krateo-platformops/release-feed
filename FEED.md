@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.89.0](https://github.com/krateo-platformops/authn/releases/tag/0.89.0) — 2026-12-23
+
+*   Delegated tokens now correctly align their expiration with the source token. Previously, the remaining validity period was recalculated incorrectly after waiting for the credential's certificate.
+*   Stripped credentials now retain username information. Users were previously refused access to their own session secrets when `exactUsernames` was enabled, as the stripping process removed the username before the certificate was processed.
+*   Updated `docs/behavior.md` and `docs/log.md` regarding credential stripping and delegation behavior.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.237](https://github.com/krateo-platformops/frontend/releases/tag/1.8.237) — 2026-12-23
 
 Tabs now prevent personal data leakage when switching users. If a different user signs in on another tab, this tab clears conversations, form drafts, and cached data before reloading. Tabs holding an expired session no longer retain data for the next user who signs in. Sign-in flows now land on the intended address after switching users.
