@@ -1,3 +1,13 @@
+### [krateo-platformops/snowplow 1.12.97](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.97) — 2026-12-23
+
+- Invalid RESTActions now return 500 errors instead of 200 OK.
+- CRD validation refuses HTTP verbs on `access` stages. Existing definitions must remove them to edit `spec.api`.
+- Nested widgets requesting user identity no longer share cached cells between different users.
+
+[full note](notes/snowplow.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.21.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.21.0) — 2026-12-23
 
 - Requires `keycloak-config-kog` 0.29.0 or later. `GroupMembership` now validates `spec.expectedUserId`; older providers will error.

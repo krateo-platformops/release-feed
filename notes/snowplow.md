@@ -1,3 +1,28 @@
+## 1.12.97 — 2026-12-23
+
+### Breaking
+
+- Invalid RESTActions now return 500 errors instead of 200 OK.
+- CRD validation refuses HTTP verbs on `access` stages. Existing definitions must remove them to edit `spec.api`.
+- Nested widgets requesting user identity no longer share cached cells between different users.
+- Verb ordering in widget references is now fixed (get, create, update, patch, delete), invalidating previous cache keys.
+
+### Fixes and Improvements
+
+- Fixed cache eviction logic to prevent dropping cells actively watched by open pages.
+- Fixed dependency tracking for resolved lists and widgets to ensure proper refreshes.
+- Reduced log noise for missing endpointRef Secrets (repeated failures logged at DEBUG).
+- Improved performance by compiling stage filters once per stage instead of per item.
+- Fixed first-login lane concurrency to build landing units in parallel.
+- Fixed resolution of paginated RESTAction children to hold correct window bodies.
+- Fixed stage accumulation to avoid modifying shared memory arrays.
+- `status.traceId` is no longer included in stored widget bodies.
+
+### Dependencies
+
+- Bumped `github.com/klauspost/compress` to 1.20.2.
+
+
 ## 1.12.96 — 2026-12-21
 
 ## 1.12.96
