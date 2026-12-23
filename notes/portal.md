@@ -1,3 +1,25 @@
+## 1.8.317 — 2026-12-23
+
+## Breaking
+
+*   Requires frontend version >= 1.8.237.
+
+## New Groups Management
+
+Two new pages, `/groups` and `/groups/{id}`, enable listing, reading, and changing identity provider groups based on the signed-in user's permissions.
+
+*   **List:** View groups nested within groups.
+*   **Details:** Inspect people, rules, usage, and nested groups for any group.
+*   **Management:** Create, describe, add or remove people, and delete groups.
+*   **Access:** Assign a Role and RoleBinding at one of three levels via a drawer on every list row.
+
+### Interface Updates
+
+*   Names wrap; people and counts fold under the name on mobile.
+*   Forms are flat.
+*   Page titles and sentences use translation keys.
+
+
 ## 1.8.316 — 2026-12-23
 
 ### Blueprint Onboarding

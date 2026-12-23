@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.317](https://github.com/krateo-platformops/portal/releases/tag/1.8.317) — 2026-12-23
+
+*   Requires frontend version >= 1.8.237.
+Two new pages, `/groups` and `/groups/{id}`, enable listing, reading, and changing identity provider groups based on the signed-in user's permissions.
+*   **List:** View groups nested within groups.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.992](https://github.com/krateo-platformops/installer/releases/tag/0.3.992) — 2026-12-23
 
 *   Introduced `krateo-certificate-probe` v0.1.0 as an opt-in component via `features.certificateProbe`. The component is disabled by default.
