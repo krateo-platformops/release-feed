@@ -1,3 +1,8 @@
+## 0.3.995 — 2026-12-23
+
+- Bumped `cmp-usage-collector` from 0.11.4 to 0.11.5.
+
+
 ## 0.3.994 — 2026-12-23
 
 ### Changes

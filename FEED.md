@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.995](https://github.com/krateo-platformops/installer/releases/tag/0.3.995) — 2026-12-23
+
+- Bumped `cmp-usage-collector` from 0.11.4 to 0.11.5.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.994](https://github.com/krateo-platformops/installer/releases/tag/0.3.994) — 2026-12-23
 
 *   Updated `access-review` and `access-review-crds` component pins from 0.2.8 to 0.2.9. The CRDs are identical.
