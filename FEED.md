@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.237](https://github.com/krateo-platformops/frontend/releases/tag/1.8.237) — 2026-12-23
+
+Tabs now prevent personal data leakage when switching users. If a different user signs in on another tab, this tab clears conversations, form drafts, and cached data before reloading. Tabs holding an expired session no longer retain data for the next user who signs in. Sign-in flows now land on the intended address after switching users.
+Clearing a secret field after typing no longer overwrites the stored secret with an empty value. Step-up verification timeouts now display a notice instead of failing silently. Confirmation messages resolve row values at click time, ensuring correct context. Refused writes can now display help details behind the Details section. Write confirmations no longer show an empty payload box for DELETE requests.
+Segmented controls scroll horizontally within their container on narrow screens. Stacked table values break correctly to avoid overlapping pinned columns. Timeline dots align after the longest title. Card cues are now clickable. Widget errors display plain words with technical text under Details. File input previews maintain consistent height side by side.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/access-review 0.2.9](https://github.com/krateo-platformops/access-review/releases/tag/0.2.9) — 2026-12-23
 
 - Audit records are now enabled by default via typed Helm values (`otel.auditLogs`, `otel.endpoint`, `otel.tracing`).

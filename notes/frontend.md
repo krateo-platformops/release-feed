@@ -1,3 +1,18 @@
+## 1.8.237 — 2026-12-23
+
+### Session Security
+Tabs now prevent personal data leakage when switching users. If a different user signs in on another tab, this tab clears conversations, form drafts, and cached data before reloading. Tabs holding an expired session no longer retain data for the next user who signs in. Sign-in flows now land on the intended address after switching users.
+
+### Forms and Actions
+Clearing a secret field after typing no longer overwrites the stored secret with an empty value. Step-up verification timeouts now display a notice instead of failing silently. Confirmation messages resolve row values at click time, ensuring correct context. Refused writes can now display help details behind the Details section. Write confirmations no longer show an empty payload box for DELETE requests.
+
+### User Interface
+Segmented controls scroll horizontally within their container on narrow screens. Stacked table values break correctly to avoid overlapping pinned columns. Timeline dots align after the longest title. Card cues are now clickable. Widget errors display plain words with technical text under Details. File input previews maintain consistent height side by side.
+
+### Internationalization
+Numerous text corrections and additions in English and Italian across sharing, groups, incidents, agents, and access reviews. Group access and share texts now describe actions rather than objects written. Italian revoke confirmations name the subject once.
+
+
 ## 1.8.236 — 2026-12-23
 
 ### Fixes
