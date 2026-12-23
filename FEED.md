@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.992](https://github.com/krateo-platformops/installer/releases/tag/0.3.992) — 2026-12-23
+
+*   Introduced `krateo-certificate-probe` v0.1.0 as an opt-in component via `features.certificateProbe`. The component is disabled by default.
+*   When enabled, the probe verifies the certificate served by each public HTTPS address behind the Gateways every 6 hours.
+*   Enabling `features.certificateProbe` requires `componentValues.krateo-certificate-probe.networkPolicy.apiServerCidrs`. Rendering fails if this value is empty.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/openbao 0.2.1](https://github.com/krateo-platformops/openbao/releases/tag/0.2.1) — 2026-12-23
 
 *   **Consumer Network Policies:** `consumers[].podLabels` now requires at least one label. Network policies restrict access on port 8200 to matching pods only, rather than the entire namespace. Namespaces mixing labelled and unlabelled consumers are refused at render.

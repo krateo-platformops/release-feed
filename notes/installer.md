@@ -1,3 +1,19 @@
+## 0.3.992 — 2026-12-23
+
+### New Features
+
+*   Introduced `krateo-certificate-probe` v0.1.0 as an opt-in component via `features.certificateProbe`. The component is disabled by default.
+*   When enabled, the probe verifies the certificate served by each public HTTPS address behind the Gateways every 6 hours.
+
+### Configuration
+
+*   Enabling `features.certificateProbe` requires `componentValues.krateo-certificate-probe.networkPolicy.apiServerCidrs`. Rendering fails if this value is empty.
+
+### Maintenance
+
+*   Removed `krateo-certificate-probe` from `allowed-component-removals.yaml`.
+
+
 ## 0.3.991 — 2026-12-23
 
 Updates `core-provider` and `core-provider-crds` to version `2.13.187` ([release notes](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.187)).
