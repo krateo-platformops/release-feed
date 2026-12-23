@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.318](https://github.com/krateo-platformops/portal/releases/tag/1.8.318) — 2026-12-23
+
+Manifest values marked as secret in the schema are now masked on the server. Values previously visible in the Manifest card appear as dots. This requires frontend 1.8.237.
+Audit page visibility rules for privileged-access proxy requests have changed. Namespace members see limited information (who, what, when, result) for requests within their namespace. Administrators see full details. Records without a namespace are visible only to users who may list every namespace.
+The Audit page now displays group changes, privileged-access proxy requests, and `grant.exchange` events. Group changes show intent and outcome. Performance improvements reduce data transfer for record lookups from 261 MB to 38 MB on large datasets.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.993](https://github.com/krateo-platformops/installer/releases/tag/0.3.993) — 2026-12-23
 
 - Updated `krateo-secret-stores` component from 0.9.0 to 0.11.0 and declared new optional keys: `stores[].providerAccess`, `secretReaders[]`, and `externalSecrets[]`.

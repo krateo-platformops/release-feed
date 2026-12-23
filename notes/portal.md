@@ -1,3 +1,25 @@
+## 1.8.318 — 2026-12-23
+
+Manifest values marked as secret in the schema are now masked on the server. Values previously visible in the Manifest card appear as dots. This requires frontend 1.8.237.
+
+Audit page visibility rules for privileged-access proxy requests have changed. Namespace members see limited information (who, what, when, result) for requests within their namespace. Administrators see full details. Records without a namespace are visible only to users who may list every namespace.
+
+### Audit Page Enhancements
+
+The Audit page now displays group changes, privileged-access proxy requests, and `grant.exchange` events. Group changes show intent and outcome. Performance improvements reduce data transfer for record lookups from 261 MB to 38 MB on large datasets.
+
+### Infrastructure
+
+The `server-dry-run` CI job retains unchanged CRDs between test groups instead of recreating them, reducing execution time.
+
+### Dependencies
+
+*   frontend: 1.8.237
+*   frontend-crds: 1.8.236
+*   identity-lifecycle: 0.21.0
+*   agentgateway-policies: 0.8.23
+
+
 ## 1.8.317 — 2026-12-23
 
 ## Breaking
