@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.990](https://github.com/krateo-platformops/installer/releases/tag/0.3.990) — 2026-12-23
+
+*   **otel-collector-gateway**: Default `networkPolicy.peers` for vcluster peers now require the label `vcluster.loft.sh/namespace=krateo-system`. Child platform collectors must run in the child's namespace.
+*   **otel-collector-daemonset**: Visitor public addresses are stored as networks. Ordinary audit records lose the client address unless specific resources are named in installer values.
+*   Bumped collector charts (daemonset 0.1.60, gateway 0.1.6, tailsampling 0.1.27, deployment 0.3.34), declared new `componentValues`, and added CI checks for ConfigMap size limits.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.989](https://github.com/krateo-platformops/installer/releases/tag/0.3.989) — 2026-12-23
 
 - Updates `krateo-audit-worm` to 0.2.1, exposing new component values (`checkpoint`, `status`, `timeZone`, `verify.silentAfterSeconds`) without requiring restarts.
