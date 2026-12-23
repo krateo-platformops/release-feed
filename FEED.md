@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.238](https://github.com/krateo-platformops/frontend/releases/tag/1.8.238) — 2026-12-23
+
+- Redirect-based sign-in methods (OIDC, OAuth) now open in a small window, keeping the current page open instead of navigating away.
+- The destination page (`?next=`) is preserved across provider sign-in flows and "start again" actions.
+- Expired sign-in pages are identified correctly rather than displaying provider configuration errors.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.197](https://github.com/krateo-platformops/observability/releases/tag/3.1.197) — 2026-12-23
 
 - The diagnostic log field `error_full` is removed at intake and dropped on export. Queries or alerts depending on this field will fail.

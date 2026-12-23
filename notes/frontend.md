@@ -1,3 +1,30 @@
+## 1.8.238 — 2026-12-23
+
+### Sign-in and Session
+- Redirect-based sign-in methods (OIDC, OAuth) now open in a small window, keeping the current page open instead of navigating away.
+- The destination page (`?next=`) is preserved across provider sign-in flows and "start again" actions.
+- Expired sign-in pages are identified correctly rather than displaying provider configuration errors.
+- The installation's custom name appears on the sign-in page when configured.
+
+### Agentiko
+- 401 errors are treated as session endings, offering "Sign in again" instead of marking the agent as unauthorized.
+- Failed or canceled tasks preserve partial answers and display clear status messages with retry options.
+- Authentication-required tasks end with a notice instead of offering a retry.
+
+### User Interface
+- Multi-line text boxes automatically grow with content up to a defined limit.
+- Table stacked columns now render tags, links, and formatted values correctly instead of flattening them to text.
+- Statistics numbers use language-specific separators (e.g., commas or dots).
+- Missing field names in forms wrap fully instead of truncating with ellipses.
+- Card row metadata wraps within its container instead of being cut off.
+
+### Internationalization
+- Terminology updated from "LLM credit" to "AI credit".
+- English catalogue standardized to US spelling (authorize, color, license, canceled, organization).
+- Service desk wording neutralized to refer to "support team" instead of vendor names.
+- Numerous translations added and corrected for Italian and English, including audit logs, dashboards, and registry removals.
+
+
 ## 1.8.237 — 2026-12-23
 
 ### Session Security
