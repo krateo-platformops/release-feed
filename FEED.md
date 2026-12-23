@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.91.0](https://github.com/krateo-platformops/authn/releases/tag/0.91.0) — 2026-12-23
+
+- Added `pam.createRole` value (default `true`). When set to `false`, the chart omits the Role and RoleBinding in the break-glass namespace, allowing authn to install before that namespace exists.
+- The identity backfill start line now includes counts for stripped credentials and entries without a username.
+- Fixed a flaky cluster-check test where late DNS startup caused failures by waiting for the pod instead of a fixed duration.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/provider-runtime v1.35.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.35.0) — 2026-12-23
 
 *   Fixed a defect where `UpdateCriticalAnnotations` could write onto a different object sharing the same name during credential-use re-reads. The reconciliation pass now terminates when another object matches the name.

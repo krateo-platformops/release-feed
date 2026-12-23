@@ -1,3 +1,20 @@
+## 0.91.0 — 2026-12-23
+
+## Helm Chart
+
+- Added `pam.createRole` value (default `true`). When set to `false`, the chart omits the Role and RoleBinding in the break-glass namespace, allowing authn to install before that namespace exists.
+
+## Logging
+
+- The identity backfill start line now includes counts for stripped credentials and entries without a username.
+
+## Stability and CI
+
+- Fixed a flaky cluster-check test where late DNS startup caused failures by waiting for the pod instead of a fixed duration.
+- CI workflows now cancel previous checks on new pushes to pull requests.
+- Updated documentation regarding behavior, configuration, and logging.
+
+
 ## 0.90.0 — 2026-12-23
 
 ## Fixes
