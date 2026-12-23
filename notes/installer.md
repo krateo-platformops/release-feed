@@ -1,3 +1,10 @@
+## 0.3.991 — 2026-12-23
+
+Updates `core-provider` and `core-provider-crds` to version `2.13.187` ([release notes](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.187)).
+
+Configures rollback compatibility for future releases. Four component names have been added to the allowed removals list, ensuring that downgrading from subsequent releases back to `0.3.991` will not be blocked by the appended-entry guard. Documentation and tests regarding upgrade and rollback procedures have been updated.
+
+
 ## 0.3.990 — 2026-12-23
 
 ### Breaking

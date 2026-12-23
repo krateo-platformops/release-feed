@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.991](https://github.com/krateo-platformops/installer/releases/tag/0.3.991) — 2026-12-23
+
+Updates `core-provider` and `core-provider-crds` to version `2.13.187` ([release notes](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.187)).
+Configures rollback compatibility for future releases. Four component names have been added to the allowed removals list, ensuring that downgrading from subsequent releases back to `0.3.991` will not be blocked by the appended-entry guard. Documentation and tests regarding upgrade and rollback procedures have been updated.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/authn 0.90.0](https://github.com/krateo-platformops/authn/releases/tag/0.90.0) — 2026-12-23
 
 *   **Issuance timeout handling:** Previously, issuance waited up to 5 minutes for the cluster signer, while listeners closed responses after 20–50 seconds. If the signer was slow, credentials were stored but callers received a connection end without a status.
