@@ -1,3 +1,11 @@
+### [krateo-platformops/authn 0.86.0](https://github.com/krateo-platformops/authn/releases/tag/0.86.0) — 2026-12-23
+
+*   **LDAP Avatar URLs:** LDAP sign-ins previously constructed an avatar URL using the user's name. This behavior has been removed. The `user.avatarURL` field is now empty for LDAP users, and the portal renders initials instead.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.186](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.186) — 2026-12-23
 
 Charts that only look up a Namespace no longer cause the controller to create or label it. Only observations that may create the object (verbs empty, containing "*", or "create") add a Namespace to the set the controller creates and marks for Helm. Read-only named observations yield their read rule only.

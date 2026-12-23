@@ -1,3 +1,10 @@
+## 0.86.0 — 2026-12-23
+
+### Fixes
+
+*   **LDAP Avatar URLs:** LDAP sign-ins previously constructed an avatar URL using the user's name. This behavior has been removed. The `user.avatarURL` field is now empty for LDAP users, and the portal renders initials instead.
+
+
 ## 0.85.0 — 2026-12-22
 
 ### New Person CRD and Reconciliation
