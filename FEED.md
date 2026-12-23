@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.90.0](https://github.com/krateo-platformops/authn/releases/tag/0.90.0) — 2026-12-23
+
+*   **Issuance timeout handling:** Previously, issuance waited up to 5 minutes for the cluster signer, while listeners closed responses after 20–50 seconds. If the signer was slow, credentials were stored but callers received a connection end without a status.
+*   Each request now carries its listener's limit, and the wait ends 10 seconds before it.
+*   On timeout, the caller gets a `500 IssuanceFailed` response, the CSR is deleted, and nothing is stored.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.990](https://github.com/krateo-platformops/installer/releases/tag/0.3.990) — 2026-12-23
 
 *   **otel-collector-gateway**: Default `networkPolicy.peers` for vcluster peers now require the label `vcluster.loft.sh/namespace=krateo-system`. Child platform collectors must run in the child's namespace.

@@ -1,3 +1,12 @@
+## 0.90.0 — 2026-12-23
+
+## Fixes
+
+*   **Issuance timeout handling:** Previously, issuance waited up to 5 minutes for the cluster signer, while listeners closed responses after 20–50 seconds. If the signer was slow, credentials were stored but callers received a connection end without a status.
+*   Each request now carries its listener's limit, and the wait ends 10 seconds before it.
+*   On timeout, the caller gets a `500 IssuanceFailed` response, the CSR is deleted, and nothing is stored.
+
+
 ## 0.89.0 — 2026-12-23
 
 ## Fixes
