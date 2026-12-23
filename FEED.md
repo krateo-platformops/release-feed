@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.187](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.187) — 2026-12-23
+
+*   **Composition version holding:** Under `upgradePolicy: Paused` or `Manual` (without approval), non-definition versions previously treated themselves as retiring. This held back value changes while `Ready` remained `True`, and no other controller took over. Controllers now read the definition's policy and retire only when compositions actually move.
+*   **Concurrent composition moves:** If an approval arrives while a held pass is writing, the old pass now stops instead of reverting the chart after the new version's controller upgrades the release.
+*   **Stuck operation recovery:** Recovery logic now correctly handles drift repair and status write failures that were previously uncovered.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.22.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.22.0) — 2026-12-23
 
 The controller now distinguishes between the identity provider's username and the platform username assigned by authn. Grants are removed only if the platform username belongs to the specific account (issuer and ID) recorded in `status.accountID`. This prevents grants from being deleted if a username is reused by a different account.

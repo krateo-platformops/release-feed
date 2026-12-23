@@ -1,3 +1,18 @@
+## 2.13.187 — 2026-12-23
+
+### Bug Fixes
+
+*   **Composition version holding:** Under `upgradePolicy: Paused` or `Manual` (without approval), non-definition versions previously treated themselves as retiring. This held back value changes while `Ready` remained `True`, and no other controller took over. Controllers now read the definition's policy and retire only when compositions actually move.
+*   **Concurrent composition moves:** If an approval arrives while a held pass is writing, the old pass now stops instead of reverting the chart after the new version's controller upgrades the release.
+*   **Stuck operation recovery:** Recovery logic now correctly handles drift repair and status write failures that were previously uncovered.
+*   **Deletion auditing:** Deletions of children with provider finalizers are recorded when sent, including the object UID. Helm uninstall now skips children already removed.
+*   **Conflict recording:** Repeated 409 conflicts are no longer recorded as failures if settled by subsequent writes. Admission webhook refusals are correctly identified as failures rather than causing indefinite waits.
+
+### Documentation
+
+*   Clarified RBAC policy reporting before Deny and audit record behavior regarding 409 responses.
+
+
 ## 2.13.186 — 2026-12-23
 
 ### Namespace Creation Behavior
