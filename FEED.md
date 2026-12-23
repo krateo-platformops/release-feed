@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.997](https://github.com/krateo-platformops/installer/releases/tag/0.3.997) — 2026-12-23
+
+- `alert-provider` 0.2.107 and later requires `incident-provider` 0.22.0.
+- Updated `alert-provider` and `alert-provider-crd` from 0.2.105 to 0.2.109; added optional `config.recoveredAfter` value without a default.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/snowplow 1.12.98](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.98) — 2026-12-23
 
 *   Live-update streams now close automatically when the authentication token expires.

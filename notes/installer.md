@@ -1,3 +1,12 @@
+## 0.3.997 — 2026-12-23
+
+## Breaking
+- `alert-provider` 0.2.107 and later requires `incident-provider` 0.22.0.
+
+## Changes
+- Updated `alert-provider` and `alert-provider-crd` from 0.2.105 to 0.2.109; added optional `config.recoveredAfter` value without a default.
+
+
 ## 0.3.996 — 2026-12-23
 
 ## Breaking
