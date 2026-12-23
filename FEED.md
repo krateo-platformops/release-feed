@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.316](https://github.com/krateo-platformops/portal/releases/tag/1.8.316) — 2026-12-23
+
+*   A **Reject** button now appears beside **Approve** when platform settings enable `decide.reject`. Administrators must provide a reason (10–500 characters). Rejection details are recorded and visible to the owner.
+*   Approved blueprints can now receive a **new version**. The page compares the new version against the approved one, displays the workflow steps, and allows cancellation. Widgets declare extra state reads to prevent cache sharing between users.
+*   **Write operations** (Pause, Resume, Sync, Delete, Edit) no longer shift a composition to an unintended version. Writes now target the composition's label version, definition version, or highest numeric version available.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.187](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.187) — 2026-12-23
 
 *   **Composition version holding:** Under `upgradePolicy: Paused` or `Manual` (without approval), non-definition versions previously treated themselves as retiring. This held back value changes while `Ready` remained `True`, and no other controller took over. Controllers now read the definition's policy and retire only when compositions actually move.

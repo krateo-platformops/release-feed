@@ -1,3 +1,23 @@
+## 1.8.316 — 2026-12-23
+
+### Blueprint Onboarding
+
+*   A **Reject** button now appears beside **Approve** when platform settings enable `decide.reject`. Administrators must provide a reason (10–500 characters). Rejection details are recorded and visible to the owner.
+*   Approved blueprints can now receive a **new version**. The page compares the new version against the approved one, displays the workflow steps, and allows cancellation. Widgets declare extra state reads to prevent cache sharing between users.
+
+### Compositions
+
+*   **Write operations** (Pause, Resume, Sync, Delete, Edit) no longer shift a composition to an unintended version. Writes now target the composition's label version, definition version, or highest numeric version available.
+*   The edit form reads the schema at the write version. If the version is unavailable, the form displays a message and disables Save to prevent missing or wrong values.
+
+### Infrastructure and Tests
+
+*   **Linting and tests** no longer fail with "Argument list too long" when processing large `jq` programs. Programs are passed as files via `scripts/_jqprog.py`.
+*   **CI rendering** is optimized. Helm charts are rendered once per flag state per lint process rather than per state iteration, reducing redundant renders.
+*   The greyed-out **Reject button** on onboarding now includes a click action ID to satisfy Button CRD validation requirements.
+*   The onboarding page header logic is consolidated, and the Cancel button now functions as a dismiss action.
+
+
 ## 1.8.315 — 2026-12-23
 
 ### Breaking
