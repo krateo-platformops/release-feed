@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.984](https://github.com/krateo-platformops/installer/releases/tag/0.3.984) — 2026-12-23
+
+- `snowplow-crd` now validates `RESTAction` stages: `access` and `verb` cannot both be set in `spec.api[]`. Resources violating this will be refused on write. Review existing resources before upgrading.
+- `componentValues.incidents-page.serviceDeskNamespace` is removed from the schema. This key was unused by published charts.
+- Snowplow components updated to 1.12.97 to address a security vulnerability.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.107](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.107) — 2026-12-23
 
 *   Requires `incident-provider` 0.22.0 or later.
