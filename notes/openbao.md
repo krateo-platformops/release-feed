@@ -1,3 +1,19 @@
+## 0.2.1 — 2026-12-23
+
+### Breaking
+
+*   **Consumer Network Policies:** `consumers[].podLabels` now requires at least one label. Network policies restrict access on port 8200 to matching pods only, rather than the entire namespace. Namespaces mixing labelled and unlabelled consumers are refused at render.
+*   **OIDC Audience:** Audience claims now apply to consumer roles only. The chart's internal roles use the default token. Existing installations configuring OIDC audience must update their values to prevent reconciliation issues.
+
+### Changes
+
+*   **ECDSA Support:** `transit.keys[].type` now accepts `ecdsa-p256` and `ecdsa-p384` for sign and verify consumers.
+*   **Break-Glass Access:** Added `listener.unauthedGenerateRoot` (default `false`) to enable generating a root token from recovery parts.
+*   **Unseal Prefixes:** `unseal.custom.secretFiles[].prefix` now supports `file://` for seals requiring a URL (static seal).
+*   **Auto-Unseal Fix:** Resolved a post-install reconcile hang affecting auto-unseal installations.
+*   **Validation:** Added schema validation and mutation proofs for consumer configurations and signing keys.
+
+
 ## 0.2.0 — 2026-12-22
 
 ## Features

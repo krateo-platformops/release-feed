@@ -1,3 +1,13 @@
+### [krateo-platformops/openbao 0.2.1](https://github.com/krateo-platformops/openbao/releases/tag/0.2.1) — 2026-12-23
+
+*   **Consumer Network Policies:** `consumers[].podLabels` now requires at least one label. Network policies restrict access on port 8200 to matching pods only, rather than the entire namespace. Namespaces mixing labelled and unlabelled consumers are refused at render.
+*   **OIDC Audience:** Audience claims now apply to consumer roles only. The chart's internal roles use the default token. Existing installations configuring OIDC audience must update their values to prevent reconciliation issues.
+*   **ECDSA Support:** `transit.keys[].type` now accepts `ecdsa-p256` and `ecdsa-p384` for sign and verify consumers.
+
+[full note](notes/openbao.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.991](https://github.com/krateo-platformops/installer/releases/tag/0.3.991) — 2026-12-23
 
 Updates `core-provider` and `core-provider-crds` to version `2.13.187` ([release notes](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.187)).
