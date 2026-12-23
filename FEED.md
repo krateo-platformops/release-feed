@@ -1,3 +1,13 @@
+### [krateo-platformops/snowplow 1.12.98](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.98) — 2026-12-23
+
+*   Live-update streams now close automatically when the authentication token expires.
+*   Tokens issued before a sign-in session ended are now refused with `401 SessionEnded`.
+*   Pages for types not installed in the cluster now store a "not installed" answer instead of logging errors on every visit.
+
+[full note](notes/snowplow.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.996](https://github.com/krateo-platformops/installer/releases/tag/0.3.996) — 2026-12-23
 
 - **kagent bundled database:** The installer schema declares `componentValues.kagent.kagentapp.database.postgres.bundled.storageClassName`. This optional key has no default. Set it before the first installation: the class of an existing volume cannot be changed.

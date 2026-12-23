@@ -1,3 +1,25 @@
+## 1.12.98 — 2026-12-23
+
+### Features
+
+*   Live-update streams now close automatically when the authentication token expires.
+*   Tokens issued before a sign-in session ended are now refused with `401 SessionEnded`.
+*   Pages for types not installed in the cluster now store a "not installed" answer instead of logging errors on every visit.
+
+### Fixes
+
+*   Cache no longer serves stale copies of types that have been removed or changed during refresh.
+*   Race conditions during the first LIST of a type were resolved, preventing missed updates and refresh marks.
+*   Panics during type watched events are now caught and logged without stopping the process.
+*   RBAC snapshot rebuilds now correctly pick up Secret changes arriving during the rebuild.
+*   Delegated token reads now correctly verify sign-in status against the Secrets cache.
+*   Preflight checks now use a shared workflow for reference validation.
+
+### Dependencies
+
+*   plumbing dependency updated from v1.111.0 to v1.147.0.
+
+
 ## 1.12.97 — 2026-12-23
 
 ### Breaking
