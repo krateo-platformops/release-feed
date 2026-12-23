@@ -1,3 +1,13 @@
+### [krateo-platformops/cmp-usage-collector 0.11.5](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.11.5) — 2026-12-23
+
+- **Ledger:** Corrected an issue where changed rows incorrectly reused the start timestamp of an open revision.
+- Bumped `krateo-platformops/.github` workflows and actions (`security.yml`, `lint-docs.yaml`, `chart-push`) from 3.10.2 to 3.10.8.
+- Updated release notes generation workflow to use OVHcloud AI Endpoints.
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.316](https://github.com/krateo-platformops/portal/releases/tag/1.8.316) — 2026-12-23
 
 *   A **Reject** button now appears beside **Approve** when platform settings enable `decide.reject`. Administrators must provide a reason (10–500 characters). Rejection details are recorded and visible to the owner.

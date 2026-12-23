@@ -1,3 +1,15 @@
+## 0.11.5 — 2026-12-23
+
+### Fixes
+
+- **Ledger:** Corrected an issue where changed rows incorrectly reused the start timestamp of an open revision.
+
+### Maintenance
+
+- Bumped `krateo-platformops/.github` workflows and actions (`security.yml`, `lint-docs.yaml`, `chart-push`) from 3.10.2 to 3.10.8.
+- Updated release notes generation workflow to use OVHcloud AI Endpoints.
+
+
 ## 0.11.4 — 2026-12-21
 
 ## 0.11.4
