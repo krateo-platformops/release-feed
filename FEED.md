@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.996](https://github.com/krateo-platformops/installer/releases/tag/0.3.996) — 2026-12-23
+
+- **kagent bundled database:** The installer schema declares `componentValues.kagent.kagentapp.database.postgres.bundled.storageClassName`. This optional key has no default. Set it before the first installation: the class of an existing volume cannot be changed.
+- Updated `clickhouse-operator` from 0.1.2 to 0.1.6.
+- Configured `clickhouse-operator` manager arguments to disable version update checks (`--disable-version-update-checks`), preventing external requests to clickhouse.com.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/authn 0.91.0](https://github.com/krateo-platformops/authn/releases/tag/0.91.0) — 2026-12-23
 
 - Added `pam.createRole` value (default `true`). When set to `false`, the chart omits the Role and RoleBinding in the break-glass namespace, allowing authn to install before that namespace exists.

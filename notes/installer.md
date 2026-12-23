@@ -1,3 +1,13 @@
+## 0.3.996 — 2026-12-23
+
+## Breaking
+- **kagent bundled database:** The installer schema declares `componentValues.kagent.kagentapp.database.postgres.bundled.storageClassName`. This optional key has no default. Set it before the first installation: the class of an existing volume cannot be changed.
+
+## Changes
+- Updated `clickhouse-operator` from 0.1.2 to 0.1.6.
+- Configured `clickhouse-operator` manager arguments to disable version update checks (`--disable-version-update-checks`), preventing external requests to clickhouse.com.
+
+
 ## 0.3.995 — 2026-12-23
 
 - Bumped `cmp-usage-collector` from 0.11.4 to 0.11.5.
