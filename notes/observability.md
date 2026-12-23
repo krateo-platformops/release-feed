@@ -1,3 +1,23 @@
+## 3.1.196 — 2026-12-23
+
+### Breaking
+
+*   HyperDX usage statistics and ClickHouse crash reports are now off by default.
+*   The sealing login may change the settings of the seal table.
+
+### Changes
+
+*   Volume and gateway alerts no longer trigger for normal customer orders.
+*   New alerts monitor certificate probe log lines and dropped outside copies.
+*   Store backup alerts now evaluate each namespace separately.
+*   Documentation clarifies backup retention duration and restore requirements.
+*   OTel collector export supports allow lists for scope and fields; both are off by default.
+
+### CI
+
+*   Preflight checks now use the organization's shared reusable workflow. Local scripts and allowlist entries were removed.
+
+
 ## 3.1.195 — 2026-12-23
 
 ### Breaking

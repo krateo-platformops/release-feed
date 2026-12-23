@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.196](https://github.com/krateo-platformops/observability/releases/tag/3.1.196) — 2026-12-23
+
+*   HyperDX usage statistics and ClickHouse crash reports are now off by default.
+*   The sealing login may change the settings of the seal table.
+*   Volume and gateway alerts no longer trigger for normal customer orders.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.987](https://github.com/krateo-platformops/installer/releases/tag/0.3.987) — 2026-12-23
 
 - Updates Keycloak and keycloak-operator from 0.14.0 to 0.16.0 (skipping 0.15.0). Sign-in is unavailable during pod restart. Adds optional `componentValues.keycloak.db.cloudnativepg.walStorage` configuration; once set, it cannot be removed.
