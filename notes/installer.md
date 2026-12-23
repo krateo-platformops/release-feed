@@ -1,3 +1,16 @@
+## 0.3.982 — 2026-12-23
+
+### Breaking
+
+- The `global.storageClassName` key has been removed. The chart now fails to render if this key is present because the subchart no longer reads it. Remove this key from your Installer CR.
+
+### Changes
+
+- Added schema declarations for `clickstack.clickhouse.keeper.spec.dataVolumeClaimSpec` and `clickstack.mongodb.spec.statefulSet.spec.volumeClaimTemplates`. These keys allow setting the storage class and size for Keeper and MongoDB volumes. Storage class changes via these keys apply only to new installations.
+- The `componentValues.krateo-observability` schema is now closed; unknown keys are pruned from the Installer CR.
+- Schema validation now enforces allowed access modes and volume claim template names.
+
+
 ## 0.3.981 — 2026-12-22
 
 - Updated `values.schema.json` to declare keys required by the upcoming `restore-check` component. `componentValues.restore-check` now includes definitions for `sets.audit.sealChain`, `sets.billing.sealChain`, `scratchStore`, and `networkPolicy`. This prepares the schema ahead of the chart implementation without altering defaults or existing values.

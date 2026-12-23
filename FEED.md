@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.982](https://github.com/krateo-platformops/installer/releases/tag/0.3.982) — 2026-12-23
+
+- The `global.storageClassName` key has been removed. The chart now fails to render if this key is present because the subchart no longer reads it. Remove this key from your Installer CR.
+- Added schema declarations for `clickstack.clickhouse.keeper.spec.dataVolumeClaimSpec` and `clickstack.mongodb.spec.statefulSet.spec.volumeClaimTemplates`. These keys allow setting the storage class and size for Keeper and MongoDB volumes. Storage class changes via these keys apply only to new installations.
+- The `componentValues.krateo-observability` schema is now closed; unknown keys are pruned from the Installer CR.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.314](https://github.com/krateo-platformops/portal/releases/tag/1.8.314) — 2026-12-23
 
 *   Multiple charts now require `frontend` and `frontend-crds` 1.8.235.
