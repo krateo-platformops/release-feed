@@ -1,3 +1,8 @@
+## 0.3.1036 — 2026-12-24
+
+Updates `portal`, `portal-agents`, and page charts to version 1.8.321 (skipping 1.8.320), enabling six previously non-functional navigation buttons and granting dashboard reader groups in `krateo-system` `get` access to the `tenant-credit` ConfigMap.
+
+
 ## 0.3.1035 — 2026-12-24
 
 ## 0.3.1035

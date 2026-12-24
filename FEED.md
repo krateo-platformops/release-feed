@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1036](https://github.com/krateo-platformops/installer/releases/tag/0.3.1036) — 2026-12-24
+
+Updates `portal`, `portal-agents`, and page charts to version 1.8.321 (skipping 1.8.320), enabling six previously non-functional navigation buttons and granting dashboard reader groups in `krateo-system` `get` access to the `tenant-credit` ConfigMap.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.193](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.193) — 2026-12-24
 
 *   The `Ready` condition reason for composition definitions with `spec.controller.scaleToZero` has changed. While waiting for a controller pod, the reason is now `ControllerNotRunning` instead of `ScaledToZero`.
