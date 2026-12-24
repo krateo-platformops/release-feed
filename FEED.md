@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.94.0](https://github.com/krateo-platformops/authn/releases/tag/0.94.0) — 2026-12-24
+
+Basic `User` objects now expose a status subresource containing the `NameAvailable` condition. Previously, an administrator could create a `User` whose name belonged to another identity; authn refused sign-in, but the object appeared usable. Authn now writes this condition once per minute on the replica holding the Lease. The status indicates availability without revealing which identity holds the name.
+This update modifies the `User` CRD and requires authn to have permissions on `users/status` in its namespace.
+OIDC logout requests (`POST /oidc/logout`) can now end the session at the identity provider. This is controlled by the new `spec.providerSignOut` field in `OIDCConfig` (disabled by default).
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1018](https://github.com/krateo-platformops/installer/releases/tag/0.3.1018) — 2026-12-24
 
 Updates `krateo-observability` to 0.1.120, declaring two optional ClickHouse profile settings (`http_wait_end_of_query`, `http_response_buffer_size`) and updating queries or annotations on nine alerts.

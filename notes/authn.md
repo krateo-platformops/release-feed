@@ -1,3 +1,27 @@
+## 0.94.0 — 2026-12-24
+
+## Features
+
+### Basic User Status Conditions
+Basic `User` objects now expose a status subresource containing the `NameAvailable` condition. Previously, an administrator could create a `User` whose name belonged to another identity; authn refused sign-in, but the object appeared usable. Authn now writes this condition once per minute on the replica holding the Lease. The status indicates availability without revealing which identity holds the name.
+
+This update modifies the `User` CRD and requires authn to have permissions on `users/status` in its namespace.
+
+### OIDC Provider Session Termination
+OIDC logout requests (`POST /oidc/logout`) can now end the session at the identity provider. This is controlled by the new `spec.providerSignOut` field in `OIDCConfig` (disabled by default).
+
+When enabled with `sessions: Current`:
+*   The provider session ends without a confirmation page.
+*   Sessions on other devices are unaffected.
+*   Authn retains no token of the provider.
+*   The response status reports "ended", "none" (another user signed in), or "unconfirmed".
+
+## Documentation
+*   API and behavior documentation updated for User status and OIDC logout.
+*   OpenAPI specification updated.
+*   Added end-to-end test scripts for Keycloak sign-out flows.
+
+
 ## 0.93.0 — 2026-12-24
 
 ### Features
