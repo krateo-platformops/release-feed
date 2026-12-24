@@ -1,3 +1,8 @@
+## 0.3.1040 — 2026-12-24
+
+Updates `krateo-keycloak-realm` to 0.33.1 and declares eight new schema keys, all unset by default. Using `clients[].stepUp` requires `keycloak-config-kog` 0.19.0+ and `providerSignOut` requires `authn-crds` 0.94.0+.
+
+
 ## 0.3.1039 — 2026-12-24
 
 ### Breaking
