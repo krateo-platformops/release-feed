@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.320](https://github.com/krateo-platformops/portal/releases/tag/1.8.320) — 2026-12-24
+
+*   The creator stamp policy is now a Kyverno `MutatingPolicy` replacing the `ClusterPolicy`. It applies only when `creatorStamp.enabled` is `true`. Install this version before moving to Kyverno 1.20.
+*   **Failed Reads:** Interfaces now display errors when a read fails instead of showing 0, "none", or a calm state. Edit forms prevent saving until values load.
+*   **Composition Sharing:** Share settings are accessible from a composition's page menu.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1020](https://github.com/krateo-platformops/installer/releases/tag/0.3.1020) — 2026-12-24
 
 *   Fixed an issue where deploying multiple blueprints to the same namespace caused groups to lose read access. Previously, conflicting Role and RoleBinding names meant the second blueprint overwrote the first.

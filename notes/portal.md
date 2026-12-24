@@ -1,3 +1,24 @@
+## 1.8.320 — 2026-12-24
+
+### Breaking
+*   The creator stamp policy is now a Kyverno `MutatingPolicy` replacing the `ClusterPolicy`. It applies only when `creatorStamp.enabled` is `true`. Install this version before moving to Kyverno 1.20.
+
+### Features
+*   **Failed Reads:** Interfaces now display errors when a read fails instead of showing 0, "none", or a calm state. Edit forms prevent saving until values load.
+*   **Composition Sharing:** Share settings are accessible from a composition's page menu.
+*   **Audit Logs:** Identity provider events (sign-ins, sign-outs, account changes) appear on the audit page.
+*   **AI Spend:** Budget notices trigger at 80% and 100% usage. Data respects the user's language.
+*   **Blueprints:** Rejected versions show status and timestamp. The Versions card indicates available updates.
+*   **Service Desk:** Requests raised from a composition carry the blueprint's named queue.
+*   **Mobile:** Access grants table columns fold under capabilities on phone screens.
+
+### Fixes
+*   Registry response times under 0.5ms are now recorded as 1ms instead of being dropped.
+
+### Dependencies
+*   Requires `frontend` 1.8.240 and `frontend-crds` 1.8.237.
+
+
 ## 1.8.319 — 2026-12-24
 
 ### Breaking
