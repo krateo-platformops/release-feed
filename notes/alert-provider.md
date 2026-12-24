@@ -1,3 +1,14 @@
+## 0.2.112 — 2026-12-24
+
+Grouped metric Alert incidents now close only when every series that breached has data again and the Alert has been OK for the `recoveredAfter` duration. The provider records series in the Alert's status (`alertedSeries`, `seriesTrackedSince`, `seriesSpecDigest`).
+
+Incidents remain open if the Alert meaning changes, the CRD is old, the list is full, an incident is unrecorded or older, a series is silent, or a series breaches again. Close messages include a summary of times and counts.
+
+Ungrouped aggregated Alerts now write `status.value` for prompts, while group text remains plain.
+
+*   Updated project dependencies.
+
+
 ## 0.2.111 — 2026-12-24
 
 ### Alert Lifecycle Updates
