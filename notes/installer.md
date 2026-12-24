@@ -1,3 +1,13 @@
+## 0.3.1034 — 2026-12-24
+
+### Breaking
+*   The configuration key `accessRequest.smtp.tenantId` has been removed. Set `accessRequest.smtp.token.url` and `accessRequest.smtp.token.scope` instead.
+
+### Components
+*   `identity-lifecycle` and `identity-lifecycle-crds` updated from 0.19.0 to 0.22.0. New configuration keys are declared without defaults.
+*   `groups-page` 1.8.319 added as a new component, disabled by default behind `features.groupsPage`.
+
+
 ## 0.3.1033 — 2026-12-24
 
 ### Breaking

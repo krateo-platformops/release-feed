@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1034](https://github.com/krateo-platformops/installer/releases/tag/0.3.1034) — 2026-12-24
+
+*   The configuration key `accessRequest.smtp.tenantId` has been removed. Set `accessRequest.smtp.token.url` and `accessRequest.smtp.token.scope` instead.
+*   `identity-lifecycle` and `identity-lifecycle-crds` updated from 0.19.0 to 0.22.0. New configuration keys are declared without defaults.
+*   `groups-page` 1.8.319 added as a new component, disabled by default behind `features.groupsPage`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.26.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.26.0) — 2026-12-24
 
 - **Identity Provider Events Reader:** A new component reads user events stored in the Keycloak realm and writes them as audit records. This feature is off by default and configured via `eventsReader.*` values.
