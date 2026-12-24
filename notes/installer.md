@@ -1,3 +1,15 @@
+## 0.3.1005 — 2026-12-24
+
+### Breaking
+
+*   Do not combine this upgrade with a collector rollout.
+*   ClickHouse and HyperDX will restart once each on existing installations.
+
+### Changes
+
+*   Updated `krateo-observability` from `0.1.114` to `0.1.118` and declared associated configuration keys.
+
+
 ## 0.3.1004 — 2026-12-24
 
 ## Changes

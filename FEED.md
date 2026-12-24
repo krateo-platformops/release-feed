@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1005](https://github.com/krateo-platformops/installer/releases/tag/0.3.1005) — 2026-12-24
+
+*   Do not combine this upgrade with a collector rollout.
+*   ClickHouse and HyperDX will restart once each on existing installations.
+*   Updated `krateo-observability` from `0.1.114` to `0.1.118` and declared associated configuration keys.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1004](https://github.com/krateo-platformops/installer/releases/tag/0.3.1004) — 2026-12-24
 
 - Updated `demo-pricing` component pin from 0.2.0 to 0.2.1.
