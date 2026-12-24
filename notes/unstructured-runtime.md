@@ -1,3 +1,8 @@
+## v1.51.3 — 2026-12-24
+
+When a reconcile cannot determine whether an external resource exists, the `Ready` condition now carries the same error message as the `Synced` condition. Previously, `Ready` remained `False/Creating` with an empty message, leaving users without a hint that something was in the way when observing only the `Ready` status.
+
+
 ## v1.50.1 — 2026-12-08
 
 ## v1.50.1

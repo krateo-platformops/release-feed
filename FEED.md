@@ -1,3 +1,11 @@
+### [krateo-platformops/unstructured-runtime v1.51.3](https://github.com/krateo-platformops/unstructured-runtime/releases/tag/v1.51.3) — 2026-12-24
+
+When a reconcile cannot determine whether an external resource exists, the `Ready` condition now carries the same error message as the `Synced` condition. Previously, `Ready` remained `False/Creating` with an empty message, leaving users without a hint that something was in the way when observing only the `Ready` status.
+
+[full note](notes/unstructured-runtime.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.113](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.113) — 2026-12-24
 
 Alerts now expose an `Evaluating` condition to reflect query health:
