@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1006](https://github.com/krateo-platformops/installer/releases/tag/0.3.1006) — 2026-12-24
+
+*   Updated `authn` and `authn-crds` components from `0.89.0` to `0.92.0`.
+*   Added `pam.createRole` boolean value (default: `true`). Setting this to `false` prevents creation of a Role and RoleBinding in `pam.credentialsNamespace`, removing the requirement for that namespace to exist at install time.
+*   The authn pod restarts once during upgrade.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1005](https://github.com/krateo-platformops/installer/releases/tag/0.3.1005) — 2026-12-24
 
 *   Do not combine this upgrade with a collector rollout.
