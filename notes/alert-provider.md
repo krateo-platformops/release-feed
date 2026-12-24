@@ -1,3 +1,19 @@
+## 0.2.114 — 2026-12-24
+
+### Breaking
+
+- The default for `config.maxCompareCandidates` is now 10 (was 50).
+- Changing an Alert's `where`, threshold, comparator, or source now opens a new incident. Existing incidents without a digest are not affected and do not receive one. Modifications to description, display name, severity, or interval do not trigger a new incident.
+
+### Changes
+
+- Comparison of firings with open incidents is significantly faster.
+- Added `config.compareTimeoutSeconds` (default 60), configurable via `COMPARE_TIMEOUT`.
+- Incidents now include the `observability.krateo.io/covered-firings` annotation, listing the total covered firings and the last ten with Alert name and time.
+- Incidents carry an `observability.krateo.io/alert-rule` digest.
+- Incidents from different rules no longer cover each other.
+
+
 ## 0.2.113 — 2026-12-24
 
 ### Alert Evaluation and Incident Handling

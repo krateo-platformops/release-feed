@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.114](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.114) — 2026-12-24
+
+- The default for `config.maxCompareCandidates` is now 10 (was 50).
+- Changing an Alert's `where`, threshold, comparator, or source now opens a new incident. Existing incidents without a digest are not affected and do not receive one. Modifications to description, display name, severity, or interval do not trigger a new incident.
+- Comparison of firings with open incidents is significantly faster.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1023](https://github.com/krateo-platformops/installer/releases/tag/0.3.1023) — 2026-12-24
 
 *   Fixed an issue where customer orders could not reach the Ready state on fresh platform installations. The installer now automatically sets the `parent-sso-step-up-flow-alias` in the `selfservice-platform` ConfigMap when the realm component is installed and its step-up ladder is enabled. Explicitly configured values take precedence.
