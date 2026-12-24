@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1028](https://github.com/krateo-platformops/installer/releases/tag/0.3.1028) — 2026-12-24
+
+*   Updated `core-provider` and `core-provider-crds` to 2.13.190 and added the `FieldsDeclared` condition to `hack/ready-reasons.yaml`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/snowplow 1.12.99](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.99) — 2026-12-24
 
 - Audit records now truncate text values exceeding 4096 bytes and total records exceeding 120,000 bytes.

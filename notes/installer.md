@@ -1,3 +1,9 @@
+## 0.3.1028 — 2026-12-24
+
+## Changes
+*   Updated `core-provider` and `core-provider-crds` to 2.13.190 and added the `FieldsDeclared` condition to `hack/ready-reasons.yaml`.
+
+
 ## 0.3.1027 — 2026-12-24
 
 ## 0.3.1027
