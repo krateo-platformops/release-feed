@@ -1,3 +1,15 @@
+## 0.27.0 — 2026-12-24
+
+### Breaking
+
+- **CRM (HubSpot):** When `contactRemoval` is configured with `erase`, `newsletterSubscriptionTypeId` is now required. The render and controller refuse the configuration without it. This feature is off by default.
+
+### Changes
+
+- **Identity Provider TLS:** New optional field `identityProvider.caBundle` accepts a ConfigMap key containing a private CA. HTTPS calls to Keycloak (controllers, groups service, events reader) trust this CA alongside system roots. The CA is read at every call; renewal requires no restart. HTTP or insecure configurations work as before.
+- **Consent Response:** Updated response text returns "text" instead of "consent".
+
+
 ## 0.26.0 — 2026-12-24
 
 ### New Features
