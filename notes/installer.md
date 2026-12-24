@@ -1,3 +1,9 @@
+## 0.3.1030 — 2026-12-24
+
+### Breaking
+*   `keycloak-config-kog` is upgraded to 0.28.1; downgrading the installer below this version is not supported for this component as it will remain at 0.28.1 and report as not ready due to appended status fields.
+
+
 ## 0.3.1029 — 2026-12-24
 
 ## 0.3.1029

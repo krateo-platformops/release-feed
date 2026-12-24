@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1030](https://github.com/krateo-platformops/installer/releases/tag/0.3.1030) — 2026-12-24
+
+*   `keycloak-config-kog` is upgraded to 0.28.1; downgrading the installer below this version is not supported for this component as it will remain at 0.28.1 and report as not ready due to appended status fields.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.192](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.192) — 2026-12-24
 
 *   **Composition Version Updates:** Server-side apply operations no longer fail after a composition moves to a new chart version. The controller now updates `managedFields` to match the composition's current version automatically.
