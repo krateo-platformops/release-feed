@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1041](https://github.com/krateo-platformops/installer/releases/tag/0.3.1041) — 2026-12-24
+
+Updates `identity-lifecycle` and `identity-lifecycle-crds` components from 0.22.0 to 0.26.0 (versions 0.23.0–0.25.0 are skipped).
+*   Requires `keycloak-config-kog` version 0.32.0 or later.
+*   Introduces optional `eventsReader` configuration (`enabled` and `realms`). Keys are unset by default; existing installations remain unaffected unless explicitly configured.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1040](https://github.com/krateo-platformops/installer/releases/tag/0.3.1040) — 2026-12-24
 
 Updates `krateo-keycloak-realm` to 0.33.1 and declares eight new schema keys, all unset by default. Using `clients[].stepUp` requires `keycloak-config-kog` 0.19.0+ and `providerSignOut` requires `authn-crds` 0.94.0+.
