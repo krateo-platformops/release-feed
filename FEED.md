@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1037](https://github.com/krateo-platformops/installer/releases/tag/0.3.1037) — 2026-12-24
+
+*   **Alert Provider:** In default installations where agents are not installed, `config.autopilotA2aUrl` is now set to an empty string. Previously, this address was populated even when agents were absent, causing the alert-provider to restart once during installation. Existing incidents remain open for manual resolution.
+*   **Schema Budget:** Updated schema size budget enforcement. The budget is now 600,000 bytes for two served versions on core-provider 2.13.192 and above (495,000 bytes for older versions). The validation gate warns when schema sizes approach 90% of limits, including the ConfigMap, the pair limit of 1,400,000 bytes, and the archive limit.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1036](https://github.com/krateo-platformops/installer/releases/tag/0.3.1036) — 2026-12-24
 
 Updates `portal`, `portal-agents`, and page charts to version 1.8.321 (skipping 1.8.320), enabling six previously non-functional navigation buttons and granting dashboard reader groups in `krateo-system` `get` access to the `tenant-credit` ConfigMap.
