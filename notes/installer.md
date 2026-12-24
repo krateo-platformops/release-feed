@@ -1,3 +1,12 @@
+## 0.3.1003 — 2026-12-24
+
+### Updates
+- Bumps `krateo-keycloak-realm` from 0.25.0 to 0.30.0 and declares the keys it adds: `secondFactor`, `realm.editUsernameAllowed`, `realm.accountTheme`, `realm.bruteForce.preset`, `parentClient.baseUrl`, and `users[].generatedPassword`. Keys are closed with the chart's bounds; no defaults are set or removed. Updating requires no action.
+
+### Fixes
+- The component values coverage check now treats schema nodes with `properties` but no `additionalProperties` as closed. Previously, the check validated undeclared keys under these nodes as successful, though the compiled CRD dropped them. The check now closes these nodes before validation and reports an error with instructions if undeclared keys are found.
+
+
 ## 0.3.1002 — 2026-12-24
 
 - Update selfservice line components from 0.2.170 to 0.2.171.
