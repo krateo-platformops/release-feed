@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1007](https://github.com/krateo-platformops/installer/releases/tag/0.3.1007) — 2026-12-24
+
+*   Updated `frontend`, `frontend-crds`, and `builder-gate` components to version 1.8.239.
+*   Added `agentikoNotice` configuration option to display optional text (English and Italian, 1-240 characters) above the assistant's chat input.
+*   Fixed an issue where the chat interface did not show the trial credit's state. The default configuration now sets the trial credit namespace to `krateo-dashboard`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1006](https://github.com/krateo-platformops/installer/releases/tag/0.3.1006) — 2026-12-24
 
 *   Updated `authn` and `authn-crds` components from `0.89.0` to `0.92.0`.
