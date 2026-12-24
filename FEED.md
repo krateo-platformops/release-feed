@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.110](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.110) — 2026-12-24
+
+*   **Incident Recovery:** The `config.recoveredAfter` setting now requires the Alert to carry the label `observability.krateo.io/ok-means-recovered: "true"` to close an incident. Recovery also requires a complete evidence piece beginning after the recovery time. Alerts without this label will no longer auto-close incidents based on this configuration.
+*   **Aggregated Alert Incidents:** Alerts comparing aggregated values can now open incidents via the new `spec.opensIncident` field.
+*   **Group-Based Incidents:** Incidents for aggregated alerts are opened one per group, containing the rule, group, and value as evidence.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.199](https://github.com/krateo-platformops/observability/releases/tag/3.1.199) — 2026-12-24
 
 - The default TTL for newly created `krateo_audit` tables is now 17568h (732 days). Existing tables retain their current TTL.

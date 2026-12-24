@@ -1,3 +1,19 @@
+## 0.2.110 — 2026-12-24
+
+### Breaking Changes
+
+*   **Incident Recovery:** The `config.recoveredAfter` setting now requires the Alert to carry the label `observability.krateo.io/ok-means-recovered: "true"` to close an incident. Recovery also requires a complete evidence piece beginning after the recovery time. Alerts without this label will no longer auto-close incidents based on this configuration.
+
+### Features
+
+*   **Aggregated Alert Incidents:** Alerts comparing aggregated values can now open incidents via the new `spec.opensIncident` field.
+*   **Group-Based Incidents:** Incidents for aggregated alerts are opened one per group, containing the rule, group, and value as evidence.
+
+### Documentation
+
+*   Updated configuration, usage, and overview guides.
+
+
 ## 0.2.109 — 2026-12-23
 
 ## 0.2.109
