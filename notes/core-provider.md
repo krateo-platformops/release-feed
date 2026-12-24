@@ -1,3 +1,12 @@
+## 2.13.191 — 2026-12-24
+
+### Composition Ready Status During Upgrades
+
+Fixed an issue where a composition reported `Ready` prematurely immediately after an upgrade. Previously, the status was judged by children recorded for the revision before the upgrade, causing a brief period where the composition appeared ready before its new children were actually ready. The status now reflects the readiness of the new revision's children immediately.
+
+The controller's request tracer no longer maintains a list of seen objects, and the upgrade exercise now waits until the state remains stable.
+
+
 ## 2.13.190 — 2026-12-24
 
 ### Bug Fixes

@@ -1,3 +1,12 @@
+### [krateo-platformops/core-provider 2.13.191](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.191) — 2026-12-24
+
+Fixed an issue where a composition reported `Ready` prematurely immediately after an upgrade. Previously, the status was judged by children recorded for the revision before the upgrade, causing a brief period where the composition appeared ready before its new children were actually ready. The status now reflects the readiness of the new revision's children immediately.
+The controller's request tracer no longer maintains a list of seen objects, and the upgrade exercise now waits until the state remains stable.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1028](https://github.com/krateo-platformops/installer/releases/tag/0.3.1028) — 2026-12-24
 
 *   Updated `core-provider` and `core-provider-crds` to 2.13.190 and added the `FieldsDeclared` condition to `hack/ready-reasons.yaml`.
