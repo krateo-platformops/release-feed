@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.998](https://github.com/krateo-platformops/installer/releases/tag/0.3.998) — 2026-12-24
+
+*   Updated `krateo-capability-roles` from 0.7.18 to 0.11.0 and declared the new `customRoles.portalAdminsRead.release` key in the values schema.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/authn 0.92.0](https://github.com/krateo-platformops/authn/releases/tag/0.92.0) — 2026-12-24
 
 *   OIDC sign-in and step-up tokens now carry `authentication_methods` claims describing the methods the verified ID token proved.

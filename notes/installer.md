@@ -1,3 +1,10 @@
+## 0.3.998 — 2026-12-24
+
+## Changes
+
+*   Updated `krateo-capability-roles` from 0.7.18 to 0.11.0 and declared the new `customRoles.portalAdminsRead.release` key in the values schema.
+
+
 ## 0.3.997 — 2026-12-23
 
 ## Breaking
