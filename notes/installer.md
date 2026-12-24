@@ -1,3 +1,14 @@
+## 0.3.1022 — 2026-12-24
+
+### Changes
+
+- `features.cnpgBackups` now automatically installs the `cert-manager` operator and CRDs. Previously, `cert-manager` was only available when enabling `features.ingress` or `features.internalTls`, even if only backup functionality was required.
+- The component includes the operator and CRDs only; `cert-manager-issuers` and `trust-manager` are not included.
+- The `barman-cloud` plugin now renders an Issuer and two Certificates.
+- If `cert-manager.io` is already managed externally, the installer skips installation to avoid conflicts. This fallback is reported in `krateo-withheld-report`.
+- `features.ingress` and `features.internalTls` behavior remains unchanged.
+
+
 ## 0.3.1021 — 2026-12-24
 
 ### Breaking

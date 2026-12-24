@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1022](https://github.com/krateo-platformops/installer/releases/tag/0.3.1022) — 2026-12-24
+
+- `features.cnpgBackups` now automatically installs the `cert-manager` operator and CRDs. Previously, `cert-manager` was only available when enabling `features.ingress` or `features.internalTls`, even if only backup functionality was required.
+- The component includes the operator and CRDs only; `cert-manager-issuers` and `trust-manager` are not included.
+- The `barman-cloud` plugin now renders an Issuer and two Certificates.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/audit v0.32.0](https://github.com/krateo-platformops/audit/releases/tag/v0.32.0) — 2026-12-24
 
 Recordings can now be stored in pieces. New fields track the number of pieces, the hash of the last piece, partial recording details, and the reason for partiality. Replay lists are now recorded as a distinct action.
