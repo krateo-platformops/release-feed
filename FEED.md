@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1032](https://github.com/krateo-platformops/installer/releases/tag/0.3.1032) — 2026-12-24
+
+- Updates `keycloak-config-kog` from 0.28.1 to 0.32.0.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1030](https://github.com/krateo-platformops/installer/releases/tag/0.3.1030) — 2026-12-24
 
 *   `keycloak-config-kog` is upgraded to 0.28.1; downgrading the installer below this version is not supported for this component as it will remain at 0.28.1 and report as not ready due to appended status fields.

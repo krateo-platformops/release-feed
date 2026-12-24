@@ -1,3 +1,8 @@
+## 0.3.1032 — 2026-12-24
+
+- Updates `keycloak-config-kog` from 0.28.1 to 0.32.0.
+
+
 ## 0.3.1030 — 2026-12-24
 
 ### Breaking
