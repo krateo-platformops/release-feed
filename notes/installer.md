@@ -1,3 +1,10 @@
+## 0.3.1027 — 2026-12-24
+
+## 0.3.1027
+
+*   Updates `frontend`, `frontend-crds`, and `builder-gate` to `1.8.241`; fixes an issue where create forms did not start again after a write was accepted.
+
+
 ## 0.3.1026 — 2026-12-24
 
 Updates `otel-collector-export` from 0.1.2 to 0.1.8 and declares new keys in the Installer schema to prevent values from being dropped silently. Affected keys include `scope.include`, `fields`, `separateUnverifiedFilter`, `externalSecrets`, `global`, and network policy peers. When `features.otelExport` is enabled, the export collector pod restarts once and signals indicating no destination lists are accepted and discarded.

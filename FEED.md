@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1027](https://github.com/krateo-platformops/installer/releases/tag/0.3.1027) — 2026-12-24
+
+*   Updates `frontend`, `frontend-crds`, and `builder-gate` to `1.8.241`; fixes an issue where create forms did not start again after a write was accepted.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.190](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.190) — 2026-12-24
 
 *   Fixed an issue where resources belonging to a composition lost their owner reference when the composition version changed. Owner references are now preserved during version updates.
