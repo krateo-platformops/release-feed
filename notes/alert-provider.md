@@ -1,3 +1,18 @@
+## 0.2.111 — 2026-12-24
+
+### Alert Lifecycle Updates
+
+Alerts now wait for their associated Metrics before being refused. Previously, if a Helm chart created an Alert resource before its corresponding Metric resource, the provider would immediately refuse the Alert and log the refusal, even if the Metric synced seconds later.
+
+In this release:
+*   An Alert missing its Metric enters a `Pending` phase with `Ready False` and `Unavailable` status.
+*   The provider waits up to 5 minutes for the Metric to sync.
+*   Once the Metric event syncs, the Alert is processed normally.
+*   If the Metric does not appear within the wait period, the Alert is refused as before.
+
+This change prevents transient refusal errors during simultaneous resource creation.
+
+
 ## 0.2.110 — 2026-12-24
 
 ### Breaking Changes

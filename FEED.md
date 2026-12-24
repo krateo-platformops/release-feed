@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.111](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.111) — 2026-12-24
+
+Alerts now wait for their associated Metrics before being refused. Previously, if a Helm chart created an Alert resource before its corresponding Metric resource, the provider would immediately refuse the Alert and log the refusal, even if the Metric synced seconds later.
+In this release:
+*   An Alert missing its Metric enters a `Pending` phase with `Ready False` and `Unavailable` status.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1009](https://github.com/krateo-platformops/installer/releases/tag/0.3.1009) — 2026-12-24
 
 - Updated `agentgateway-policies` and `agentgateway-controller` from version `0.8.30` to `0.8.33` and declared associated optional values in `values.schema.json`.
