@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.189](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.189) — 2026-12-24
+
+Interrupted upgrades that remove a definition no longer require manual cleanup. Previously, if a controller restart occurred while removing a CustomResourceDefinition, recovery failed because Helm could not rollback to a revision referencing the removed kind. The controller now skips objects whose kind or version is no longer served during recovery. Child compositions now wait for parent upgrades to finish before uninstalling.
+Compositions now report a `FieldsDeclared` condition indicating whether chart fields match the target kind's schema. This identifies fields the API server currently drops silently but will reject in Helm 4.
+- Status `True` (`AllDeclared`): All fields are valid.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.114](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.114) — 2026-12-24
 
 - The default for `config.maxCompareCandidates` is now 10 (was 50).

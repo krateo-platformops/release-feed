@@ -1,3 +1,24 @@
+## 2.13.189 — 2026-12-24
+
+### Upgrade Recovery
+
+Interrupted upgrades that remove a definition no longer require manual cleanup. Previously, if a controller restart occurred while removing a CustomResourceDefinition, recovery failed because Helm could not rollback to a revision referencing the removed kind. The controller now skips objects whose kind or version is no longer served during recovery. Child compositions now wait for parent upgrades to finish before uninstalling.
+
+### Composition Field Validation
+
+Compositions now report a `FieldsDeclared` condition indicating whether chart fields match the target kind's schema. This identifies fields the API server currently drops silently but will reject in Helm 4.
+
+- Status `True` (`AllDeclared`): All fields are valid.
+- Status `False` (`UndeclaredFields`): Message lists objects and invalid field paths.
+- Status `Unknown` (`NotChecked`): Schemas could not be retrieved.
+
+A new metric `composition_fields_declared{reason}` allows monitoring platform readiness for Helm 4. This change does not affect current deployment behavior.
+
+### Audit Record Delivery
+
+Audit records are now retained and retried if the receiver is unavailable or returns a busy status. Retries occur with exponential backoff for up to 5 minutes. Two new gauges track undelivered records: `core_provider_audit_records_undelivered` and `composition_audit_records_undelivered`.
+
+
 ## 2.13.188 — 2026-12-24
 
 ### Fixes
