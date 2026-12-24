@@ -1,3 +1,8 @@
+## 0.3.1002 — 2026-12-24
+
+- Update selfservice line components from 0.2.170 to 0.2.171.
+
+
 ## 0.3.1001 — 2026-12-24
 
 - Updated Portal to 1.8.316 and Frontend, Frontend-CRD, Builder-Gate to 1.8.237.

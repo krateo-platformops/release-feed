@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1002](https://github.com/krateo-platformops/installer/releases/tag/0.3.1002) — 2026-12-24
+
+- Update selfservice line components from 0.2.170 to 0.2.171.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.239](https://github.com/krateo-platformops/frontend/releases/tag/1.8.239) — 2026-12-24
 
 Sign out now ends the session on every device. When configured, the process also ends the provider's session through the authentication service. The sign-out button disables while processing to prevent double-clicks. If the service is unavailable, a note appears on the subsequent sign-in page indicating the session ended on the current device.
