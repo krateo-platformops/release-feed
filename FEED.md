@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1018](https://github.com/krateo-platformops/installer/releases/tag/0.3.1018) — 2026-12-24
+
+Updates `krateo-observability` to 0.1.120, declaring two optional ClickHouse profile settings (`http_wait_end_of_query`, `http_response_buffer_size`) and updating queries or annotations on nine alerts.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.23.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.23.0) — 2026-12-24
 
 A new opt-in feature allows marking a person's access as ended. Everything is off by default; with defaults, the chart renders as before.

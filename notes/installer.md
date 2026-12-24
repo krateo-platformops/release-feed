@@ -1,3 +1,10 @@
+## 0.3.1018 — 2026-12-24
+
+## 0.3.1018
+
+Updates `krateo-observability` to 0.1.120, declaring two optional ClickHouse profile settings (`http_wait_end_of_query`, `http_response_buffer_size`) and updating queries or annotations on nine alerts.
+
+
 ## 0.3.1017 — 2026-12-24
 
 - Updates `krateo-audit-worm` to 0.2.3, enabling dual-speed audit verification (hourly recent seals, daily full chain via `verify-full` CronJob), five new alerts including `chain-shorter` (Critical), and ten optional configuration keys in the schema. If any of the new keys were manually set in values prior to this release, remove them from values and list them in `componentValuesUnset` to ensure compatibility with older versions during rollback.
