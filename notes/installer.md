@@ -1,3 +1,9 @@
+## 0.3.1004 — 2026-12-24
+
+## Changes
+- Updated `demo-pricing` component pin from 0.2.0 to 0.2.1.
+
+
 ## 0.3.1003 — 2026-12-24
 
 ### Updates

@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1004](https://github.com/krateo-platformops/installer/releases/tag/0.3.1004) — 2026-12-24
+
+- Updated `demo-pricing` component pin from 0.2.0 to 0.2.1.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1003](https://github.com/krateo-platformops/installer/releases/tag/0.3.1003) — 2026-12-24
 
 - Bumps `krateo-keycloak-realm` from 0.25.0 to 0.30.0 and declares the keys it adds: `secondFactor`, `realm.editUsernameAllowed`, `realm.accountTheme`, `realm.bruteForce.preset`, `parentClient.baseUrl`, and `users[].generatedPassword`. Keys are closed with the chart's bounds; no defaults are set or removed. Updating requires no action.
