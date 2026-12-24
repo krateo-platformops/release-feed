@@ -1,3 +1,13 @@
+### [krateo-platformops/snowplow 1.12.99](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.99) — 2026-12-24
+
+- Audit records now truncate text values exceeding 4096 bytes and total records exceeding 120,000 bytes.
+- RESTAction stages fail with 422 if the body contains data after the first YAML or JSON document.
+- Page budget timeouts during body reads now return 504 instead of 500.
+
+[full note](notes/snowplow.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.242](https://github.com/krateo-platformops/frontend/releases/tag/1.8.242) — 2026-12-24
 
 *   List cards now display a status line between the description and the note.

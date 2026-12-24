@@ -1,3 +1,26 @@
+## 1.12.99 — 2026-12-24
+
+### Breaking
+
+- Audit records now truncate text values exceeding 4096 bytes and total records exceeding 120,000 bytes.
+- RESTAction stages fail with 422 if the body contains data after the first YAML or JSON document.
+- Page budget timeouts during body reads now return 504 instead of 500.
+- The OpenAPI spec no longer lists `POST /convert`.
+
+### Fixes and Features
+
+- The `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` environment variable is now respected for log exporters.
+- Cache stale marks are handled correctly during refreshes to prevent serving outdated answers.
+- Discovery documents (`/apis`, `/apis/<group>`) refresh when watched CRDs or APIServices change.
+- `GET /refreshes` verifies token validity without requiring a subscription.
+- Extension API server tests support Kubernetes 1.34 EndpointSlices.
+- New metrics track refresh cycles by reason and type.
+
+### Dependencies
+
+- Updated to Go 1.27.5 and golang.org/x/net 0.64.0.
+
+
 ## 1.12.98 — 2026-12-23
 
 ### Features
