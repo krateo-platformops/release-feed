@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1039](https://github.com/krateo-platformops/installer/releases/tag/0.3.1039) — 2026-12-24
+
+Users with `features.certificateProbe` enabled must update their values files. The schema refuses previous network policy keys.
+- Rename `networkPolicy.apiServerCidrs` to `networkPolicy.apiServerCIDRs`.
+- Rename `networkPolicy.apiServerPort` to `networkPolicy.apiServerPorts`. This field is now a required list.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1038](https://github.com/krateo-platformops/installer/releases/tag/0.3.1038) — 2026-12-24
 
 Updates `krateo-observability` to 0.1.122, moving database table creation (`krateo_audit`, trace-id lookup) to the database job and adding new alerts (`sre-collector-queue-filling`, `sre-maintenance-window-open-too-long`) and maintenance policy options; note that database job pods may fail transiently (up to 3 pods in the first 2 minutes) during upgrade before completing successfully.
