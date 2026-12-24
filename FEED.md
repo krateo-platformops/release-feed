@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1035](https://github.com/krateo-platformops/installer/releases/tag/0.3.1035) — 2026-12-24
+
+- Updated `authn` and `authn-crds` from 0.92.0 to 0.97.0; `authn`'s pod restarts once and its Role may now update users' status in its own namespace.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1034](https://github.com/krateo-platformops/installer/releases/tag/0.3.1034) — 2026-12-24
 
 *   The configuration key `accessRequest.smtp.tenantId` has been removed. Set `accessRequest.smtp.token.url` and `accessRequest.smtp.token.scope` instead.

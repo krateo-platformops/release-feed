@@ -1,3 +1,10 @@
+## 0.3.1035 — 2026-12-24
+
+## 0.3.1035
+
+- Updated `authn` and `authn-crds` from 0.92.0 to 0.97.0; `authn`'s pod restarts once and its Role may now update users' status in its own namespace.
+
+
 ## 0.3.1034 — 2026-12-24
 
 ### Breaking
