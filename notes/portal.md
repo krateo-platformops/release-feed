@@ -1,3 +1,27 @@
+## 1.8.319 — 2026-12-24
+
+### Breaking
+
+- The **Create namespace** button in the Marketplace is now controlled by a separate switch `adminCreateNamespaces`, which is off by default. Administrators must enable it alongside `adminGroupWriteAccess` to allow users to create namespaces.
+- An empty `tenancy.label` value now consistently means `krateo.io/tenant=true` across all pages. Previously it meant "any value" in some contexts.
+
+### Features
+
+- **Marketplace:** Operators and required blueprints are now shown together with an Operators tab. Certification evidence is grouped into a single panel. Deprecated charts show deprecation notices.
+- **Service Desk:** Users can raise a support request directly from a composition's header menu. The request form is pre-filled with composition details.
+- **Settings:** Administrators can upload a platform logo and symbol via Settings > Platform. These appear in the menu, sign-in page, and tab icon.
+- **Tenants:** Tenant display names are consistent across the sidebar and cards. Optional tenant renaming is available via `tenancy.rename.enabled`.
+- **Compositions:** Compositions shared by name are now always readable by holders. Users can share compositions by name from the Access page.
+
+### Fixes
+
+- **Mobile:** Tables in Users, Full list, and Composition values now stack columns under the name on narrow screens to prevent cutting off content.
+- **Incidents:** Incident pages and lists now display the affected object (e.g., Pod, Namespace). Alerts not about their composition no longer draw incorrect links.
+- **Compositions:** Fixed duplicate listing of compositions with multiple definition versions. State labels are now consistent across pills, cards, and lists.
+- **Observability:** Failed tabs offer "Ask Agentiko" beside Retry. Scale confirmations list the specific change (e.g., "Replicas: 3 -> 5").
+- **Dashboard:** The recent changes step now waits for platform namespaces to be found, ensuring shared compositions are included.
+
+
 ## 1.8.318 — 2026-12-23
 
 Manifest values marked as secret in the schema are now masked on the server. Values previously visible in the Manifest card appear as dots. This requires frontend 1.8.237.

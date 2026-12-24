@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.319](https://github.com/krateo-platformops/portal/releases/tag/1.8.319) — 2026-12-24
+
+- The **Create namespace** button in the Marketplace is now controlled by a separate switch `adminCreateNamespaces`, which is off by default. Administrators must enable it alongside `adminGroupWriteAccess` to allow users to create namespaces.
+- An empty `tenancy.label` value now consistently means `krateo.io/tenant=true` across all pages. Previously it meant "any value" in some contexts.
+- **Marketplace:** Operators and required blueprints are now shown together with an Operators tab. Certification evidence is grouped into a single panel. Deprecated charts show deprecation notices.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.112](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.112) — 2026-12-24
 
 Grouped metric Alert incidents now close only when every series that breached has data again and the Alert has been OK for the `recoveredAfter` duration. The provider records series in the Alert's status (`alertedSeries`, `seriesTrackedSince`, `seriesSpecDigest`).
