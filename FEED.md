@@ -1,3 +1,12 @@
+### [krateo-platformops/core-provider 2.13.190](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.190) — 2026-12-24
+
+*   Fixed an issue where resources belonging to a composition lost their owner reference when the composition version changed. Owner references are now preserved during version updates.
+*   Updated API and internals documentation to reflect owner reference handling changes.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1026](https://github.com/krateo-platformops/installer/releases/tag/0.3.1026) — 2026-12-24
 
 Updates `otel-collector-export` from 0.1.2 to 0.1.8 and declares new keys in the Installer schema to prevent values from being dropped silently. Affected keys include `scope.include`, `fields`, `separateUnverifiedFilter`, `externalSecrets`, `global`, and network policy peers. When `features.otelExport` is enabled, the export collector pod restarts once and signals indicating no destination lists are accepted and discarded.

@@ -1,3 +1,14 @@
+## 2.13.190 — 2026-12-24
+
+### Bug Fixes
+
+*   Fixed an issue where resources belonging to a composition lost their owner reference when the composition version changed. Owner references are now preserved during version updates.
+
+### Documentation
+
+*   Updated API and internals documentation to reflect owner reference handling changes.
+
+
 ## 2.13.189 — 2026-12-24
 
 ### Upgrade Recovery
