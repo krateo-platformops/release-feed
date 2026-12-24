@@ -1,3 +1,9 @@
+## 0.3.1008 — 2026-12-24
+
+### Security
+*   Update `snowplow` and `snowplow-crd` from 1.12.97 to 1.12.98 to address a security fix.
+
+
 ## 0.3.1007 — 2026-12-24
 
 ### Changes

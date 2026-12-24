@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1008](https://github.com/krateo-platformops/installer/releases/tag/0.3.1008) — 2026-12-24
+
+*   Update `snowplow` and `snowplow-crd` from 1.12.97 to 1.12.98 to address a security fix.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.110](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.110) — 2026-12-24
 
 *   **Incident Recovery:** The `config.recoveredAfter` setting now requires the Alert to carry the label `observability.krateo.io/ok-means-recovered: "true"` to close an incident. Recovery also requires a complete evidence piece beginning after the recovery time. Alerts without this label will no longer auto-close incidents based on this configuration.
