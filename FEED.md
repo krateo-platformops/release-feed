@@ -1,3 +1,13 @@
+### [krateo-platformops/showback 0.16.0](https://github.com/krateo-platformops/showback/releases/tag/0.16.0) — 2026-12-24
+
+*   Implemented cost allocation by one or several tags, including an untagged remainder. Tags are now recorded on the ledger.
+*   Added `GET /v1/observed/sum` to retrieve the exact total of what a feed saw, enabling tracking of metrics such as `llm_unpriced_requests`.
+*   Added `hack/way-back` Job to support downgrading from version 0.15.x to 0.13.3.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1012](https://github.com/krateo-platformops/installer/releases/tag/0.3.1012) — 2026-12-24
 
 - The installer now refuses configurations where `features.coreAgents` is enabled but `features.agentGateway` is disabled. This validation applies to the Installer schema and Helm render logic. Existing Installer objects with this combination are not refused during unrelated updates.

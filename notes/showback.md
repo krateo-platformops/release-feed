@@ -1,3 +1,17 @@
+## 0.16.0 — 2026-12-24
+
+### Features
+
+*   Implemented cost allocation by one or several tags, including an untagged remainder. Tags are now recorded on the ledger.
+*   Added `GET /v1/observed/sum` to retrieve the exact total of what a feed saw, enabling tracking of metrics such as `llm_unpriced_requests`.
+*   Added `hack/way-back` Job to support downgrading from version 0.15.x to 0.13.3.
+
+### Bug Fixes
+
+*   Fixed double counting of hours caused by late tag changes or `blueprint_version` changes within an hour. Tags are now excluded from the record ID to ensure one row per ID and hour.
+*   Multi-tag queries exceeding 50,000 rows are now refused rather than returning truncated results.
+
+
 ## 0.15.2 — 2026-12-23
 
 ### Breaking
