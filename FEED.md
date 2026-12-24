@@ -1,3 +1,13 @@
+### [krateo-platformops/provider-runtime v1.36.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.36.0) — 2026-12-24
+
+- RBAC roles must now grant `get`, `list`, `watch`, and `update` permissions on every kind. The reconciler now reads the stored object before writing to ensure fields unknown to the controller's Go type are preserved.
+- Prevented accidental deletion of fields unknown to the controller's Go type during writes. Previously, updating metadata could send the entire typed object, causing unknown fields to be deleted or the API server to refuse the write. Reconciler, finalizer, and status writes now send only changed fields merged with the stored object.
+- Updated Go toolchain to 1.26.12 and `golang.org/x/net` to v0.64.0 (fixes GO-2026-7051 and GO-2026-7052). The `go` line remains at 1.26.0.
+
+[full note](notes/provider-runtime.md)
+
+---
+
 ### [krateo-platformops/authn 0.94.0](https://github.com/krateo-platformops/authn/releases/tag/0.94.0) — 2026-12-24
 
 Basic `User` objects now expose a status subresource containing the `NameAvailable` condition. Previously, an administrator could create a `User` whose name belonged to another identity; authn refused sign-in, but the object appeared usable. Authn now writes this condition once per minute on the replica holding the Lease. The status indicates availability without revealing which identity holds the name.

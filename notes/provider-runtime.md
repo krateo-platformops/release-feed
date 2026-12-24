@@ -1,3 +1,19 @@
+## v1.36.0 — 2026-12-24
+
+### Breaking
+
+- RBAC roles must now grant `get`, `list`, `watch`, and `update` permissions on every kind. The reconciler now reads the stored object before writing to ensure fields unknown to the controller's Go type are preserved.
+
+### Bug Fixes
+
+- Prevented accidental deletion of fields unknown to the controller's Go type during writes. Previously, updating metadata could send the entire typed object, causing unknown fields to be deleted or the API server to refuse the write. Reconciler, finalizer, and status writes now send only changed fields merged with the stored object.
+
+### Dependencies
+
+- Updated Go toolchain to 1.26.12 and `golang.org/x/net` to v0.64.0 (fixes GO-2026-7051 and GO-2026-7052). The `go` line remains at 1.26.0.
+- Updated `plumbing` to v1.149.0 (no runtime change).
+
+
 ## v1.35.0 — 2026-12-23
 
 ### Bug Fixes
