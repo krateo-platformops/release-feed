@@ -1,3 +1,8 @@
+## 0.3.1017 — 2026-12-24
+
+- Updates `krateo-audit-worm` to 0.2.3, enabling dual-speed audit verification (hourly recent seals, daily full chain via `verify-full` CronJob), five new alerts including `chain-shorter` (Critical), and ten optional configuration keys in the schema. If any of the new keys were manually set in values prior to this release, remove them from values and list them in `componentValuesUnset` to ensure compatibility with older versions during rollback.
+
+
 ## 0.3.1016 — 2026-12-24
 
 ### Breaking
