@@ -1,3 +1,24 @@
+## 1.8.239 — 2026-12-24
+
+### Authentication
+Sign out now ends the session on every device. When configured, the process also ends the provider's session through the authentication service. The sign-out button disables while processing to prevent double-clicks. If the service is unavailable, a note appears on the subsequent sign-in page indicating the session ended on the current device.
+
+### User Interface
+*   **Tables:** Columns containing only a download control now fit the control width. On mobile, this prevents empty space from forcing content into wrapped text. Action columns no longer reserve width when all actions are hidden.
+*   **Lists:** Statistic tiles in a grid now match the height of the tallest tile in their row.
+*   **Mobile:** The account button menu stays within the window bounds on phones.
+*   **Agentiko:** The header pill no longer displays "out of credit"; this status appears in the notice above the chat input instead.
+
+### Configuration
+*   **Agentiko Notice:** A new `agentikoNotice` configuration block allows installs to show short text above the chat box. Text supports English and Italian, defaults to platform language, and is limited to 240 characters.
+*   **FileInput:** Widgets can now define `previewHeight` and `previewWidth` to match the rendered size of the file (e.g., logos in menus).
+
+### Fixes
+*   **AI Credits:** The credit address now points to the namespace where the dashboard-page chart installs, ensuring the Agentiko rail correctly tracks credit usage.
+*   **Sign-in Page:** The ended sign-in page displays the specific cause title and any wait time required by the service.
+*   **Translations:** Updated strings for incident lists, cluster buttons, share confirmations, and sandbox values in English and Italian.
+
+
 ## 1.8.238 — 2026-12-23
 
 ### Sign-in and Session

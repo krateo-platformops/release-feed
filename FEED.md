@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.239](https://github.com/krateo-platformops/frontend/releases/tag/1.8.239) — 2026-12-24
+
+Sign out now ends the session on every device. When configured, the process also ends the provider's session through the authentication service. The sign-out button disables while processing to prevent double-clicks. If the service is unavailable, a note appears on the subsequent sign-in page indicating the session ended on the current device.
+*   **Tables:** Columns containing only a download control now fit the control width. On mobile, this prevents empty space from forcing content into wrapped text. Action columns no longer reserve width when all actions are hidden.
+*   **Lists:** Statistic tiles in a grid now match the height of the tallest tile in their row.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1001](https://github.com/krateo-platformops/installer/releases/tag/0.3.1001) — 2026-12-24
 
 - Updated Portal to 1.8.316 and Frontend, Frontend-CRD, Builder-Gate to 1.8.237.
