@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.188](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.188) — 2026-12-24
+
+*   Chart credentials (Role or RoleBinding) are no longer lost during observation. Previously, lookup errors caused the Observe phase to end early, preventing drift reporting on every pass.
+*   Compositions are no longer uninstalled incorrectly when their parent is removed during an upgrade where the definition also moved.
+*   Compositions remain present when the definition taking them over has not reconciled yet.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.200](https://github.com/krateo-platformops/observability/releases/tag/3.1.200) — 2026-12-24
 
 - Damage-reporting alerts now ignore declared maintenance windows.

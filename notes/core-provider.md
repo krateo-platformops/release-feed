@@ -1,3 +1,22 @@
+## 2.13.188 — 2026-12-24
+
+### Fixes
+
+*   Chart credentials (Role or RoleBinding) are no longer lost during observation. Previously, lookup errors caused the Observe phase to end early, preventing drift reporting on every pass.
+*   Compositions are no longer uninstalled incorrectly when their parent is removed during an upgrade where the definition also moved.
+*   Compositions remain present when the definition taking them over has not reconciled yet.
+*   Chart archives are now unpacked within the same limits as Helm (300 MiB total, 5 MiB per file, 50,000 entries).
+
+### Dependencies
+
+*   Updated Helm to 3.22.2, provider-runtime to v1.35.0, and Go to 1.26.12.
+
+### Build and CI
+
+*   Controller images are now cross-compiled instead of built under emulation.
+*   Pull request checks now cancel outdated commits.
+
+
 ## 2.13.187 — 2026-12-23
 
 ### Bug Fixes
