@@ -1,3 +1,12 @@
+## 0.3.1033 — 2026-12-24
+
+### Breaking
+- The default for `realm.events.types` includes ten additional event types.
+
+### Changes
+- Updated `krateo-keycloak-realm` from 0.30.0 to 0.32.0, declaring new configuration keys including `identityProviders[].existingAccounts` and `realm.internationalization`.
+
+
 ## 0.3.1032 — 2026-12-24
 
 - Updates `keycloak-config-kog` from 0.28.1 to 0.32.0.
