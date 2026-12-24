@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.202](https://github.com/krateo-platformops/observability/releases/tag/3.1.202) — 2026-12-24
+
+- Install `krateo-observability 0.1.122` **before** collector charts. The schema Job now creates `otel_*`, `krateo_audit`, and trace-id lookup tables; collectors no longer create tables.
+- Collectors start without ClickHouse, retrying for 6 hours. Exporters run with `create_schema: false` and no `ttl`.
+- **krateo-observability 0.1.122**: New value `global.otelRetention` sets TTL for tables (default 7 days, `auditDays` 732). Deduplication window clause added only when `otelDedup.window` > 0. `chart_ddl` gains rights to create tables and view.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.191](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.191) — 2026-12-24
 
 Fixed an issue where a composition reported `Ready` prematurely immediately after an upgrade. Previously, the status was judged by children recorded for the revision before the upgrade, causing a brief period where the composition appeared ready before its new children were actually ready. The status now reflects the readiness of the new revision's children immediately.

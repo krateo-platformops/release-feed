@@ -1,3 +1,23 @@
+## 3.1.202 — 2026-12-24
+
+# 3.1.202
+
+## Breaking
+
+- Install `krateo-observability 0.1.122` **before** collector charts. The schema Job now creates `otel_*`, `krateo_audit`, and trace-id lookup tables; collectors no longer create tables.
+- Collectors start without ClickHouse, retrying for 6 hours. Exporters run with `create_schema: false` and no `ttl`.
+
+## Changes
+
+- **krateo-observability 0.1.122**: New value `global.otelRetention` sets TTL for tables (default 7 days, `auditDays` 732). Deduplication window clause added only when `otelDedup.window` > 0. `chart_ddl` gains rights to create tables and view.
+- **Alerts**: New default alert `sre-collector-queue-filling` triggers when exporter queue is above half full for 15 minutes. Backup-alert runbook explains `archiving_failed` and `archiving_time_unreadable`. Gauge alerts read the last reading of a window.
+- **Collectors** (daemonset 0.1.64, deployment 0.3.36, tailsampling 0.1.29): Sending queue sized in bytes; blocks only as last resort. Memory limiter checks every second. Node agent copies `event_name` to `event.name` attribute in `otel_logs` pipelines. Empty `a2a.method` excluded from gateway audit projection.
+- **krateo-sse-proxy 0.1.40**: `service.nodePort` written only when `service.type` is NodePort.
+- **krateo-certificate-probe 0.1.1**: NetworkPolicy names API server by port (default 6443), address, or Cilium entity. Render refuses unknown keys.
+- **krateo-postgres-backup-check 0.1.1**: Failing WAL archiving reported on new databases after `archivingGraceMinutes` (default 60).
+- **otel-collector-gateway 0.1.8**: Values comment updated to match published version.
+
+
 ## 3.1.201 — 2026-12-24
 
 ### Changes
