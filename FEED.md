@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1029](https://github.com/krateo-platformops/installer/releases/tag/0.3.1029) — 2026-12-24
+
+*   Updates snowplow and snowplow-crd to 1.12.99; triggers a one-time restart with slower initial visits and adds optional `componentValues.snowplow.env.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` configuration (unset by default).
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.25.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.25.0) — 2026-12-24
 
 - `hubspot.pageUri` and `hubspot.pageName` are retired. Empty values are accepted; set values are refused at render.
