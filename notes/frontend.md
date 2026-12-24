@@ -1,3 +1,30 @@
+## 1.8.242 — 2026-12-24
+
+### UI Widgets
+*   List cards now display a status line between the description and the note.
+*   Card descriptions are truncated after two lines.
+*   Row action labels and drawer titles can be derived from the row's own key.
+*   Long figures shrink to heading size and wrap only after thousands marks.
+*   Button labels wrap vertically instead of expanding container width.
+*   Time tokens in pills, tags, and descriptions are formatted as time.
+*   Bar row values use the viewer's number format.
+*   Select all-count words are now configurable via widget fields.
+*   Result reopen actions can clear the form.
+
+### Forms
+*   Forms reset after a successful write.
+*   Error messages persist through action rereads.
+*   Secret fields are resolved in the browser; refused writes show an inline alert without clearing typed data.
+*   Field IDs are scoped to the form ID to prevent conflicts when multiple forms exist on one page.
+*   Sign-in and step-up window heights adjust dynamically to content.
+*   Help text spacing under option cards is standardized.
+
+### Localization and API
+*   Added 219 new catalogue keys with updated words in English and Italian (Marketplace, blueprint, onboarding, Costs, audit).
+*   Widget types, CRDs, and API reference regenerated to include new fields.
+*   Button fit and source text box spacing now use spacing tokens.
+
+
 ## 1.8.241 — 2026-12-24
 
 ### Bug Fixes

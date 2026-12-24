@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.242](https://github.com/krateo-platformops/frontend/releases/tag/1.8.242) — 2026-12-24
+
+*   List cards now display a status line between the description and the note.
+*   Card descriptions are truncated after two lines.
+*   Row action labels and drawer titles can be derived from the row's own key.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1027](https://github.com/krateo-platformops/installer/releases/tag/0.3.1027) — 2026-12-24
 
 *   Updates `frontend`, `frontend-crds`, and `builder-gate` to `1.8.241`; fixes an issue where create forms did not start again after a write was accepted.
