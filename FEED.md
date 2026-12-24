@@ -1,3 +1,13 @@
+### [krateo-platformops/sse-proxy 1.11.0](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.11.0) — 2026-12-24
+
+Notification streams can now end automatically when a user's sign-in session expires. This feature is opt-in and disabled by default.
+To enable it, set the `SIGN_IN_CHECK_URL` environment variable. When active, the proxy checks this address with the user's token when a stream opens and at intervals while it remains open.
+*   If the check returns a 401 indicating the token is invalid, the stream ends and the 401 is passed through byte-for-byte.
+
+[full note](notes/sse-proxy.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1013](https://github.com/krateo-platformops/installer/releases/tag/0.3.1013) — 2026-12-24
 
 Updates `alert-provider` and `alert-provider-crds` to 0.2.111. Alerts targeting metrics that do not exist yet now wait up to five minutes instead of failing immediately and support a new `spec.opensIncident` field (unset defaults to off). `krateo-postgres-backup-check` is added to allowed component removals to permit rollback across future releases.

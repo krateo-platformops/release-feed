@@ -1,3 +1,20 @@
+## 1.11.0 — 2026-12-24
+
+### Features
+
+Notification streams can now end automatically when a user's sign-in session expires. This feature is opt-in and disabled by default.
+
+To enable it, set the `SIGN_IN_CHECK_URL` environment variable. When active, the proxy checks this address with the user's token when a stream opens and at intervals while it remains open.
+
+*   If the check returns a 401 indicating the token is invalid, the stream ends and the 401 is passed through byte-for-byte.
+*   If the check fails to return a clear answer, new streams receive a 503. Open streams end after the duration specified in `SIGN_IN_CHECK_GIVE_UP_AFTER`.
+*   Concurrency is limited to one question loop per token, with at most 8 questions processed at once.
+
+### Maintenance
+
+*   Updated dependencies and Go toolchain version.
+
+
 ## 1.10.0 — 2026-12-22
 
 ## Features
