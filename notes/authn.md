@@ -1,3 +1,17 @@
+## 0.92.0 — 2026-12-24
+
+## Features
+
+*   OIDC sign-in and step-up tokens now carry `authentication_methods` claims describing the methods the verified ID token proved.
+*   Ordinary OIDC sign-in tokens carry the provider's `auth_time`.
+*   Delegated tokens do not carry these claims.
+*   Requires plumbing v1.148.0.
+
+## Documentation
+
+*   Updated `behavior.md`, `jwt-jwks.md`, and `log.md` to reflect token structure changes.
+
+
 ## 0.91.0 — 2026-12-23
 
 ## Helm Chart

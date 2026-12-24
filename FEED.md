@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.92.0](https://github.com/krateo-platformops/authn/releases/tag/0.92.0) — 2026-12-24
+
+*   OIDC sign-in and step-up tokens now carry `authentication_methods` claims describing the methods the verified ID token proved.
+*   Ordinary OIDC sign-in tokens carry the provider's `auth_time`.
+*   Delegated tokens do not carry these claims.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.997](https://github.com/krateo-platformops/installer/releases/tag/0.3.997) — 2026-12-23
 
 - `alert-provider` 0.2.107 and later requires `incident-provider` 0.22.0.
