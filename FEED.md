@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.24.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.24.0) — 2026-12-24
+
+- `GroupMembership` providers whose CRD lacks the `spec.accountId` field are refused.
+- Deleting a `GroupMembership` requires the right to patch `KeycloakUserGroupMembership` to prevent removing a person while another membership declares them.
+- Memberships bound by account ID require `keycloak-config-kog` 0.32.0.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1022](https://github.com/krateo-platformops/installer/releases/tag/0.3.1022) — 2026-12-24
 
 - `features.cnpgBackups` now automatically installs the `cert-manager` operator and CRDs. Previously, `cert-manager` was only available when enabling `features.ingress` or `features.internalTls`, even if only backup functionality was required.

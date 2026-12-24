@@ -1,3 +1,22 @@
+## 0.24.0 — 2026-12-24
+
+### Breaking
+- `GroupMembership` providers whose CRD lacks the `spec.accountId` field are refused.
+- Deleting a `GroupMembership` requires the right to patch `KeycloakUserGroupMembership` to prevent removing a person while another membership declares them.
+- Memberships bound by account ID require `keycloak-config-kog` 0.32.0.
+
+### Changes
+- `GroupMembership` supports `spec.accountId` as an alternative to username. `status.username` reflects the current account name.
+- `UserLifecycle` locates `GroupMemberships` by account ID.
+- New `GroupMembership` status `userIdObservedAt` and condition `MembershipUndecided`.
+- Audit trails record a refusal once instead of on every retry.
+
+### Fixes
+- Controllers verify UID and resourceVersion before patching or deleting to prevent acting on replaced objects.
+- `AccessRequest` status updates verify UID to prevent writing to new objects created with the same name.
+- Session read failures no longer block grant deletion; the pass ends with an error.
+
+
 ## 0.23.0 — 2026-12-24
 
 ## End of Access Management
