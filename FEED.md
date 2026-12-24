@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.25.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.25.0) — 2026-12-24
+
+- `hubspot.pageUri` and `hubspot.pageName` are retired. Empty values are accepted; set values are refused at render.
+- Upgrade the CRDs chart before deploying the controller to support new optional status fields.
+- **Consent Texts:** The intake serves texts with a version. Requests record the version, SHA-256, and time. `processing.kind` is required when this feature is enabled. A version not offered is refused with 409.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.321](https://github.com/krateo-platformops/portal/releases/tag/1.8.321) — 2026-12-24
 
 Fixed an issue where clicking certain per-row buttons resulted in a 500 error ("This page couldn't be opened") instead of navigating to the intended page. The navigation paths were previously configured as unresolved placeholders, which the portal incorrectly interpreted as jq programs.

@@ -1,3 +1,23 @@
+## 0.25.0 — 2026-12-24
+
+### Breaking
+
+- `hubspot.pageUri` and `hubspot.pageName` are retired. Empty values are accepted; set values are refused at render.
+- Upgrade the CRDs chart before deploying the controller to support new optional status fields.
+
+### Changes
+
+- **Consent Texts:** The intake serves texts with a version. Requests record the version, SHA-256, and time. `processing.kind` is required when this feature is enabled. A version not offered is refused with 409.
+- **HubSpot Contact Removal:** New settings `contactRemoval.afterRejection` and `contactRemoval.afterApproval` control whether a contact created by a request is kept, archived, or erased (archive by default).
+- **HubSpot Contact Lookup:** After a copy, the controller reports `ContactNotSeen` if the contact is not found.
+- **GroupMembership:** Objects created by a request now carry the request's UID.
+
+### Fixes
+
+- **Namespace Marking:** Patches for namespace access marks and repeat request notices now name the UID of the object read. This prevents marking a new namespace if the original was deleted and recreated during processing.
+- **Group Membership Removal:** Ending a membership now targets the specific UID listed. If the membership changes between listing and ending, the service returns `membership_changed` (409) rather than affecting the wrong object. Portals from 1.8.320 display text for this code.
+
+
 ## 0.24.0 — 2026-12-24
 
 ### Breaking
