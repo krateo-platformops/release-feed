@@ -1,3 +1,13 @@
+## 0.3.1024 — 2026-12-24
+
+Updates `alert-provider` and `alert-provider-crds` to 0.2.113.
+
+- Adds `config.notEvaluatingAfter` and `config.notEvaluatingMinAlerts` keys to the schema (no defaults set).
+- All Alerts now include the `Evaluating` condition.
+- Introduces the `hyperdx-not-evaluating` platform incident. This opens when more than half of observed Alerts (minimum three) fail evaluation for 15 minutes and closes automatically after two successful passes.
+- During upgrade, the CRD chart deploys first; only the `alert-provider` pod restarts.
+
+
 ## 0.3.1023 — 2026-12-24
 
 ### Fixes

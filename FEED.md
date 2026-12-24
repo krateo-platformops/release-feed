@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1024](https://github.com/krateo-platformops/installer/releases/tag/0.3.1024) — 2026-12-24
+
+Updates `alert-provider` and `alert-provider-crds` to 0.2.113.
+- Adds `config.notEvaluatingAfter` and `config.notEvaluatingMinAlerts` keys to the schema (no defaults set).
+- All Alerts now include the `Evaluating` condition.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.189](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.189) — 2026-12-24
 
 Interrupted upgrades that remove a definition no longer require manual cleanup. Previously, if a controller restart occurred while removing a CustomResourceDefinition, recovery failed because Helm could not rollback to a revision referencing the removed kind. The controller now skips objects whose kind or version is no longer served during recovery. Child compositions now wait for parent upgrades to finish before uninstalling.
