@@ -1,3 +1,15 @@
+## 1.11.1 — 2026-12-24
+
+## 1.11.1
+
+### Features
+
+*   Sign-in checks now end notification streams only for causes listed in `SIGN_IN_CHECK_ENDING_CAUSES`. Other causes are logged as warnings.
+*   Added `SIGN_IN_CHECK_CLEAR_HEADER` response header to determine token validity.
+*   The first ending answer for a token is final for all streams holding it.
+*   This feature is disabled by default.
+
+
 ## 1.11.0 — 2026-12-24
 
 ### Features

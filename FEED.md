@@ -1,3 +1,13 @@
+### [krateo-platformops/sse-proxy 1.11.1](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.11.1) — 2026-12-24
+
+*   Sign-in checks now end notification streams only for causes listed in `SIGN_IN_CHECK_ENDING_CAUSES`. Other causes are logged as warnings.
+*   Added `SIGN_IN_CHECK_CLEAR_HEADER` response header to determine token validity.
+*   The first ending answer for a token is final for all streams holding it.
+
+[full note](notes/sse-proxy.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1015](https://github.com/krateo-platformops/installer/releases/tag/0.3.1015) — 2026-12-24
 
 *   Fresh installations enabling `features.breakGlass` no longer fail. Previously, required values existed only in the schema and were not propagated to the Installer object unless explicitly defined in `values.yaml`.
