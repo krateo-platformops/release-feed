@@ -1,3 +1,18 @@
+## v0.31.0 — 2026-12-24
+
+## v0.31.0
+
+### Schema and Event Updates
+
+The audit schema now accepts two new authentication event keys:
+*   `authn.logout`: Indicates a person ending their own access.
+*   `authn.username.lookup`: Indicates which platform names belong to an identity.
+
+The `session_ended` denial reason is now valid on calls, exports, and restactions.
+
+These changes are additive. Records valid in v0.30.0 remain valid in v0.31.0 with the same validation result.
+
+
 ## v0.30.0 — 2026-12-24
 
 ## New Audit Records

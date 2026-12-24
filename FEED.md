@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.31.0](https://github.com/krateo-platformops/audit/releases/tag/v0.31.0) — 2026-12-24
+
+The audit schema now accepts two new authentication event keys:
+*   `authn.logout`: Indicates a person ending their own access.
+*   `authn.username.lookup`: Indicates which platform names belong to an identity.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/sse-proxy 1.11.1](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.11.1) — 2026-12-24
 
 *   Sign-in checks now end notification streams only for causes listed in `SIGN_IN_CHECK_ENDING_CAUSES`. Other causes are logged as warnings.
