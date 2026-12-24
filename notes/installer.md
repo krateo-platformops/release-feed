@@ -1,3 +1,10 @@
+## 0.3.1019 — 2026-12-24
+
+## 0.3.1019
+
+- Updated `alert-provider` and `alert-provider-crds` to 0.2.112; Alert status objects now include five optional fields and the provider service will restart.
+
+
 ## 0.3.1018 — 2026-12-24
 
 ## 0.3.1018

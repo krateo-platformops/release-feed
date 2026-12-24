@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1019](https://github.com/krateo-platformops/installer/releases/tag/0.3.1019) — 2026-12-24
+
+- Updated `alert-provider` and `alert-provider-crds` to 0.2.112; Alert status objects now include five optional fields and the provider service will restart.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/provider-runtime v1.36.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.36.0) — 2026-12-24
 
 - RBAC roles must now grant `get`, `list`, `watch`, and `update` permissions on every kind. The reconciler now reads the stored object before writing to ensure fields unknown to the controller's Go type are preserved.
