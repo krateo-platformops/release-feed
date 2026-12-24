@@ -1,3 +1,16 @@
+## 0.3.1043 — 2026-12-24
+
+### Breaking
+
+- The default CPU request for the authn component has increased from `50m` to `100m`. Values explicitly set in `componentValues` remain unchanged.
+- The namespace used for sign-in times is no longer retained. It is removed when `loginTimes.namespace` is emptied or authn is uninstalled, deleting any stored times.
+
+### Changes
+
+- Updated `authn` and `authn-crds` dependencies from `0.97.0` to `0.100.0`.
+- The authn pod is replaced once during the upgrade.
+
+
 ## 0.3.1042 — 2026-12-24
 
 ### Breaking
