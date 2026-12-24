@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1020](https://github.com/krateo-platformops/installer/releases/tag/0.3.1020) — 2026-12-24
+
+*   Fixed an issue where deploying multiple blueprints to the same namespace caused groups to lose read access. Previously, conflicting Role and RoleBinding names meant the second blueprint overwrote the first.
+*   Resolved Helm deployment failures occurring when multiple blueprints targeted the same namespace. Duplicate Namespace resources are now rendered only once per distinct name.
+*   Reader roles and bindings are now named per component (e.g., `<component>-blueprint-readers`) to prevent collisions when blueprints share a namespace.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1019](https://github.com/krateo-platformops/installer/releases/tag/0.3.1019) — 2026-12-24
 
 - Updated `alert-provider` and `alert-provider-crds` to 0.2.112; Alert status objects now include five optional fields and the provider service will restart.

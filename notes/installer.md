@@ -1,3 +1,15 @@
+## 0.3.1020 — 2026-12-24
+
+## 0.3.1020
+
+### Fixes
+
+*   Fixed an issue where deploying multiple blueprints to the same namespace caused groups to lose read access. Previously, conflicting Role and RoleBinding names meant the second blueprint overwrote the first.
+*   Resolved Helm deployment failures occurring when multiple blueprints targeted the same namespace. Duplicate Namespace resources are now rendered only once per distinct name.
+*   Reader roles and bindings are now named per component (e.g., `<component>-blueprint-readers`) to prevent collisions when blueprints share a namespace.
+*   The `krateo.io/blueprint` label is now applied to a Namespace only when exactly one blueprint uses it.
+
+
 ## 0.3.1019 — 2026-12-24
 
 ## 0.3.1019
