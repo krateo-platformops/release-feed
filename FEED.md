@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.199](https://github.com/krateo-platformops/observability/releases/tag/3.1.199) — 2026-12-24
+
+- The default TTL for newly created `krateo_audit` tables is now 17568h (732 days). Existing tables retain their current TTL.
+- **otel-collector-daemonset (0.1.62)**: Node agent configuration size reduced from 859KB to 365KB with identical output. Collectors using this chart will restart once during upgrade.
+- **otel-collector-export (0.1.7)**: `scope.include` entries can now name the kinds they apply to. `separateUnverifiedFilter` now counts markers refused by the marker.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1007](https://github.com/krateo-platformops/installer/releases/tag/0.3.1007) — 2026-12-24
 
 *   Updated `frontend`, `frontend-crds`, and `builder-gate` components to version 1.8.239.
