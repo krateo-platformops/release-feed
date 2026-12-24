@@ -1,3 +1,25 @@
+## 1.8.240 — 2026-12-24
+
+## UI Improvements
+
+*   **Localization:** Corrected 281 catalogue keys for failed reads, audit events, Share drawer, agents, service desk, incidents, settings, and dashboard guide. Texts now display in the reader's language.
+*   **Charts:** Legends wrap to prevent cutoff and follow data order. Counts display locale-specific thousands separators. "So far" labels render above bars.
+*   **Table Export:** Prompts before saving incomplete files. Notices explain denied parts or row limit cuts.
+*   **Forms:** Prevents data submission on blocked forms. Two to four short choices render as segments.
+*   **Navigation:** Account menu closes automatically after selection.
+*   **Layout:** Public pages maintain top gutter. Phone layouts adjust odd tiles to fill rows.
+
+## Platform Updates
+
+*   **Snowplow:** Pin updated to 1.12.98 to match installer 0.3.1015.
+*   **Drift Detection:** New `NotInstalled` stage reason code indicates when a stage type is missing on the cluster. Gates display this under `continueOnError` or as a red error with meaning.
+*   **Schema:** No widget schema, CRD, or chart file changes.
+
+## Maintenance
+
+*   `PublicPage.module.css` selectors reordered for lint compliance without rule changes.
+
+
 ## 1.8.239 — 2026-12-24
 
 ### Authentication

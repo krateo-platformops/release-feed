@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.240](https://github.com/krateo-platformops/frontend/releases/tag/1.8.240) — 2026-12-24
+
+*   **Localization:** Corrected 281 catalogue keys for failed reads, audit events, Share drawer, agents, service desk, incidents, settings, and dashboard guide. Texts now display in the reader's language.
+*   **Charts:** Legends wrap to prevent cutoff and follow data order. Counts display locale-specific thousands separators. "So far" labels render above bars.
+*   **Table Export:** Prompts before saving incomplete files. Notices explain denied parts or row limit cuts.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/authn 0.93.0](https://github.com/krateo-platformops/authn/releases/tag/0.93.0) — 2026-12-24
 
 Users can now end all active sign-ins across every device and agent by calling `POST /logout` with their own token. Each verified logout call generates an `authn.logout` audit record. Refused sign-ins receive a `SessionEnded` header with `Retry-After`.
