@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1001](https://github.com/krateo-platformops/installer/releases/tag/0.3.1001) — 2026-12-24
+
+- Updated Portal to 1.8.316 and Frontend, Frontend-CRD, Builder-Gate to 1.8.237.
+- Declared new values keys: `settingsName` on `blueprint-onboarding-page` and `brandConfigMapName` on `frontend`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1000](https://github.com/krateo-platformops/installer/releases/tag/0.3.1000) — 2026-12-24
 
 - The values schema no longer accepts 15 keys that were unread by pinned charts.

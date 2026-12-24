@@ -1,3 +1,9 @@
+## 0.3.1001 — 2026-12-24
+
+- Updated Portal to 1.8.316 and Frontend, Frontend-CRD, Builder-Gate to 1.8.237.
+- Declared new values keys: `settingsName` on `blueprint-onboarding-page` and `brandConfigMapName` on `frontend`.
+
+
 ## 0.3.1000 — 2026-12-24
 
 ### Breaking
