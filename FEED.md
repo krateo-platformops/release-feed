@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.30.0](https://github.com/krateo-platformops/audit/releases/tag/v0.30.0) — 2026-12-24
+
+This release adds support for the following audit record types and fields:
+*   Nightly comparison records.
+*   Access review decisions including a single subject.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/showback 0.16.0](https://github.com/krateo-platformops/showback/releases/tag/0.16.0) — 2026-12-24
 
 *   Implemented cost allocation by one or several tags, including an untagged remainder. Tags are now recorded on the ledger.

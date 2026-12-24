@@ -1,3 +1,24 @@
+## v0.30.0 — 2026-12-24
+
+## New Audit Records
+
+This release adds support for the following audit record types and fields:
+
+*   Nightly comparison records.
+*   Access review decisions including a single subject.
+*   Marks on a namespace.
+*   Refused group read events.
+*   Delegated write events that require no verb.
+
+## Schema Changes
+
+The audit schema (`schema/v1.yaml`) has been expanded to accommodate the new record types. Schema generation logic has been updated.
+
+## Compatibility
+
+Existing audit records generated with v0.29.0 remain byte-for-byte compatible.
+
+
 ## v0.28.0 — 2026-12-22
 
 ### New Features
