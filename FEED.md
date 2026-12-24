@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1000](https://github.com/krateo-platformops/installer/releases/tag/0.3.1000) — 2026-12-24
+
+- The values schema no longer accepts 15 keys that were unread by pinned charts.
+- The container claims key for 11 resources blocks has been removed; this configuration could not work previously.
+- The shipped `values.schema.json` is approximately 11,000 bytes smaller.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.198](https://github.com/krateo-platformops/observability/releases/tag/3.1.198) — 2026-12-24
 
 - Added `krateo-postgres-backup-check` chart (0.1.0). A CronJob monitors CloudNativePG Cluster backup status for barman-cloud plugins or built-in stores. Disabled by default.

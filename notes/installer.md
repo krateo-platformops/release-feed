@@ -1,3 +1,16 @@
+## 0.3.1000 — 2026-12-24
+
+### Breaking
+
+- The values schema no longer accepts 15 keys that were unread by pinned charts.
+- The container claims key for 11 resources blocks has been removed; this configuration could not work previously.
+
+### Changes
+
+- The shipped `values.schema.json` is approximately 11,000 bytes smaller.
+- All other validation behavior remains unchanged.
+
+
 ## 0.3.999 — 2026-12-24
 
 ### Breaking
