@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.23.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.23.0) — 2026-12-24
+
+A new opt-in feature allows marking a person's access as ended. Everything is off by default; with defaults, the chart renders as before.
+*   **Namespace Labeling:** `userLifecycle.accessMark` adds a label to namespaces of a person whose access has ended. Removed when the person is Active again. Requires admission policies, a namespace selector, and the owner annotation.
+*   **Admission Policies:** `userLifecycle.admissionPolicy` deploys two ValidatingAdmissionPolicies (requires Kubernetes 1.30 or later). One restricts who may write the mark; the other prevents users from deactivating themselves.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1017](https://github.com/krateo-platformops/installer/releases/tag/0.3.1017) — 2026-12-24
 
 - Updates `krateo-audit-worm` to 0.2.3, enabling dual-speed audit verification (hourly recent seals, daily full chain via `verify-full` CronJob), five new alerts including `chain-shorter` (Critical), and ten optional configuration keys in the schema. If any of the new keys were manually set in values prior to this release, remove them from values and list them in `componentValuesUnset` to ensure compatibility with older versions during rollback.

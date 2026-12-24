@@ -1,3 +1,23 @@
+## 0.23.0 — 2026-12-24
+
+## End of Access Management
+A new opt-in feature allows marking a person's access as ended. Everything is off by default; with defaults, the chart renders as before.
+
+*   **Namespace Labeling:** `userLifecycle.accessMark` adds a label to namespaces of a person whose access has ended. Removed when the person is Active again. Requires admission policies, a namespace selector, and the owner annotation.
+*   **Admission Policies:** `userLifecycle.admissionPolicy` deploys two ValidatingAdmissionPolicies (requires Kubernetes 1.30 or later). One restricts who may write the mark; the other prevents users from deactivating themselves.
+*   **Binding Reporting:** `userLifecycle.search` and `userLifecycle.sharedBindings` report every binding of the cluster matched by subject or label. Bindings naming others can be reported instead of deleted.
+
+## Status and Audit
+*   New condition: `GrantsRemoved`.
+*   New status fields: `left`, `leftTotal`, `accessEndsBy`, `grantsRemovedObservedGeneration`.
+*   `status.deactivatedAt` is new on a Deactivated object.
+*   Audit updated to v0.30.0 with `access.mark.set` and `access.mark.remove` events.
+
+## Dependencies
+*   Go 1.26.12.
+*   `golang.org/x/net` v0.64.0 and related `x/*` packages.
+
+
 ## 0.22.0 — 2026-12-23
 
 ### UserLifecycle
