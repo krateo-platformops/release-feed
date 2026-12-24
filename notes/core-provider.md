@@ -1,3 +1,13 @@
+## 2.13.192 — 2026-12-24
+
+### Fixes
+
+*   **Composition Version Updates:** Server-side apply operations no longer fail after a composition moves to a new chart version. The controller now updates `managedFields` to match the composition's current version automatically.
+*   **Parent Upgrade Interruptions:** Child compositions removed during a parent upgrade now wait for the upgrade to complete. If a child composition returns in a later revision (e.g., after a rollback) within 5 minutes, its existing Helm release is preserved.
+*   **Deleted Composition Cleanup:** Roles and RoleBindings granting access to a composition (labeled `krateo.io/shared-composition`) are now deleted when the composition no longer exists. Previously, these permissions could persist and serve outdated API versions. Cleanup occurs after two reads spaced two minutes apart.
+*   **Scale to Zero Status:** Controllers defined with `spec.controller.scaleToZero` now continue scaling correctly after a version change. During wake-up, the status reports `Creating` instead of `Unavailable`.
+
+
 ## 2.13.191 — 2026-12-24
 
 ### Composition Ready Status During Upgrades

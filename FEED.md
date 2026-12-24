@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.192](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.192) — 2026-12-24
+
+*   **Composition Version Updates:** Server-side apply operations no longer fail after a composition moves to a new chart version. The controller now updates `managedFields` to match the composition's current version automatically.
+*   **Parent Upgrade Interruptions:** Child compositions removed during a parent upgrade now wait for the upgrade to complete. If a child composition returns in a later revision (e.g., after a rollback) within 5 minutes, its existing Helm release is preserved.
+*   **Deleted Composition Cleanup:** Roles and RoleBindings granting access to a composition (labeled `krateo.io/shared-composition`) are now deleted when the composition no longer exists. Previously, these permissions could persist and serve outdated API versions. Cleanup occurs after two reads spaced two minutes apart.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1029](https://github.com/krateo-platformops/installer/releases/tag/0.3.1029) — 2026-12-24
 
 *   Updates snowplow and snowplow-crd to 1.12.99; triggers a one-time restart with slower initial visits and adds optional `componentValues.snowplow.env.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` configuration (unset by default).
