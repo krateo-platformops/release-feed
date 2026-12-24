@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1042](https://github.com/krateo-platformops/installer/releases/tag/0.3.1042) — 2026-12-24
+
+- The default value for `config.maxCompareCandidates` is now 10 (previously 50). Existing values set in `componentValues` remain unchanged.
+- `config.compareTimeoutSeconds` is declared without a default value (chart uses 60).
+- Bumps `alert-provider` and `alert-provider-crds` to 0.2.114. The alert-provider pod restarts once and the bootstrap Job runs once.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1041](https://github.com/krateo-platformops/installer/releases/tag/0.3.1041) — 2026-12-24
 
 Updates `identity-lifecycle` and `identity-lifecycle-crds` components from 0.22.0 to 0.26.0 (versions 0.23.0–0.25.0 are skipped).
