@@ -1,3 +1,22 @@
+## 0.26.0 — 2026-12-24
+
+### New Features
+
+- **Identity Provider Events Reader:** A new component reads user events stored in the Keycloak realm and writes them as audit records. This feature is off by default and configured via `eventsReader.*` values.
+- **Event Coverage:** Captures sign-ins (success/failure), sign-outs, credential changes, address/profile updates, reset requests, setup links, external provider linking/unlinking, and account creation. Administrator changes in the identity provider are not included.
+- **Privacy:** Audit records do not contain usernames, email addresses, tokens, session IDs, or external provider IDs. Sessions are recorded as hashes matching authentication records.
+- **Infrastructure:** The reader deploys its own Deployment, ServiceAccount, Role, and metrics Service. Realm position tracking persists across restarts.
+
+### Dependencies
+
+- Audit library updated to v0.32.0.
+
+### Testing
+
+- End-to-end tests validated against Keycloak 26.8.3.
+- Upgrade paths verified from versions 0.24.0 and 0.25.0.
+
+
 ## 0.25.0 — 2026-12-24
 
 ### Breaking

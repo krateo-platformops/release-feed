@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.26.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.26.0) — 2026-12-24
+
+- **Identity Provider Events Reader:** A new component reads user events stored in the Keycloak realm and writes them as audit records. This feature is off by default and configured via `eventsReader.*` values.
+- **Event Coverage:** Captures sign-ins (success/failure), sign-outs, credential changes, address/profile updates, reset requests, setup links, external provider linking/unlinking, and account creation. Administrator changes in the identity provider are not included.
+- **Privacy:** Audit records do not contain usernames, email addresses, tokens, session IDs, or external provider IDs. Sessions are recorded as hashes matching authentication records.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1033](https://github.com/krateo-platformops/installer/releases/tag/0.3.1033) — 2026-12-24
 
 - The default for `realm.events.types` includes ten additional event types.
