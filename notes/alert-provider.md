@@ -1,3 +1,18 @@
+## 0.2.113 — 2026-12-24
+
+### Alert Evaluation and Incident Handling
+
+Alerts now expose an `Evaluating` condition to reflect query health:
+*   `False (QueryFailing)`: Set when a HyperDX database query fails recently.
+*   `Unknown`: Set when HyperDX does not answer or report status.
+
+Recovery timing (`recoveredAfter`) now requires the `Evaluating` condition to not be `False`.
+
+A new platform incident, `hyperdx-not-evaluating`, triggers when more than half of all Alerts remain unevaluated for 15 minutes. This threshold is configurable via `config.notEvaluatingAfter`. The incident resolves automatically after two successful evaluation passes.
+
+Documentation clarifies that gauges represent the last sample per interval and that HyperDX sends to private addresses only when the host is on `WEBHOOK_HOSTNAME_ALLOWLIST`.
+
+
 ## 0.2.112 — 2026-12-24
 
 Grouped metric Alert incidents now close only when every series that breached has data again and the Alert has been OK for the `recoveredAfter` duration. The provider records series in the Alert's status (`alertedSeries`, `seriesTrackedSince`, `seriesSpecDigest`).

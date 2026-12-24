@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.113](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.113) — 2026-12-24
+
+Alerts now expose an `Evaluating` condition to reflect query health:
+*   `False (QueryFailing)`: Set when a HyperDX database query fails recently.
+*   `Unknown`: Set when HyperDX does not answer or report status.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.320](https://github.com/krateo-platformops/portal/releases/tag/1.8.320) — 2026-12-24
 
 *   The creator stamp policy is now a Kyverno `MutatingPolicy` replacing the `ClusterPolicy`. It applies only when `creatorStamp.enabled` is `true`. Install this version before moving to Kyverno 1.20.
