@@ -1,3 +1,19 @@
+## 3.1.201 — 2026-12-24
+
+### Changes
+
+*   **Configuration Validation:** Named configurations containing template syntax or invalid YAML are now rejected.
+*   **Maintenance:** Default alerts now include a maintenance policy. A new alert triggers if a maintenance window remains open longer than expected. See `docs/maintenance-windows.md`.
+*   **Data Privacy:** OTel Collector agents no longer store failure text from model or tool calls. Agent content is removed under additional keys.
+*   **Logging:** The ClickHouse operator now logs at `INFO` level.
+*   **SSE Proxy:** Added an optional check to verify sign-in status (disabled by default).
+*   **Export:** Signals without a requested destination are accepted and discarded.
+
+### Dependencies
+
+*   Updated `krateo-observability` to 0.1.121, `clickhouse-operator` to 0.1.7, `krateo-sse-proxy` to 0.1.39, OTel Collector charts (daemonset 0.1.63, export 0.1.8, deployment 0.3.35, gateway 0.1.7, tailsampling 0.1.28), and `release-oci` workflow to 3.17.0.
+
+
 ## 3.1.200 — 2026-12-24
 
 ## Breaking

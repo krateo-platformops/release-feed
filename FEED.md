@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.201](https://github.com/krateo-platformops/observability/releases/tag/3.1.201) — 2026-12-24
+
+*   **Configuration Validation:** Named configurations containing template syntax or invalid YAML are now rejected.
+*   **Maintenance:** Default alerts now include a maintenance policy. A new alert triggers if a maintenance window remains open longer than expected. See `docs/maintenance-windows.md`.
+*   **Data Privacy:** OTel Collector agents no longer store failure text from model or tool calls. Agent content is removed under additional keys.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1016](https://github.com/krateo-platformops/installer/releases/tag/0.3.1016) — 2026-12-24
 
 *   **Downgrade requirements:** Reverting to portal 1.8.316 requires removing new value keys and listing them in `componentValuesUnset`. Older versions refuse these keys.
