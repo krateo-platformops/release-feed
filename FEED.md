@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.32.0](https://github.com/krateo-platformops/audit/releases/tag/v0.32.0) — 2026-12-24
+
+Recordings can now be stored in pieces. New fields track the number of pieces, the hash of the last piece, partial recording details, and the reason for partiality. Replay lists are now recorded as a distinct action.
+Grant steps are now individually tracked. Events are emitted for the following steps:
+- Request
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1021](https://github.com/krateo-platformops/installer/releases/tag/0.3.1021) — 2026-12-24
 
 - Ensure no access review campaigns are open before upgrading.

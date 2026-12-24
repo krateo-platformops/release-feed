@@ -1,3 +1,22 @@
+## v0.32.0 — 2026-12-24
+
+### Recordings and Replays
+Recordings can now be stored in pieces. New fields track the number of pieces, the hash of the last piece, partial recording details, and the reason for partiality. Replay lists are now recorded as a distinct action.
+
+### Grant Lifecycle
+Grant steps are now individually tracked. Events are emitted for the following steps:
+- Request
+- Approve
+- Deny
+- Revoke
+- Expire
+
+### Identity Provider Linking
+A new key, `krateo.audit.identity_provider.session_sha256`, ties the identity provider's record to the platform's record. This value is the hash of the provider's session ID, never the ID itself. Events now track accounts created by a sign-in, accounts linked to an outside provider, and accounts unlinked.
+
+All new keys are optional or bound to the new actions. Schema definitions in `schema/v1.yaml` have been updated to reflect these changes.
+
+
 ## v0.31.0 — 2026-12-24
 
 ## v0.31.0
