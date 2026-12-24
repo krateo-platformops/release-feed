@@ -1,3 +1,11 @@
+## 1.8.241 — 2026-12-24
+
+### Bug Fixes
+
+*   Forms configured to create resources now reset to their default values after a successful submission. Previously, input fields retained the entered data after creation.
+*   End-to-end tests for signing out no longer hang when clicking the sign-out button during menu animation.
+
+
 ## 1.8.240 — 2026-12-24
 
 ## UI Improvements

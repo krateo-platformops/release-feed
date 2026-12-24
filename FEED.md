@@ -1,3 +1,12 @@
+### [krateo-platformops/frontend 1.8.241](https://github.com/krateo-platformops/frontend/releases/tag/1.8.241) — 2026-12-24
+
+*   Forms configured to create resources now reset to their default values after a successful submission. Previously, input fields retained the entered data after creation.
+*   End-to-end tests for signing out no longer hang when clicking the sign-out button during menu animation.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1024](https://github.com/krateo-platformops/installer/releases/tag/0.3.1024) — 2026-12-24
 
 Updates `alert-provider` and `alert-provider-crds` to 0.2.113.
