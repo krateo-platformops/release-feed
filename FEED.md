@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.193](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.193) — 2026-12-24
+
+*   The `Ready` condition reason for composition definitions with `spec.controller.scaleToZero` has changed. While waiting for a controller pod, the reason is now `ControllerNotRunning` instead of `ScaledToZero`.
+*   Composition definitions now include `status.scaleToZero.waitingSince` when `spec.controller.scaleToZero` is enabled. This timestamp tracks how long compositions have been waiting for a controller without an available pod. The field clears when a pod becomes available, the last composition is removed, or the definition opts out.
+*   Reconciliation frequency for a resting controller's kind has been adjusted. Checks occur every 15 seconds while compositions wait for a controller, and every 5 minutes when no events occur.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1035](https://github.com/krateo-platformops/installer/releases/tag/0.3.1035) — 2026-12-24
 
 - Updated `authn` and `authn-crds` from 0.92.0 to 0.97.0; `authn`'s pod restarts once and its Role may now update users' status in its own namespace.
