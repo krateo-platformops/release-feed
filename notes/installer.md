@@ -1,3 +1,11 @@
+## 0.3.1014 — 2026-12-24
+
+### New Features
+
+- Added `krateo-postgres-backup-check` v0.1.0 as an opt-in component (`features.postgresBackupCheck`). It reads each CloudNativePG database hourly and logs the age of the newest good backup without modifying the cluster. Enabling this feature requires `networkPolicy.apiServerCidrs` to be set.
+- Updated `krateo-observability` to v0.1.119.
+
+
 ## 0.3.1013 — 2026-12-24
 
 ## 0.3.1013

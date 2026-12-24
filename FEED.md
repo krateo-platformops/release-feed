@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1014](https://github.com/krateo-platformops/installer/releases/tag/0.3.1014) — 2026-12-24
+
+- Added `krateo-postgres-backup-check` v0.1.0 as an opt-in component (`features.postgresBackupCheck`). It reads each CloudNativePG database hourly and logs the age of the newest good backup without modifying the cluster. Enabling this feature requires `networkPolicy.apiServerCidrs` to be set.
+- Updated `krateo-observability` to v0.1.119.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/sse-proxy 1.11.0](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.11.0) — 2026-12-24
 
 Notification streams can now end automatically when a user's sign-in session expires. This feature is opt-in and disabled by default.
