@@ -1,3 +1,16 @@
+## 0.3.1015 — 2026-12-24
+
+### Fixes
+
+*   Fresh installations enabling `features.breakGlass` no longer fail. Previously, required values existed only in the schema and were not propagated to the Installer object unless explicitly defined in `values.yaml`.
+*   `values.yaml` now includes defaults for break-glass features and the ClickHouse address used by showback.
+*   The schema no longer enforces that `agentiko` knowledge files are off; the chart's default now applies.
+
+### Maintenance
+
+*   Added CI checks to validate that schema defaults match the pinned chart and successfully reach the Custom Resource.
+
+
 ## 0.3.1014 — 2026-12-24
 
 ### New Features

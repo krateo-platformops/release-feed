@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1015](https://github.com/krateo-platformops/installer/releases/tag/0.3.1015) — 2026-12-24
+
+*   Fresh installations enabling `features.breakGlass` no longer fail. Previously, required values existed only in the schema and were not propagated to the Installer object unless explicitly defined in `values.yaml`.
+*   `values.yaml` now includes defaults for break-glass features and the ClickHouse address used by showback.
+*   The schema no longer enforces that `agentiko` knowledge files are off; the chart's default now applies.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/access-review 0.2.10](https://github.com/krateo-platformops/access-review/releases/tag/0.2.10) — 2026-12-24
 
 *   Review decisions are now recorded individually during audit campaigns.
