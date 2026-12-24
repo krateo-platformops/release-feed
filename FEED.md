@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1038](https://github.com/krateo-platformops/installer/releases/tag/0.3.1038) — 2026-12-24
+
+Updates `krateo-observability` to 0.1.122, moving database table creation (`krateo_audit`, trace-id lookup) to the database job and adding new alerts (`sre-collector-queue-filling`, `sre-maintenance-window-open-too-long`) and maintenance policy options; note that database job pods may fail transiently (up to 3 pods in the first 2 minutes) during upgrade before completing successfully.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1037](https://github.com/krateo-platformops/installer/releases/tag/0.3.1037) — 2026-12-24
 
 *   **Alert Provider:** In default installations where agents are not installed, `config.autopilotA2aUrl` is now set to an empty string. Previously, this address was populated even when agents were absent, causing the alert-provider to restart once during installation. Existing incidents remain open for manual resolution.
