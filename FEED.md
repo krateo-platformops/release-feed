@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.999](https://github.com/krateo-platformops/installer/releases/tag/0.3.999) — 2026-12-24
+
+*   `governance.remediation.targets[]` configuration now uses `group`, `kind`, and `resource` fields instead of `apiVersion`.
+*   `krateo-tag-governance` component updated from 0.7.18 to 0.11.0.
+*   New schema keys for `krateo-tag-governance` are declared; all are optional and disabled by default.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.998](https://github.com/krateo-platformops/installer/releases/tag/0.3.998) — 2026-12-24
 
 *   Updated `krateo-capability-roles` from 0.7.18 to 0.11.0 and declared the new `customRoles.portalAdminsRead.release` key in the values schema.

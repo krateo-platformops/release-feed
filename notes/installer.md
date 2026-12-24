@@ -1,3 +1,15 @@
+## 0.3.999 — 2026-12-24
+
+### Breaking
+
+*   `governance.remediation.targets[]` configuration now uses `group`, `kind`, and `resource` fields instead of `apiVersion`.
+
+### Updates
+
+*   `krateo-tag-governance` component updated from 0.7.18 to 0.11.0.
+*   New schema keys for `krateo-tag-governance` are declared; all are optional and disabled by default.
+
+
 ## 0.3.998 — 2026-12-24
 
 ## Changes
