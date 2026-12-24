@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.321](https://github.com/krateo-platformops/portal/releases/tag/1.8.321) — 2026-12-24
+
+Fixed an issue where clicking certain per-row buttons resulted in a 500 error ("This page couldn't be opened") instead of navigating to the intended page. The navigation paths were previously configured as unresolved placeholders, which the portal incorrectly interpreted as jq programs.
+The following buttons now correctly resolve the row's address and open the target page:
+- **Compositions:** Create button in the composition drawer.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.202](https://github.com/krateo-platformops/observability/releases/tag/3.1.202) — 2026-12-24
 
 - Install `krateo-observability 0.1.122` **before** collector charts. The schema Job now creates `otel_*`, `krateo_audit`, and trace-id lookup tables; collectors no longer create tables.

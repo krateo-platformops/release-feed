@@ -1,3 +1,18 @@
+## 1.8.321 — 2026-12-24
+
+### Fixes
+
+Fixed an issue where clicking certain per-row buttons resulted in a 500 error ("This page couldn't be opened") instead of navigating to the intended page. The navigation paths were previously configured as unresolved placeholders, which the portal incorrectly interpreted as jq programs.
+
+The following buttons now correctly resolve the row's address and open the target page:
+- **Compositions:** Create button in the composition drawer.
+- **Dashboard:** "Ask Agentiko why" and "Open" buttons.
+- **Incidents:** "Open alert" and "Investigate" buttons.
+- **Observability:** "Open" button on the reconciliation table.
+
+Validation scripts were updated to flag navigation paths that rely entirely on unresolved placeholders.
+
+
 ## 1.8.320 — 2026-12-24
 
 ### Breaking
