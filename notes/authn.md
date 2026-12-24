@@ -1,3 +1,18 @@
+## 0.93.0 — 2026-12-24
+
+### Features
+
+Users can now end all active sign-ins across every device and agent by calling `POST /logout` with their own token. Each verified logout call generates an `authn.logout` audit record. Refused sign-ins receive a `SessionEnded` header with `Retry-After`.
+
+OIDC providers can now be configured to trust a private Certificate Authority. Set `OIDCConfig.spec.tlsCA` to a Secret key containing the CA certificate. This CA is used instead of system roots for discovery, token, and UserInfo calls. If the CA is invalid or unreadable, sign-in fails without falling back to system roots.
+
+### Fixes
+
+The `GET /strategies` endpoint now caches discovery documents, preventing one unavailable identity provider from blocking access to others.
+
+Build dependencies updated to Go 1.26.12 and `golang.org/x/net` v0.64.0.
+
+
 ## 0.92.0 — 2026-12-24
 
 ## Features

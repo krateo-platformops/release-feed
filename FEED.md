@@ -1,3 +1,13 @@
+### [krateo-platformops/authn 0.93.0](https://github.com/krateo-platformops/authn/releases/tag/0.93.0) — 2026-12-24
+
+Users can now end all active sign-ins across every device and agent by calling `POST /logout` with their own token. Each verified logout call generates an `authn.logout` audit record. Refused sign-ins receive a `SessionEnded` header with `Retry-After`.
+OIDC providers can now be configured to trust a private Certificate Authority. Set `OIDCConfig.spec.tlsCA` to a Secret key containing the CA certificate. This CA is used instead of system roots for discovery, token, and UserInfo calls. If the CA is invalid or unreadable, sign-in fails without falling back to system roots.
+The `GET /strategies` endpoint now caches discovery documents, preventing one unavailable identity provider from blocking access to others.
+
+[full note](notes/authn.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.319](https://github.com/krateo-platformops/portal/releases/tag/1.8.319) — 2026-12-24
 
 - The **Create namespace** button in the Marketplace is now controlled by a separate switch `adminCreateNamespaces`, which is off by default. Administrators must enable it alongside `adminGroupWriteAccess` to allow users to create namespaces.
