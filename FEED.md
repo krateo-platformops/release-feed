@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1023](https://github.com/krateo-platformops/installer/releases/tag/0.3.1023) — 2026-12-24
+
+*   Fixed an issue where customer orders could not reach the Ready state on fresh platform installations. The installer now automatically sets the `parent-sso-step-up-flow-alias` in the `selfservice-platform` ConfigMap when the realm component is installed and its step-up ladder is enabled. Explicitly configured values take precedence.
+*   Added a new CI check (`check-realm-stepup-alias`) to validate consistency between the realm chart and installer helper configurations.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.24.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.24.0) — 2026-12-24
 
 - `GroupMembership` providers whose CRD lacks the `spec.accountId` field are refused.

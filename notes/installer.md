@@ -1,3 +1,11 @@
+## 0.3.1023 — 2026-12-24
+
+### Fixes
+
+*   Fixed an issue where customer orders could not reach the Ready state on fresh platform installations. The installer now automatically sets the `parent-sso-step-up-flow-alias` in the `selfservice-platform` ConfigMap when the realm component is installed and its step-up ladder is enabled. Explicitly configured values take precedence.
+*   Added a new CI check (`check-realm-stepup-alias`) to validate consistency between the realm chart and installer helper configurations.
+
+
 ## 0.3.1022 — 2026-12-24
 
 ### Changes
