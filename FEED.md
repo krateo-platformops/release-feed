@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1013](https://github.com/krateo-platformops/installer/releases/tag/0.3.1013) — 2026-12-24
+
+Updates `alert-provider` and `alert-provider-crds` to 0.2.111. Alerts targeting metrics that do not exist yet now wait up to five minutes instead of failing immediately and support a new `spec.opensIncident` field (unset defaults to off). `krateo-postgres-backup-check` is added to allowed component removals to permit rollback across future releases.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/audit v0.30.0](https://github.com/krateo-platformops/audit/releases/tag/v0.30.0) — 2026-12-24
 
 This release adds support for the following audit record types and fields:

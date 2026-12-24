@@ -1,3 +1,10 @@
+## 0.3.1013 — 2026-12-24
+
+## 0.3.1013
+
+Updates `alert-provider` and `alert-provider-crds` to 0.2.111. Alerts targeting metrics that do not exist yet now wait up to five minutes instead of failing immediately and support a new `spec.opensIncident` field (unset defaults to off). `krateo-postgres-backup-check` is added to allowed component removals to permit rollback across future releases.
+
+
 ## 0.3.1012 — 2026-12-24
 
 ### Breaking
