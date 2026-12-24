@@ -1,3 +1,11 @@
+## 0.3.1009 — 2026-12-24
+
+## Changes
+
+- Updated `agentgateway-policies` and `agentgateway-controller` from version `0.8.30` to `0.8.33` and declared associated optional values in `values.schema.json`.
+- Added `openbao` to `allowed-component-removals.yaml`.
+
+
 ## 0.3.1008 — 2026-12-24
 
 ### Security

@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1009](https://github.com/krateo-platformops/installer/releases/tag/0.3.1009) — 2026-12-24
+
+- Updated `agentgateway-policies` and `agentgateway-controller` from version `0.8.30` to `0.8.33` and declared associated optional values in `values.schema.json`.
+- Added `openbao` to `allowed-component-removals.yaml`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1008](https://github.com/krateo-platformops/installer/releases/tag/0.3.1008) — 2026-12-24
 
 *   Update `snowplow` and `snowplow-crd` from 1.12.97 to 1.12.98 to address a security fix.
