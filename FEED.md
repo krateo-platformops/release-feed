@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.200](https://github.com/krateo-platformops/observability/releases/tag/3.1.200) — 2026-12-24
+
+- Damage-reporting alerts now ignore declared maintenance windows.
+- **krateo-audit-worm 0.2.3**: Database calls for sealer and verifier enforce time limits; verifier budget added; timeouts trigger new `verifier-out-of-time` alert instead of appearing as shorter chains.
+- **krateo-observability 0.1.120**: Image-pull alerts persist during pull failures; seven default alerts carry `observability.krateo.io/ok-means-recovered`; ClickHouse portal returns clean errors for stopped queries; Snowplow refusal alert refined.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1014](https://github.com/krateo-platformops/installer/releases/tag/0.3.1014) — 2026-12-24
 
 - Added `krateo-postgres-backup-check` v0.1.0 as an opt-in component (`features.postgresBackupCheck`). It reads each CloudNativePG database hourly and logs the age of the newest good backup without modifying the cluster. Enabling this feature requires `networkPolicy.apiServerCidrs` to be set.

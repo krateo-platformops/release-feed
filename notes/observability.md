@@ -1,3 +1,16 @@
+## 3.1.200 — 2026-12-24
+
+## Breaking
+
+- Damage-reporting alerts now ignore declared maintenance windows.
+
+## Changes
+
+- **krateo-audit-worm 0.2.3**: Database calls for sealer and verifier enforce time limits; verifier budget added; timeouts trigger new `verifier-out-of-time` alert instead of appearing as shorter chains.
+- **krateo-observability 0.1.120**: Image-pull alerts persist during pull failures; seven default alerts carry `observability.krateo.io/ok-means-recovered`; ClickHouse portal returns clean errors for stopped queries; Snowplow refusal alert refined.
+- **CI/CD**: Release workflows no longer halt on unexpected mirror responses or old collector pins during tests.
+
+
 ## 3.1.199 — 2026-12-24
 
 ### Breaking
