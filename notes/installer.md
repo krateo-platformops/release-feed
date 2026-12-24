@@ -1,3 +1,21 @@
+## 0.3.1016 — 2026-12-24
+
+### Breaking
+
+*   **Downgrade requirements:** Reverting to portal 1.8.316 requires removing new value keys and listing them in `componentValuesUnset`. Older versions refuse these keys.
+*   **Composition shares:** Downgrading hides composition shares by name in the portal. Remove shares labeled `krateo.io/shared-composition=true` before reverting.
+*   **Permissions:** Administrators gain read access to `composition.krateo.io` only in this version if `krateo-capability-roles` policy was installed before the portal. Reverting removes this access.
+
+### Changes
+
+*   Updates portal components from 1.8.316 to 1.8.319.
+*   Adds new typed value keys for blueprints, marketplace, incidents, compositions, dashboard, and portal pages. Unset keys use chart defaults.
+*   Marketplace namespace creation is off by default. Set `componentValues.portal.adminCreateNamespaces: true` to enable for administrators.
+*   Adds `edit-brand` Role/RoleBinding for settings-page and fixed read role for administrators.
+*   Raises component floors: `krateo-capability-roles` >= 0.11.0, `snowplow` >= 1.12.92, `frontend` >= 1.8.239.
+*   `creatorStamp.enabled` must remain false (default) in all charts.
+
+
 ## 0.3.1015 — 2026-12-24
 
 ### Fixes

@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1016](https://github.com/krateo-platformops/installer/releases/tag/0.3.1016) — 2026-12-24
+
+*   **Downgrade requirements:** Reverting to portal 1.8.316 requires removing new value keys and listing them in `componentValuesUnset`. Older versions refuse these keys.
+*   **Composition shares:** Downgrading hides composition shares by name in the portal. Remove shares labeled `krateo.io/shared-composition=true` before reverting.
+*   **Permissions:** Administrators gain read access to `composition.krateo.io` only in this version if `krateo-capability-roles` policy was installed before the portal. Reverting removes this access.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.240](https://github.com/krateo-platformops/frontend/releases/tag/1.8.240) — 2026-12-24
 
 *   **Localization:** Corrected 281 catalogue keys for failed reads, audit events, Share drawer, agents, service desk, incidents, settings, and dashboard guide. Texts now display in the reader's language.
