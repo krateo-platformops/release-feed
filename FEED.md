@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1021](https://github.com/krateo-platformops/installer/releases/tag/0.3.1021) — 2026-12-24
+
+- Ensure no access review campaigns are open before upgrading.
+- Updated `access-review` and `access-review-crds` to 0.2.10. The access-review pod restarts once, and the controller writes an additional audit record per decided grant when a campaign closes.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/unstructured-runtime v1.51.3](https://github.com/krateo-platformops/unstructured-runtime/releases/tag/v1.51.3) — 2026-12-24
 
 When a reconcile cannot determine whether an external resource exists, the `Ready` condition now carries the same error message as the `Synced` condition. Previously, `Ready` remained `False/Creating` with an empty message, leaving users without a hint that something was in the way when observing only the `Ready` status.

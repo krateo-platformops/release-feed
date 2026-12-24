@@ -1,3 +1,11 @@
+## 0.3.1021 — 2026-12-24
+
+### Breaking
+- Ensure no access review campaigns are open before upgrading.
+
+- Updated `access-review` and `access-review-crds` to 0.2.10. The access-review pod restarts once, and the controller writes an additional audit record per decided grant when a campaign closes.
+
+
 ## 0.3.1020 — 2026-12-24
 
 ## 0.3.1020
