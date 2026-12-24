@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1011](https://github.com/krateo-platformops/installer/releases/tag/0.3.1011) — 2026-12-24
+
+- **Changed Defaults:** Pinned `kagent` to 0.1.34. The tool server now offers only reading tools by default, and Secret values are masked in tool results (keys shown only). Enabling agents triggers a one-time restart of the tool server, agent gateway proxy, and all agents.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1010](https://github.com/krateo-platformops/installer/releases/tag/0.3.1010) — 2026-12-24
 
 - The `error_full` log field is no longer stored.

@@ -1,3 +1,10 @@
+## 0.3.1011 — 2026-12-24
+
+### Breaking
+
+- **Changed Defaults:** Pinned `kagent` to 0.1.34. The tool server now offers only reading tools by default, and Secret values are masked in tool results (keys shown only). Enabling agents triggers a one-time restart of the tool server, agent gateway proxy, and all agents.
+
+
 ## 0.3.1010 — 2026-12-24
 
 ## Breaking
