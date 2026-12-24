@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1010](https://github.com/krateo-platformops/installer/releases/tag/0.3.1010) — 2026-12-24
+
+- The `error_full` log field is no longer stored.
+- Nine additional audit actions now retain their exact address by default.
+- Node agents, audit collectors, tenant shippers, and child collectors will restart once per node during upgrade.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.111](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.111) — 2026-12-24
 
 Alerts now wait for their associated Metrics before being refused. Previously, if a Helm chart created an Alert resource before its corresponding Metric resource, the provider would immediately refuse the Alert and log the refusal, even if the Metric synced seconds later.

@@ -1,3 +1,23 @@
+## 0.3.1010 — 2026-12-24
+
+## Breaking
+
+- The `error_full` log field is no longer stored.
+- Nine additional audit actions now retain their exact address by default.
+- Node agents, audit collectors, tenant shippers, and child collectors will restart once per node during upgrade.
+
+## Changes
+
+- Updated `otel-collector-daemonset` from 0.1.60 to 0.1.62. Collector configuration size is reduced (node agent ~915KB to ~387KB) while maintaining output equivalence.
+- Added optional key `conditions` to entries of the collector's `transform.log_statements`.
+- New audit table TTL set to 732 days; existing table TTL remains unchanged.
+
+## CI and Schema
+
+- Added `check-compile-installer-crd` workflow to compile installer schema into its CRD and fail on generation errors.
+- Adjusted schema size budget check from 480,000 to 495,000 bytes, accounting for status schema separation.
+
+
 ## 0.3.1009 — 2026-12-24
 
 ## Changes
