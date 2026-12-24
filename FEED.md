@@ -1,3 +1,13 @@
+### [krateo-platformops/access-review 0.2.10](https://github.com/krateo-platformops/access-review/releases/tag/0.2.10) — 2026-12-24
+
+*   Review decisions are now recorded individually during audit campaigns.
+*   Updated `audit` dependency to `v0.30.0`.
+*   Added tests for audit decision logic and campaign environment interactions.
+
+[full note](notes/access-review.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.188](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.188) — 2026-12-24
 
 *   Chart credentials (Role or RoleBinding) are no longer lost during observation. Previously, lookup errors caused the Observe phase to end early, preventing drift reporting on every pass.

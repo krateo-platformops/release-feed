@@ -1,3 +1,12 @@
+## 0.2.10 — 2026-12-24
+
+## 0.2.10
+
+*   Review decisions are now recorded individually during audit campaigns.
+*   Updated `audit` dependency to `v0.30.0`.
+*   Added tests for audit decision logic and campaign environment interactions.
+
+
 ## 0.2.9 — 2026-12-23
 
 ### Breaking
