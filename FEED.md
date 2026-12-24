@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1012](https://github.com/krateo-platformops/installer/releases/tag/0.3.1012) — 2026-12-24
+
+- The installer now refuses configurations where `features.coreAgents` is enabled but `features.agentGateway` is disabled. This validation applies to the Installer schema and Helm render logic. Existing Installer objects with this combination are not refused during unrelated updates.
+- Example profiles and runbooks updated to ensure `agentGateway` is set alongside agents.
+- Added validation scripts and workflow checks for agent gateway requirements.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1011](https://github.com/krateo-platformops/installer/releases/tag/0.3.1011) — 2026-12-24
 
 - **Changed Defaults:** Pinned `kagent` to 0.1.34. The tool server now offers only reading tools by default, and Secret values are masked in tool results (keys shown only). Enabling agents triggers a one-time restart of the tool server, agent gateway proxy, and all agents.

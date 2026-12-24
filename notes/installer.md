@@ -1,3 +1,16 @@
+## 0.3.1012 — 2026-12-24
+
+### Breaking
+
+- The installer now refuses configurations where `features.coreAgents` is enabled but `features.agentGateway` is disabled. This validation applies to the Installer schema and Helm render logic. Existing Installer objects with this combination are not refused during unrelated updates.
+
+### Changes
+
+- Example profiles and runbooks updated to ensure `agentGateway` is set alongside agents.
+- Added validation scripts and workflow checks for agent gateway requirements.
+- Updated schema and tests to enforce agent gateway dependency.
+
+
 ## 0.3.1011 — 2026-12-24
 
 ### Breaking
