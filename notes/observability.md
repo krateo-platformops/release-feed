@@ -1,3 +1,18 @@
+## 3.1.198 — 2026-12-24
+
+### New Features
+
+- Added `krateo-postgres-backup-check` chart (0.1.0). A CronJob monitors CloudNativePG Cluster backup status for barman-cloud plugins or built-in stores. Disabled by default.
+- Added two alerts for Postgres backup checks (`sre-postgres-backup-bad`, `sre-postgres-backup-check-silent`) behind `defaultAlerts.gates.postgresBackupCheck`.
+- Added two alerts for session relay permissions (`sre-session-relay-permissions-unhealthy`, `sre-session-relay-permissions-corrupt`) behind `defaultAlerts.sessionRelay.enabled`.
+- All shipped Alerts now include the annotation `observability.krateo.io/about-composition: "false"`. This prevents platform alerts from appearing as composition alerts in the portal. `extraAlerts` can override this via `metadataAnnotations`.
+
+### Changes
+
+- ClickHouse `mcp_reader` user permissions restricted to SELECT on logs, traces, and metrics tables for assistants' login. Configuration reloads without restart.
+- Updated `krateo-observability` chart to 0.1.119 and tenant-shipper collector to 0.1.61.
+
+
 ## 3.1.197 — 2026-12-23
 
 ### Breaking

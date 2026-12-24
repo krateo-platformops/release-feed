@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.198](https://github.com/krateo-platformops/observability/releases/tag/3.1.198) — 2026-12-24
+
+- Added `krateo-postgres-backup-check` chart (0.1.0). A CronJob monitors CloudNativePG Cluster backup status for barman-cloud plugins or built-in stores. Disabled by default.
+- Added two alerts for Postgres backup checks (`sre-postgres-backup-bad`, `sre-postgres-backup-check-silent`) behind `defaultAlerts.gates.postgresBackupCheck`.
+- Added two alerts for session relay permissions (`sre-session-relay-permissions-unhealthy`, `sre-session-relay-permissions-corrupt`) behind `defaultAlerts.sessionRelay.enabled`.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.999](https://github.com/krateo-platformops/installer/releases/tag/0.3.999) — 2026-12-24
 
 *   `governance.remediation.targets[]` configuration now uses `group`, `kind`, and `resource` fields instead of `apiVersion`.
