@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.243](https://github.com/krateo-platformops/frontend/releases/tag/1.8.243) — 2026-12-25
+
+- First load is faster due to compression and single settings read.
+- Users unable to open the page frame see an error page naming the account with a sign-out option.
+- Content without an address displays a plain text message instead of failing.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/nightly-review 0.2.13](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.13) — 2026-12-25
 
 - `values.yaml` now includes destinations for `groups-page` and `keycloak-upstream-realm`.

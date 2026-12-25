@@ -1,3 +1,28 @@
+## 1.8.243 — 2026-12-25
+
+### User Improvements
+- First load is faster due to compression and single settings read.
+- Users unable to open the page frame see an error page naming the account with a sign-out option.
+- Content without an address displays a plain text message instead of failing.
+- Refused forms scroll the first invalid field into view while the message opens.
+- Italian localization updates include "(facoltativo)" for optional fields and corrections across Marketplace, onboarding, incidents, clusters, and builders.
+
+### Page Author Features
+- Rest actions support `readFirst` to read before writing and stop if dependencies change.
+- Form checkboxes support `withoutLinkResult`.
+- Steps support `hideWhenFormNotOffered`.
+- Description lines support `textKey` and `textParams`.
+
+### Operator Features
+- The page-ready signal includes the program version and load time breakdown for hard loads.
+
+### Dependencies
+- Updated axios, hono, postcss-selector-parser, and GitHub workflows.
+
+### Upgrading
+- Install `frontend-crds 1.8.243` alongside this release. No new settings required; widget definitions only gain optional fields.
+
+
 ## 1.8.242 — 2026-12-24
 
 ### UI Widgets
