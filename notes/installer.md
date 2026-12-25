@@ -1,3 +1,8 @@
+## 0.3.1045 — 2026-12-25
+
+Updates `keycloak` and `keycloak-operator` charts from `0.16.0` to `0.17.0` (default server image `26.8.3-0.3.0`); the Keycloak pod will restart during upgrade, causing a brief sign-in interruption.
+
+
 ## 0.3.1044 — 2026-12-25
 
 ## Component Controller Scaling
