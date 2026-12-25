@@ -1,3 +1,16 @@
+## 0.3.1055 — 2026-12-25
+
+### Breaking
+
+- Rendering now fails if `features.tenantOnboarding` is enabled while `authn.exactUsernames.enabled` is explicitly set to `false`.
+
+### Changes
+
+- Enabling `features.tenantOnboarding` now automatically enables `authn.exactUsernames.enabled`. The `authn` chart default (`false`) previously prevented the writing of labels required by tenant onboarding rules.
+- Upgrades with `tenantOnboarding` enabled will trigger a single `authn` restart to apply the configuration.
+- Disabling `tenantOnboarding` restores manual control over `exactUsernames.enabled`.
+
+
 ## 0.3.1054 — 2026-12-25
 
 ## Changes

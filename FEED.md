@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1055](https://github.com/krateo-platformops/installer/releases/tag/0.3.1055) — 2026-12-25
+
+- Rendering now fails if `features.tenantOnboarding` is enabled while `authn.exactUsernames.enabled` is explicitly set to `false`.
+- Enabling `features.tenantOnboarding` now automatically enables `authn.exactUsernames.enabled`. The `authn` chart default (`false`) previously prevented the writing of labels required by tenant onboarding rules.
+- Upgrades with `tenantOnboarding` enabled will trigger a single `authn` restart to apply the configuration.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1054](https://github.com/krateo-platformops/installer/releases/tag/0.3.1054) — 2026-12-25
 
 - Updated 18 selfservice line components from 0.2.171 to 0.2.172.
