@@ -1,3 +1,13 @@
+## 0.9.1 — 2026-12-25
+
+## CI
+*   Replaced `hack/preflight-refs.py` with the shared preflight-refs reusable workflow pinned at 3.13.0. This fixes issues where image references written as split keys, bare Docker Hub names, or digests were missed or read differently.
+*   Updated the release notes workflow to use shared CI 3.11.0.
+
+## Dependencies
+*   Updated Go dependencies.
+
+
 ## 0.5.0 — 2026-09-30
 
 ## 0.5.0

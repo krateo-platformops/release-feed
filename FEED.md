@@ -1,3 +1,13 @@
+### [krateo-platformops/helm-render-service 0.9.1](https://github.com/krateo-platformops/helm-render-service/releases/tag/0.9.1) — 2026-12-25
+
+*   Replaced `hack/preflight-refs.py` with the shared preflight-refs reusable workflow pinned at 3.13.0. This fixes issues where image references written as split keys, bare Docker Hub names, or digests were missed or read differently.
+*   Updated the release notes workflow to use shared CI 3.11.0.
+*   Updated Go dependencies.
+
+[full note](notes/helm-render-service.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1046](https://github.com/krateo-platformops/installer/releases/tag/0.3.1046) — 2026-12-25
 
 Updates keycloak-config-kog to 0.32.1; controllers restart once during update and downgrades below this version are refused.
