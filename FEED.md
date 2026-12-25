@@ -1,3 +1,13 @@
+### [krateo-platformops/showback 0.17.0](https://github.com/krateo-platformops/showback/releases/tag/0.17.0) — 2026-12-25
+
+Introduced the `Budget` resource with a reconciliation loop and status reporting. Users receive notifications when cost thresholds are crossed.
+Enhancements include grouping by tag, period selection, and decimal totals. The interface now hides empty Tag columns and maintains cost visibility on mobile devices. Currency symbols display immediately after values.
+The full API is now documented via OpenAPI. `GET /v1/capabilities` announces `resourceTags`. Each HTTP call generates one OpenTelemetry server span.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.12.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.12.0) — 2026-12-25
 
 *   **ClickHouse TLS:** Optional TLS support for ClickHouse connections is now available. Configuration includes CA bundle and server name via Helm values. TLS is disabled by default.

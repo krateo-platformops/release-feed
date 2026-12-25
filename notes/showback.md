@@ -1,3 +1,25 @@
+## 0.17.0 — 2026-12-25
+
+### Cost Budgets
+Introduced the `Budget` resource with a reconciliation loop and status reporting. Users receive notifications when cost thresholds are crossed.
+
+### Costs Tab
+Enhancements include grouping by tag, period selection, and decimal totals. The interface now hides empty Tag columns and maintains cost visibility on mobile devices. Currency symbols display immediately after values.
+
+### API and Observability
+The full API is now documented via OpenAPI. `GET /v1/capabilities` announces `resourceTags`. Each HTTP call generates one OpenTelemetry server span.
+
+### Configuration
+Optional TLS for ClickHouse connections is supported using a CA file. This is disabled by default.
+
+### Fixes
+*   Way-back Job processing no longer fails due to the unfilled-placeholder check matching its own header.
+*   Endpoint guard error messages have been reworded.
+
+### Dependencies
+*   Minimum frontend version raised to 1.8.242.
+
+
 ## 0.16.0 — 2026-12-24
 
 ### Features
