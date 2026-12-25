@@ -1,3 +1,13 @@
+## 0.2.11 — 2026-12-25
+
+## Changes
+
+- Every text element on the Access reviews page now has a translation key.
+- Documentation describes the campaign report plainly.
+- Internal auditing logic now uses `audit.ControllerActor` instead of a local copy.
+- Updated dependencies.
+
+
 ## 0.2.10 — 2026-12-24
 
 ## 0.2.10

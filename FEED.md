@@ -1,3 +1,13 @@
+### [krateo-platformops/access-review 0.2.11](https://github.com/krateo-platformops/access-review/releases/tag/0.2.11) — 2026-12-25
+
+- Every text element on the Access reviews page now has a translation key.
+- Documentation describes the campaign report plainly.
+- Internal auditing logic now uses `audit.ControllerActor` instead of a local copy.
+
+[full note](notes/access-review.md)
+
+---
+
 ### [krateo-platformops/showback 0.17.0](https://github.com/krateo-platformops/showback/releases/tag/0.17.0) — 2026-12-25
 
 Introduced the `Budget` resource with a reconciliation loop and status reporting. Users receive notifications when cost thresholds are crossed.
