@@ -1,3 +1,12 @@
+### [krateo-platformops/git-provider 0.18.0](https://github.com/krateo-platformops/git-provider/releases/tag/0.18.0) — 2026-12-25
+
+- When `enableUpdate` is false and a pushed commit is missing from the target branch, the status now sets `Ready=False` with reason `BlockedUntilSpecChange` instead of `Unavailable`. Waits fail immediately instead of holding until timeout.
+- Updated Go toolchain to 1.26.12, golang.org/x modules to 0.64.0, OpenTelemetry to 1.47.0, and testify to 1.12.1.
+
+[full note](notes/git-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1047](https://github.com/krateo-platformops/installer/releases/tag/0.3.1047) — 2026-12-25
 
 - Updates `core-provider` and `core-provider-crds` from 2.13.192 to 2.13.194; expect a single restart of the core-provider and every composition controller during upgrade.
