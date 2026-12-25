@@ -1,3 +1,25 @@
+## 2.13.194 — 2026-12-25
+
+### Child Composition Deletion Safety
+
+Child compositions now wait up to 2 minutes if the parent Helm release cannot be read during uninstallation. Previously, children were removed immediately even if the parent release was inaccessible, which could occur during parent upgrades.
+
+### Status and Write Optimization
+
+*   `status.chartImages` is written less frequently. The `apiVersionsDigest` field now persists independently, preventing unnecessary updates when cluster API versions change but chart images do not.
+*   Controller digest updates now correctly set `Ready=False/Creating` immediately upon rollout start, preventing stale `Ready=True` states.
+
+### Version Update Visibility
+
+When a definition waits for an older version to be removed before applying a new one, the `Ready=True/Available` message now specifies the waiting version and expected removal time.
+
+### Error Messaging and Events
+
+*   "Too many definitions" errors now distinguish between no status available, no serving kind, or multiple versions serving other kinds.
+*   `Ready=False/Creating` messages immediately after install clarify that children are being checked.
+*   `SchemaGenerationNotes` events now accurately report when a cluster refuses values accepted by the chart due to CRD narrowing.
+
+
 ## 2.13.193 — 2026-12-24
 
 ### Breaking

@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.194](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.194) — 2026-12-25
+
+Child compositions now wait up to 2 minutes if the parent Helm release cannot be read during uninstallation. Previously, children were removed immediately even if the parent release was inaccessible, which could occur during parent upgrades.
+*   `status.chartImages` is written less frequently. The `apiVersionsDigest` field now persists independently, preventing unnecessary updates when cluster API versions change but chart images do not.
+*   Controller digest updates now correctly set `Ready=False/Creating` immediately upon rollout start, preventing stale `Ready=True` states.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1045](https://github.com/krateo-platformops/installer/releases/tag/0.3.1045) — 2026-12-25
 
 Updates `keycloak` and `keycloak-operator` charts from `0.16.0` to `0.17.0` (default server image `26.8.3-0.3.0`); the Keycloak pod will restart during upgrade, causing a brief sign-in interruption.
