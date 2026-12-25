@@ -1,3 +1,12 @@
+## 0.29.0 — 2026-12-25
+
+### CRD and API Updates
+
+*   **Consent:** The `Consent` CRD now supports an optional `text` field (maximum 4096 characters). The service validates this field against SHA-256 but does not write it yet. Records with invalid copies do not query the CRM.
+*   **AccessRequest:** New status fields are declared for CRM cleanup (`status.crm.recreatePhase`, `recreateOldContactId`, `recreateNewContactId`, `recreated`). These are understood but not written by this release. Requests carrying these fields are preserved without altering the contact.
+*   **GroupMembership:** Resources missing `spec.accountId` can now recover it using `status.userId`. The `Ready` condition includes two new reasons: `AccountIDMissing` and `ExpectedUserIDMissing`.
+
+
 ## 0.28.0 — 2026-12-25
 
 ### UserLifecycle Status Enhancements
