@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.244](https://github.com/krateo-platformops/frontend/releases/tag/1.8.244) — 2026-12-25
+
+- The web server access log format is now JSON (time, method, path, status, bytes, duration, proxied answer status). Log pipelines parsing the previous format must be updated. See `docs/configuration.md`.
+- **Theme Consistency:** Saved brand colors now apply to the entire portal, including cards, borders, tables, search fields, windows, drawers, and menus. Previously, some elements retained stock colors.
+- **Text Contrast:** Lighter texts are derived from the saved text color to maintain a contrast ratio of 4.5:1 or better on pages, cards, and table headers. Menus use a readable color if no specific menu text color is saved.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1050](https://github.com/krateo-platformops/installer/releases/tag/0.3.1050) — 2026-12-25
 
 The `keycloak` and `identity-lifecycle` components no longer report `FieldsDeclared=False` for the service type field. The installer now supports setting `serviceType: false` in component pins, preventing it from writing `spec.service` for components whose charts do not define a service type.

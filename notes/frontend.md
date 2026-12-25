@@ -1,3 +1,18 @@
+## 1.8.244 — 2026-12-25
+
+### Breaking
+
+- The web server access log format is now JSON (time, method, path, status, bytes, duration, proxied answer status). Log pipelines parsing the previous format must be updated. See `docs/configuration.md`.
+
+### Changes
+
+- **Theme Consistency:** Saved brand colors now apply to the entire portal, including cards, borders, tables, search fields, windows, drawers, and menus. Previously, some elements retained stock colors.
+- **Text Contrast:** Lighter texts are derived from the saved text color to maintain a contrast ratio of 4.5:1 or better on pages, cards, and table headers. Menus use a readable color if no specific menu text color is saved.
+- **Theme Switcher:** The light/dark theme switch no longer appears in the header, account menu, or profile.
+- **Error Logging:** Web server error logs retain the `crit` level and above. Unreachable agent proxies appear as 502 or 504 in the access line.
+- **Unchanged:** Status colors, chart colors, code colors, and the assistant's appearance remain unchanged. Selected rows and links continue to follow the saved primary color.
+
+
 ## 1.8.243 — 2026-12-25
 
 ### User Improvements
