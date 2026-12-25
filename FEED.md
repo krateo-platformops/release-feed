@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1050](https://github.com/krateo-platformops/installer/releases/tag/0.3.1050) — 2026-12-25
+
+The `keycloak` and `identity-lifecycle` components no longer report `FieldsDeclared=False` for the service type field. The installer now supports setting `serviceType: false` in component pins, preventing it from writing `spec.service` for components whose charts do not define a service type.
+All other exposed components are written as before. No restarts or value changes are required when updating to this version.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1049](https://github.com/krateo-platformops/installer/releases/tag/0.3.1049) — 2026-12-25
 
 - Updated `cmp-usage-collector` to 0.12.0. The collector pod restarts once during upgrade. Optional ClickHouse TLS configuration is available via `componentValues.cmp-usage-collector.health.clickhouse.tls` (serverName, caBundle). Usage windows are now written only from complete snapshots, merging rows that differ only in blueprint version. Downgrading to 0.3.1048 requires removing new keys from values first.
