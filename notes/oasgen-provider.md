@@ -1,3 +1,33 @@
+## 1.22.0 — 2026-12-25
+
+### Breaking
+
+*   Upgrading while async operations are in flight may duplicate resources at the vendor. Ensure no resources carry `krateo.io/async-operation-id` before upgrading.
+
+### Fixes
+
+*   Generated controllers no longer rewrite resources to the vendor when an unrelated part of a referenced Secret changes. Fingerprinting now uses a keyed HMAC of resolved values rather than the Secret's resourceVersion.
+*   `Ready=False/Creating` conditions now always include a cause message.
+*   Mockserver fixture no longer hardcodes localhost URLs in `Operation-Location` headers, preventing controllers from polling themselves in cluster environments.
+*   Includes security update for `golang.org/x/net` (GO-2026-7051).
+
+### Features
+
+*   Ownership Lease timings are now exposed as command-line flags and environment variables. Defaults remain unchanged.
+*   Audit records for delegated writes now include the `RESTAction` name.
+
+### Build and CI
+
+*   ARM64 images are now cross-compiled instead of emulated, reducing build time.
+*   Pull request builds now compile only amd64; release builds continue to produce multi-architecture manifests.
+*   Binary stripping now uses Go linker flags (`-s -w`) instead of external `strip` commands to support cross-compilation.
+
+### Dependencies
+
+*   unstructured-runtime v1.51.3
+*   audit v0.30.0
+
+
 ## 1.21.0 — 2026-12-23
 
 ### Breaking

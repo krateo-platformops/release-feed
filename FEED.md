@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.22.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.22.0) — 2026-12-25
+
+*   Upgrading while async operations are in flight may duplicate resources at the vendor. Ensure no resources carry `krateo.io/async-operation-id` before upgrading.
+*   Generated controllers no longer rewrite resources to the vendor when an unrelated part of a referenced Secret changes. Fingerprinting now uses a keyed HMAC of resolved values rather than the Secret's resourceVersion.
+*   `Ready=False/Creating` conditions now always include a cause message.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.204](https://github.com/krateo-platformops/observability/releases/tag/3.1.204) — 2026-12-25
 
 TLS between ClickHouse and its clients is now available as an option, off by default. When disabled, chart renders remain identical to the previous release, except collector pods will roll once due to an optional volume mount. ClickHouse, Keeper, and MongoDB do not restart when the option is off.
