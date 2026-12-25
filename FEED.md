@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1051](https://github.com/krateo-platformops/installer/releases/tag/0.3.1051) — 2026-12-25
+
+* Updated `agentgateway-controller` and `agentgateway-policies` to 0.8.34; access-log field length is now limited.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.244](https://github.com/krateo-platformops/frontend/releases/tag/1.8.244) — 2026-12-25
 
 - The web server access log format is now JSON (time, method, path, status, bytes, duration, proxied answer status). Log pipelines parsing the previous format must be updated. See `docs/configuration.md`.

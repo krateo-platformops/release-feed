@@ -1,3 +1,8 @@
+## 0.3.1051 — 2026-12-25
+
+* Updated `agentgateway-controller` and `agentgateway-policies` to 0.8.34; access-log field length is now limited.
+
+
 ## 0.3.1050 — 2026-12-25
 
 ### Fixed Component Status Reporting
