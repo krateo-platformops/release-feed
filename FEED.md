@@ -1,3 +1,13 @@
+### [krateo-platformops/nightly-review 0.2.13](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.13) — 2026-12-25
+
+- `values.yaml` now includes destinations for `groups-page` and `keycloak-upstream-realm`.
+- Drift findings caused by installer updates are warnings on pull requests instead of failures. Checks still fail on pushes to main, daily runs, and manual runs.
+- Updated Go toolchain to 1.26.12 and `golang.org/x/net` to 0.64.0.
+
+[full note](notes/nightly-review.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.194](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.194) — 2026-12-25
 
 Child compositions now wait up to 2 minutes if the parent Helm release cannot be read during uninstallation. Previously, children were removed immediately even if the parent release was inaccessible, which could occur during parent upgrades.

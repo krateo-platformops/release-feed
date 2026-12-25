@@ -1,3 +1,12 @@
+## 0.2.13 — 2026-12-25
+
+### Changes
+
+- `values.yaml` now includes destinations for `groups-page` and `keycloak-upstream-realm`.
+- Drift findings caused by installer updates are warnings on pull requests instead of failures. Checks still fail on pushes to main, daily runs, and manual runs.
+- Updated Go toolchain to 1.26.12 and `golang.org/x/net` to 0.64.0.
+
+
 ## 0.2.12 — 2026-12-23
 
 ### Breaking
