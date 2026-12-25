@@ -1,3 +1,12 @@
+## 0.28.0 — 2026-12-25
+
+### UserLifecycle Status Enhancements
+
+The `UserLifecycle` CRD and Helm chart now include `status.notedUsernames`. During deactivation, every username confirmed by authn is added to this list (up to 64) and kept until the person is active again. Access marks are removed under these noted names as well as under the confirmed ones.
+
+`status.platformUsernames` remains what authn confirmed at the last pass that determined the names.
+
+
 ## 0.27.0 — 2026-12-24
 
 ### Breaking

@@ -1,3 +1,12 @@
+### [krateo-platformops/identity-lifecycle 0.28.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.28.0) — 2026-12-25
+
+The `UserLifecycle` CRD and Helm chart now include `status.notedUsernames`. During deactivation, every username confirmed by authn is added to this list (up to 64) and kept until the person is active again. Access marks are removed under these noted names as well as under the confirmed ones.
+`status.platformUsernames` remains what authn confirmed at the last pass that determined the names.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.243](https://github.com/krateo-platformops/frontend/releases/tag/1.8.243) — 2026-12-25
 
 - First load is faster due to compression and single settings read.
