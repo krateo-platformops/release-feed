@@ -1,3 +1,15 @@
+## v1.37.0 — 2026-12-25
+
+### Error Handling and Observability
+
+Error messages are now uniform across conditions, events, logs, spans, error hooks, and returned errors. Kubernetes API errors display their code and reason; other errors show the Go type of the innermost error. Programmatic error handling using `errors.Is`, `errors.As`, and Kubernetes predicates works as before.
+
+*   Added `reconciler.WithErrorTexts` configuration option.
+*   Added a log line and metric for unrecognized errors.
+*   `resource.IsAPIError` and `resource.IsMissingReference` now see through error wrappers.
+*   `plumbing` dependency updated to `v1.150.0`.
+
+
 ## v1.36.0 — 2026-12-24
 
 ### Breaking

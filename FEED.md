@@ -1,3 +1,13 @@
+### [krateo-platformops/provider-runtime v1.37.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.37.0) — 2026-12-25
+
+Error messages are now uniform across conditions, events, logs, spans, error hooks, and returned errors. Kubernetes API errors display their code and reason; other errors show the Go type of the innermost error. Programmatic error handling using `errors.Is`, `errors.As`, and Kubernetes predicates works as before.
+*   Added `reconciler.WithErrorTexts` configuration option.
+*   Added a log line and metric for unrecognized errors.
+
+[full note](notes/provider-runtime.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1055](https://github.com/krateo-platformops/installer/releases/tag/0.3.1055) — 2026-12-25
 
 - Rendering now fails if `features.tenantOnboarding` is enabled while `authn.exactUsernames.enabled` is explicitly set to `false`.
