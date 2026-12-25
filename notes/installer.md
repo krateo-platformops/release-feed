@@ -1,3 +1,8 @@
+## 0.3.1052 — 2026-12-25
+
+- Updated `access-review` and `access-review-crds` to 0.2.11; campaign closures now generate an additional audit record per decided grant, and the `access-review` pod will restart once during the update.
+
+
 ## 0.3.1051 — 2026-12-25
 
 * Updated `agentgateway-controller` and `agentgateway-policies` to 0.8.34; access-log field length is now limited.
