@@ -1,3 +1,13 @@
+### [krateo-platformops/cmp-usage-collector 0.13.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.13.0) — 2026-12-25
+
+*   Added configuration for request defaults; disabled by default.
+*   Updated Helm chart values and schema to support child reader defaults.
+*   Improved handling for Kubernetes kinds where a specific version is no longer served.
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1048](https://github.com/krateo-platformops/installer/releases/tag/0.3.1048) — 2026-12-25
 
 *   Cert-manager now automatically disables Gateway API support when Gateway API types are not present in the cluster. Previously, cert-manager would crash on startup in installations using `features.cnpgBackups` or `features.internalTls` without a gateway configured. This failure prevented users from signing in when `features.keycloak` was enabled.

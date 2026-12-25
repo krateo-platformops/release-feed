@@ -1,3 +1,17 @@
+## 0.13.0 — 2026-12-25
+
+### Changes
+
+*   Added configuration for request defaults; disabled by default.
+*   Updated Helm chart values and schema to support child reader defaults.
+*   Improved handling for Kubernetes kinds where a specific version is no longer served.
+*   Added documentation for child reader configuration.
+
+### Tests
+
+*   E2E tests now wait for Kyverno to be ready before applying policies.
+
+
 ## 0.12.0 — 2026-12-25
 
 ## Features
