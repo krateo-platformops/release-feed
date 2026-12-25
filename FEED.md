@@ -1,3 +1,13 @@
+### [krateo-platformops/cmp-usage-collector 0.12.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.12.0) — 2026-12-25
+
+*   **ClickHouse TLS:** Optional TLS support for ClickHouse connections is now available. Configuration includes CA bundle and server name via Helm values. TLS is disabled by default.
+*   **Recording Logic:** The collector now emits one record per window and composition. Known state is preserved when processing partial answers.
+*   Updated configuration and child-reader documentation.
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.28.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.28.0) — 2026-12-25
 
 The `UserLifecycle` CRD and Helm chart now include `status.notedUsernames`. During deactivation, every username confirmed by authn is added to this list (up to 64) and kept until the person is active again. Access marks are removed under these noted names as well as under the confirmed ones.

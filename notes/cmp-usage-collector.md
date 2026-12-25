@@ -1,3 +1,15 @@
+## 0.12.0 — 2026-12-25
+
+## Features
+
+*   **ClickHouse TLS:** Optional TLS support for ClickHouse connections is now available. Configuration includes CA bundle and server name via Helm values. TLS is disabled by default.
+*   **Recording Logic:** The collector now emits one record per window and composition. Known state is preserved when processing partial answers.
+
+## Documentation
+
+*   Updated configuration and child-reader documentation.
+
+
 ## 0.11.5 — 2026-12-23
 
 ### Fixes
