@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1053](https://github.com/krateo-platformops/installer/releases/tag/0.3.1053) — 2026-12-25
+
+- `componentValues.identity-lifecycle` now declares `userLifecycle` keys in the values schema.
+- Types and limits are enforced via `chart/values.schema.json`.
+- No default values are introduced; existing configurations without explicit `userLifecycle` settings will render unchanged.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1052](https://github.com/krateo-platformops/installer/releases/tag/0.3.1052) — 2026-12-25
 
 - Updated `access-review` and `access-review-crds` to 0.2.11; campaign closures now generate an additional audit record per decided grant, and the `access-review` pod will restart once during the update.
