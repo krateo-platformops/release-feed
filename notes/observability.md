@@ -1,3 +1,27 @@
+## 3.1.203 — 2026-12-25
+
+### Alerts
+- New `sre-audit-queue-not-sent` fires when programs fail to send audit records (`krateo.audit.queue.not_sent` counter or log line).
+- New `sre-collector-requests-refused` counts unreadable or oversized requests.
+- New `sre-collector-audit-queue-copy-gone` alerts when an audit collector copy stops reporting with queued records.
+- Existing alerts recognize additional error messages (DNS lookup failed, peer does not speak TLS).
+
+### Audit Collector
+- Waits for pod list before accepting records (`auditCollector.waitForPods`, default `30s`).
+- Optional disk queue (`auditCollector.queue.disk.enabled`) survives pod crashes; requires volume configuration.
+- Loss counters include `signal` attribute to distinguish dropped telemetry.
+
+### Reliability
+- ClickHouse client calls in Jobs have connection and query timeouts (`clickhouse.connectTimeoutSeconds`, `queryTimeoutSeconds`).
+- Schema Job waits up to 120s for late rights (code 497) before failing.
+- Object store retries transient errors (5xx, timeouts) for 60s (`s3.retry`).
+
+### Configuration
+- `networkPolicy.apiServerEgress` supports `port` and `cilium` modes alongside `address` to fix Cilium matching issues.
+- Optional `jwksDuplicates` CronJob checks platform signing keys.
+- HyperDX deployment allows webhook notifications to `krateo-alert-provider` (`WEBHOOK_HOSTNAME_ALLOWLIST`).
+
+
 ## 3.1.202 — 2026-12-24
 
 # 3.1.202

@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.203](https://github.com/krateo-platformops/observability/releases/tag/3.1.203) — 2026-12-25
+
+- New `sre-audit-queue-not-sent` fires when programs fail to send audit records (`krateo.audit.queue.not_sent` counter or log line).
+- New `sre-collector-requests-refused` counts unreadable or oversized requests.
+- New `sre-collector-audit-queue-copy-gone` alerts when an audit collector copy stops reporting with queued records.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.27.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.27.0) — 2026-12-24
 
 - **CRM (HubSpot):** When `contactRemoval` is configured with `erase`, `newsletterSubscriptionTypeId` is now required. The render and controller refuse the configuration without it. This feature is off by default.
