@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1049](https://github.com/krateo-platformops/installer/releases/tag/0.3.1049) — 2026-12-25
+
+- Updated `cmp-usage-collector` to 0.12.0. The collector pod restarts once during upgrade. Optional ClickHouse TLS configuration is available via `componentValues.cmp-usage-collector.health.clickhouse.tls` (serverName, caBundle). Usage windows are now written only from complete snapshots, merging rows that differ only in blueprint version. Downgrading to 0.3.1048 requires removing new keys from values first.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.13.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.13.0) — 2026-12-25
 
 *   Added configuration for request defaults; disabled by default.

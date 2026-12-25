@@ -1,3 +1,8 @@
+## 0.3.1049 — 2026-12-25
+
+- Updated `cmp-usage-collector` to 0.12.0. The collector pod restarts once during upgrade. Optional ClickHouse TLS configuration is available via `componentValues.cmp-usage-collector.health.clickhouse.tls` (serverName, caBundle). Usage windows are now written only from complete snapshots, merging rows that differ only in blueprint version. Downgrading to 0.3.1048 requires removing new keys from values first.
+
+
 ## 0.3.1048 — 2026-12-25
 
 ### Fixes
