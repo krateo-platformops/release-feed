@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1048](https://github.com/krateo-platformops/installer/releases/tag/0.3.1048) — 2026-12-25
+
+*   Cert-manager now automatically disables Gateway API support when Gateway API types are not present in the cluster. Previously, cert-manager would crash on startup in installations using `features.cnpgBackups` or `features.internalTls` without a gateway configured. This failure prevented users from signing in when `features.keycloak` was enabled.
+*   A new configuration option `componentValues.cert-manager.cert-manager.config.gatewayAPI.enabled` is available. If set explicitly, this value overrides the automatic detection logic.
+*   When enabling gateway features after installation, cert-manager pods may restart several times while waiting for Gateway API types to become available. This process typically takes about 45 seconds.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/git-provider 0.18.0](https://github.com/krateo-platformops/git-provider/releases/tag/0.18.0) — 2026-12-25
 
 - When `enableUpdate` is false and a pushed commit is missing from the target branch, the status now sets `Ready=False` with reason `BlockedUntilSpecChange` instead of `Unavailable`. Waits fail immediately instead of holding until timeout.

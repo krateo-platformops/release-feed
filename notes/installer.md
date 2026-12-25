@@ -1,3 +1,12 @@
+## 0.3.1048 — 2026-12-25
+
+### Fixes
+
+*   Cert-manager now automatically disables Gateway API support when Gateway API types are not present in the cluster. Previously, cert-manager would crash on startup in installations using `features.cnpgBackups` or `features.internalTls` without a gateway configured. This failure prevented users from signing in when `features.keycloak` was enabled.
+*   A new configuration option `componentValues.cert-manager.cert-manager.config.gatewayAPI.enabled` is available. If set explicitly, this value overrides the automatic detection logic.
+*   When enabling gateway features after installation, cert-manager pods may restart several times while waiting for Gateway API types to become available. This process typically takes about 45 seconds.
+
+
 ## 0.3.1047 — 2026-12-25
 
 - Updates `core-provider` and `core-provider-crds` from 2.13.192 to 2.13.194; expect a single restart of the core-provider and every composition controller during upgrade.
