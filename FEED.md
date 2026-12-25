@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1044](https://github.com/krateo-platformops/installer/releases/tag/0.3.1044) — 2026-12-25
+
+The `components[]` array now supports an optional boolean `scaleToZero`. When set, this writes `spec.controller.scaleToZero` to the component's CompositionDefinition. This setting acts as an override on pinned components, similar to `pool`, `resources`, and `workers`.
+The field is written whenever explicitly set, including `false`. If unset, the render remains byte-identical to previous versions.
+Setting `scaleToZero: true` is refused during rendering if combined with:
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.203](https://github.com/krateo-platformops/observability/releases/tag/3.1.203) — 2026-12-25
 
 - New `sre-audit-queue-not-sent` fires when programs fail to send audit records (`krateo.audit.queue.not_sent` counter or log line).

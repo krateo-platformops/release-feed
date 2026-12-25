@@ -1,3 +1,24 @@
+## 0.3.1044 — 2026-12-25
+
+## Component Controller Scaling
+
+The `components[]` array now supports an optional boolean `scaleToZero`. When set, this writes `spec.controller.scaleToZero` to the component's CompositionDefinition. This setting acts as an override on pinned components, similar to `pool`, `resources`, and `workers`.
+
+The field is written whenever explicitly set, including `false`. If unset, the render remains byte-identical to previous versions.
+
+### Validation Constraints
+
+Setting `scaleToZero: true` is refused during rendering if combined with:
+*   `pool`
+*   A remote `targetRef`
+
+The error message will identify the conflicting component.
+
+### Downgrade Procedure
+
+Reverting to installer 0.3.1043 requires manual intervention if this feature is used. Before downgrading, set `scaleToZero: false` and update the installation at this version to remove the new keys from the values.
+
+
 ## 0.3.1043 — 2026-12-24
 
 ### Breaking
