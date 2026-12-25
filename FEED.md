@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.204](https://github.com/krateo-platformops/observability/releases/tag/3.1.204) — 2026-12-25
+
+TLS between ClickHouse and its clients is now available as an option, off by default. When disabled, chart renders remain identical to the previous release, except collector pods will roll once due to an optional volume mount. ClickHouse, Keeper, and MongoDB do not restart when the option is off.
+**Configuration**
+*   **krateo-observability:** `clickstack.clickhouse.cluster.spec.settings.tls` and `clickstack.clickhouse.keeper.spec.settings.tls` (enabled, required, serverCertSecret, caBundle).
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.29.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.29.0) — 2026-12-25
 
 *   **Consent:** The `Consent` CRD now supports an optional `text` field (maximum 4096 characters). The service validates this field against SHA-256 but does not write it yet. Records with invalid copies do not query the CRM.

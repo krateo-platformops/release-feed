@@ -1,3 +1,31 @@
+## 3.1.204 — 2026-12-25
+
+## TLS Option for ClickHouse Clients
+
+TLS between ClickHouse and its clients is now available as an option, off by default. When disabled, chart renders remain identical to the previous release, except collector pods will roll once due to an optional volume mount. ClickHouse, Keeper, and MongoDB do not restart when the option is off.
+
+**Configuration**
+*   **krateo-observability:** `clickstack.clickhouse.cluster.spec.settings.tls` and `clickstack.clickhouse.keeper.spec.settings.tls` (enabled, required, serverCertSecret, caBundle).
+*   **Collectors:** `config.clickhouseTls` switch moves ClickHouse exporters together; CA read from optional ConfigMap.
+*   **Backup/Rollups/Writer:** `clickhouse.tls` (enabled, port, mountPath, caConfigMap).
+*   **krateo-sse-proxy:** Own tls block.
+
+**Limitations**
+Do not enable `required` TLS while using `krateo-audit-worm` or HyperDX (clickstack subchart), as their connections are not yet moved by this option.
+
+**Chart Updates**
+*   `krateo-observability` 0.1.126
+*   `otel-collector-*` (daemonset, deployment, gateway, tailsampling)
+*   `krateo-store-backup` 0.1.8, `krateo-slo-rollup` 0.1.11, `krateo-portal-rollup` 0.1.6, `krateo-llm-usage-writer` 0.3.5, `krateo-sse-proxy` 0.1.41
+*   `krateo-audit-worm` 0.2.5
+
+**krateo-audit-worm 0.2.5**
+A sealing run now recognises its own seal by its own sealing time. `sealed_at` includes a random part below one millisecond. No restarts required; change is in the chart's ConfigMap script.
+
+**Documentation**
+See `docs/clickhouse-tls.md` for values, switching order, renewal, and coverage details.
+
+
 ## 3.1.203 — 2026-12-25
 
 ### Alerts
