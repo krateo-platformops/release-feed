@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1046](https://github.com/krateo-platformops/installer/releases/tag/0.3.1046) — 2026-12-25
+
+Updates keycloak-config-kog to 0.32.1; controllers restart once during update and downgrades below this version are refused.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.22.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.22.0) — 2026-12-25
 
 *   Upgrading while async operations are in flight may duplicate resources at the vendor. Ensure no resources carry `krateo.io/async-operation-id` before upgrading.

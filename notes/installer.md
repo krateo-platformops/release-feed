@@ -1,3 +1,8 @@
+## 0.3.1046 — 2026-12-25
+
+Updates keycloak-config-kog to 0.32.1; controllers restart once during update and downgrades below this version are refused.
+
+
 ## 0.3.1045 — 2026-12-25
 
 Updates `keycloak` and `keycloak-operator` charts from `0.16.0` to `0.17.0` (default server image `26.8.3-0.3.0`); the Keycloak pod will restart during upgrade, causing a brief sign-in interruption.
