@@ -1,3 +1,20 @@
+## 0.3.1054 — 2026-12-25
+
+## Changes
+
+- Updated 18 selfservice line components from 0.2.171 to 0.2.172.
+- Added `github-property-definitions` (0.2.172) as an opt-in component controlled by `features.githubPropertyDefinitions` (disabled by default).
+- New chart keys are declared in the values schema without defaults.
+
+## Compatibility
+
+Ensure the following versions are in use before upgrading:
+- `keycloak-config-kog`: 0.32.0 or later
+- `identity-lifecycle`: 0.22.0 or later
+- `core-provider`: 2.13.192 or later
+- Customer platforms on installer: 0.3.973 or later
+
+
 ## 0.3.1053 — 2026-12-25
 
 ### Identity Lifecycle Configuration

@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1054](https://github.com/krateo-platformops/installer/releases/tag/0.3.1054) — 2026-12-25
+
+- Updated 18 selfservice line components from 0.2.171 to 0.2.172.
+- Added `github-property-definitions` (0.2.172) as an opt-in component controlled by `features.githubPropertyDefinitions` (disabled by default).
+- New chart keys are declared in the values schema without defaults.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1053](https://github.com/krateo-platformops/installer/releases/tag/0.3.1053) — 2026-12-25
 
 - `componentValues.identity-lifecycle` now declares `userLifecycle` keys in the values schema.
