@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1047](https://github.com/krateo-platformops/installer/releases/tag/0.3.1047) — 2026-12-25
+
+- Updates `core-provider` and `core-provider-crds` from 2.13.192 to 2.13.194; expect a single restart of the core-provider and every composition controller during upgrade.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/helm-render-service 0.9.1](https://github.com/krateo-platformops/helm-render-service/releases/tag/0.9.1) — 2026-12-25
 
 *   Replaced `hack/preflight-refs.py` with the shared preflight-refs reusable workflow pinned at 3.13.0. This fixes issues where image references written as split keys, bare Docker Hub names, or digests were missed or read differently.

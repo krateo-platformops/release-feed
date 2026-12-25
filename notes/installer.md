@@ -1,3 +1,8 @@
+## 0.3.1047 — 2026-12-25
+
+- Updates `core-provider` and `core-provider-crds` from 2.13.192 to 2.13.194; expect a single restart of the core-provider and every composition controller during upgrade.
+
+
 ## 0.3.1046 — 2026-12-25
 
 Updates keycloak-config-kog to 0.32.1; controllers restart once during update and downgrades below this version are refused.
