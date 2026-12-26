@@ -1,3 +1,14 @@
+## v1.38.0 — 2026-12-26
+
+### Features
+
+*   `controller.Options` now includes `MinErrorRetryInterval` and `MaxErrorRetryInterval`. These options configure the wait time after an error. If unset, the wait remains between 1s and 60s.
+
+### Dependencies
+
+*   Updated `plumbing` to v1.153.0.
+
+
 ## v1.37.0 — 2026-12-25
 
 ### Error Handling and Observability

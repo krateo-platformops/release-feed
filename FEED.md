@@ -1,3 +1,12 @@
+### [krateo-platformops/provider-runtime v1.38.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.38.0) — 2026-12-26
+
+*   `controller.Options` now includes `MinErrorRetryInterval` and `MaxErrorRetryInterval`. These options configure the wait time after an error. If unset, the wait remains between 1s and 60s.
+*   Updated `plumbing` to v1.153.0.
+
+[full note](notes/provider-runtime.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.246](https://github.com/krateo-platformops/frontend/releases/tag/1.8.246) — 2026-12-26
 
 Update `frontend-crds` and `frontend` together before installing pages that use the new settings. Widget CRD descriptions are now truncated to 150 characters in `kubectl explain` to stay within Secret size limits; full text remains in schema files and Portal Builder.
