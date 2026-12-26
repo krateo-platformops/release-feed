@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.195](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.195) — 2026-12-26
+
+*   Compositions no longer remain stuck in `Ready=False/Creating` when an object is deleted externally and subsequently omitted from chart rendering (for example, due to a `lookup`). The controller now writes a new Helm revision without the object, allowing the composition to recover automatically.
+*   The controller now logs when objects are dropped because they were already gone: `Composition render dropped objects that were already gone; the release now records the change`.
+*   Updated composition controller plumbing to v1.152.0. Recreated objects now carry Helm ownership marks immediately, and transient API unavailability triggers a retry instead of causing the release to forget the object.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1066](https://github.com/krateo-platformops/installer/releases/tag/0.3.1066) — 2026-12-26
 
 *   Fresh installations no longer stall in a non-`Ready` state when `features.showback` is enabled. Previously, the `demo-pricing` component was installed automatically but failed to render without `priceSet` or `priceList` configuration.

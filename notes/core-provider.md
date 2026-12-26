@@ -1,3 +1,12 @@
+## 2.13.195 — 2026-12-26
+
+### Fixes
+
+*   Compositions no longer remain stuck in `Ready=False/Creating` when an object is deleted externally and subsequently omitted from chart rendering (for example, due to a `lookup`). The controller now writes a new Helm revision without the object, allowing the composition to recover automatically.
+*   The controller now logs when objects are dropped because they were already gone: `Composition render dropped objects that were already gone; the release now records the change`.
+*   Updated composition controller plumbing to v1.152.0. Recreated objects now carry Helm ownership marks immediately, and transient API unavailability triggers a retry instead of causing the release to forget the object.
+
+
 ## 2.13.194 — 2026-12-25
 
 ### Child Composition Deletion Safety
