@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1084](https://github.com/krateo-platformops/installer/releases/tag/0.3.1084) — 2026-12-26
+
+- Updated from 0.32.1 to 0.34.0, adding optional settings `keycloak.caSecretRef` and `auth.externalSecret.caProvider` (requires `oasgen-provider` 1.11.0 or later).
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.198](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.198) — 2026-12-26
 
 *   New compositions now reach `Ready` status immediately after creation instead of waiting for periodic reconciliation. Previously, under load (e.g., 2,000 compositions), this delay could reach ten minutes.

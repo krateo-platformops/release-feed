@@ -1,3 +1,10 @@
+## 0.3.1084 — 2026-12-26
+
+## Keycloak Config KOG Controllers
+
+- Updated from 0.32.1 to 0.34.0, adding optional settings `keycloak.caSecretRef` and `auth.externalSecret.caProvider` (requires `oasgen-provider` 1.11.0 or later).
+
+
 ## 0.3.1083 — 2026-12-26
 
 ### Configuration
