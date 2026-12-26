@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1073](https://github.com/krateo-platformops/installer/releases/tag/0.3.1073) — 2026-12-26
+
+The namespace for the portal's read role can now be set. The configuration path `componentValues.openstack-capabilities.portalVisibility` is declared with support for `enabled`, `namespace`, and `groups`. These fields are available without defaults.
+Component pins and schema validation have been updated to reflect this configuration.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/snowplow 1.12.100](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.100) — 2026-12-26
 
 **Secrets Recovery**

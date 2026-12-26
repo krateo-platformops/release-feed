@@ -1,3 +1,12 @@
+## 0.3.1073 — 2026-12-26
+
+### OpenStack Capabilities
+
+The namespace for the portal's read role can now be set. The configuration path `componentValues.openstack-capabilities.portalVisibility` is declared with support for `enabled`, `namespace`, and `groups`. These fields are available without defaults.
+
+Component pins and schema validation have been updated to reflect this configuration.
+
+
 ## 0.3.1072 — 2026-12-26
 
 ### Upgrade Reliability
