@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.207](https://github.com/krateo-platformops/observability/releases/tag/3.1.207) — 2026-12-26
+
+The `krateo-observability` chart is updated to version 0.1.130.
+**New Alert**
+*   `sre-krateo-composition-refused` (High, core): Fires when a composition chart is refused due to schema violations or rendering errors. It requires the log line `composition refused` to persist for 5 minutes within a 15-minute window.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/sse-proxy 1.11.2](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.11.2) — 2026-12-26
 
 *   Events stored late now reach the live stream via `GET /notifications`. Previously, rows stored seconds after newer ones due to batching were not always sent in order.

@@ -1,3 +1,28 @@
+## 3.1.207 — 2026-12-26
+
+## 3.1.207
+
+### Observability Chart Updates
+
+The `krateo-observability` chart is updated to version 0.1.130.
+
+**New Alert**
+*   `sre-krateo-composition-refused` (High, core): Fires when a composition chart is refused due to schema violations or rendering errors. It requires the log line `composition refused` to persist for 5 minutes within a 15-minute window.
+
+**Alert Logic Changes**
+*   `sre-krateo-composition-observe-failure`: Excludes events from compositions covered by the new `sre-krateo-composition-refused` alert to prevent duplication.
+*   `sre-audit-export-failing`: Now compares log lines per pod. A functioning replica no longer silences the alert for a failing pod.
+*   `sre-rbac-denied-burst`: Recognizes bare `403 Forbidden` errors at the start of a log line.
+*   `sre-job-failed`: Now reports Jobs that exceed their deadline.
+*   Foreign workload alerts: Descriptions now state the entry count if the exclusion list is long.
+
+**Counts**
+Default alerts: 65. Extended tier: 72. Total: 82.
+
+**Upgrade**
+No new values, tables, or restarts required. The new alert can be disabled via `defaultAlerts.disabled`.
+
+
 ## 3.1.206 — 2026-12-26
 
 ### Breaking
