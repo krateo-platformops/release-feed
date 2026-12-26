@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.211](https://github.com/krateo-platformops/observability/releases/tag/3.1.211) — 2026-12-26
+
+- Upgrading triggers one ClickHouse restart to configure new logins, even if security logs remain disabled.
+- Rolling back to an earlier release requires manual removal of three views if the security log table was ever enabled. Statements are in `docs/security-log-table.md`.
+A dedicated table for security logs is available, disabled by default (`securityLogs.enabled: false`). When enabled, the schema applier creates:
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1085](https://github.com/krateo-platformops/installer/releases/tag/0.3.1085) — 2026-12-26
 
 - Updates `krateo-keycloak-realm` to 0.33.2. Requires `keycloak-config-kog` 0.31.0 or later. If `stepUpLadder.realmFlow` is enabled, sign-in flows include eight additional steps and both flow bindings have changed.

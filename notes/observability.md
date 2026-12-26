@@ -1,3 +1,24 @@
+## 3.1.211 — 2026-12-26
+
+### Breaking
+- Upgrading triggers one ClickHouse restart to configure new logins, even if security logs remain disabled.
+- Rolling back to an earlier release requires manual removal of three views if the security log table was ever enabled. Statements are in `docs/security-log-table.md`.
+
+### Security Logs
+A dedicated table for security logs is available, disabled by default (`securityLogs.enabled: false`). When enabled, the schema applier creates:
+- Database `krateo_security` with table `krateo_security_logs` (includes `otel_logs` columns plus `Source` and `Class`).
+- Separate expiry settings: `global.otelRetention.securityLogDays` (default 732) and `securityLogOrdinaryDays` (default 366 for class B).
+- A check table `default.security_log_check` tracking expected sources.
+
+Three new logins are created: `security_writer` (INSERT), `security_reader` (SELECT), and `security_check` (internal check). `chart_ddl` gains rights to create these objects.
+
+### Audit Page
+Setting `auditPage.enabled: false` now removes the audit page's three views. Tables persist. Re-enabling restores views and fills missing data. Readers of `krateo_audit_page` must read `krateo_audit` first.
+
+### Configuration
+New values: `securityLogs.enabled`, `securityLogs.checkSeconds`, `securityLogs.sources`, `global.otelRetention.securityLogDays`, and `global.otelRetention.securityLogOrdinaryDays`. The chart refuses to render if the table is enabled without a source or if `schemaApplier.enabled` is false.
+
+
 ## 3.1.210 — 2026-12-26
 
 ### Increased Capacity for Foreign Workload Alerts
