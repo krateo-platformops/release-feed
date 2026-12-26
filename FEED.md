@@ -1,3 +1,13 @@
+### [krateo-platformops/snowplow 1.12.100](https://github.com/krateo-platformops/snowplow/releases/tag/1.12.100) — 2026-12-26
+
+**Secrets Recovery**
+Pods no longer require a restart if the initial Secrets LIST or WATCH fails. The in-memory Secrets cache now recovers automatically after the next successful list. During recovery, `/refreshes` and browser telemetry endpoints return 503 with `Retry-After`. `/health`, `/readyz`, and `/call` are unaffected. New metrics `snowplow_sign_in_unknown_total` and state `secrets_watch_broken` are available.
+**Logging Redaction**
+
+[full note](notes/snowplow.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1072](https://github.com/krateo-platformops/installer/releases/tag/0.3.1072) — 2026-12-26
 
 Updates no longer stop halfway through the post-upgrade hook process. Registering the definition, waiting for the CRD, and writing the Installer object now run as a single Kubernetes Job to completion without the helm client.

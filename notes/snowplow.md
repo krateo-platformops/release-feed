@@ -1,3 +1,28 @@
+## 1.12.100 — 2026-12-26
+
+### Operational Changes
+
+**Secrets Recovery**
+Pods no longer require a restart if the initial Secrets LIST or WATCH fails. The in-memory Secrets cache now recovers automatically after the next successful list. During recovery, `/refreshes` and browser telemetry endpoints return 503 with `Retry-After`. `/health`, `/readyz`, and `/call` are unaffected. New metrics `snowplow_sign_in_unknown_total` and state `secrets_watch_broken` are available.
+
+**Logging Redaction**
+API server text and request bodies are removed from all log outputs to reduce sensitivity. This affects debug lines, error messages, and client-go logs which now route through slog. Log parsers expecting raw API server responses or bodies may need adjustment.
+
+### Fixes
+
+**CSV Export**
+Plain negative numbers (e.g., `-1.5000`) in CSV exports no longer include a leading apostrophe. Spreadsheet applications now include these values in sums correctly.
+
+**Audit Records**
+Audit records for create operations now correctly read the object name from the YAML body within a bound. The code for `POST /convert`, which had no route, is removed.
+
+### Documentation and Dependencies
+
+- Audit trail documentation corrected to reflect actual record capacity.
+- Default resource claims regarding composition and user counts corrected.
+- plumbing v1.148.0
+
+
 ## 1.12.99 — 2026-12-24
 
 ### Breaking
