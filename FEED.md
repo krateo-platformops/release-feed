@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.115](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.115) — 2026-12-26
+
+*   Incident grouping now isolates workloads. A firing creates a new incident if the workload differs from open incidents, unless a shared cause is explicitly quoted in the root cause.
+*   Incidents opened by firings carry the `observability.krateo.io/workloads` annotation listing affected workloads (max 20).
+*   Workloads are identified by record labels (e.g., `service cart in namespace mobile` for spans/logs, `Pod cart-x in namespace mobile` for events).
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1061](https://github.com/krateo-platformops/installer/releases/tag/0.3.1061) — 2026-12-26
 
 - Updated `blueprint-render-service` to 0.9.1 and `openstack-capabilities` to 0.3.84; `blueprint-render-service` will restart once during upgrade.

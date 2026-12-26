@@ -1,3 +1,19 @@
+## 0.2.115 — 2026-12-26
+
+### Breaking
+
+*   Incident grouping now isolates workloads. A firing creates a new incident if the workload differs from open incidents, unless a shared cause is explicitly quoted in the root cause.
+
+### Changes
+
+*   Incidents opened by firings carry the `observability.krateo.io/workloads` annotation listing affected workloads (max 20).
+*   Workloads are identified by record labels (e.g., `service cart in namespace mobile` for spans/logs, `Pod cart-x in namespace mobile` for events).
+*   When a match is overruled due to workload differences, the new incident references the previous one via `observability.krateo.io/related-to`.
+*   Alerts report `Ready=False` and `Creating` from the first reconcile until HyperDX registers them.
+*   Comparison log lines now report a fixed verdict reason instead of model-generated text.
+*   Incidents lacking the workload annotation continue to be compared using the previous logic.
+
+
 ## 0.2.114 — 2026-12-24
 
 ### Breaking
