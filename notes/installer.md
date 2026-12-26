@@ -1,3 +1,13 @@
+## 0.3.1083 — 2026-12-26
+
+### Configuration
+*   Added optional `auditNamespaceSince` to `componentValues` for `audit-page`, `compositions-page`, `dashboard-page`, and `settings-page`. This field accepts a map from namespace to a UTC time and is used by later versions of the page charts.
+
+### Internal
+*   Updated `values.schema.json` to validate the new field.
+*   Added tests for `audit_namespace_since` declaration.
+
+
 ## 0.3.1082 — 2026-12-26
 
 ### Updates

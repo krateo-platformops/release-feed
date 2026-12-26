@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1083](https://github.com/krateo-platformops/installer/releases/tag/0.3.1083) — 2026-12-26
+
+*   Added optional `auditNamespaceSince` to `componentValues` for `audit-page`, `compositions-page`, `dashboard-page`, and `settings-page`. This field accepts a map from namespace to a UTC time and is used by later versions of the page charts.
+*   Updated `values.schema.json` to validate the new field.
+*   Added tests for `audit_namespace_since` declaration.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.197](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.197) — 2026-12-26
 
 Compositions now correctly delete managed objects even if their Helm release is missing. Previously, the controller assumed "no release" meant "nothing to uninstall," leaving objects behind.
