@@ -1,3 +1,8 @@
+## 0.3.1074 — 2026-12-26
+
+- Updated `krateo-sse-proxy` to version `0.1.43`.
+
+
 ## 0.3.1073 — 2026-12-26
 
 ### OpenStack Capabilities

@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1074](https://github.com/krateo-platformops/installer/releases/tag/0.3.1074) — 2026-12-26
+
+- Updated `krateo-sse-proxy` to version `0.1.43`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/provider-runtime v1.38.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.38.0) — 2026-12-26
 
 *   `controller.Options` now includes `MinErrorRetryInterval` and `MaxErrorRetryInterval`. These options configure the wait time after an error. If unset, the wait remains between 1s and 60s.
