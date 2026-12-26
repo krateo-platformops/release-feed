@@ -1,3 +1,8 @@
+## 0.3.1061 — 2026-12-26
+
+- Updated `blueprint-render-service` to 0.9.1 and `openstack-capabilities` to 0.3.84; `blueprint-render-service` will restart once during upgrade.
+
+
 ## 0.3.1060 — 2026-12-26
 
 ## Fixed
