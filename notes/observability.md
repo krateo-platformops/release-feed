@@ -1,3 +1,18 @@
+## 3.1.209 — 2026-12-26
+
+Health records now expire in new installations based on `global.otelRetention.healthDays` (default 400 days). The schema Job creates `cmp.health_records` with an expiry counted from `checked_at`.
+
+Existing tables are not altered automatically. If a table lacks expiry or differs from the expected value, the schema Job logs a warning starting with `schema: WARN table cmp.health_records:`. This message includes the current expiry, the expected value, and a manual SQL statement to align them. The schema Job logs this at every install and upgrade; the CronJob logs it once daily.
+
+### Configuration
+
+- `global.otelRetention.healthDays`: Accepts integers 1–36500.
+
+### Upgrade
+
+No login, grant, or ClickHouse setting changes are required.
+
+
 ## 3.1.208 — 2026-12-26
 
 ### Breaking

@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.209](https://github.com/krateo-platformops/observability/releases/tag/3.1.209) — 2026-12-26
+
+Health records now expire in new installations based on `global.otelRetention.healthDays` (default 400 days). The schema Job creates `cmp.health_records` with an expiry counted from `checked_at`.
+Existing tables are not altered automatically. If a table lacks expiry or differs from the expected value, the schema Job logs a warning starting with `schema: WARN table cmp.health_records:`. This message includes the current expiry, the expected value, and a manual SQL statement to align them. The schema Job logs this at every install and upgrade; the CronJob logs it once daily.
+- `global.otelRetention.healthDays`: Accepts integers 1–36500.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1075](https://github.com/krateo-platformops/installer/releases/tag/0.3.1075) — 2026-12-26
 
 - Updated `krateo-observability` dependency to version `0.1.130`.
