@@ -1,3 +1,15 @@
+## 2.13.198 — 2026-12-26
+
+## Changes
+
+*   New compositions now reach `Ready` status immediately after creation instead of waiting for periodic reconciliation. Previously, under load (e.g., 2,000 compositions), this delay could reach ten minutes.
+*   Self-healing repairs no longer reset the `Ready` condition during ongoing Helm operations. `Ready=False/HelmOperationInProgress` persists correctly across generations.
+*   Repeated repairs (5+ within an hour) now emit a `RepairedAgain` event, log `composition repaired again`, and increment the `composition_repeated_repairs_total` metric.
+*   Parent compositions now explicitly identify child compositions that cannot resolve themselves due to `TemplateRefused` or `ValuesSchemaViolation` errors.
+*   `ReleaseLost` event messages have been clarified.
+*   Updates `unstructured-runtime` to v1.51.4.
+
+
 ## 2.13.197 — 2026-12-26
 
 ### Composition Teardown and Cleanup Fixes

@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.198](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.198) — 2026-12-26
+
+*   New compositions now reach `Ready` status immediately after creation instead of waiting for periodic reconciliation. Previously, under load (e.g., 2,000 compositions), this delay could reach ten minutes.
+*   Self-healing repairs no longer reset the `Ready` condition during ongoing Helm operations. `Ready=False/HelmOperationInProgress` persists correctly across generations.
+*   Repeated repairs (5+ within an hour) now emit a `RepairedAgain` event, log `composition repaired again`, and increment the `composition_repeated_repairs_total` metric.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1083](https://github.com/krateo-platformops/installer/releases/tag/0.3.1083) — 2026-12-26
 
 *   Added optional `auditNamespaceSince` to `componentValues` for `audit-page`, `compositions-page`, `dashboard-page`, and `settings-page`. This field accepts a map from namespace to a UTC time and is used by later versions of the page charts.
