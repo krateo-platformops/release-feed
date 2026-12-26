@@ -1,3 +1,16 @@
+## 0.3.1065 — 2026-12-26
+
+### Breaking
+
+- Access to the ClickHouse tool now requires explicit named groups. If `clickhouse-mcp-server` is installed without configuration, the installer defaults to `adminsGroups` and `krateo:alert-provider` (if installed).
+- Custom configurations for `componentValues.agentgateway-policies.mcpServerSubjects.clickhouse-mcp-server.groups` are no longer merged. If you define this entry, you must list all desired groups explicitly.
+- Users requiring telemetry access for roles outside the defaults must update their configuration to include those groups.
+
+### Changes
+
+- The installer renders `krateo-withheld-report` instead of failing if no groups can be named for ClickHouse access.
+
+
 ## 0.3.1064 — 2026-12-26
 
 Updates `krateo-observability` to 0.1.128 and `krateo-certificate-probe` to 0.1.3.
