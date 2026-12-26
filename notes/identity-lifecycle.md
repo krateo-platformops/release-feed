@@ -1,3 +1,23 @@
+## 0.30.0 — 2026-12-26
+
+## Breaking
+
+*   Rollback is restricted: downgrading is only supported to 0.29.0.
+*   Upgrade requirement: The CRDs chart must be applied before deploying this version.
+
+## New Configuration
+
+*   `accessRequest.retention.undecidedAfter`: Configures expiration for undecided access requests (disabled by default).
+*   `userLifecycle.accountDeletion.afterAccessEnded`: Configures deletion delay for disabled accounts after access ends (disabled by default).
+
+## Changes
+
+*   **CRM:** Newsletter subscribers are persisted as `CRMSubscriber` objects and removed upon unsubscribe.
+*   **Consent:** Records now store the consent text.
+*   **Audit:** Records now include group membership changes (invitations, access requests), newsletter consent withdrawals, and export queue events. Updated to audit library v0.35.0.
+*   **GroupMembership:** Supports converting between group bare names and paths.
+
+
 ## 0.29.0 — 2026-12-25
 
 ### CRD and API Updates

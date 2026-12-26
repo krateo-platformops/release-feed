@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.30.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.30.0) — 2026-12-26
+
+*   Rollback is restricted: downgrading is only supported to 0.29.0.
+*   Upgrade requirement: The CRDs chart must be applied before deploying this version.
+*   `accessRequest.retention.undecidedAfter`: Configures expiration for undecided access requests (disabled by default).
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.323](https://github.com/krateo-platformops/portal/releases/tag/1.8.323) — 2026-12-26
 
 - The `audit-page` chart requires `frontend` version 1.8.246 or later.
