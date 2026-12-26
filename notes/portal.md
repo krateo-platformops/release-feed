@@ -1,3 +1,15 @@
+## 1.8.324 — 2026-12-26
+
+## Changes
+
+*   Added RBAC templates for group managers and updated page reader permissions in the groups-page helm chart.
+*   Updated onboarding gate and state templates.
+*   Modified blueprint new version failure alert configuration.
+*   Added test scripts for group managers and composition definition review.
+*   Updated blueprint gating, onboarding, and composition status test scripts.
+*   Updated CI linting workflow and blueprint key fixtures.
+
+
 ## 1.8.323 — 2026-12-26
 
 ### Breaking Changes

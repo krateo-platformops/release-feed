@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.324](https://github.com/krateo-platformops/portal/releases/tag/1.8.324) — 2026-12-26
+
+*   Added RBAC templates for group managers and updated page reader permissions in the groups-page helm chart.
+*   Updated onboarding gate and state templates.
+*   Modified blueprint new version failure alert configuration.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.211](https://github.com/krateo-platformops/observability/releases/tag/3.1.211) — 2026-12-26
 
 - Upgrading triggers one ClickHouse restart to configure new logins, even if security logs remain disabled.
