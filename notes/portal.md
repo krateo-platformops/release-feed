@@ -1,3 +1,22 @@
+## 1.8.323 — 2026-12-26
+
+### Breaking Changes
+
+- The `audit-page` chart requires `frontend` version 1.8.246 or later.
+
+### Audit Data Freshness
+
+Audit pages now display how recently the displayed records were read. This applies even when no records are found for the selected period. A descriptive sentence has been added under the page title to clarify the list contents.
+
+### Configuration
+
+The following charts now support an optional `auditNamespaceSince` value to filter audit records by namespace age. The default value is empty.
+- audit-page
+- compositions-page
+- dashboard-page
+- settings-page
+
+
 ## 1.8.322 — 2026-12-26
 
 ### Breaking

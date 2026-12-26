@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.323](https://github.com/krateo-platformops/portal/releases/tag/1.8.323) — 2026-12-26
+
+- The `audit-page` chart requires `frontend` version 1.8.246 or later.
+Audit pages now display how recently the displayed records were read. This applies even when no records are found for the selected period. A descriptive sentence has been added under the page title to clarify the list contents.
+The following charts now support an optional `auditNamespaceSince` value to filter audit records by namespace age. The default value is empty.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1077](https://github.com/krateo-platformops/installer/releases/tag/0.3.1077) — 2026-12-26
 
 *   The Service Desk Zendesk address no longer has a preset value. Enabling the Service Desk now requires setting the address explicitly. Existing installations retain the address on their Installer object.
