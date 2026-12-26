@@ -1,3 +1,9 @@
+## 0.3.1082 — 2026-12-26
+
+### Updates
+*   Updated `portal-agents` and 19 page charts to version `1.8.322`. New optional settings: `tenancy.word`, `onboarding.recordsNamespace`, and `sandboxValuesNamespace`.
+
+
 ## 0.3.1081 — 2026-12-26
 
 ### Changes

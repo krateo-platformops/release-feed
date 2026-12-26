@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1082](https://github.com/krateo-platformops/installer/releases/tag/0.3.1082) — 2026-12-26
+
+*   Updated `portal-agents` and 19 page charts to version `1.8.322`. New optional settings: `tenancy.word`, `onboarding.recordsNamespace`, and `sandboxValuesNamespace`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1081](https://github.com/krateo-platformops/installer/releases/tag/0.3.1081) — 2026-12-26
 
 - Updated the portal chart to version 1.8.322.
