@@ -1,3 +1,18 @@
+## 3.1.210 — 2026-12-26
+
+### Increased Capacity for Foreign Workload Alerts
+
+Entries in `defaultAlerts.foreignWorkloads` sharing the same `name` and `exceptName` now share a single condition term with namespace patterns joined by `|`. This allows several hundred entries (e.g., 532) before hitting HyperDX's 10,000-character condition limit, compared to approximately 20 previously.
+
+Patterns containing `(?` or `\Q` remain separate terms.
+
+**Validation**
+The chart fails rendering if condition lengths exceed 9,000 characters for list decisions or 10,000 for other conditions. The error message identifies the specific alert.
+
+**Upgrade Behavior**
+Alert conditions change text where entries are joined. Alert-provider writes these to HyperDX once. From alert-provider 0.2.114 on, existing open incidents belong to the previous condition; the next firing opens a new incident marked as related.
+
+
 ## 3.1.209 — 2026-12-26
 
 Health records now expire in new installations based on `global.otelRetention.healthDays` (default 400 days). The schema Job creates `cmp.health_records` with an expiry counted from `checked_at`.

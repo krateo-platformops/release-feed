@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.210](https://github.com/krateo-platformops/observability/releases/tag/3.1.210) — 2026-12-26
+
+Entries in `defaultAlerts.foreignWorkloads` sharing the same `name` and `exceptName` now share a single condition term with namespace patterns joined by `|`. This allows several hundred entries (e.g., 532) before hitting HyperDX's 10,000-character condition limit, compared to approximately 20 previously.
+Patterns containing `(?` or `\Q` remain separate terms.
+**Validation**
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.30.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.30.0) — 2026-12-26
 
 *   Rollback is restricted: downgrading is only supported to 0.29.0.
