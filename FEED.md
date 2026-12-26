@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.25.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.25.0) — 2026-12-26
+
+*   **Paginated GET walks:** The `get` verb now supports a `pagination` block, allowing the controller to walk paginated responses to the end. Two new ready reasons indicate collection status: `PaginationPageUnreadable` and `PaginationIncompleteAtMaxPages`.
+*   **Unverifiable deletions:** Delete verbs now accept `absenceNotObservable`. This releases finalizers based on the delete response (2xx) when vendors cannot confirm object absence via GET (e.g., Nova quota sets). This field is mutually exclusive with other absence signals.
+*   **Controller hang on RBAC deletion:** Generated controllers no longer remain unready indefinitely if their rendered RBAC is deleted. The system now detects the missing RBAC and triggers redeployment. Previously, the controller stayed unready because the digest matched the render despite the resource missing.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.199](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.199) — 2026-12-26
 
 *   Composition status now identifies specific fields refused by a chart's `values.schema.json`. When `ChartRenderable=False/ValuesSchemaViolation`, `status.refusedValues` lists up to 20 field paths and faults. This allows UI forms to mark specific configuration errors.

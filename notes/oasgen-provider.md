@@ -1,3 +1,19 @@
+## 1.25.0 — 2026-12-26
+
+## Features
+
+*   **Paginated GET walks:** The `get` verb now supports a `pagination` block, allowing the controller to walk paginated responses to the end. Two new ready reasons indicate collection status: `PaginationPageUnreadable` and `PaginationIncompleteAtMaxPages`.
+*   **Unverifiable deletions:** Delete verbs now accept `absenceNotObservable`. This releases finalizers based on the delete response (2xx) when vendors cannot confirm object absence via GET (e.g., Nova quota sets). This field is mutually exclusive with other absence signals.
+
+## Fixes
+
+*   **Controller hang on RBAC deletion:** Generated controllers no longer remain unready indefinitely if their rendered RBAC is deleted. The system now detects the missing RBAC and triggers redeployment. Previously, the controller stayed unready because the digest matched the render despite the resource missing.
+
+## Documentation
+
+*   Corrected release dates for versions 1.23.0 and 1.24.0 in the changelog.
+
+
 ## 1.24.0 — 2026-12-26
 
 ### Fixes
