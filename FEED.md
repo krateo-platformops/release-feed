@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1078](https://github.com/krateo-platformops/installer/releases/tag/0.3.1078) — 2026-12-26
+
+- Update frontend, frontend-crd, and builder-gate to version 1.8.246.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.210](https://github.com/krateo-platformops/observability/releases/tag/3.1.210) — 2026-12-26
 
 Entries in `defaultAlerts.foreignWorkloads` sharing the same `name` and `exceptName` now share a single condition term with namespace patterns joined by `|`. This allows several hundred entries (e.g., 532) before hitting HyperDX's 10,000-character condition limit, compared to approximately 20 previously.

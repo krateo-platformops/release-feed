@@ -1,3 +1,8 @@
+## 0.3.1078 — 2026-12-26
+
+- Update frontend, frontend-crd, and builder-gate to version 1.8.246.
+
+
 ## 0.3.1077 — 2026-12-26
 
 ### Breaking
