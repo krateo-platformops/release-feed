@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1066](https://github.com/krateo-platformops/installer/releases/tag/0.3.1066) — 2026-12-26
+
+*   Fresh installations no longer stall in a non-`Ready` state when `features.showback` is enabled. Previously, the `demo-pricing` component was installed automatically but failed to render without `priceSet` or `priceList` configuration.
+*   The `demo-pricing` component is now installed only when `componentValues.demo-pricing` includes a `priceSet` or `priceList` and `componentValues.showback.compositionShowback.enabled` is true.
+*   If installation is withheld due to missing configuration, `krateo-withheld-report` identifies the missing setting.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.245](https://github.com/krateo-platformops/frontend/releases/tag/1.8.245) — 2026-12-26
 
 *   Fixed an issue where actions triggered from forms in a drawer or dialog failed with "This action needs a value that isn't here". This occurred when the action path required page address parameters (e.g., `/${id}/people`). Forms in overlays are mounted beside the page route, and while data reads already accessed the page's address parameters, actions did not. Actions now correctly read the same page parameters as reads.

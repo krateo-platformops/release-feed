@@ -1,3 +1,17 @@
+## 0.3.1066 — 2026-12-26
+
+### Fixed
+
+*   Fresh installations no longer stall in a non-`Ready` state when `features.showback` is enabled. Previously, the `demo-pricing` component was installed automatically but failed to render without `priceSet` or `priceList` configuration.
+*   The `demo-pricing` component is now installed only when `componentValues.demo-pricing` includes a `priceSet` or `priceList` and `componentValues.showback.compositionShowback.enabled` is true.
+*   If installation is withheld due to missing configuration, `krateo-withheld-report` identifies the missing setting.
+*   Existing `demo-pricing` installations are not removed by this logic change.
+
+### Documentation
+
+*   Clarified `demo-pricing` configuration requirements in `docs/configuration.md`.
+
+
 ## 0.3.1065 — 2026-12-26
 
 ### Breaking
