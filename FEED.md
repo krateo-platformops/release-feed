@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1071](https://github.com/krateo-platformops/installer/releases/tag/0.3.1071) — 2026-12-26
+
+The release workflow now requires tag messages to include specific paragraphs ("For whoever updates" and "Way back"). These sections appear at the top of the release text. The release job fails if these sections are missing from the tag. Existing releases are not changed.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1070](https://github.com/krateo-platformops/installer/releases/tag/0.3.1070) — 2026-12-26
 
 - Updated `krateo-capability-roles` to 0.13.0.
