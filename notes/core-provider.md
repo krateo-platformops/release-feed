@@ -1,3 +1,26 @@
+## 2.13.196 — 2026-12-26
+
+### Error Message Uniformity
+
+Error messages displayed when a composition's chart refuses values are now shorter and uniform across conditions, events, logs, and traces. The `ChartRenderable`, `Ready`, and `Synced` conditions now specify the location and kind of fault.
+
+*   **Chart failures:** Errors indicating a `fail` or `required` condition now include the specific file and line number (e.g., `<chart>/templates/<file>.yaml:<line>`).
+*   **Schema validation:** Errors regarding `values.schema.json` indicate that values do not satisfy the schema.
+*   **Connectivity:** Chart-inspector connectivity issues (timeout, refused connection, missing host) retain their specific descriptions.
+
+### New Configuration
+
+Chart authors can now configure custom error sentences for specific charts via the `errorTexts.checkedCharts` list.
+
+*   Entries must specify a chart OCI URL and version range (ending with `<=`, `<`, or `=`).
+*   The list is empty by default.
+*   Changes to this configuration apply without a controller restart (approximately 30 seconds).
+
+### Compatibility
+
+During an update, if an older chart-inspector does not announce the `public-errors` capability, the controller will not pass custom error text from that inspector.
+
+
 ## 2.13.195 — 2026-12-26
 
 ### Fixes

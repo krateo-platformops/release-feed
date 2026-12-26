@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.196](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.196) — 2026-12-26
+
+Error messages displayed when a composition's chart refuses values are now shorter and uniform across conditions, events, logs, and traces. The `ChartRenderable`, `Ready`, and `Synced` conditions now specify the location and kind of fault.
+*   **Chart failures:** Errors indicating a `fail` or `required` condition now include the specific file and line number (e.g., `<chart>/templates/<file>.yaml:<line>`).
+*   **Schema validation:** Errors regarding `values.schema.json` indicate that values do not satisfy the schema.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1078](https://github.com/krateo-platformops/installer/releases/tag/0.3.1078) — 2026-12-26
 
 - Update frontend, frontend-crd, and builder-gate to version 1.8.246.
