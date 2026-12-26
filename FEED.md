@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1068](https://github.com/krateo-platformops/installer/releases/tag/0.3.1068) — 2026-12-26
+
+- Updated `krateo-postgres-backup-check` to 0.1.3, which now allows `apiServerEgress` port or cilium traffic without requiring CIDRs.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/sse-proxy 1.12.0](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.12.0) — 2026-12-26
 
 The `GET /events` endpoint now accepts two optional query parameters:

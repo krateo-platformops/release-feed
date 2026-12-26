@@ -1,3 +1,8 @@
+## 0.3.1068 — 2026-12-26
+
+- Updated `krateo-postgres-backup-check` to 0.1.3, which now allows `apiServerEgress` port or cilium traffic without requiring CIDRs.
+
+
 ## 0.3.1067 — 2026-12-26
 
 Updates OpenTelemetry collectors to retain data longer during ClickHouse unavailability. ClickHouse table creation is now handled by `krateo-observability` v0.1.122 or later; no configuration changes are required.
