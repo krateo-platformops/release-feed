@@ -1,3 +1,36 @@
+## 1.8.246 — 2026-12-26
+
+### Important for Administrators
+
+Update `frontend-crds` and `frontend` together before installing pages that use the new settings. Widget CRD descriptions are now truncated to 150 characters in `kubectl explain` to stay within Secret size limits; full text remains in schema files and Portal Builder.
+
+### User Improvements
+
+**Forms and Actions**
+- Edit forms now send only changed fields as patches. If a conflict is detected (another change occurred meanwhile), the save fails safely.
+- Empty fields or groups are removed during edits; create forms preserve defaults for partly filled groups.
+- Validation errors appear immediately with guidance on correct formats.
+- Actions verify object names and namespaces before sending requests.
+- Misconfigured multi-step buttons display clear error messages.
+- Confirmation timeouts are reported explicitly if the wait never completes.
+
+**Navigation and Display**
+- Changes made within five seconds appear instantly without refresh.
+- Filters and date range changes preserve the open tab.
+- Keyboard navigation supports ellipsis and drop-down menus.
+- Breadcrumbs now describe portal pages and actions in words.
+- Tooltips are readable under dark themes; large counts use thousands separators.
+- Long names in the left menu wrap correctly.
+
+**Sign-in**
+- Pages offer a retry option if no sign-in method is available.
+- Verification dialogs remain open if the browser blocks the popup window.
+
+### New Settings for Page Authors
+
+Optional settings added: `onConflict`, `ops[].await`, `confirmation.fields`, `note`, `okDisabledReason`, alert `tone`, `hideWhenEmpty` (Card, Flex, Row, Collapse, Paragraph), `secondaryLines` (tables), `detail` (list sub-line), and per-point tooltip texts on line charts.
+
+
 ## 1.8.245 — 2026-12-26
 
 ## 1.8.245

@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.246](https://github.com/krateo-platformops/frontend/releases/tag/1.8.246) — 2026-12-26
+
+Update `frontend-crds` and `frontend` together before installing pages that use the new settings. Widget CRD descriptions are now truncated to 150 characters in `kubectl explain` to stay within Secret size limits; full text remains in schema files and Portal Builder.
+**Forms and Actions**
+- Edit forms now send only changed fields as patches. If a conflict is detected (another change occurred meanwhile), the save fails safely.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.322](https://github.com/krateo-platformops/portal/releases/tag/1.8.322) — 2026-12-26
 
 *   Compositions page requires `frontend` and `frontend-crds` 1.8.243, and `snowplow` 1.12.99.
