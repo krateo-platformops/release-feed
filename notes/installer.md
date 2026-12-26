@@ -1,3 +1,10 @@
+## 0.3.1060 — 2026-12-26
+
+## Fixed
+
+*   The weekly `restore-check` test no longer times out when the installer manages `cloudnative-pg`. Previously, the network policy restricted the database operator to the `cnpg-system` namespace, but the installer runs `cloudnative-pg` in the `platform` namespace. The `componentValues.restore-check.networkPolicy.keycloak.operator.namespace` value is now automatically populated with the correct namespace when unset and the installer's `cloudnative-pg` is enabled. Explicitly set values take precedence.
+
+
 ## 0.3.1059 — 2026-12-26
 
 ### Showback ClickHouse Authentication

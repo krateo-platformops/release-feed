@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1060](https://github.com/krateo-platformops/installer/releases/tag/0.3.1060) — 2026-12-26
+
+*   The weekly `restore-check` test no longer times out when the installer manages `cloudnative-pg`. Previously, the network policy restricted the database operator to the `cnpg-system` namespace, but the installer runs `cloudnative-pg` in the `platform` namespace. The `componentValues.restore-check.networkPolicy.keycloak.operator.namespace` value is now automatically populated with the correct namespace when unset and the installer's `cloudnative-pg` is enabled. Explicitly set values take precedence.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1059](https://github.com/krateo-platformops/installer/releases/tag/0.3.1059) — 2026-12-26
 
 Fixed a crash-loop affecting new installations when `features.showback` is enabled without explicit ClickHouse login credentials.
