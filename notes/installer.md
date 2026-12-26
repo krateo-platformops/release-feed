@@ -1,3 +1,10 @@
+## 0.3.1067 — 2026-12-26
+
+Updates OpenTelemetry collectors to retain data longer during ClickHouse unavailability. ClickHouse table creation is now handled by `krateo-observability` v0.1.122 or later; no configuration changes are required.
+
+*   Bumps `otel-collector-deployment` (0.3.34 → 0.3.38), `otel-collector-daemonset` (0.1.62 → 0.1.69), `otel-collector-gateway` (0.1.6 → 0.1.10), and `otel-collector-tailsampling` (0.1.27 → 0.1.31).
+
+
 ## 0.3.1066 — 2026-12-26
 
 ### Fixed

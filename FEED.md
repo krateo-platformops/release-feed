@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1067](https://github.com/krateo-platformops/installer/releases/tag/0.3.1067) — 2026-12-26
+
+Updates OpenTelemetry collectors to retain data longer during ClickHouse unavailability. ClickHouse table creation is now handled by `krateo-observability` v0.1.122 or later; no configuration changes are required.
+*   Bumps `otel-collector-deployment` (0.3.34 → 0.3.38), `otel-collector-daemonset` (0.1.62 → 0.1.69), `otel-collector-gateway` (0.1.6 → 0.1.10), and `otel-collector-tailsampling` (0.1.27 → 0.1.31).
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.195](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.195) — 2026-12-26
 
 *   Compositions no longer remain stuck in `Ready=False/Creating` when an object is deleted externally and subsequently omitted from chart rendering (for example, due to a `lookup`). The controller now writes a new Helm revision without the object, allowing the composition to recover automatically.
