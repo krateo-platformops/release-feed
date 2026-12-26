@@ -1,3 +1,12 @@
+### [krateo-platformops/frontend 1.8.245](https://github.com/krateo-platformops/frontend/releases/tag/1.8.245) — 2026-12-26
+
+*   Fixed an issue where actions triggered from forms in a drawer or dialog failed with "This action needs a value that isn't here". This occurred when the action path required page address parameters (e.g., `/${id}/people`). Forms in overlays are mounted beside the page route, and while data reads already accessed the page's address parameters, actions did not. Actions now correctly read the same page parameters as reads.
+*   Added end-to-end tests covering drawer and dialog scenarios for POST and PATCH actions, including navigation changes while the shell remains mounted.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1065](https://github.com/krateo-platformops/installer/releases/tag/0.3.1065) — 2026-12-26
 
 - Access to the ClickHouse tool now requires explicit named groups. If `clickhouse-mcp-server` is installed without configuration, the installer defaults to `adminsGroups` and `krateo:alert-provider` (if installed).

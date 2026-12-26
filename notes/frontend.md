@@ -1,3 +1,11 @@
+## 1.8.245 — 2026-12-26
+
+## 1.8.245
+
+*   Fixed an issue where actions triggered from forms in a drawer or dialog failed with "This action needs a value that isn't here". This occurred when the action path required page address parameters (e.g., `/${id}/people`). Forms in overlays are mounted beside the page route, and while data reads already accessed the page's address parameters, actions did not. Actions now correctly read the same page parameters as reads.
+*   Added end-to-end tests covering drawer and dialog scenarios for POST and PATCH actions, including navigation changes while the shell remains mounted.
+
+
 ## 1.8.244 — 2026-12-25
 
 ### Breaking
