@@ -1,3 +1,12 @@
+## 0.3.1056 — 2026-12-26
+
+## OpenStack Capabilities and Namespace Management
+
+*   Updated `openstack-capabilities` dependency from 0.3.76 to 0.3.83. The values schema is unchanged; no component value updates are required.
+*   When `features.openstack` is enabled, the installer now automatically creates the `openstack-system` namespace. This namespace is labeled with `helm.sh/resource-policy: keep`. Existing namespaces not managed by this release are left unchanged.
+*   The `approve-compute-tier` capability and associated ClusterRole have been added. Setting or changing the compute-tier approval annotation now requires this permission.
+
+
 ## 0.3.1055 — 2026-12-25
 
 ### Breaking

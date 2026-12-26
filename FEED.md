@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1056](https://github.com/krateo-platformops/installer/releases/tag/0.3.1056) — 2026-12-26
+
+*   Updated `openstack-capabilities` dependency from 0.3.76 to 0.3.83. The values schema is unchanged; no component value updates are required.
+*   When `features.openstack` is enabled, the installer now automatically creates the `openstack-system` namespace. This namespace is labeled with `helm.sh/resource-policy: keep`. Existing namespaces not managed by this release are left unchanged.
+*   The `approve-compute-tier` capability and associated ClusterRole have been added. Setting or changing the compute-tier approval annotation now requires this permission.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/provider-runtime v1.37.0](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.37.0) — 2026-12-25
 
 Error messages are now uniform across conditions, events, logs, spans, error hooks, and returned errors. Kubernetes API errors display their code and reason; other errors show the Go type of the innermost error. Programmatic error handling using `errors.Is`, `errors.As`, and Kubernetes predicates works as before.
