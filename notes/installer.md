@@ -1,3 +1,8 @@
+## 0.3.1070 — 2026-12-26
+
+- Updated `krateo-capability-roles` to 0.13.0.
+
+
 ## 0.3.1069 — 2026-12-26
 
 ### Breaking

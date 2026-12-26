@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1070](https://github.com/krateo-platformops/installer/releases/tag/0.3.1070) — 2026-12-26
+
+- Updated `krateo-capability-roles` to 0.13.0.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1069](https://github.com/krateo-platformops/installer/releases/tag/0.3.1069) — 2026-12-26
 
 - Updated selfservice line to 0.2.173; the default OpenStack version for customer platforms moves from 0.3.77 to 0.3.82. Set `componentValues.child-platform-profile.childKrateo.openstack.version` to remain on 0.3.77.
