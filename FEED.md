@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1081](https://github.com/krateo-platformops/installer/releases/tag/0.3.1081) — 2026-12-26
+
+- Updated the portal chart to version 1.8.322.
+- The marketplace list is now maintained as a platform copy, populated by a Job and refreshed by a CronJob.
+- Added the `marketplace.blueprintsServerUrl` setting to configure the marketplace mirror endpoint.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1080](https://github.com/krateo-platformops/installer/releases/tag/0.3.1080) — 2026-12-26
 
 - Installations with the Audit page now record changes made in the portal by default. To disable this, set `componentValues.snowplow.env.OTEL_LOGS_ENABLED: "false"`. Existing configurations are preserved.

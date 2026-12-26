@@ -1,3 +1,12 @@
+## 0.3.1081 — 2026-12-26
+
+### Changes
+
+- Updated the portal chart to version 1.8.322.
+- The marketplace list is now maintained as a platform copy, populated by a Job and refreshed by a CronJob.
+- Added the `marketplace.blueprintsServerUrl` setting to configure the marketplace mirror endpoint.
+
+
 ## 0.3.1080 — 2026-12-26
 
 ### Breaking
