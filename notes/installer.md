@@ -1,3 +1,14 @@
+## 0.3.1072 — 2026-12-26
+
+### Upgrade Reliability
+
+Updates no longer stop halfway through the post-upgrade hook process. Registering the definition, waiting for the CRD, and writing the Installer object now run as a single Kubernetes Job to completion without the helm client.
+
+If the upgrade job fails while running, the Installer object will carry the annotation `krateo.io/update-unfinished`.
+
+Documentation regarding upgrade rollback and usage has been updated to reflect these changes.
+
+
 ## 0.3.1071 — 2026-12-26
 
 ### Release Workflow

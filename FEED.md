@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1072](https://github.com/krateo-platformops/installer/releases/tag/0.3.1072) — 2026-12-26
+
+Updates no longer stop halfway through the post-upgrade hook process. Registering the definition, waiting for the CRD, and writing the Installer object now run as a single Kubernetes Job to completion without the helm client.
+If the upgrade job fails while running, the Installer object will carry the annotation `krateo.io/update-unfinished`.
+Documentation regarding upgrade rollback and usage has been updated to reflect these changes.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1071](https://github.com/krateo-platformops/installer/releases/tag/0.3.1071) — 2026-12-26
 
 The release workflow now requires tag messages to include specific paragraphs ("For whoever updates" and "Way back"). These sections appear at the top of the release text. The release job fails if these sections are missing from the tag. Existing releases are not changed.
