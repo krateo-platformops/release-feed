@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.208](https://github.com/krateo-platformops/observability/releases/tag/3.1.208) — 2026-12-26
+
+- `krateo-llm-usage-writer` 0.4.0 requires updating `auth.readers` in values to include metrics `llm_cost_usd` and `llm_live_session_seconds`. The list is replaced entirely; existing entries must be retained.
+- `krateo-llm-usage-writer` `concurrencyPolicy` now accepts `Forbid` only.
+- `krateo-observability` 0.1.131 adds two default alerts: `sre-llm-usage-not-accepted` (High) and `sre-llm-usage-record-refused` (Medium). Both rely on fixed log lines from `krateo-llm-usage-writer` 0.4.0.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1073](https://github.com/krateo-platformops/installer/releases/tag/0.3.1073) — 2026-12-26
 
 The namespace for the portal's read role can now be set. The configuration path `componentValues.openstack-capabilities.portalVisibility` is declared with support for `enabled`, `namespace`, and `groups`. These fields are available without defaults.

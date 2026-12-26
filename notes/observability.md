@@ -1,3 +1,17 @@
+## 3.1.208 — 2026-12-26
+
+### Breaking
+
+- `krateo-llm-usage-writer` 0.4.0 requires updating `auth.readers` in values to include metrics `llm_cost_usd` and `llm_live_session_seconds`. The list is replaced entirely; existing entries must be retained.
+- `krateo-llm-usage-writer` `concurrencyPolicy` now accepts `Forbid` only.
+
+### Changes
+
+- `krateo-observability` 0.1.131 adds two default alerts: `sre-llm-usage-not-accepted` (High) and `sre-llm-usage-record-refused` (Medium). Both rely on fixed log lines from `krateo-llm-usage-writer` 0.4.0.
+- `krateo-llm-usage-writer` 0.4.0 now compares older usage blocks (up to 32 hours) with showback sums and sends missing records. Current windows are sent first.
+- `krateo-sse-proxy` 0.1.43 uses image 1.11.2. Events stored up to 30 seconds older than the newest event now reach the `/notifications` live stream. Pods restart on upgrade.
+
+
 ## 3.1.207 — 2026-12-26
 
 ## 3.1.207
