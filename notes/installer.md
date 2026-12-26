@@ -1,3 +1,10 @@
+## 0.3.1069 — 2026-12-26
+
+### Breaking
+
+- Updated selfservice line to 0.2.173; the default OpenStack version for customer platforms moves from 0.3.77 to 0.3.82. Set `componentValues.child-platform-profile.childKrateo.openstack.version` to remain on 0.3.77.
+
+
 ## 0.3.1068 — 2026-12-26
 
 - Updated `krateo-postgres-backup-check` to 0.1.3, which now allows `apiServerEgress` port or cilium traffic without requiring CIDRs.
