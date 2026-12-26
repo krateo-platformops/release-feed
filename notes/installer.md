@@ -1,3 +1,20 @@
+## 0.3.1057 — 2026-12-26
+
+### Breaking
+
+*   `github-provider-kog` and `github-provider-kog-config` 0.27.0 refuse property names or values that GitHub cannot store immediately. Configurations using invalid properties will now fail validation.
+
+### Features
+
+*   Components with `multiInstance: true` support extra named instances via `componentInstances.<component>[]`. Each instance creates a separate composition and Helm release (`<component>-<name>`) isolated to its own values.
+*   `git-provider-token` and `github-provider-kog-config` support named instances.
+*   Documentation examples setting features must now list them in `valuesOwnedFeatures`, enforced by a new check.
+
+### Dependencies
+
+*   `github-provider-kog` and `github-provider-kog-config` 0.26.0 -> 0.27.0.
+
+
 ## 0.3.1056 — 2026-12-26
 
 ## OpenStack Capabilities and Namespace Management

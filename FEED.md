@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1057](https://github.com/krateo-platformops/installer/releases/tag/0.3.1057) — 2026-12-26
+
+*   `github-provider-kog` and `github-provider-kog-config` 0.27.0 refuse property names or values that GitHub cannot store immediately. Configurations using invalid properties will now fail validation.
+*   Components with `multiInstance: true` support extra named instances via `componentInstances.<component>[]`. Each instance creates a separate composition and Helm release (`<component>-<name>`) isolated to its own values.
+*   `git-provider-token` and `github-provider-kog-config` support named instances.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.205](https://github.com/krateo-platformops/observability/releases/tag/3.1.205) — 2026-12-26
 
 - Gateway log fields now enforce length limits (e.g., 128–1024 bytes); excess data is truncated with `...TRUNCATED`.
