@@ -1,3 +1,18 @@
+## 0.3.1058 — 2026-12-26
+
+## 0.3.1058
+
+### Access Request Email Redirects
+
+When access requests are enabled, the installer now automatically configures `identity-lifecycle` access request emails to redirect users to the portal's sign-in page after setting a password. This occurs without extra settings if both `accessRequest.email.clientId` and `.redirectUri` are unset.
+
+This behavior requires:
+*   `krateo-keycloak-realm` version 0.10.0 or later.
+*   The portal's HTTPS address listed as an origin in `parentClient.redirectUris`.
+
+If these conditions are not met, the installer skips configuration and `krateo-withheld-report` provides the reason.
+
+
 ## 0.3.1057 — 2026-12-26
 
 ### Breaking

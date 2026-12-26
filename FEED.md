@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1058](https://github.com/krateo-platformops/installer/releases/tag/0.3.1058) — 2026-12-26
+
+When access requests are enabled, the installer now automatically configures `identity-lifecycle` access request emails to redirect users to the portal's sign-in page after setting a password. This occurs without extra settings if both `accessRequest.email.clientId` and `.redirectUri` are unset.
+This behavior requires:
+*   `krateo-keycloak-realm` version 0.10.0 or later.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1057](https://github.com/krateo-platformops/installer/releases/tag/0.3.1057) — 2026-12-26
 
 *   `github-provider-kog` and `github-provider-kog-config` 0.27.0 refuse property names or values that GitHub cannot store immediately. Configurations using invalid properties will now fail validation.
