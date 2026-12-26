@@ -1,3 +1,8 @@
+## 0.3.1063 — 2026-12-26
+
+- Updated `alert-provider` and `alert-provider-crds` from 0.2.114 to 0.2.115; alerts now join open incidents only if the same program is affected or a common cause is named.
+
+
 ## 0.3.1062 — 2026-12-26
 
 ### Keycloak Route Naming

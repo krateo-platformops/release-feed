@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1063](https://github.com/krateo-platformops/installer/releases/tag/0.3.1063) — 2026-12-26
+
+- Updated `alert-provider` and `alert-provider-crds` from 0.2.114 to 0.2.115; alerts now join open incidents only if the same program is affected or a common cause is named.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1062](https://github.com/krateo-platformops/installer/releases/tag/0.3.1062) — 2026-12-26
 
 The Keycloak OpenShift Route name now aligns with the hostname Keycloak uses when `exposure.hosts.keycloak` is not explicitly set. This applies to `exposure.type: Gateway` in host mode.
