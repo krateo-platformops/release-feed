@@ -1,3 +1,14 @@
+## 0.3.1059 — 2026-12-26
+
+### Showback ClickHouse Authentication
+
+Fixed a crash-loop affecting new installations when `features.showback` is enabled without explicit ClickHouse login credentials.
+
+Previously, showback attempted to connect as the default ClickHouse user without a password. Recent changes in `krateo-observability` require authentication and restrict the default user to localhost, causing showback to fail. The installer now automatically configures the login created by `krateo-observability` for showback, provided the address points to the platform's own ClickHouse and no `username`, `existingSecret`, or `existingSecretKey` are set in `componentValues`.
+
+Documentation updated in `docs/configuration.md`.
+
+
 ## 0.3.1058 — 2026-12-26
 
 ## 0.3.1058
