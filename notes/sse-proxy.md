@@ -1,3 +1,19 @@
+## 1.12.0 — 2026-12-26
+
+## New Features
+
+The `GET /events` endpoint now accepts two optional query parameters:
+
+*   `reason`: Filters for events with exactly this reason. Must be at most 128 bytes of UTF-8 without control characters; invalid values return `400`.
+*   `involved_object_uid`: Filters for events about the object with this UUID. Invalid UUIDs return `400`.
+
+Filters apply before the 200-row limit and combine with `composition_id`, `window`, and `limit`. Namespace access rules remain unchanged.
+
+**Note:** Events about a Node often carry the Node's name instead of a UID. These cannot be queried using `involved_object_uid`.
+
+Documentation updated in `README.md`, `docs/api.md`, and `docs/log.md`.
+
+
 ## 1.11.2 — 2026-12-26
 
 ## 1.11.2

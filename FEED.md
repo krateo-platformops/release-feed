@@ -1,3 +1,13 @@
+### [krateo-platformops/sse-proxy 1.12.0](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.12.0) — 2026-12-26
+
+The `GET /events` endpoint now accepts two optional query parameters:
+*   `reason`: Filters for events with exactly this reason. Must be at most 128 bytes of UTF-8 without control characters; invalid values return `400`.
+*   `involved_object_uid`: Filters for events about the object with this UUID. Invalid UUIDs return `400`.
+
+[full note](notes/sse-proxy.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.207](https://github.com/krateo-platformops/observability/releases/tag/3.1.207) — 2026-12-26
 
 The `krateo-observability` chart is updated to version 0.1.130.
