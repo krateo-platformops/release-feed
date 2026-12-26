@@ -1,3 +1,19 @@
+## 0.3.1062 — 2026-12-26
+
+### Keycloak Route Naming
+
+The Keycloak OpenShift Route name now aligns with the hostname Keycloak uses when `exposure.hosts.keycloak` is not explicitly set. This applies to `exposure.type: Gateway` in host mode.
+
+Previously, the Route was named after the Service while Keycloak answered on `componentValues.keycloak.keycloak.hostname`, creating an unreported mismatch.
+
+*   **Precedence:** `exposure.hosts.keycloak` still takes precedence if defined.
+*   **Reporting:** If the explicit exposure host differs from the component hostname, `krateo-withheld-report` now flags this as `not-derived/keycloak-route`. The installation render does not fail.
+
+### Dependencies
+
+*   Updated component pins.
+
+
 ## 0.3.1061 — 2026-12-26
 
 - Updated `blueprint-render-service` to 0.9.1 and `openstack-capabilities` to 0.3.84; `blueprint-render-service` will restart once during upgrade.

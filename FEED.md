@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1062](https://github.com/krateo-platformops/installer/releases/tag/0.3.1062) — 2026-12-26
+
+The Keycloak OpenShift Route name now aligns with the hostname Keycloak uses when `exposure.hosts.keycloak` is not explicitly set. This applies to `exposure.type: Gateway` in host mode.
+Previously, the Route was named after the Service while Keycloak answered on `componentValues.keycloak.keycloak.hostname`, creating an unreported mismatch.
+*   **Precedence:** `exposure.hosts.keycloak` still takes precedence if defined.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.115](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.115) — 2026-12-26
 
 *   Incident grouping now isolates workloads. A firing creates a new incident if the workload differs from open incidents, unless a shared cause is explicitly quoted in the root cause.
