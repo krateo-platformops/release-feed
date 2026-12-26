@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1079](https://github.com/krateo-platformops/installer/releases/tag/0.3.1079) — 2026-12-26
+
+Each host listed in `exposure.additionalRealmHosts` now receives a dedicated certificate (`realm-tls-<host>`) rather than being added as a name on the shared certificate.
+*   Hosts already named on the shared certificate continue to be served by it until their individual certificate is ready.
+*   No changes occur if no additional realm host entries are configured.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.196](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.196) — 2026-12-26
 
 Error messages displayed when a composition's chart refuses values are now shorter and uniform across conditions, events, logs, and traces. The `ChartRenderable`, `Ready`, and `Synced` conditions now specify the location and kind of fault.

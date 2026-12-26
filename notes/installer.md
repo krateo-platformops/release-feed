@@ -1,3 +1,17 @@
+## 0.3.1079 — 2026-12-26
+
+### 0.3.1079
+
+#### Additional Realm Host Certificates
+
+Each host listed in `exposure.additionalRealmHosts` now receives a dedicated certificate (`realm-tls-<host>`) rather than being added as a name on the shared certificate.
+
+*   Hosts already named on the shared certificate continue to be served by it until their individual certificate is ready.
+*   No changes occur if no additional realm host entries are configured.
+
+This update affects TLS configuration for deployments utilizing additional realm hosts.
+
+
 ## 0.3.1078 — 2026-12-26
 
 - Update frontend, frontend-crd, and builder-gate to version 1.8.246.
