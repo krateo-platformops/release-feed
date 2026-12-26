@@ -1,3 +1,15 @@
+## 0.3.1077 — 2026-12-26
+
+### Breaking
+
+*   The Service Desk Zendesk address no longer has a preset value. Enabling the Service Desk now requires setting the address explicitly. Existing installations retain the address on their Installer object.
+
+### Changes
+
+*   Updated `krateo-withheld-report` to name the missing key when the Service Desk address is not configured.
+*   Updated `docs/configuration.md` to remove references to the portal passing values to builder-publish.
+
+
 ## 0.3.1076 — 2026-12-26
 
 ## 0.3.1076

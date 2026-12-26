@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1077](https://github.com/krateo-platformops/installer/releases/tag/0.3.1077) — 2026-12-26
+
+*   The Service Desk Zendesk address no longer has a preset value. Enabling the Service Desk now requires setting the address explicitly. Existing installations retain the address on their Installer object.
+*   Updated `krateo-withheld-report` to name the missing key when the Service Desk address is not configured.
+*   Updated `docs/configuration.md` to remove references to the portal passing values to builder-publish.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1076](https://github.com/krateo-platformops/installer/releases/tag/0.3.1076) — 2026-12-26
 
 - Updated `krateo-audit-worm` to version 0.2.8.
