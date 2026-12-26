@@ -1,3 +1,14 @@
+## 1.24.0 — 2026-12-26
+
+### Fixes
+
+*   **RestDefinition deletion completes for non-owners:** Deleting a `RestDefinition` that does not own its generated CRD now completes successfully. Previously, the deletion process would hang indefinitely.
+*   **Prevents accidental RBAC deletion:** Teardown for non-owner definitions no longer removes the owning definition's RBAC resources. In 1.23.0, name collisions caused shared RBAC to be deleted during teardown, resulting in controllers repeatedly losing readiness.
+*   **Protects credential grants:** `AuthSecretRoleName` and `SecretRefRoleName` are now skipped during teardown for non-owner definitions to prevent unintended deletion across namespaces.
+
+No migration is required. CRD, schema, RBAC rules, and chart values remain unchanged.
+
+
 ## 1.23.0 — 2026-12-26
 
 ### Breaking

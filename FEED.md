@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.24.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.24.0) — 2026-12-26
+
+*   **RestDefinition deletion completes for non-owners:** Deleting a `RestDefinition` that does not own its generated CRD now completes successfully. Previously, the deletion process would hang indefinitely.
+*   **Prevents accidental RBAC deletion:** Teardown for non-owner definitions no longer removes the owning definition's RBAC resources. In 1.23.0, name collisions caused shared RBAC to be deleted during teardown, resulting in controllers repeatedly losing readiness.
+*   **Protects credential grants:** `AuthSecretRoleName` and `SecretRefRoleName` are now skipped during teardown for non-owner definitions to prevent unintended deletion across namespaces.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1068](https://github.com/krateo-platformops/installer/releases/tag/0.3.1068) — 2026-12-26
 
 - Updated `krateo-postgres-backup-check` to 0.1.3, which now allows `apiServerEgress` port or cilium traffic without requiring CIDRs.
