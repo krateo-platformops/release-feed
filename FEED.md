@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1086](https://github.com/krateo-platformops/installer/releases/tag/0.3.1086) — 2026-12-26
+
+- Updated snowplow and snowplow-crd from 1.12.99 to 1.12.100.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.25.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.25.0) — 2026-12-26
 
 *   **Paginated GET walks:** The `get` verb now supports a `pagination` block, allowing the controller to walk paginated responses to the end. Two new ready reasons indicate collection status: `PaginationPageUnreadable` and `PaginationIncompleteAtMaxPages`.

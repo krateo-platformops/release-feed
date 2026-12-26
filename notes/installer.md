@@ -1,3 +1,8 @@
+## 0.3.1086 — 2026-12-26
+
+- Updated snowplow and snowplow-crd from 1.12.99 to 1.12.100.
+
+
 ## 0.3.1085 — 2026-12-26
 
 ### Breaking
