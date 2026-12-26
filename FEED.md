@@ -1,3 +1,13 @@
+### [krateo-platformops/sse-proxy 1.11.2](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.11.2) — 2026-12-26
+
+*   Events stored late now reach the live stream via `GET /notifications`. Previously, rows stored seconds after newer ones due to batching were not always sent in order.
+*   **Ordering:** An event can be up to 30 seconds older than the one before it. Clients displaying lists by time should sort them.
+*   **Duplicates:** No event is sent twice while the same pod runs. After a restart, the new pod starts at most 30 seconds back.
+
+[full note](notes/sse-proxy.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.13.1](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.13.1) — 2026-12-26
 
 - The health loop now accepts configuration.

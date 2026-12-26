@@ -1,3 +1,19 @@
+## 1.11.2 — 2026-12-26
+
+## 1.11.2
+
+### Fixed
+*   Events stored late now reach the live stream via `GET /notifications`. Previously, rows stored seconds after newer ones due to batching were not always sent in order.
+
+### Client Behavior
+*   **Ordering:** An event can be up to 30 seconds older than the one before it. Clients displaying lists by time should sort them.
+*   **Duplicates:** No event is sent twice while the same pod runs. After a restart, the new pod starts at most 30 seconds back.
+*   **Deduplication:** The same notification stored twice is sent once. Repetitions of an event (different uid, resource version, or count) remain separate events.
+*   **Polling:** Polls read the 30 seconds before the newest sent event again and send what has not been sent yet. One poll sends at most 500 events; excess events in the window follow in subsequent polls.
+
+No setting, route, or permission changes.
+
+
 ## 1.11.1 — 2026-12-24
 
 ## 1.11.1
