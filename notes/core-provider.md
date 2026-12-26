@@ -1,3 +1,16 @@
+## 2.13.199 — 2026-12-26
+
+### Changes
+
+*   Composition status now identifies specific fields refused by a chart's `values.schema.json`. When `ChartRenderable=False/ValuesSchemaViolation`, `status.refusedValues` lists up to 20 field paths and faults. This allows UI forms to mark specific configuration errors.
+*   Generated CRDs for compositions include the new `refusedValues` status field.
+*   Helm unknown field checks no longer decode the API description on every pass, improving validation performance.
+
+### Dependencies
+
+*   Bumped `krateo-platformops/plumbing` to v1.155.0.
+
+
 ## 2.13.198 — 2026-12-26
 
 ## Changes

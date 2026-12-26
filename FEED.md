@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.199](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.199) — 2026-12-26
+
+*   Composition status now identifies specific fields refused by a chart's `values.schema.json`. When `ChartRenderable=False/ValuesSchemaViolation`, `status.refusedValues` lists up to 20 field paths and faults. This allows UI forms to mark specific configuration errors.
+*   Generated CRDs for compositions include the new `refusedValues` status field.
+*   Helm unknown field checks no longer decode the API description on every pass, improving validation performance.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.324](https://github.com/krateo-platformops/portal/releases/tag/1.8.324) — 2026-12-26
 
 *   Added RBAC templates for group managers and updated page reader permissions in the groups-page helm chart.
