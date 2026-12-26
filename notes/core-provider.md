@@ -1,3 +1,25 @@
+## 2.13.197 — 2026-12-26
+
+### Composition Teardown and Cleanup Fixes
+
+Compositions now correctly delete managed objects even if their Helm release is missing. Previously, the controller assumed "no release" meant "nothing to uninstall," leaving objects behind.
+
+*   **Managed Objects:** Objects recorded in `status.managed` are deleted if they carry the release's marks. Objects with `helm.sh/resource-policy`, shared with other releases, or in namespaces being deleted are preserved.
+*   **RBAC Rights:** Rights move to the new controller during deletion without requiring the chart to render. This prevents deletion hangs when charts refuse values or cannot be read.
+*   **Controller Leases:** Ownership Leases are now removed when a controller goes.
+*   **Remote Mirrors:** The `core.krateo.io/abandon-remote-seed` annotation now releases mirrored compositions when a target is gone.
+*   **CRDs:** `helm uninstall core-provider-crds` leaves CRDs and definitions in place.
+
+**Observability**
+*   New event `ReleaseLost` on CompositionDefinition warns when objects need attention.
+*   New event `ObjectsShared` names objects belonging to other existing Helm releases.
+*   New event `RemoteMirrorsAbandoned` names skipped targets.
+*   New metric `composition_teardown_without_release_objects_total{result}`.
+*   Log line `composition refused` appears when a chart cannot be rendered.
+
+No new condition reasons, status fields, or settings were added. CRDs received one annotation; no fields changed.
+
+
 ## 2.13.196 — 2026-12-26
 
 ### Error Message Uniformity

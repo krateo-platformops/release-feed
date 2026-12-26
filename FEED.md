@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.197](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.197) — 2026-12-26
+
+Compositions now correctly delete managed objects even if their Helm release is missing. Previously, the controller assumed "no release" meant "nothing to uninstall," leaving objects behind.
+*   **Managed Objects:** Objects recorded in `status.managed` are deleted if they carry the release's marks. Objects with `helm.sh/resource-policy`, shared with other releases, or in namespaces being deleted are preserved.
+*   **RBAC Rights:** Rights move to the new controller during deletion without requiring the chart to render. This prevents deletion hangs when charts refuse values or cannot be read.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1082](https://github.com/krateo-platformops/installer/releases/tag/0.3.1082) — 2026-12-26
 
 *   Updated `portal-agents` and 19 page charts to version `1.8.322`. New optional settings: `tenancy.word`, `onboarding.recordsNamespace`, and `sandboxValuesNamespace`.
