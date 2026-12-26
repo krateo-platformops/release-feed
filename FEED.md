@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.206](https://github.com/krateo-platformops/observability/releases/tag/3.1.206) — 2026-12-26
+
+- ClickHouse restarts once on update, also with `auditPage.enabled: false`.
+- OpenTelemetry collector pods restart on roll.
+- The statement copying `k8s.pod.labels.krateo.io/composition-id` to log attributes is gone; a pod's label is now the resource attribute `k8s.io/composition-id`.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1063](https://github.com/krateo-platformops/installer/releases/tag/0.3.1063) — 2026-12-26
 
 - Updated `alert-provider` and `alert-provider-crds` from 0.2.114 to 0.2.115; alerts now join open incidents only if the same program is affected or a common cause is named.

@@ -1,3 +1,22 @@
+## 3.1.206 — 2026-12-26
+
+### Breaking
+- ClickHouse restarts once on update, also with `auditPage.enabled: false`.
+- OpenTelemetry collector pods restart on roll.
+- The statement copying `k8s.pod.labels.krateo.io/composition-id` to log attributes is gone; a pod's label is now the resource attribute `k8s.io/composition-id`.
+- `container.cpu.usage`, `k8s.pod.cpu.usage`, and `k8s.node.cpu.usage` are averages over 60 s and have no value on the first scrape after start.
+
+### Changes
+- OpenTelemetry collector updated to 0.167.0 in the daemonset, gateway, tailsampling, and export charts. ClickHouse exporters now name `sending_queue.batch`.
+- Kubelet metrics now carry a `ResourceSchemaUrl`.
+- Audit page uses a prepared table (`krateo_audit_page`) with refreshable materialized views.
+- New config values `auditPage.refreshSeconds` (default 30) and `auditPage.firstFillMinutes` (default 60) control audit table refresh.
+- Four new ClickHouse logins added: `page_ddl`, `page_feed`, `page_view`, and `audit_comparer`.
+- Three new alerts added: `sre-audit-page-table-behind`, `sre-audit-page-table-doubled`, and `sre-audit-page-check-stopped`.
+- A read-only job compares the source audit table with its sealed copy per day.
+- `krateo-audit-worm` CronJobs name their ServiceAccount in both `serviceAccountName` and `serviceAccount` fields.
+
+
 ## 3.1.205 — 2026-12-26
 
 ### Breaking
