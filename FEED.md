@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1076](https://github.com/krateo-platformops/installer/releases/tag/0.3.1076) — 2026-12-26
+
+- Updated `krateo-audit-worm` to version 0.2.8.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.209](https://github.com/krateo-platformops/observability/releases/tag/3.1.209) — 2026-12-26
 
 Health records now expire in new installations based on `global.otelRetention.healthDays` (default 400 days). The schema Job creates `cmp.health_records` with an expiry counted from `checked_at`.

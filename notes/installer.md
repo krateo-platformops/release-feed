@@ -1,3 +1,10 @@
+## 0.3.1076 — 2026-12-26
+
+## 0.3.1076
+
+- Updated `krateo-audit-worm` to version 0.2.8.
+
+
 ## 0.3.1075 — 2026-12-26
 
 - Updated `krateo-observability` dependency to version `0.1.130`.
