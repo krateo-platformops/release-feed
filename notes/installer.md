@@ -1,3 +1,9 @@
+## 0.3.1085 — 2026-12-26
+
+### Breaking
+- Updates `krateo-keycloak-realm` to 0.33.2. Requires `keycloak-config-kog` 0.31.0 or later. If `stepUpLadder.realmFlow` is enabled, sign-in flows include eight additional steps and both flow bindings have changed.
+
+
 ## 0.3.1084 — 2026-12-26
 
 ## Keycloak Config KOG Controllers

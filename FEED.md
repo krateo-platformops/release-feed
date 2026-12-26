@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1085](https://github.com/krateo-platformops/installer/releases/tag/0.3.1085) — 2026-12-26
+
+- Updates `krateo-keycloak-realm` to 0.33.2. Requires `keycloak-config-kog` 0.31.0 or later. If `stepUpLadder.realmFlow` is enabled, sign-in flows include eight additional steps and both flow bindings have changed.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1084](https://github.com/krateo-platformops/installer/releases/tag/0.3.1084) — 2026-12-26
 
 - Updated from 0.32.1 to 0.34.0, adding optional settings `keycloak.caSecretRef` and `auth.externalSecret.caProvider` (requires `oasgen-provider` 1.11.0 or later).
