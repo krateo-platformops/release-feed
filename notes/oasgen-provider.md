@@ -1,3 +1,19 @@
+## 1.23.0 — 2026-12-26
+
+### Breaking
+
+*   Ambiguous definitions without an owner annotation are now refused. Previously, these were resolved by namespace alphabetical order. Clusters with multiple unowned definitions declaring the same kind must remove the ambiguity.
+
+### Fixes
+
+*   **Definition Ownership:** Corrected logic where the alphabetically earlier namespace took control of a kind regardless of ownership. Consumers previously read OpenAPI documents and server addresses from the wrong definition. Selection now enforces the CRD's owner annotation.
+*   **Finalizer Stuckness:** Resolved a wedge where `manageFinalizers` counted instances incorrectly for refused definitions. This caused `Observe` to fail, preventing `Delete` from being called and leaving finalizers stuck on the owner. Ownership is now decided before counting.
+
+### Documentation
+
+*   Recorded runtime verification of 1.22.0 on fresh installs and measured rollback paths.
+
+
 ## 1.22.0 — 2026-12-25
 
 ### Breaking
