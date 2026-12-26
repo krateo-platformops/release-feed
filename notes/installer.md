@@ -1,3 +1,10 @@
+## 0.3.1080 — 2026-12-26
+
+### Breaking
+
+- Installations with the Audit page now record changes made in the portal by default. To disable this, set `componentValues.snowplow.env.OTEL_LOGS_ENABLED: "false"`. Existing configurations are preserved.
+
+
 ## 0.3.1079 — 2026-12-26
 
 ### 0.3.1079

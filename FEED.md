@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1080](https://github.com/krateo-platformops/installer/releases/tag/0.3.1080) — 2026-12-26
+
+- Installations with the Audit page now record changes made in the portal by default. To disable this, set `componentValues.snowplow.env.OTEL_LOGS_ENABLED: "false"`. Existing configurations are preserved.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/unstructured-runtime v1.51.4](https://github.com/krateo-platformops/unstructured-runtime/releases/tag/v1.51.4) — 2026-12-26
 
 - `Ready` status now updates immediately after create or update operations. Previously, the follow-up check had `LowPriority` and could be delayed by minutes when thousands of objects waited for periodic resync. It now runs with `NormalPriority` before periodic looks.
