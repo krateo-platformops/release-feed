@@ -1,3 +1,17 @@
+## 1.8.322 — 2026-12-26
+
+### Breaking
+
+*   Compositions page requires `frontend` and `frontend-crds` 1.8.243, and `snowplow` 1.12.99.
+*   Password reset in Settings requires `frontend` 1.8.246.
+
+### Changes
+
+*   Pages now explicitly indicate when a read failed or was refused, replacing previous ambiguous states such as "0", "none", or a calm appearance.
+*   Marketplace catalog data is now stored in eight parts by a cluster job and read by name by the pages.
+*   Tabs with translated labels use stable keys, ensuring `?tab=` URL parameters open the correct tab regardless of the selected language.
+
+
 ## 1.8.321 — 2026-12-24
 
 ### Fixes

@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.322](https://github.com/krateo-platformops/portal/releases/tag/1.8.322) — 2026-12-26
+
+*   Compositions page requires `frontend` and `frontend-crds` 1.8.243, and `snowplow` 1.12.99.
+*   Password reset in Settings requires `frontend` 1.8.246.
+*   Pages now explicitly indicate when a read failed or was refused, replacing previous ambiguous states such as "0", "none", or a calm appearance.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.208](https://github.com/krateo-platformops/observability/releases/tag/3.1.208) — 2026-12-26
 
 - `krateo-llm-usage-writer` 0.4.0 requires updating `auth.readers` in values to include metrics `llm_cost_usd` and `llm_live_session_seconds`. The list is replaced entirely; existing entries must be retained.
