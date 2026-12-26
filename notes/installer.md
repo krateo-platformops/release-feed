@@ -1,3 +1,13 @@
+## 0.3.1064 — 2026-12-26
+
+Updates `krateo-observability` to 0.1.128 and `krateo-certificate-probe` to 0.1.3.
+
+*   **Requirement:** The new CompositionDefinition alert requires `core-provider` 2.13.193 or later.
+*   **Upgrade Impact:** The HyperDX pod is replaced once. The ClickHouse schema Job runs anew. ClickHouse, Keeper, and MongoDB do not restart.
+*   **Configuration:** New keys are added to `componentValues`. All new keys are off by default or have defaults; no existing values are renamed or removed.
+*   **Rollback:** When reverting to the previous installer release, remove any new settings first.
+
+
 ## 0.3.1063 — 2026-12-26
 
 - Updated `alert-provider` and `alert-provider-crds` from 0.2.114 to 0.2.115; alerts now join open incidents only if the same program is affected or a common cause is named.

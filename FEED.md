@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1064](https://github.com/krateo-platformops/installer/releases/tag/0.3.1064) — 2026-12-26
+
+Updates `krateo-observability` to 0.1.128 and `krateo-certificate-probe` to 0.1.3.
+*   **Requirement:** The new CompositionDefinition alert requires `core-provider` 2.13.193 or later.
+*   **Upgrade Impact:** The HyperDX pod is replaced once. The ClickHouse schema Job runs anew. ClickHouse, Keeper, and MongoDB do not restart.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.206](https://github.com/krateo-platformops/observability/releases/tag/3.1.206) — 2026-12-26
 
 - ClickHouse restarts once on update, also with `auditPage.enabled: false`.
