@@ -1,3 +1,40 @@
+## 3.1.205 — 2026-12-26
+
+### Breaking
+
+- Gateway log fields now enforce length limits (e.g., 128–1024 bytes); excess data is truncated with `...TRUNCATED`.
+- Gateway console lines exceeding 16384 bytes are truncated.
+- Enabling HyperDX ClickHouse TLS requires pod annotation `krateo.io/clickhouse-tls`.
+
+### Alerts
+
+- New alert `sre-krateo-definition-waiting-for-controller` fires when a CompositionDefinition waits >10 minutes for a controller. Requires `otel-collector-deployment` 0.3.38 or later.
+- `sre-audit-export-failing` now waits 5 minutes before firing.
+- `sre-image-pull-failure` counts a pod only after a failing pull persists for 3 minutes.
+- Certificate Authority alerts added (off by default via `defaultAlerts.gates.certificateAuthorities`).
+
+### TLS and Security
+
+- HyperDX ClickHouse connections support TLS via `hyperdxClickhouse.tls` (off by default).
+- Audit Worm jobs support encrypted ClickHouse ports via `clickhouse.tls` (off by default).
+- Certificate Probe adds `serverAddresses` and `authorities` lists (off by default).
+- Audit Worm verifier checks that every signed head names the predecessor.
+
+### Log Processing
+
+- Gateway console lines mask `source_xff` values as `<REDACTED>`.
+- `mcp.session.id` values are hashed to SHA-256 prefix.
+- `raw_peer_address` added to `addressMinimisation.textKeys`.
+- Non-gateway log lines processed with reduced CPU cost.
+
+### Dependencies
+
+- `otel-collector-daemonset` 0.1.69
+- `krateo-audit-worm` 0.2.7
+- `krateo-observability` 0.1.128
+- `krateo-certificate-probe` 0.1.3
+
+
 ## 3.1.204 — 2026-12-25
 
 ## TLS Option for ClickHouse Clients

@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.205](https://github.com/krateo-platformops/observability/releases/tag/3.1.205) — 2026-12-26
+
+- Gateway log fields now enforce length limits (e.g., 128–1024 bytes); excess data is truncated with `...TRUNCATED`.
+- Gateway console lines exceeding 16384 bytes are truncated.
+- Enabling HyperDX ClickHouse TLS requires pod annotation `krateo.io/clickhouse-tls`.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1056](https://github.com/krateo-platformops/installer/releases/tag/0.3.1056) — 2026-12-26
 
 *   Updated `openstack-capabilities` dependency from 0.3.76 to 0.3.83. The values schema is unchanged; no component value updates are required.
