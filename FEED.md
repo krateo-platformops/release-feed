@@ -1,3 +1,13 @@
+### [krateo-platformops/cmp-usage-collector 0.13.1](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.13.1) — 2026-12-26
+
+- The health loop now accepts configuration.
+- Added unit tests for the health collector and main entry points.
+- Updated end-to-end testing infrastructure including new workflows and Kind scripts.
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1067](https://github.com/krateo-platformops/installer/releases/tag/0.3.1067) — 2026-12-26
 
 Updates OpenTelemetry collectors to retain data longer during ClickHouse unavailability. ClickHouse table creation is now handled by `krateo-observability` v0.1.122 or later; no configuration changes are required.

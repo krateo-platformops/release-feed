@@ -1,3 +1,14 @@
+## 0.13.1 — 2026-12-26
+
+## 0.13.1
+
+### Changes
+
+- The health loop now accepts configuration.
+- Added unit tests for the health collector and main entry points.
+- Updated end-to-end testing infrastructure including new workflows and Kind scripts.
+
+
 ## 0.13.0 — 2026-12-25
 
 ### Changes
