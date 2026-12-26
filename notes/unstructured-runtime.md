@@ -1,3 +1,10 @@
+## v1.51.4 — 2026-12-26
+
+### Fixes
+
+- `Ready` status now updates immediately after create or update operations. Previously, the follow-up check had `LowPriority` and could be delayed by minutes when thousands of objects waited for periodic resync. It now runs with `NormalPriority` before periodic looks.
+
+
 ## v1.51.3 — 2026-12-24
 
 When a reconcile cannot determine whether an external resource exists, the `Ready` condition now carries the same error message as the `Synced` condition. Previously, `Ready` remained `False/Creating` with an empty message, leaving users without a hint that something was in the way when observing only the `Ready` status.

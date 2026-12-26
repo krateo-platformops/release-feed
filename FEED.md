@@ -1,3 +1,11 @@
+### [krateo-platformops/unstructured-runtime v1.51.4](https://github.com/krateo-platformops/unstructured-runtime/releases/tag/v1.51.4) — 2026-12-26
+
+- `Ready` status now updates immediately after create or update operations. Previously, the follow-up check had `LowPriority` and could be delayed by minutes when thousands of objects waited for periodic resync. It now runs with `NormalPriority` before periodic looks.
+
+[full note](notes/unstructured-runtime.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1079](https://github.com/krateo-platformops/installer/releases/tag/0.3.1079) — 2026-12-26
 
 Each host listed in `exposure.additionalRealmHosts` now receives a dedicated certificate (`realm-tls-<host>`) rather than being added as a name on the shared certificate.
