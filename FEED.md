@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.215](https://github.com/krateo-platformops/observability/releases/tag/3.1.215) — 2026-12-27
+
+*   **otel-collector-daemonset** upgraded to 0.1.71 and **otel-collector-deployment** to 0.3.39.
+*   Query parameters `session_state`, `session_code`, and `id_token_hint` are now masked in addresses. The `state` parameter is masked only when the text also contains `code=` or `session_state=`.
+*   Gateway proxy warnings regarding unreadable answers no longer store the answer text. Time, level, module, and message fields remain.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/nightly-review 0.2.16](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.16) — 2026-12-27
 
 *   Rendering now fails if a Certificate Authority is specified while database TLS is disabled.

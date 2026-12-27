@@ -1,3 +1,14 @@
+## 3.1.215 — 2026-12-27
+
+### Changes
+
+*   **otel-collector-daemonset** upgraded to 0.1.71 and **otel-collector-deployment** to 0.3.39.
+*   Query parameters `session_state`, `session_code`, and `id_token_hint` are now masked in addresses. The `state` parameter is masked only when the text also contains `code=` or `session_state=`.
+*   Gateway proxy warnings regarding unreadable answers no longer store the answer text. Time, level, module, and message fields remain.
+*   The span `krateo.live.list.dropped` is excluded from span metrics but remains in `otel_traces`.
+*   Collector pods restart once during upgrade. No configuration values were added, renamed, or removed.
+
+
 ## 3.1.214 — 2026-12-27
 
 ### Breaking
