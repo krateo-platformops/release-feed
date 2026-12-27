@@ -1,3 +1,16 @@
+## 0.2.16 — 2026-12-27
+
+### Breaking
+
+*   Rendering now fails if a Certificate Authority is specified while database TLS is disabled.
+
+### Changes
+
+*   Assistants can be configured to run in a dedicated namespace.
+*   Database TLS is now an explicit setting.
+*   Database login credentials can be provided later.
+
+
 ## 0.2.15 — 2026-12-27
 
 ## 0.2.15

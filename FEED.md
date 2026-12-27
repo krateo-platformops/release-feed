@@ -1,3 +1,13 @@
+### [krateo-platformops/nightly-review 0.2.16](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.16) — 2026-12-27
+
+*   Rendering now fails if a Certificate Authority is specified while database TLS is disabled.
+*   Assistants can be configured to run in a dedicated namespace.
+*   Database TLS is now an explicit setting.
+
+[full note](notes/nightly-review.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.214](https://github.com/krateo-platformops/observability/releases/tag/3.1.214) — 2026-12-27
 
 - `clickstack.hyperdx.config.EXTERNAL_API_RATE_LIMIT_MAX` default is now "600". Values must be digits at least "100". Setting this key in `clickstack.hyperdx.deployment.env` is refused. HyperDX restarts once upon upgrade unless the key already held this text.
