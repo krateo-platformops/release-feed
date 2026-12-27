@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1087](https://github.com/krateo-platformops/installer/releases/tag/0.3.1087) — 2026-12-27
+
+- Updates `incident-provider` to 0.22.1, applying a ResourceQuota to the records namespace that prevents pod scheduling and exposing new optional pod security configuration keys.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/nightly-review 0.2.15](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.15) — 2026-12-27
 
 - The installer's component pins now include `github-property-definitions`, adding one new entry in `config.destinations.components`.

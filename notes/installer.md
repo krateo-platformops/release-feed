@@ -1,3 +1,8 @@
+## 0.3.1087 — 2026-12-27
+
+- Updates `incident-provider` to 0.22.1, applying a ResourceQuota to the records namespace that prevents pod scheduling and exposing new optional pod security configuration keys.
+
+
 ## 0.3.1086 — 2026-12-26
 
 - Updated snowplow and snowplow-crd from 1.12.99 to 1.12.100.
