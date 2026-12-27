@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1088](https://github.com/krateo-platformops/installer/releases/tag/0.3.1088) — 2026-12-27
+
+*   The installer now declares `componentValues.krateo-audit-worm.alerts.enabled`. Users can set this value to control audit worm alerts.
+*   There is no installer default. If unset, the underlying chart's default (enabled) applies.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.30.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.30.1) — 2026-12-27
 
 *   Upgrade the CRDs chart before upgrading the controller.

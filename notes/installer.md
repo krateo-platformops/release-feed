@@ -1,3 +1,13 @@
+## 0.3.1088 — 2026-12-27
+
+## 0.3.1088
+
+### Configuration
+
+*   The installer now declares `componentValues.krateo-audit-worm.alerts.enabled`. Users can set this value to control audit worm alerts.
+*   There is no installer default. If unset, the underlying chart's default (enabled) applies.
+
+
 ## 0.3.1087 — 2026-12-27
 
 - Updates `incident-provider` to 0.22.1, applying a ResourceQuota to the records namespace that prevents pod scheduling and exposing new optional pod security configuration keys.
