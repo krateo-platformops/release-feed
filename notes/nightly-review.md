@@ -1,3 +1,17 @@
+## 0.2.14 — 2026-12-27
+
+## Breaking
+
+- Uninstalling the release no longer removes the `Proposal` and `ReviewRun` CRDs or their instances. They persist in the cluster and must be removed manually if desired.
+
+## Changes
+
+- Cluster-wide resources (ClusterRoles, ClusterRoleBindings, Admission Policies) now include the release namespace in their names (e.g., `nightly-review-<namespace>-...`). Each installation has cluster-wide objects of its own.
+- On upgrade, cluster-wide objects are replaced to match the new naming convention.
+- Admission policies now scope proposals to the release's own namespace.
+- Review pods are labeled with `app.kubernetes.io/name: nightly-review` to support network policies.
+
+
 ## 0.2.13 — 2026-12-25
 
 ### Changes

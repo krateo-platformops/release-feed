@@ -1,3 +1,13 @@
+### [krateo-platformops/nightly-review 0.2.14](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.14) — 2026-12-27
+
+- Uninstalling the release no longer removes the `Proposal` and `ReviewRun` CRDs or their instances. They persist in the cluster and must be removed manually if desired.
+- Cluster-wide resources (ClusterRoles, ClusterRoleBindings, Admission Policies) now include the release namespace in their names (e.g., `nightly-review-<namespace>-...`). Each installation has cluster-wide objects of its own.
+- On upgrade, cluster-wide objects are replaced to match the new naming convention.
+
+[full note](notes/nightly-review.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1086](https://github.com/krateo-platformops/installer/releases/tag/0.3.1086) — 2026-12-26
 
 - Updated snowplow and snowplow-crd from 1.12.99 to 1.12.100.
