@@ -1,3 +1,18 @@
+## 0.3.1091 — 2026-12-27
+
+### Breaking
+*   Single-instance serving certificates now require `http.certificate.allowSingleInstance`.
+*   `additionalOptions` entries must specify exactly one of `value` or `secret`.
+*   The operator chart refuses a second installation in a cluster.
+*   **Manual Step:** After updating, verify Keycloak pods run the pinned server image (`kubectl get pod`, check `status.containerStatuses[].image`).
+*   **Rollback:** Revert to 0.3.1090 and remove new `componentValues.keycloak` keys from values first.
+
+### Changes
+*   Updated Keycloak and keycloak-operator to 0.19.0.
+*   Sign-in is unavailable during the update while Keycloak replaces pods.
+*   Added new optional keys under `componentValues.keycloak`: `resources`, `scheduling`, `update`, `podDisruptionBudget`, `truststores`, `http.certificate`, `additionalOptions[].secret`, `db.cloudnativepg.resources`, and `bootstrapAdmin`.
+
+
 ## 0.3.1090 — 2026-12-27
 
 ### Breaking

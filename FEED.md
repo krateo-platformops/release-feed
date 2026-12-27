@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1091](https://github.com/krateo-platformops/installer/releases/tag/0.3.1091) — 2026-12-27
+
+*   Single-instance serving certificates now require `http.certificate.allowSingleInstance`.
+*   `additionalOptions` entries must specify exactly one of `value` or `secret`.
+*   The operator chart refuses a second installation in a cluster.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1090](https://github.com/krateo-platformops/installer/releases/tag/0.3.1090) — 2026-12-27
 
 *   Downgrades to earlier chart versions are refused if the live Installer carries a component that the target version neither pins nor names.
