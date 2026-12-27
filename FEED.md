@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.214](https://github.com/krateo-platformops/observability/releases/tag/3.1.214) — 2026-12-27
+
+- `clickstack.hyperdx.config.EXTERNAL_API_RATE_LIMIT_MAX` default is now "600". Values must be digits at least "100". Setting this key in `clickstack.hyperdx.deployment.env` is refused. HyperDX restarts once upon upgrade unless the key already held this text.
+Six default alerts added (73 total):
+- **Compositions:** `sre-krateo-composition-release-lost` (composition deleted after Helm release gone), `sre-krateo-composition-objects-shared` (object belongs to two Helm releases).
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1091](https://github.com/krateo-platformops/installer/releases/tag/0.3.1091) — 2026-12-27
 
 *   Single-instance serving certificates now require `http.certificate.allowSingleInstance`.

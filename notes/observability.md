@@ -1,3 +1,20 @@
+## 3.1.214 — 2026-12-27
+
+### Breaking
+
+- `clickstack.hyperdx.config.EXTERNAL_API_RATE_LIMIT_MAX` default is now "600". Values must be digits at least "100". Setting this key in `clickstack.hyperdx.deployment.env` is refused. HyperDX restarts once upon upgrade unless the key already held this text.
+
+### New Alerts
+
+Six default alerts added (73 total):
+
+- **Compositions:** `sre-krateo-composition-release-lost` (composition deleted after Helm release gone), `sre-krateo-composition-objects-shared` (object belongs to two Helm releases).
+- **Snowplow:** `sre-snowplow-register-filling`, `sre-snowplow-register-full`, `sre-snowplow-object-not-refreshed`, `sre-snowplow-api-server-unreachable`.
+- **Jobs:** `sre-job-failed` now reports a Job that a rule of its podFailurePolicy ended.
+
+New alerts are silent without the event, line or metric they read.
+
+
 ## 3.1.213 — 2026-12-27
 
 - Updates `krateo-audit-worm` to 0.2.9: verifier checks that every signed head names the previous one, and comparison log lines include the new field `krateo.audit.compare.server_time_zone`.
