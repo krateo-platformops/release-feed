@@ -1,3 +1,9 @@
+## 0.2.15 — 2026-12-27
+
+## 0.2.15
+- The installer's component pins now include `github-property-definitions`, adding one new entry in `config.destinations.components`.
+
+
 ## 0.2.14 — 2026-12-27
 
 ## Breaking

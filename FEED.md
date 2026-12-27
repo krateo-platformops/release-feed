@@ -1,3 +1,11 @@
+### [krateo-platformops/nightly-review 0.2.15](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.15) — 2026-12-27
+
+- The installer's component pins now include `github-property-definitions`, adding one new entry in `config.destinations.components`.
+
+[full note](notes/nightly-review.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.212](https://github.com/krateo-platformops/observability/releases/tag/3.1.212) — 2026-12-27
 
 Two new high-severity alerts are available for authentication services, disabled by default:
