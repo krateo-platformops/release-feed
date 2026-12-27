@@ -1,3 +1,17 @@
+## 0.30.1 — 2026-12-27
+
+### Breaking
+
+*   Upgrade the CRDs chart before upgrading the controller.
+
+### Changes
+
+*   Accounts now receive only one set-password email for invitations and approved access requests.
+*   If another email is due, the existing unsigned-in account is replaced: it is disabled, signed out, removed from groups, deleted, and recreated.
+*   Added new annotation `access.krateo.io/resend-confirmed`.
+*   Added new optional status fields on `AccountInvitation` and `AccessRequest` CRDs.
+
+
 ## 0.30.0 — 2026-12-26
 
 ## Breaking

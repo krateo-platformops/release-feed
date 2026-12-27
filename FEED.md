@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.30.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.30.1) — 2026-12-27
+
+*   Upgrade the CRDs chart before upgrading the controller.
+*   Accounts now receive only one set-password email for invitations and approved access requests.
+*   If another email is due, the existing unsigned-in account is replaced: it is disabled, signed out, removed from groups, deleted, and recreated.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1087](https://github.com/krateo-platformops/installer/releases/tag/0.3.1087) — 2026-12-27
 
 - Updates `incident-provider` to 0.22.1, applying a ResourceQuota to the records namespace that prevents pod scheduling and exposing new optional pod security configuration keys.
