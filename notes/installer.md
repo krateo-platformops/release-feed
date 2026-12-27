@@ -1,3 +1,16 @@
+## 0.3.1090 — 2026-12-27
+
+### Breaking
+*   Downgrades to earlier chart versions are refused if the live Installer carries a component that the target version neither pins nor names.
+
+### Updates
+*   `cmp-usage-collector` is pinned to 0.13.1 (previously 0.12.0); collector pods restart once during upgrade.
+
+### Notes
+*   `childReader.requestDefaults.enabled` is declared in `componentValues['cmp-usage-collector']` without a default. Enable this only with a showback release that supports the `request-defaults` tag.
+*   Children that lose a served version no longer stop the reading of that child.
+
+
 ## 0.3.1088 — 2026-12-27
 
 ## 0.3.1088

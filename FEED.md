@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1090](https://github.com/krateo-platformops/installer/releases/tag/0.3.1090) — 2026-12-27
+
+*   Downgrades to earlier chart versions are refused if the live Installer carries a component that the target version neither pins nor names.
+*   `cmp-usage-collector` is pinned to 0.13.1 (previously 0.12.0); collector pods restart once during upgrade.
+*   `childReader.requestDefaults.enabled` is declared in `componentValues['cmp-usage-collector']` without a default. Enable this only with a showback release that supports the `request-defaults` tag.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/unstructured-runtime v1.51.5](https://github.com/krateo-platformops/unstructured-runtime/releases/tag/v1.51.5) — 2026-12-27
 
 *   Fixed an issue where controller passes incorrectly deleted queue marks belonging to other waiting looks. This caused objects to be queued multiple times during resync, leading to duplicate processing loops.
