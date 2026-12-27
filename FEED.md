@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.212](https://github.com/krateo-platformops/observability/releases/tag/3.1.212) — 2026-12-27
+
+Two new high-severity alerts are available for authentication services, disabled by default:
+- `sre-authn-not-running`: Fires if no authn pod writes the `authn is running` line for 130 minutes while other logs arrive.
+- `sre-authn-signing-key-changed`: Fires if the line's `keyThumbprint` changes or pods show different ones for over an hour.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/nightly-review 0.2.14](https://github.com/krateo-platformops/nightly-review/releases/tag/0.2.14) — 2026-12-27
 
 - Uninstalling the release no longer removes the `Proposal` and `ReviewRun` CRDs or their instances. They persist in the cluster and must be removed manually if desired.

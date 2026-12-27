@@ -1,3 +1,31 @@
+## 3.1.212 — 2026-12-27
+
+## 3.1.212
+
+### New Authn Alerts
+
+Two new high-severity alerts are available for authentication services, disabled by default:
+- `sre-authn-not-running`: Fires if no authn pod writes the `authn is running` line for 130 minutes while other logs arrive.
+- `sre-authn-signing-key-changed`: Fires if the line's `keyThumbprint` changes or pods show different ones for over an hour.
+
+Enable these by setting `defaultAlerts.gates.authnRunningLine: true`. Ensure installed authn writes the required log line, otherwise `sre-authn-not-running` fires continuously. Configure the namespace via `defaultAlerts.authn.namespace` (defaults to release namespace).
+
+### Alert Logic Updates
+
+- **`sre-audit-queue-not-sent`**: Now counts log lines where the message matches the expected sentence exactly (forms `msg`, `message`, or plain text). Lines quoting the sentence elsewhere no longer trigger the alert.
+- **`sre-audit-export-failing`**: Reads the expected sentence from `msg`, or `message` if `msg` is absent.
+
+### Configuration
+
+- New value `defaultAlerts.gates.authnRunningLine` (boolean).
+- New value `defaultAlerts.authn.namespace` (string).
+- `authnRunningLine` is now an allowed `gate` value for alerts.
+
+### Downgrade
+
+Reverting to version 0.1.134 requires removing the new values from your configuration first, as the older schema does not recognize them.
+
+
 ## 3.1.211 — 2026-12-26
 
 ### Breaking
