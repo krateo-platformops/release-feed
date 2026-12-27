@@ -1,3 +1,11 @@
+### [krateo-platformops/observability 3.1.213](https://github.com/krateo-platformops/observability/releases/tag/3.1.213) — 2026-12-27
+
+- Updates `krateo-audit-worm` to 0.2.9: verifier checks that every signed head names the previous one, and comparison log lines include the new field `krateo.audit.compare.server_time_zone`.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1088](https://github.com/krateo-platformops/installer/releases/tag/0.3.1088) — 2026-12-27
 
 *   The installer now declares `componentValues.krateo-audit-worm.alerts.enabled`. Users can set this value to control audit worm alerts.

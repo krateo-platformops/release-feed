@@ -1,3 +1,8 @@
+## 3.1.213 — 2026-12-27
+
+- Updates `krateo-audit-worm` to 0.2.9: verifier checks that every signed head names the previous one, and comparison log lines include the new field `krateo.audit.compare.server_time_zone`.
+
+
 ## 3.1.212 — 2026-12-27
 
 ## 3.1.212
