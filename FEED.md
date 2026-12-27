@@ -1,3 +1,13 @@
+### [krateo-platformops/unstructured-runtime v1.51.5](https://github.com/krateo-platformops/unstructured-runtime/releases/tag/v1.51.5) — 2026-12-27
+
+*   Fixed an issue where controller passes incorrectly deleted queue marks belonging to other waiting looks. This caused objects to be queued multiple times during resync, leading to duplicate processing loops.
+*   Queue marks now identify the specific event they belong to. A pass only deletes its own mark.
+*   Failed or postponed looks now correctly retain their retry status even when a periodic look is waiting.
+
+[full note](notes/unstructured-runtime.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.213](https://github.com/krateo-platformops/observability/releases/tag/3.1.213) — 2026-12-27
 
 - Updates `krateo-audit-worm` to 0.2.9: verifier checks that every signed head names the previous one, and comparison log lines include the new field `krateo.audit.compare.server_time_zone`.

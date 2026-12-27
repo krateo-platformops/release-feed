@@ -1,3 +1,13 @@
+## v1.51.5 — 2026-12-27
+
+### Bug Fixes
+
+*   Fixed an issue where controller passes incorrectly deleted queue marks belonging to other waiting looks. This caused objects to be queued multiple times during resync, leading to duplicate processing loops.
+*   Queue marks now identify the specific event they belong to. A pass only deletes its own mark.
+*   Failed or postponed looks now correctly retain their retry status even when a periodic look is waiting.
+*   Fixed an issue where a parked look replaced by another would leave an orphaned mark, preventing the object from being processed again. Marks are now handed over under the same lock.
+
+
 ## v1.51.4 — 2026-12-26
 
 ### Fixes
