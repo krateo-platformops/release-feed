@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1092](https://github.com/krateo-platformops/installer/releases/tag/0.3.1092) — 2026-12-28
+
+The audit collector's disk queue is now configurable. Settings are accepted under `componentValues.otel-collector-daemonset.auditCollector.queue`.
+Available keys match the pinned chart 0.1.69:
+- `disk`: `enabled`, `size`, `storageClassName`, `queueBytes`, `fsync`
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.201](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.201) — 2026-12-28
 
 *   The `SecretReferenceRefused` reason is now recorded as released in version 2.13.201.

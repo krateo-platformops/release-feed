@@ -1,3 +1,16 @@
+## 0.3.1092 — 2026-12-28
+
+### New Configuration
+
+The audit collector's disk queue is now configurable. Settings are accepted under `componentValues.otel-collector-daemonset.auditCollector.queue`.
+
+Available keys match the pinned chart 0.1.69:
+- `disk`: `enabled`, `size`, `storageClassName`, `queueBytes`, `fsync`
+- `disk.memory`: `limit`, `goMemLimit`, `limiterCheckInterval`
+
+No default is written; the queue remains disabled until values are set. Existing deployments are unaffected.
+
+
 ## 0.3.1091 — 2026-12-27
 
 ### Breaking
