@@ -1,3 +1,10 @@
+## 2.13.202 — 2026-12-28
+
+### Fixes
+
+*   Prevents compositions from entering the processing queue twice during resync. Fixes regression since 2.13.198 via `unstructured-runtime` v1.51.5. Improves efficiency at scale.
+
+
 ## 2.13.201 — 2026-12-28
 
 ### Changes

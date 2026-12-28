@@ -1,3 +1,11 @@
+### [krateo-platformops/core-provider 2.13.202](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.202) — 2026-12-28
+
+*   Prevents compositions from entering the processing queue twice during resync. Fixes regression since 2.13.198 via `unstructured-runtime` v1.51.5. Improves efficiency at scale.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1092](https://github.com/krateo-platformops/installer/releases/tag/0.3.1092) — 2026-12-28
 
 The audit collector's disk queue is now configurable. Settings are accepted under `componentValues.otel-collector-daemonset.auditCollector.queue`.
