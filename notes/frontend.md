@@ -1,3 +1,21 @@
+## 1.8.247 — 2026-12-28
+
+### Breaking
+
+*   **Form Reset:** Clicking Reset on a form with unsaved changes now prompts for confirmation before clearing inputs.
+*   **Form Layout:** Small forms now render in a compact layout without a frame. Forms are framed only if they have three sections or two sections with more than eight fields.
+*   **Navigation:** Canceling a form with changed composition fields now triggers a leave confirmation dialog.
+
+### Fixes and Improvements
+
+*   **Agentiko Rail:** New threads are disabled until messages exist. Absolute links to the current origin open in the same tab via the router.
+*   **Form Review:** The "Review" button remains enabled during editing; validation errors now block the final send action within the Review step. Reasons for disabled states are displayed beside the button.
+*   **Submit Handling:** Submit failures and event timeouts display as inline notices instead of toasts. The form remains visible with disabled fields during submission.
+*   **Validation:** Format errors wait for field blur before displaying and provide specific input requirements (e.g., DNS-1123).
+*   **Read-Only Fields:** Read-only scalar fields now render as text while still being submitted.
+*   **Dependencies:** Snowplow reference updated to 1.12.100 to match installer pin.
+
+
 ## 1.8.246 — 2026-12-26
 
 ### Important for Administrators

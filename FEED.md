@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.247](https://github.com/krateo-platformops/frontend/releases/tag/1.8.247) — 2026-12-28
+
+*   **Form Reset:** Clicking Reset on a form with unsaved changes now prompts for confirmation before clearing inputs.
+*   **Form Layout:** Small forms now render in a compact layout without a frame. Forms are framed only if they have three sections or two sections with more than eight fields.
+*   **Navigation:** Canceling a form with changed composition fields now triggers a leave confirmation dialog.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.215](https://github.com/krateo-platformops/observability/releases/tag/3.1.215) — 2026-12-27
 
 *   **otel-collector-daemonset** upgraded to 0.1.71 and **otel-collector-deployment** to 0.3.39.
