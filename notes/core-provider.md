@@ -1,3 +1,12 @@
+## 2.13.201 — 2026-12-28
+
+### Changes
+
+*   The `SecretReferenceRefused` reason is now recorded as released in version 2.13.201.
+*   This release contains content intended for tag 2.13.200. The previous tag did not publish due to a validation check preventing unreleased reasons from shipping.
+*   No runtime behavior changes.
+
+
 ## 2.13.199 — 2026-12-26
 
 ### Changes

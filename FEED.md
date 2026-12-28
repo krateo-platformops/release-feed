@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.201](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.201) — 2026-12-28
+
+*   The `SecretReferenceRefused` reason is now recorded as released in version 2.13.201.
+*   This release contains content intended for tag 2.13.200. The previous tag did not publish due to a validation check preventing unreleased reasons from shipping.
+*   No runtime behavior changes.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/sse-proxy 1.12.1](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.12.1) — 2026-12-28
 
 - Tokens containing an audience (`aud`) claim are now validated. The audience must name this proxy. Tokens without an audience claim are accepted as before.
