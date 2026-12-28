@@ -1,3 +1,10 @@
+## 3.1.216 — 2026-12-28
+
+### krateo-audit-worm
+
+The chart is updated to version 0.2.10. Alerts and the query for a head's log line now include the namespace name. No values are added, removed, or renamed, and no restarts are required.
+
+
 ## 3.1.215 — 2026-12-27
 
 ### Changes

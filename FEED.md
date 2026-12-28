@@ -1,3 +1,11 @@
+### [krateo-platformops/observability 3.1.216](https://github.com/krateo-platformops/observability/releases/tag/3.1.216) — 2026-12-28
+
+The chart is updated to version 0.2.10. Alerts and the query for a head's log line now include the namespace name. No values are added, removed, or renamed, and no restarts are required.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.325](https://github.com/krateo-platformops/portal/releases/tag/1.8.325) — 2026-12-28
 
 - **Marketplace:** Fixed an issue where manually typing a chart address and version prevented installation. Users can now enter these details by hand to install charts.
