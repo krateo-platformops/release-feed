@@ -1,3 +1,24 @@
+## 1.8.248 — 2026-12-28
+
+### Breaking
+
+*   Routes, links, or redirects cannot use addresses under `/_krateo/` anymore.
+
+### Improvements
+
+*   **Performance:** Initial page load uses less code. Icons and page-specific modules load on demand. If a page component fails to fetch, the rest of the page remains functional.
+*   **Themes:** Saved colors now apply correctly to their intended light or dark mode. Theme previews indicate which colors are unused in the current mode. Text contrast improved on buttons, menus, and pagination.
+*   **Forms:** Create forms reset after successful submission. Input data is preserved if submission is cancelled or refused. Invalid object names or namespaces are blocked before sending. Unavailable choices are displayed explicitly instead of being dropped silently.
+*   **Authentication:** Sign-out ends the portal session on all devices. Browser storage usage reduced. Error messages improved for usernames containing colons or failed sign-in preparation.
+*   **Live Updates:** The portal respects wait times requested by services before reconnecting.
+
+### For Administrators
+
+*   Write-only blocks in a schema are treated as secrets.
+*   New English and Italian texts added for portal chart pages.
+*   CI checks now fail pull requests if the initial load size exceeds limits.
+
+
 ## 1.8.247 — 2026-12-28
 
 ### Breaking

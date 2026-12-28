@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.248](https://github.com/krateo-platformops/frontend/releases/tag/1.8.248) — 2026-12-28
+
+*   Routes, links, or redirects cannot use addresses under `/_krateo/` anymore.
+*   **Performance:** Initial page load uses less code. Icons and page-specific modules load on demand. If a page component fails to fetch, the rest of the page remains functional.
+*   **Themes:** Saved colors now apply correctly to their intended light or dark mode. Theme previews indicate which colors are unused in the current mode. Text contrast improved on buttons, menus, and pagination.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.24.2](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.24.2) — 2026-12-28
 
 *   **Corrected container image version:** In release `1.24.1`, Helm charts were stamped with version `1.24.1` but configured `appVersion` as `1.25.0`. Deploying chart `1.24.1` inadvertently pulled `1.25.0` images. This release aligns the `appVersion` with the chart version.
