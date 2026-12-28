@@ -1,3 +1,12 @@
+### [krateo-platformops/sse-proxy 1.12.1](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.12.1) — 2026-12-28
+
+- Tokens containing an audience (`aud`) claim are now validated. The audience must name this proxy. Tokens without an audience claim are accepted as before.
+- The `GET /audit` endpoint response now includes the current names of the outcome and the object.
+
+[full note](notes/sse-proxy.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.248](https://github.com/krateo-platformops/frontend/releases/tag/1.8.248) — 2026-12-28
 
 *   Routes, links, or redirects cannot use addresses under `/_krateo/` anymore.

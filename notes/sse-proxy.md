@@ -1,3 +1,14 @@
+## 1.12.1 — 2026-12-28
+
+### Breaking
+
+- Tokens containing an audience (`aud`) claim are now validated. The audience must name this proxy. Tokens without an audience claim are accepted as before.
+
+### Features
+
+- The `GET /audit` endpoint response now includes the current names of the outcome and the object.
+
+
 ## 1.12.0 — 2026-12-26
 
 ## New Features
