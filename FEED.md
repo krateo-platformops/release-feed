@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.24.1](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.24.1) — 2026-12-28
+
+*   Fixed a deployment failure occurring when definition names exceeded 52 characters. The digest-key Secret's label previously incorporated the full controller name, exceeding the 63-character label value limit. This caused the Secret write to be refused, preventing the controller from updating its image. Labels now use a digest to ensure compliance.
+*   Definition names of exactly 62 characters still fail on the ConfigMap label, which ends in `-controller`. This release repairs the Secret's label only.
+*   Updated changelog and README version pin.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.247](https://github.com/krateo-platformops/frontend/releases/tag/1.8.247) — 2026-12-28
 
 *   **Form Reset:** Clicking Reset on a form with unsaved changes now prompts for confirmation before clearing inputs.
