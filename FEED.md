@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.24.2](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.24.2) — 2026-12-28
+
+*   **Corrected container image version:** In release `1.24.1`, Helm charts were stamped with version `1.24.1` but configured `appVersion` as `1.25.0`. Deploying chart `1.24.1` inadvertently pulled `1.25.0` images. This release aligns the `appVersion` with the chart version.
+*   **Added release consistency checks:** The release workflow now validates that the chart version, `appVersion`, and container image tags match before publishing.
+*   Updated `README.md` version pin.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.216](https://github.com/krateo-platformops/observability/releases/tag/3.1.216) — 2026-12-28
 
 The chart is updated to version 0.2.10. Alerts and the query for a head's log line now include the namespace name. No values are added, removed, or renamed, and no restarts are required.

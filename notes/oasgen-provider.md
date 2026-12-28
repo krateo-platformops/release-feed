@@ -1,3 +1,16 @@
+## 1.24.2 — 2026-12-28
+
+## Fixes
+
+*   **Corrected container image version:** In release `1.24.1`, Helm charts were stamped with version `1.24.1` but configured `appVersion` as `1.25.0`. Deploying chart `1.24.1` inadvertently pulled `1.25.0` images. This release aligns the `appVersion` with the chart version.
+*   **Added release consistency checks:** The release workflow now validates that the chart version, `appVersion`, and container image tags match before publishing.
+
+## Documentation
+
+*   Updated `README.md` version pin.
+*   Updated changelog.
+
+
 ## 1.24.1 — 2026-12-28
 
 ### Fixes
