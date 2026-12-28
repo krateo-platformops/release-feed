@@ -1,3 +1,11 @@
+### [krateo-platformops/portal 1.8.325](https://github.com/krateo-platformops/portal/releases/tag/1.8.325) — 2026-12-28
+
+- **Marketplace:** Fixed an issue where manually typing a chart address and version prevented installation. Users can now enter these details by hand to install charts.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.24.1](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.24.1) — 2026-12-28
 
 *   Fixed a deployment failure occurring when definition names exceeded 52 characters. The digest-key Secret's label previously incorporated the full controller name, exceeding the 63-character label value limit. This caused the Secret write to be refused, preventing the controller from updating its image. Labels now use a digest to ensure compliance.

@@ -1,3 +1,12 @@
+## 1.8.325 — 2026-12-28
+
+## 1.8.325
+
+### Fixes
+
+- **Marketplace:** Fixed an issue where manually typing a chart address and version prevented installation. Users can now enter these details by hand to install charts.
+
+
 ## 1.8.324 — 2026-12-26
 
 ## Changes
