@@ -1,3 +1,14 @@
+## 0.3.1094 — 2026-12-29
+
+### Breaking
+
+*   Links under `/_krateo/` are no longer accepted.
+
+### Changes
+
+*   Portal and pages updated to 1.8.326; frontend updated to 1.8.248. No values key or permission changes. The frontend pod restarts once.
+
+
 ## 0.3.1093 — 2026-12-29
 
 ### Breaking

@@ -1,3 +1,12 @@
+### [krateo-platformops/installer 0.3.1094](https://github.com/krateo-platformops/installer/releases/tag/0.3.1094) — 2026-12-29
+
+*   Links under `/_krateo/` are no longer accepted.
+*   Portal and pages updated to 1.8.326; frontend updated to 1.8.248. No values key or permission changes. The frontend pod restarts once.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.31.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.31.0) — 2026-12-29
 
 **Installation Requirement**
