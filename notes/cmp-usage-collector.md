@@ -1,3 +1,15 @@
+## 0.14.2 — 2026-12-29
+
+## Changes
+
+*   **Usage Figure Transparency:** Compute rows billed by use now indicate when figures were missing. The `basis` field reports `max`, `some`, or `none`. Quantities, amounts, and record IDs remain unchanged. `off` and `report` modes produce the same records as previous versions.
+*   **Platform Program Permissions:** Read access for the platform's own programs is now managed by a single fixed ClusterRole. A RoleBinding is created in every namespace labelled `krateo.io/tenant=true`. The binding is removed when the label is removed. The policy creating the binding reads Namespaces only. Default behavior remains unchanged if no selectors are set.
+
+## Testing
+
+*   Verified on Kind with Kyverno 1.19.2 and 1.20.0, including upgrades from 0.14.0 and downgrades.
+
+
 ## 0.14.0 — 2026-12-29
 
 ## Breaking

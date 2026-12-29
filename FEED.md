@@ -1,3 +1,13 @@
+### [krateo-platformops/cmp-usage-collector 0.14.2](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.14.2) — 2026-12-29
+
+*   **Usage Figure Transparency:** Compute rows billed by use now indicate when figures were missing. The `basis` field reports `max`, `some`, or `none`. Quantities, amounts, and record IDs remain unchanged. `off` and `report` modes produce the same records as previous versions.
+*   **Platform Program Permissions:** Read access for the platform's own programs is now managed by a single fixed ClusterRole. A RoleBinding is created in every namespace labelled `krateo.io/tenant=true`. The binding is removed when the label is removed. The policy creating the binding reads Namespaces only. Default behavior remains unchanged if no selectors are set.
+*   Verified on Kind with Kyverno 1.19.2 and 1.20.0, including upgrades from 0.14.0 and downgrades.
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1098](https://github.com/krateo-platformops/installer/releases/tag/0.3.1098) — 2026-12-29
 
 - The chart root-schema gate now validates `service.type` configuration for exposed components. Pins targeting charts without `service.type` must set `serviceType: false`. Additionally, if a pinned chart cannot be pulled during verification, the run fails as NOT VERIFIED.
