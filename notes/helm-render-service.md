@@ -1,3 +1,17 @@
+## 0.10.0 — 2026-12-29
+
+### Breaking
+
+- A NetworkPolicy restricting outgoing connections is now enabled by default. Before upgrading, list registries with private addresses and OCI registries without TLS in `config.privateChartHosts`. Configure additional addresses or ports in `networkPolicy.extraChartDestinations`.
+
+### Changes
+
+- HTTPS archives, Helm repositories, and OCI registries now follow unified connection rules.
+- OCI pulls enforce byte limits and deadlines.
+- Errors regarding chart sources now identify the requested host.
+- The documentation index no longer specifies a version.
+
+
 ## 0.9.1 — 2026-12-25
 
 ## CI

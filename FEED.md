@@ -1,3 +1,13 @@
+### [krateo-platformops/helm-render-service 0.10.0](https://github.com/krateo-platformops/helm-render-service/releases/tag/0.10.0) — 2026-12-29
+
+- A NetworkPolicy restricting outgoing connections is now enabled by default. Before upgrading, list registries with private addresses and OCI registries without TLS in `config.privateChartHosts`. Configure additional addresses or ports in `networkPolicy.extraChartDestinations`.
+- HTTPS archives, Helm repositories, and OCI registries now follow unified connection rules.
+- OCI pulls enforce byte limits and deadlines.
+
+[full note](notes/helm-render-service.md)
+
+---
+
 ### [krateo-platformops/access-review 0.2.12](https://github.com/krateo-platformops/access-review/releases/tag/0.2.12) — 2026-12-29
 
 *   Audit records buffered during operation are now sent when the controller stops, preventing data loss during restarts or lease loss (#44).
