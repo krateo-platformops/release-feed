@@ -1,3 +1,12 @@
+### [krateo-platformops/observability 3.1.218](https://github.com/krateo-platformops/observability/releases/tag/3.1.218) — 2026-12-29
+
+- **krateo-observability 0.1.137**: Alerts now ingest controller error lines, explicitly name the monitored program, and include executable queries.
+- **otel-collector-deployment 0.3.41**: Metrics for terminated containers now expose the `k8s.container.status.last_terminated_reason` resource attribute. The collector pod restarts once during this upgrade.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/blueprint-contract-spec 2.0.0](https://github.com/krateo-platformops/blueprint-contract-spec/releases/tag/2.0.0) — 2026-12-29
 
 Version 2 of the blueprint contract specification is now available.

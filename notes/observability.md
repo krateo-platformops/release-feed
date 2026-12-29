@@ -1,3 +1,10 @@
+## 3.1.218 — 2026-12-29
+
+### Changes
+- **krateo-observability 0.1.137**: Alerts now ingest controller error lines, explicitly name the monitored program, and include executable queries.
+- **otel-collector-deployment 0.3.41**: Metrics for terminated containers now expose the `k8s.container.status.last_terminated_reason` resource attribute. The collector pod restarts once during this upgrade.
+
+
 ## 3.1.217 — 2026-12-29
 
 ### Breaking
