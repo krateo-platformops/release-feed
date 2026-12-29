@@ -1,3 +1,20 @@
+## 3.1.217 — 2026-12-29
+
+### Breaking
+
+*   **krateo-sse-proxy:** The new image `sse-proxy 1.12.1` refuses tokens with an audience unless the audience names this proxy or is listed in the new value `auth.tokenAudiences` (default `[]`). The chart and image must be upgraded together.
+*   **otel-collector-daemonset:** The new value `scriptOutput.namespaces` must name `incident-provider`'s `checks.namespace`.
+
+### Changes
+
+*   **krateo-sse-proxy 0.1.45:** `GET /audit` reads outcome and object under current and older names. Includes 0.1.44: `GET /events` supports filtering by `reason` and `involved_object_uid`. Pods restart once; open streams reconnect.
+*   **otel-collector-daemonset 0.1.72 / otel-collector-deployment 0.3.40:** Check/repair script output and assistant tool call details now read "(text not stored)" instead of storing text. Gateway proxy console lines are masked and cut at 16384 bytes. `telemetry.source` is deleted from pushed telemetry. Gateway audit record outcomes read the gateway's error fields. Incident-provider reports with reason `ChecksUnknown` read "(text not stored)". Pods restart once on upgrade.
+
+### Fixes
+
+*   **ops/audit-reconcile-join:** Queries read audit outcome and object under current and older names for compatibility.
+
+
 ## 3.1.216 — 2026-12-28
 
 ### krateo-audit-worm

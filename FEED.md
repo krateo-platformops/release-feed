@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.217](https://github.com/krateo-platformops/observability/releases/tag/3.1.217) — 2026-12-29
+
+*   **krateo-sse-proxy:** The new image `sse-proxy 1.12.1` refuses tokens with an audience unless the audience names this proxy or is listed in the new value `auth.tokenAudiences` (default `[]`). The chart and image must be upgraded together.
+*   **otel-collector-daemonset:** The new value `scriptOutput.namespaces` must name `incident-provider`'s `checks.namespace`.
+*   **krateo-sse-proxy 0.1.45:** `GET /audit` reads outcome and object under current and older names. Includes 0.1.44: `GET /events` supports filtering by `reason` and `involved_object_uid`. Pods restart once; open streams reconnect.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.249](https://github.com/krateo-platformops/frontend/releases/tag/1.8.249) — 2026-12-29
 
 Forms retain entered data when performing actions such as connection tests. Refused actions now specify the reason, including not found, name conflicts, concurrent changes, or policy refusals. If a session expires during a write operation, the sign-in window opens automatically. Drafts from previous years display the year in their date.
