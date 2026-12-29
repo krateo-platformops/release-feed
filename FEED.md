@@ -1,3 +1,13 @@
+### [krateo-platformops/access-review 0.2.13](https://github.com/krateo-platformops/access-review/releases/tag/0.2.13) — 2026-12-29
+
+Reviews now strictly associate snapshots and reports with their specific campaign using the `accessreview.krateo.io/campaign-uid` annotation. ConfigMaps written by earlier versions without this annotation belong to the campaign unless they are older than it.
+*   **Review Start Conditions:** A review will not start if its name belongs to a kept snapshot or report of another campaign. It also will not start while older decisions under its name exist.
+*   **Status Feedback:** If a review is blocked due to name conflicts, `status.blockedReason` indicates that a new review should be started with another name.
+
+[full note](notes/access-review.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.219](https://github.com/krateo-platformops/observability/releases/tag/3.1.219) — 2026-12-29
 
 *   The `sre-assistant-crashed` alert requires `otel-collector-daemonset` version 0.1.73 to report crashes accurately. Restarts are counted without this version.

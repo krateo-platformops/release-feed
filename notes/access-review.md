@@ -1,3 +1,19 @@
+## 0.2.13 — 2026-12-29
+
+## Campaign Isolation and Decision Handling
+
+Reviews now strictly associate snapshots and reports with their specific campaign using the `accessreview.krateo.io/campaign-uid` annotation. ConfigMaps written by earlier versions without this annotation belong to the campaign unless they are older than it.
+
+### Behavior Changes
+
+*   **Review Start Conditions:** A review will not start if its name belongs to a kept snapshot or report of another campaign. It also will not start while older decisions under its name exist.
+*   **Status Feedback:** If a review is blocked due to name conflicts, `status.blockedReason` indicates that a new review should be started with another name.
+*   **Decision Counting:** Decisions are counted only if created after their campaign (the same second counts). Reviews list older decisions in `status.ignoredDecisions`.
+*   **Portal Updates:** The portal page and list views now filter older decisions and display blocked reviews accordingly.
+
+No changes were made to custom resource definitions, permissions, or values.
+
+
 ## 0.2.12 — 2026-12-29
 
 ## Controller Reliability and Audit Logging
