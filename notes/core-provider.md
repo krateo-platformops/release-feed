@@ -1,3 +1,16 @@
+## 2.13.203 — 2026-12-29
+
+### Fixes
+
+*   **Composition deletion no longer blocks** when another composition holds its Helm release name. Previously, deletion was refused indefinitely. The deletion now completes without uninstalling the held release, and RBAC owned by the deleted composition is removed correctly.
+*   **Compositions containing only hooks are no longer updated** on every reconciliation loop. Previously, the empty manifest digest was misinterpreted as unrecorded.
+*   **Charts writing an empty `annotations` value on their own line now install** successfully.
+
+### Dependencies
+
+*   Updated `krateo-platformops/plumbing` to v1.156.1.
+
+
 ## 2.13.202 — 2026-12-28
 
 ### Fixes

@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.203](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.203) — 2026-12-29
+
+*   **Composition deletion no longer blocks** when another composition holds its Helm release name. Previously, deletion was refused indefinitely. The deletion now completes without uninstalling the held release, and RBAC owned by the deleted composition is removed correctly.
+*   **Compositions containing only hooks are no longer updated** on every reconciliation loop. Previously, the empty manifest digest was misinterpreted as unrecorded.
+*   **Charts writing an empty `annotations` value on their own line now install** successfully.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.217](https://github.com/krateo-platformops/observability/releases/tag/3.1.217) — 2026-12-29
 
 *   **krateo-sse-proxy:** The new image `sse-proxy 1.12.1` refuses tokens with an audience unless the audience names this proxy or is listed in the new value `auth.tokenAudiences` (default `[]`). The chart and image must be upgraded together.
