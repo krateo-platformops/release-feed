@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1096](https://github.com/krateo-platformops/installer/releases/tag/0.3.1096) — 2026-12-29
+
+*   The installer now automatically fills the ClickHouse address for `krateo-observability` when login credentials are present.
+*   `krateo-installed-versions` now includes `core-provider`.
+*   Added optional values keys for `identity-lifecycle`. None are set by default; enabling them may alter data or permissions.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.218](https://github.com/krateo-platformops/observability/releases/tag/3.1.218) — 2026-12-29
 
 - **krateo-observability 0.1.137**: Alerts now ingest controller error lines, explicitly name the monitored program, and include executable queries.

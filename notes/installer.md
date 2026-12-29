@@ -1,3 +1,17 @@
+## 0.3.1096 — 2026-12-29
+
+## Changes
+*   The installer now automatically fills the ClickHouse address for `krateo-observability` when login credentials are present.
+*   `krateo-installed-versions` now includes `core-provider`.
+*   Added optional values keys for `identity-lifecycle`. None are set by default; enabling them may alter data or permissions.
+*   Updated `nightly-review` and `nightly-review-crd` components from 0.2.10 to 0.2.16.
+
+## Upgrade Notes
+*   No values changes are required for existing installations.
+*   Only platforms with `nightly-review` enabled are affected by the component version update.
+*   Rollback to the previous version requires removing any newly set `identity-lifecycle` keys.
+
+
 ## 0.3.1095 — 2026-12-29
 
 ## Breaking
