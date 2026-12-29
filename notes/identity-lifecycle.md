@@ -1,3 +1,10 @@
+## 0.33.0 — 2026-12-29
+
+## New Features
+
+Installations can now limit who may add people to chosen groups via the Helm chart. This is controlled by the new `groupMemberships.writers` configuration option. The feature is off by default. See the README section "Who may name which group" for details.
+
+
 ## 0.32.0 — 2026-12-29
 
 ## 0.32.0

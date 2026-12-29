@@ -1,3 +1,11 @@
+### [krateo-platformops/identity-lifecycle 0.33.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.33.0) — 2026-12-29
+
+Installations can now limit who may add people to chosen groups via the Helm chart. This is controlled by the new `groupMemberships.writers` configuration option. The feature is off by default. See the README section "Who may name which group" for details.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.327](https://github.com/krateo-platformops/portal/releases/tag/1.8.327) — 2026-12-29
 
 *   **Update Confirmations:** Updating blueprints or marketplace items now requires confirmation detailing impacts on compositions. Platform-owned blueprints do not show the Update option.
