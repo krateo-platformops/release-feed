@@ -1,3 +1,17 @@
+## 1.8.327 — 2026-12-29
+
+### New Features
+
+*   **Update Confirmations:** Updating blueprints or marketplace items now requires confirmation detailing impacts on compositions. Platform-owned blueprints do not show the Update option.
+*   **Builder Publish Status:** Publish operations now display progress and indicate when waiting. Waiting states can be filtered and viewed separately.
+*   **Approvals Page:** A new page lists blueprints requiring onboarding completion for users with approval rights.
+*   **Blueprints Page:** Now displays only blueprints the user can create.
+*   **Onboarding Locks:** Unavailable actions during onboarding are locked with an explanation.
+*   **Sharing and Access:** Sharing confirmations detail who receives access. Refused write operations explain the reason. Access rights are validated against the composition object directly.
+*   **Audit Logs:** Users involved in a change are now fully visible, removing the previous 50-user limit.
+*   **Marketplace:** Added support for clusters using the Cilium network.
+
+
 ## 1.8.326 — 2026-12-29
 
 ## 1.8.326

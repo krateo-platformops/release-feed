@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.327](https://github.com/krateo-platformops/portal/releases/tag/1.8.327) — 2026-12-29
+
+*   **Update Confirmations:** Updating blueprints or marketplace items now requires confirmation detailing impacts on compositions. Platform-owned blueprints do not show the Update option.
+*   **Builder Publish Status:** Publish operations now display progress and indicate when waiting. Waiting states can be filtered and viewed separately.
+*   **Approvals Page:** A new page lists blueprints requiring onboarding completion for users with approval rights.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.205](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.205) — 2026-12-29
 
 Derived roles now assign verbs per object name in `<release>-krateo-rbac`.
