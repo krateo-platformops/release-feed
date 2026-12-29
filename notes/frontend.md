@@ -1,3 +1,20 @@
+## 1.8.249 — 2026-12-29
+
+Forms retain entered data when performing actions such as connection tests. Refused actions now specify the reason, including not found, name conflicts, concurrent changes, or policy refusals. If a session expires during a write operation, the sign-in window opens automatically. Drafts from previous years display the year in their date.
+
+Lists and pages update more smoothly. Empty states appear only after new data arrives. Live lists display events once and reconnect automatically after interruptions. Widget errors are contained within the widget, keeping the rest of the page functional. File exports use the file name provided by the server.
+
+In the Page Builder, unreadable draft files and invalid YAML chart files are identified by name and reason before publishing. Retried writes are no longer incorrectly marked as failed publishes. Previews now route through the platform rather than calling the render service directly from the browser.
+
+### Configuration for Administrators and Authors
+
+Two new optional chart values are available: `agentNamespace` (frontend) and `remoteMCPServer.namespace` (builder-gate). These allow assistants to run in a dedicated namespace. Both default to empty.
+
+### Localization
+
+Updated English and Italian translations for portal chart pages.
+
+
 ## 1.8.248 — 2026-12-28
 
 ### Breaking

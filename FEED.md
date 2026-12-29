@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.249](https://github.com/krateo-platformops/frontend/releases/tag/1.8.249) — 2026-12-29
+
+Forms retain entered data when performing actions such as connection tests. Refused actions now specify the reason, including not found, name conflicts, concurrent changes, or policy refusals. If a session expires during a write operation, the sign-in window opens automatically. Drafts from previous years display the year in their date.
+Lists and pages update more smoothly. Empty states appear only after new data arrives. Live lists display events once and reconnect automatically after interruptions. Widget errors are contained within the widget, keeping the rest of the page functional. File exports use the file name provided by the server.
+In the Page Builder, unreadable draft files and invalid YAML chart files are identified by name and reason before publishing. Retried writes are no longer incorrectly marked as failed publishes. Previews now route through the platform rather than calling the render service directly from the browser.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.326](https://github.com/krateo-platformops/portal/releases/tag/1.8.326) — 2026-12-29
 
 *   **List Status Clarity:** Pages now explicitly distinguish between lists that are empty and lists that could not be read.
