@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1095](https://github.com/krateo-platformops/installer/releases/tag/0.3.1095) — 2026-12-29
+
+*   When upgrading a running platform, apply `authn-crd` before `authn`.
+*   Secrets referenced by sign-in configurations and users must reside in the `authn` namespace.
+*   Updated `authn` and `authn-crd` dependencies from `0.100.0` to `0.114.0`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.32.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.32.0) — 2026-12-29
 
 Pod termination timeouts are increased to allow audit records to flush during shutdown. The controller pod now has 60 s to stop, and the groups service pod has 100 s.

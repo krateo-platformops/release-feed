@@ -1,3 +1,18 @@
+## 0.3.1095 — 2026-12-29
+
+## Breaking
+
+*   When upgrading a running platform, apply `authn-crd` before `authn`.
+*   Secrets referenced by sign-in configurations and users must reside in the `authn` namespace.
+
+## Changes
+
+*   Updated `authn` and `authn-crd` dependencies from `0.100.0` to `0.114.0`.
+*   Added optional values keys: `usernames.refusedPrefixes`, `usernames.refusedParts`, `signInLimit.people`, `signInLimit.services`, `terminationGracePeriodSeconds`.
+*   `authn` can now update the status of the three sign-in configuration kinds.
+*   Rollback: `authn` alone may be reverted; `authn-crd` may stay. This path is untested.
+
+
 ## 0.3.1094 — 2026-12-29
 
 ### Breaking
