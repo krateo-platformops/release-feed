@@ -1,3 +1,18 @@
+## 0.31.1 — 2026-12-29
+
+### Features
+
+*   The access-request intake and groups services now serve OpenAPI 3.1 documents describing their routes.
+    *   `GET /request-access/api/v1/openapi.json` is available without sign-in.
+    *   `GET <groups.prefix>/openapi.json` requires sign-in and rights to list groups.
+*   The program version is now set during image build and exposed in the following locations:
+    *   `info.version` field in the OpenAPI documents.
+    *   `service.version` field in spans and audit records.
+    *   Output of `/bin/manager version`.
+
+No new settings or CRD changes are required.
+
+
 ## 0.31.0 — 2026-12-29
 
 ## 0.31.0

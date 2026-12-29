@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.31.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.31.1) — 2026-12-29
+
+*   The access-request intake and groups services now serve OpenAPI 3.1 documents describing their routes.
+    *   `GET /request-access/api/v1/openapi.json` is available without sign-in.
+    *   `GET <groups.prefix>/openapi.json` requires sign-in and rights to list groups.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/helm-render-service 0.10.0](https://github.com/krateo-platformops/helm-render-service/releases/tag/0.10.0) — 2026-12-29
 
 - A NetworkPolicy restricting outgoing connections is now enabled by default. Before upgrading, list registries with private addresses and OCI registries without TLS in `config.privateChartHosts`. Configure additional addresses or ports in `networkPolicy.extraChartDestinations`.
