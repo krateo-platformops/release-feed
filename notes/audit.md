@@ -1,3 +1,23 @@
+## v0.37.0 — 2026-12-29
+
+### Breaking
+- Update the reader's library before a writer uses the new actions. Older `auditschema` or Check versions report the new actions, reasons, and markers as findings.
+
+### New Actions
+- Added `user.deactivate` and `user.reactivate` to audit ending and restoring a person's access.
+- Added `user.read` to audit refused reads of a person or the list of people. Successful reads are not recorded. This action names only the person who asks, never the subject.
+
+### Schema and Records
+- New denial reasons include `own_access`, `last_administrator`, `account_protected`, `protection_unknown`, and `state_conflict`.
+- `krateo.audit.affected_user.uid` and `krateo.audit.affected_user.name` are required in the full form, with markers for absent values.
+- Introduced `markable_when` condition for markers; markers elsewhere cause `bad-format`.
+- Records may use a short form for early refusals, omitting values marked as `refused_value`.
+
+### Queries and Queue
+- Live queries now include records from `rest-dynamic-controller` scope.
+- Added `krateo.audit.queue.not_sent` counter to the export queue.
+
+
 ## v0.32.0 — 2026-12-24
 
 ### Recordings and Replays

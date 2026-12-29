@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.37.0](https://github.com/krateo-platformops/audit/releases/tag/v0.37.0) — 2026-12-29
+
+- Update the reader's library before a writer uses the new actions. Older `auditschema` or Check versions report the new actions, reasons, and markers as findings.
+- Added `user.deactivate` and `user.reactivate` to audit ending and restoring a person's access.
+- Added `user.read` to audit refused reads of a person or the list of people. Successful reads are not recorded. This action names only the person who asks, never the subject.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1096](https://github.com/krateo-platformops/installer/releases/tag/0.3.1096) — 2026-12-29
 
 *   The installer now automatically fills the ClickHouse address for `krateo-observability` when login credentials are present.
