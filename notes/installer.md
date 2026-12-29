@@ -1,3 +1,23 @@
+## 0.3.1097 — 2026-12-29
+
+### Breaking
+
+*   Downgrading is not supported if `namespaces.assistants` is configured. Reverting to a previous version removes `kagent` and stored conversations.
+*   Component version updates introduce new rights for existing platforms even if the new setting is not used.
+
+### Features
+
+*   Added `namespaces.assistants` setting (empty by default). When configured, `kagent` and assistants run in a dedicated namespace; the platform and tool servers remain in the platform namespace.
+*   Setting is available for new installations only. It is refused if `kagent` is already installed or active in the platform's namespace.
+
+### Updates
+
+*   agent gateway: 0.8.46
+*   kagent: 0.1.43
+*   frontend, frontend-crd, builder-gate: 1.8.249
+*   assistants and tool servers updated
+
+
 ## 0.3.1096 — 2026-12-29
 
 ## Changes

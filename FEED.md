@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1097](https://github.com/krateo-platformops/installer/releases/tag/0.3.1097) — 2026-12-29
+
+*   Downgrading is not supported if `namespaces.assistants` is configured. Reverting to a previous version removes `kagent` and stored conversations.
+*   Component version updates introduce new rights for existing platforms even if the new setting is not used.
+*   Added `namespaces.assistants` setting (empty by default). When configured, `kagent` and assistants run in a dedicated namespace; the platform and tool servers remain in the platform namespace.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.33.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.33.0) — 2026-12-29
 
 Installations can now limit who may add people to chosen groups via the Helm chart. This is controlled by the new `groupMemberships.writers` configuration option. The feature is off by default. See the README section "Who may name which group" for details.
