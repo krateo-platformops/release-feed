@@ -1,3 +1,13 @@
+### [krateo-platformops/blueprint-contract-spec 2.0.0](https://github.com/krateo-platformops/blueprint-contract-spec/releases/tag/2.0.0) — 2026-12-29
+
+Version 2 of the blueprint contract specification is now available.
+- Includes the v2 contract schema and run-time interfaces.
+- Provides a validator for the contract.
+
+[full note](notes/blueprint-contract-spec.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.204](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.204) — 2026-12-29
 
 - This release requires `krateo-observability` version 0.1.130 or later.
