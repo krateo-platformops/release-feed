@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1093](https://github.com/krateo-platformops/installer/releases/tag/0.3.1093) — 2026-12-29
+
+- The default API rate limit for HyperDX increased from 100 to 600 requests per minute per key to allow all alerts to be read every minute.
+- The HyperDX pod will be replaced during the update.
+- To maintain the previous limit of 100 requests per minute, set `componentValues.krateo-observability.clickstack.hyperdx.config.EXTERNAL_API_RATE_LIMIT_MAX` explicitly. Values set by the platform are preserved.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.202](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.202) — 2026-12-28
 
 *   Prevents compositions from entering the processing queue twice during resync. Fixes regression since 2.13.198 via `unstructured-runtime` v1.51.5. Improves efficiency at scale.
