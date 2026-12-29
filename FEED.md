@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.31.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.31.0) — 2026-12-29
+
+**Installation Requirement**
+Upgrade the CRDs chart before upgrading the controller.
+**Configuration Changes**
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.203](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.203) — 2026-12-29
 
 *   **Composition deletion no longer blocks** when another composition holds its Helm release name. Previously, deletion was refused indefinitely. The deletion now completes without uninstalling the held release, and RBAC owned by the deleted composition is removed correctly.

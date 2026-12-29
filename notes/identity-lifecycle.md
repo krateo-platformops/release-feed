@@ -1,3 +1,25 @@
+## 0.31.0 — 2026-12-29
+
+## 0.31.0
+
+**Installation Requirement**
+Upgrade the CRDs chart before upgrading the controller.
+
+**Configuration Changes**
+*   `userLifecycle.providerGroups`: When enabled, deactivated users are removed from Identity Provider groups where they are direct members. Removal status is noted in the status before execution.
+*   `identityProvider.allowedAddresses`: Only listed Identity Provider addresses are used.
+*   `identityProvider.ownNamespaceSecretOnly`: Restricts client Secrets to the object's own namespace.
+*   `usernames.refusedPrefixes` and `refusedParts`: Prevents new accounts from using specified name patterns.
+*   `controller.globalReconcileRate`: Limits the number of reconciliation passes per second across all controllers.
+
+**Behavioral Updates**
+*   Sign-out time is stored immediately upon session end.
+*   Conflicts regarding another object are reported in the status.
+*   Error messages are shorter and uniform.
+
+All new settings default to off, empty, or previous values.
+
+
 ## 0.30.1 — 2026-12-27
 
 ### Breaking
