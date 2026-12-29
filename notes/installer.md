@@ -1,3 +1,19 @@
+## 0.3.1098 — 2026-12-29
+
+## Breaking
+
+- The chart root-schema gate now validates `service.type` configuration for exposed components. Pins targeting charts without `service.type` must set `serviceType: false`. Additionally, if a pinned chart cannot be pulled during verification, the run fails as NOT VERIFIED.
+
+## Fixes
+
+- Resolves an issue where initiating an upgrade immediately after a previous one caused the installer to wait indefinitely. The upgrade Job now explicitly records the version in every write to the `Installer` object. Existing stuck upgrades will resolve after upgrading to this version.
+- Documentation and example commands now explicitly specify versions when writing to compositions.
+
+## Changes
+
+- Chart icon URLs now reference specific commits instead of branches to ensure stability across published versions.
+
+
 ## 0.3.1097 — 2026-12-29
 
 ### Breaking

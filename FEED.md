@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1098](https://github.com/krateo-platformops/installer/releases/tag/0.3.1098) — 2026-12-29
+
+- The chart root-schema gate now validates `service.type` configuration for exposed components. Pins targeting charts without `service.type` must set `serviceType: false`. Additionally, if a pinned chart cannot be pulled during verification, the run fails as NOT VERIFIED.
+- Resolves an issue where initiating an upgrade immediately after a previous one caused the installer to wait indefinitely. The upgrade Job now explicitly records the version in every write to the `Installer` object. Existing stuck upgrades will resolve after upgrading to this version.
+- Documentation and example commands now explicitly specify versions when writing to compositions.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.206](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.206) — 2026-12-29
 
 Audit records for Role and ClusterRole writes now include `krateo.audit.access.rules_added` and `rules_removed` fields to detail specific permission changes. Roles and bindings derived for a composition are now recorded as `rbac.apply` and `rbac.delete` events, linked to the composition as the cause. Writes that change no content, objects already gone, and conflicts are counted but not recorded.
