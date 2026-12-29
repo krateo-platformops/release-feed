@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.206](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.206) — 2026-12-29
+
+Audit records for Role and ClusterRole writes now include `krateo.audit.access.rules_added` and `rules_removed` fields to detail specific permission changes. Roles and bindings derived for a composition are now recorded as `rbac.apply` and `rbac.delete` events, linked to the composition as the cause. Writes that change no content, objects already gone, and conflicts are counted but not recorded.
+Resolved an issue where adding a third served version to a CRD was refused if the definition's own applications held an older version. The system now moves the definition's applications to the currently served version (subject to `upgradePolicy`) to make room. Bindings are now written with the version that was read to ensure no-op writes are recognized correctly.
+Helm chart icons now reference specific commit hashes instead of branch names. This ensures icon stability for published chart versions even if the branch content changes later.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/access-review 0.2.13](https://github.com/krateo-platformops/access-review/releases/tag/0.2.13) — 2026-12-29
 
 Reviews now strictly associate snapshots and reports with their specific campaign using the `accessreview.krateo.io/campaign-uid` annotation. ConfigMaps written by earlier versions without this annotation belong to the campaign unless they are older than it.

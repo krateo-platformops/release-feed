@@ -1,3 +1,22 @@
+## 2.13.206 — 2026-12-29
+
+### Audit Logging
+
+Audit records for Role and ClusterRole writes now include `krateo.audit.access.rules_added` and `rules_removed` fields to detail specific permission changes. Roles and bindings derived for a composition are now recorded as `rbac.apply` and `rbac.delete` events, linked to the composition as the cause. Writes that change no content, objects already gone, and conflicts are counted but not recorded.
+
+### CRD Version Handling
+
+Resolved an issue where adding a third served version to a CRD was refused if the definition's own applications held an older version. The system now moves the definition's applications to the currently served version (subject to `upgradePolicy`) to make room. Bindings are now written with the version that was read to ensure no-op writes are recognized correctly.
+
+### Chart Metadata
+
+Helm chart icons now reference specific commit hashes instead of branch names. This ensures icon stability for published chart versions even if the branch content changes later.
+
+### Dependencies
+
+- Updated `kubeutil` to v1.158.0.
+
+
 ## 2.13.205 — 2026-12-29
 
 ## RBAC Verb Derivation per Object Name
