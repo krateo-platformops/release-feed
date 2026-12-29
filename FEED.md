@@ -1,3 +1,13 @@
+### [krateo-platformops/cmp-usage-collector 0.14.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.14.0) — 2026-12-29
+
+- Billing by use is now off by default. Set `childReader.useFigures` to `on` to report or bill based on usage.
+- Platform programs on the cluster can be counted using label selectors via `childReader.platformPrograms.selectors`.
+- Children that refuse the reader are reported, and pod metrics are requested again.
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1094](https://github.com/krateo-platformops/installer/releases/tag/0.3.1094) — 2026-12-29
 
 *   Links under `/_krateo/` are no longer accepted.

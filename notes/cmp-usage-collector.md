@@ -1,3 +1,24 @@
+## 0.14.0 — 2026-12-29
+
+## Breaking
+
+- Billing by use is now off by default. Set `childReader.useFigures` to `on` to report or bill based on usage.
+
+## New Features
+
+- Platform programs on the cluster can be counted using label selectors via `childReader.platformPrograms.selectors`.
+- Children that refuse the reader are reported, and pod metrics are requested again.
+- Reading blueprint records can be switched off.
+
+## Fixes
+
+- Alerts now carry their text in the field that is shown.
+
+## Documentation
+
+- Clarified what compute and storage are billed on.
+
+
 ## 0.13.1 — 2026-12-26
 
 ## 0.13.1
