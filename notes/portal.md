@@ -1,3 +1,16 @@
+## 1.8.326 — 2026-12-29
+
+## 1.8.326
+
+*   **List Status Clarity:** Pages now explicitly distinguish between lists that are empty and lists that could not be read.
+*   **Blueprints:** Added a title for users who cannot install blueprints.
+*   **Composition:** Failing conditions display first. Navigation to the graph requires two fewer reads. Addresses without a kind open the composition.
+*   **Groups:** Confirmations now specify who and what is affected.
+*   **Namespace Menu:** The top row counts tenants.
+*   **Builders Overview:** The three builders share a unified layout.
+*   **Widgets:** Valid when prepared without the page's parameters.
+
+
 ## 1.8.325 — 2026-12-28
 
 ## 1.8.325

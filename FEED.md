@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.326](https://github.com/krateo-platformops/portal/releases/tag/1.8.326) — 2026-12-29
+
+*   **List Status Clarity:** Pages now explicitly distinguish between lists that are empty and lists that could not be read.
+*   **Blueprints:** Added a title for users who cannot install blueprints.
+*   **Composition:** Failing conditions display first. Navigation to the graph requires two fewer reads. Addresses without a kind open the composition.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1093](https://github.com/krateo-platformops/installer/releases/tag/0.3.1093) — 2026-12-29
 
 - The default API rate limit for HyperDX increased from 100 to 600 requests per minute per key to allow all alerts to be read every minute.
