@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.33.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.33.1) — 2026-12-29
+
+- Helm render fails if a list or map field cannot be written as YAML unchanged. The error message names the key.
+- `userLifecycle.accessMark.namespaceSelector` keys and values must be valid label keys and values.
+- All text fields in Helm templates are now quoted.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1097](https://github.com/krateo-platformops/installer/releases/tag/0.3.1097) — 2026-12-29
 
 *   Downgrading is not supported if `namespaces.assistants` is configured. Reverting to a previous version removes `kagent` and stored conversations.

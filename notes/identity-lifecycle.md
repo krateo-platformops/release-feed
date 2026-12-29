@@ -1,3 +1,16 @@
+## 0.33.1 — 2026-12-29
+
+### Breaking
+
+- Helm render fails if a list or map field cannot be written as YAML unchanged. The error message names the key.
+- `userLifecycle.accessMark.namespaceSelector` keys and values must be valid label keys and values.
+
+### Changes
+
+- All text fields in Helm templates are now quoted.
+- Rendered Kubernetes objects are unchanged.
+
+
 ## 0.33.0 — 2026-12-29
 
 ## New Features
