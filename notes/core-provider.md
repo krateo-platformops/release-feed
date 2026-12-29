@@ -1,3 +1,17 @@
+## 2.13.205 — 2026-12-29
+
+## RBAC Verb Derivation per Object Name
+
+Derived roles now assign verbs per object name in `<release>-krateo-rbac`.
+
+*   Objects the chart writes receive write verbs.
+*   Objects the chart only looks up receive `get`, `list`, and `watch`.
+*   Object names with identical verbs share a single rule.
+*   Rule derivation follows `docs/design/rbac-derivation-parity.json`.
+
+Existing roles receive new rules alongside earlier ones. When `COMPOSITION_CONTROLLER_RBAC_PRUNE` or `rbacGranter.prune` is set to `on`, stale rules are removed only after the objects dropped by the release are deleted.
+
+
 ## 2.13.204 — 2026-12-29
 
 ### Breaking

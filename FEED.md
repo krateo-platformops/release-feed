@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.205](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.205) — 2026-12-29
+
+Derived roles now assign verbs per object name in `<release>-krateo-rbac`.
+*   Objects the chart writes receive write verbs.
+*   Objects the chart only looks up receive `get`, `list`, and `watch`.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/audit v0.37.0](https://github.com/krateo-platformops/audit/releases/tag/v0.37.0) — 2026-12-29
 
 - Update the reader's library before a writer uses the new actions. Older `auditschema` or Check versions report the new actions, reasons, and markers as findings.
