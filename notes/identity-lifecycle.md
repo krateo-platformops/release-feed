@@ -1,3 +1,18 @@
+## 0.32.0 — 2026-12-29
+
+## 0.32.0
+
+Pod termination timeouts are increased to allow audit records to flush during shutdown. The controller pod now has 60 s to stop, and the groups service pod has 100 s.
+
+The groups service now uses the audit library's export queue, aligning with the controller and events reader. Waiting audit records are sent before the process exits.
+
+The last line of the log now reads `audit: stopped`, followed by the number of records that could not be sent.
+
+The audit library dependency is updated to 0.36.0.
+
+No new settings or CRD changes are introduced.
+
+
 ## 0.31.1 — 2026-12-29
 
 ### Features

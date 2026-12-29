@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.32.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.32.0) — 2026-12-29
+
+Pod termination timeouts are increased to allow audit records to flush during shutdown. The controller pod now has 60 s to stop, and the groups service pod has 100 s.
+The groups service now uses the audit library's export queue, aligning with the controller and events reader. Waiting audit records are sent before the process exits.
+The last line of the log now reads `audit: stopped`, followed by the number of records that could not be sent.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.31.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.31.1) — 2026-12-29
 
 *   The access-request intake and groups services now serve OpenAPI 3.1 documents describing their routes.
