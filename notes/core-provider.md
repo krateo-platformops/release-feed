@@ -1,3 +1,21 @@
+## 2.13.204 — 2026-12-29
+
+### Breaking
+
+- This release requires `krateo-observability` version 0.1.130 or later.
+- The default values for `terminationGracePeriodSeconds` and `cdc.terminationGracePeriodSeconds` are now 75.
+
+### Changes
+
+- The audit library is updated to v0.36.0 and used in core-provider and composition controllers.
+- New audit queue metrics (`krateo.audit.queue.waiting`, `krateo.audit.queue.waiting.oldest_age`, `krateo.audit.queue.not_sent`) replace the program's previous messages and counters.
+- Composition controllers use a unified exit path with limits on each step.
+- The controller's telemetry address is set directly in its pod.
+- The pod label `krateo.io/controller-version` holds the chart's app version.
+- Controller logs and audit records carry `service.version`.
+- The `docs/llms.txt` index no longer specifies a version and lists every file under `docs/`.
+
+
 ## 2.13.203 — 2026-12-29
 
 ### Fixes

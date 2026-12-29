@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.204](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.204) — 2026-12-29
+
+- This release requires `krateo-observability` version 0.1.130 or later.
+- The default values for `terminationGracePeriodSeconds` and `cdc.terminationGracePeriodSeconds` are now 75.
+- The audit library is updated to v0.36.0 and used in core-provider and composition controllers.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1095](https://github.com/krateo-platformops/installer/releases/tag/0.3.1095) — 2026-12-29
 
 *   When upgrading a running platform, apply `authn-crd` before `authn`.
