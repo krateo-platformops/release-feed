@@ -1,3 +1,23 @@
+## 3.1.219 — 2026-12-29
+
+### Prerequisites
+*   The `sre-assistant-crashed` alert requires `otel-collector-daemonset` version 0.1.73 to report crashes accurately. Restarts are counted without this version.
+
+### New Alerts
+*   `sre-assistant-crashed`
+*   `sre-authn-sign-in-errors`
+*   `sre-check-scripts-namespace-differs`
+*   Two nightly review alerts (disabled by default)
+
+### Improvements
+*   **Authn Certificate Alerts:** Now evaluate independently of authn's metrics.
+*   **Alert Annotations:** Alerts where the rows are not the root cause now indicate this in their annotations.
+*   **Audit Page:** The view now displays information from gap records.
+
+### Configuration
+*   `charts/krateo-observability/values.yaml` updated to support new alerts and configurations.
+
+
 ## 3.1.218 — 2026-12-29
 
 ### Changes

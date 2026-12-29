@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.219](https://github.com/krateo-platformops/observability/releases/tag/3.1.219) — 2026-12-29
+
+*   The `sre-assistant-crashed` alert requires `otel-collector-daemonset` version 0.1.73 to report crashes accurately. Restarts are counted without this version.
+*   `sre-assistant-crashed`
+*   `sre-authn-sign-in-errors`
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.33.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.33.1) — 2026-12-29
 
 - Helm render fails if a list or map field cannot be written as YAML unchanged. The error message names the key.
