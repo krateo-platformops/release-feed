@@ -1,3 +1,22 @@
+## 0.2.12 — 2026-12-29
+
+## Controller Reliability and Audit Logging
+*   Audit records buffered during operation are now sent when the controller stops, preventing data loss during restarts or lease loss (#44).
+*   The Helm chart sets the pod termination grace period to 30 seconds to allow the shutdown sequence to complete (#44).
+*   Audit records now include the controller version in the `service.version` field (#44).
+*   Running the controller with `--version` prints the current version (#44).
+*   Documentation updated to describe record delivery batching, retries, and shutdown limits (#44).
+
+## Portal and Status Corrections
+*   `status.revoked` now accurately counts only revocations currently in effect (#43).
+*   The portal interface highlights reviews requiring human action (#43).
+*   Review phase labels in the portal display "In review" instead of previous internal states (#42).
+
+## Testing
+*   New end-to-end tests verify audit record delivery during pod deletion and lease takeover scenarios (#44).
+*   End-to-end scripts now write decisions as the reviewer to improve test coverage (#41).
+
+
 ## 0.2.11 — 2026-12-25
 
 ## Changes

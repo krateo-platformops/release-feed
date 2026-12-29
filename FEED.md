@@ -1,3 +1,13 @@
+### [krateo-platformops/access-review 0.2.12](https://github.com/krateo-platformops/access-review/releases/tag/0.2.12) — 2026-12-29
+
+*   Audit records buffered during operation are now sent when the controller stops, preventing data loss during restarts or lease loss (#44).
+*   The Helm chart sets the pod termination grace period to 30 seconds to allow the shutdown sequence to complete (#44).
+*   Audit records now include the controller version in the `service.version` field (#44).
+
+[full note](notes/access-review.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.14.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.14.0) — 2026-12-29
 
 - Billing by use is now off by default. Set `childReader.useFigures` to `on` to report or bill based on usage.
