@@ -1,3 +1,22 @@
+## 0.2.14 — 2026-12-30
+
+### Breaking
+
+*   Upgrade the `access-review-crds` Helm chart before upgrading the controller. This release introduces the new `AccessReviewAudit` CRD required for operation.
+
+### Changes
+
+*   **Audit Persistence:** The controller now stores each audit record in an `AccessReviewAudit` object before sending it. Records persist across controller restarts, and external endpoint availability no longer blocks review progress.
+*   **Campaign Deletion:** Deleting a campaign now waits until its audit records are accepted.
+*   **Access Removal:** If an audit step cannot be stored, access removal proceeds after a fixed timeout.
+*   **Observability:** Added `status.audit` to the campaign resource and new metrics tracking audit counts.
+*   **Duplicate Records:** Receivers may receive audit records twice with the same `krateo.audit.request_id`.
+
+### Verification
+
+*   New end-to-end scripts added (`hack/e2e-audit-object.sh`, `hack/e2e-stop.sh`, `hack/e2e-kind.sh`) verify audit object handling, controller shutdown behaviors, and kind cluster integration.
+
+
 ## 0.2.13 — 2026-12-29
 
 ## Campaign Isolation and Decision Handling

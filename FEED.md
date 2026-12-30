@@ -1,3 +1,13 @@
+### [krateo-platformops/access-review 0.2.14](https://github.com/krateo-platformops/access-review/releases/tag/0.2.14) — 2026-12-30
+
+*   Upgrade the `access-review-crds` Helm chart before upgrading the controller. This release introduces the new `AccessReviewAudit` CRD required for operation.
+*   **Audit Persistence:** The controller now stores each audit record in an `AccessReviewAudit` object before sending it. Records persist across controller restarts, and external endpoint availability no longer blocks review progress.
+*   **Campaign Deletion:** Deleting a campaign now waits until its audit records are accepted.
+
+[full note](notes/access-review.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.329](https://github.com/krateo-platformops/portal/releases/tag/1.8.329) — 2026-12-30
 
 - Blueprint tiles on `/blueprints` now correctly display "Approved here" for charts from HTTPS repositories. Previously, these were mislabeled as "Community" and excluded from the "Approved here" filter because the tile logic only checked `chart.digest` instead of `chart.archiveDigest`.
