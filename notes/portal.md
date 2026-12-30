@@ -1,3 +1,11 @@
+## 1.8.332 — 2026-12-30
+
+### Fixes
+
+*   Sidebar navigation badges now display their counts. Previously, badges were not drawn because the RESTAction status was not resolved.
+*   Sidebar navigation entries for pages with the same name in different namespaces now maintain separate references. Previously, these entries shared an ID, causing conflicts.
+
+
 ## 1.8.331 — 2026-12-30
 
 ## 1.8.331

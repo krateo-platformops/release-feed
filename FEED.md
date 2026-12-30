@@ -1,3 +1,12 @@
+### [krateo-platformops/portal 1.8.332](https://github.com/krateo-platformops/portal/releases/tag/1.8.332) — 2026-12-30
+
+*   Sidebar navigation badges now display their counts. Previously, badges were not drawn because the RESTAction status was not resolved.
+*   Sidebar navigation entries for pages with the same name in different namespaces now maintain separate references. Previously, these entries shared an ID, causing conflicts.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.252](https://github.com/krateo-platformops/frontend/releases/tag/1.8.252) — 2026-12-30
 
 *   Page-level Menus no longer overwrite global navigation routes, preventing sidebar crashes and redirect loops.
