@@ -1,3 +1,34 @@
+## 1.8.252 — 2026-12-30
+
+## Navigation
+
+*   Page-level Menus no longer overwrite global navigation routes, preventing sidebar crashes and redirect loops.
+*   Breadcrumb links now use the router to navigate without reloading the portal.
+*   Pages with identical names in different namespaces open correctly based on namespace matching.
+
+## Forms
+
+*   DatePicker retains the specific day, month, or year chosen (e.g., "2027-02-10") instead of converting to a UTC midnight timestamp.
+*   Composed forms preserve control defaults and labels after creation; untouched defaults are not counted as changes.
+*   Upload widgets enforce `maxCount` limits.
+*   InputNumber supports the `precision` property for whole numbers.
+
+## Widgets
+
+*   Buttons disabled due to unauthorized roles display "Your role doesn't allow this action." on hover.
+*   Widgets serving stale data display an out-of-date indicator with a retry option.
+*   FileInput accepts all known file types when the `accept` property is unset.
+*   Layout corrections for Card icons, Badge counts, Tab sizes, Tag variants, and Paragraph ellipsis.
+
+## Charts and Tables
+
+*   Pie, Bar, and Line chart tooltips display the row's own value instead of the stacked running total.
+*   LineChart areas render in their line's color with a fade effect.
+*   FlowCharts center single chains correctly and ignore edges from missing parents instead of crashing.
+*   Table cells display correct decimal values and colors for number, boolean, array, and icon types.
+*   Filters match any value in a multiple-value list; empty lists match all.
+
+
 ## 1.8.251 — 2026-12-30
 
 ### Features

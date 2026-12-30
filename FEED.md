@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.252](https://github.com/krateo-platformops/frontend/releases/tag/1.8.252) — 2026-12-30
+
+*   Page-level Menus no longer overwrite global navigation routes, preventing sidebar crashes and redirect loops.
+*   Breadcrumb links now use the router to navigate without reloading the portal.
+*   Pages with identical names in different namespaces open correctly based on namespace matching.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.220](https://github.com/krateo-platformops/observability/releases/tag/3.1.220) — 2026-12-30
 
 *   **otel-collector-export**: Memory limit behavior changed for every installation. `GOMEMLIMIT` is set to 80% of the container limit. The memory limiter checks every second and refuses from 45% usage. Requests are limited to 4 MiB when the queue is in memory.
