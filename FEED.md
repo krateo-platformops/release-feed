@@ -1,3 +1,11 @@
+### [krateo-platformops/portal 1.8.330](https://github.com/krateo-platformops/portal/releases/tag/1.8.330) — 2026-12-30
+
+*   Corrected the approval badge display for blueprints installed from OCI registries. Previously, the blueprint detail page incorrectly showed "Community" instead of "Approved here", and compositions based on these blueprints failed to display the approval name. The logic now consistently determines the installed version digest across onboarding records, catalog entries, and platform records to ensure the badge reflects the correct approval status on blueprint and composition pages.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/access-review 0.2.14](https://github.com/krateo-platformops/access-review/releases/tag/0.2.14) — 2026-12-30
 
 *   Upgrade the `access-review-crds` Helm chart before upgrading the controller. This release introduces the new `AccessReviewAudit` CRD required for operation.

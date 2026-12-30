@@ -1,3 +1,12 @@
+## 1.8.330 — 2026-12-30
+
+## 1.8.330
+
+### Fixes
+
+*   Corrected the approval badge display for blueprints installed from OCI registries. Previously, the blueprint detail page incorrectly showed "Community" instead of "Approved here", and compositions based on these blueprints failed to display the approval name. The logic now consistently determines the installed version digest across onboarding records, catalog entries, and platform records to ensure the badge reflects the correct approval status on blueprint and composition pages.
+
+
 ## 1.8.329 — 2026-12-30
 
 ## 1.8.329
