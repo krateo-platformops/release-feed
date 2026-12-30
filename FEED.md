@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.251](https://github.com/krateo-platformops/frontend/releases/tag/1.8.251) — 2026-12-30
+
+The Listy widget now supports grouping items under headings based on a specific field value.
+*   **Grouping:** Configure `groupBy: { field }` to split items into sections. Each section displays a heading with the group name and item count (e.g., "Failed 3").
+*   **Ordering:** Use the `order` property to prioritize specific group values. Items without a value appear last under the `otherLabel` (default: "Other").
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.331](https://github.com/krateo-platformops/portal/releases/tag/1.8.331) — 2026-12-30
 
 *   **Missing Chart Workflow:** The Blueprint page and Marketplace entry now provide an "Add new registry" button when a chart is not found in the catalog. Previously, these pages displayed a message indicating the chart was unknown without offering a next step.

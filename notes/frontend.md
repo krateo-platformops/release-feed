@@ -1,3 +1,27 @@
+## 1.8.251 — 2026-12-30
+
+### Features
+
+The Listy widget now supports grouping items under headings based on a specific field value.
+
+*   **Grouping:** Configure `groupBy: { field }` to split items into sections. Each section displays a heading with the group name and item count (e.g., "Failed 3").
+*   **Ordering:** Use the `order` property to prioritize specific group values. Items without a value appear last under the `otherLabel` (default: "Other").
+*   **Customization:**
+    *   `labelField`: Derives heading text from a specific field in the group's first item.
+    *   `headingLevel`: Adjusts HTML heading level (2-5, default 3).
+    *   `showCount`: Set to `false` to hide item counts in headings.
+*   **Interaction:** Search and filters apply before grouping. Row actions, pagination, and grid views function within each group.
+
+### Infrastructure
+
+*   Updated `Listy` CRD schema to support grouping configuration.
+
+### Documentation
+
+*   Updated `widgets-api-reference.md` with GroupedListView parameters.
+*   Added i18n keys for default group labels.
+
+
 ## 1.8.250 — 2026-12-30
 
 ## Breaking
