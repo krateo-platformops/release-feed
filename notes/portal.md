@@ -1,3 +1,11 @@
+## 1.8.331 — 2026-12-30
+
+## 1.8.331
+
+*   **Missing Chart Workflow:** The Blueprint page and Marketplace entry now provide an "Add new registry" button when a chart is not found in the catalog. Previously, these pages displayed a message indicating the chart was unknown without offering a next step.
+*   **Permission Indicators:** The "Add new registry" button is disabled with an explanatory reason for users who lack permission to add a registry.
+
+
 ## 1.8.330 — 2026-12-30
 
 ## 1.8.330

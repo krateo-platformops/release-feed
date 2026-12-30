@@ -1,3 +1,12 @@
+### [krateo-platformops/portal 1.8.331](https://github.com/krateo-platformops/portal/releases/tag/1.8.331) — 2026-12-30
+
+*   **Missing Chart Workflow:** The Blueprint page and Marketplace entry now provide an "Add new registry" button when a chart is not found in the catalog. Previously, these pages displayed a message indicating the chart was unknown without offering a next step.
+*   **Permission Indicators:** The "Add new registry" button is disabled with an explanatory reason for users who lack permission to add a registry.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.330](https://github.com/krateo-platformops/portal/releases/tag/1.8.330) — 2026-12-30
 
 *   Corrected the approval badge display for blueprints installed from OCI registries. Previously, the blueprint detail page incorrectly showed "Community" instead of "Approved here", and compositions based on these blueprints failed to display the approval name. The logic now consistently determines the installed version digest across onboarding records, catalog entries, and platform records to ensure the badge reflects the correct approval status on blueprint and composition pages.
