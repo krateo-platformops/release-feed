@@ -1,3 +1,12 @@
+### [krateo-platformops/portal 1.8.329](https://github.com/krateo-platformops/portal/releases/tag/1.8.329) — 2026-12-30
+
+- Blueprint tiles on `/blueprints` now correctly display "Approved here" for charts from HTTPS repositories. Previously, these were mislabeled as "Community" and excluded from the "Approved here" filter because the tile logic only checked `chart.digest` instead of `chart.archiveDigest`.
+- Tile approval status logic now matches the blueprint detail page for the installed version.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.328](https://github.com/krateo-platformops/portal/releases/tag/1.8.328) — 2026-12-30
 
 - Requires `frontend` and `frontend-crds` 1.8.250 or later.
