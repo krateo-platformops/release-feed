@@ -1,3 +1,27 @@
+## 1.8.328 — 2026-12-30
+
+### Breaking
+
+- Requires `frontend` and `frontend-crds` 1.8.250 or later.
+- Dashboard counts since previous sign-in require `authn` 0.100.0 or later.
+- The `loginTimes.namespace` configuration for the dashboard page is no longer read.
+
+### Features
+
+- **Dashboard:** Counts since the previous sign-in are now calculated in the browser.
+- **Blueprints:** A card on the blueprint page displays how the controller runs and who set each value; settings can be changed directly there.
+- **Controller Pools:** A new page lists blueprints per shared pool, allowing moves and settings changes. Warnings appear if the server accepts but drops a change.
+- **Translations:** Additional page texts are translated into Italian. Missing catalog keys now fail checks.
+- **Charts:** Icon URLs now point to specific commits instead of branches to prevent future breakage.
+
+### Fixes
+
+- **Write Verification:** Incidents, reviews, access requests, and agents now verify that writes took effect. Previously, success messages appeared even when older CRDs pruned new fields (such as `spec.rejectReason` or `spec.closed`) and stored nothing. Users now receive a warning if the returned data does not match the request.
+- **Sharing:** The Access page Share form re-reads each picked composition before writing.
+- **Registries:** Tests now identify clashing charts by name.
+- **Resources:** Warnings for unfinished external creates only appear when none of the resource's ends were recorded.
+
+
 ## 1.8.327 — 2026-12-29
 
 ### New Features

@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.328](https://github.com/krateo-platformops/portal/releases/tag/1.8.328) — 2026-12-30
+
+- Requires `frontend` and `frontend-crds` 1.8.250 or later.
+- Dashboard counts since previous sign-in require `authn` 0.100.0 or later.
+- The `loginTimes.namespace` configuration for the dashboard page is no longer read.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.250](https://github.com/krateo-platformops/frontend/releases/tag/1.8.250) — 2026-12-30
 
 *   **Content Security Policy:** If you enforce a custom CSP with `script-src 'self'`, add the inline script hash `'sha256-W3rvWQut9nVVhVo1kSt77dH3m1msb4jh5OHPeilNy4E='` to ensure the portal loading message appears. `style-src` must allow `'unsafe-inline'`.
