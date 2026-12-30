@@ -1,3 +1,17 @@
+## 3.1.220 — 2026-12-30
+
+### Breaking
+
+*   **otel-collector-export**: Memory limit behavior changed for every installation. `GOMEMLIMIT` is set to 80% of the container limit. The memory limiter checks every second and refuses from 45% usage. Requests are limited to 4 MiB when the queue is in memory.
+*   **krateo-audit-worm**: Seal CronJob work volume increased to 16Mi (was 4Mi).
+
+### Changes
+
+*   **otel-collector-export 0.1.10**: Added `delivery.queueStorage` (off by default). Enables StatefulSet with volume per replica for disk-based queue. Includes init container for queue file handling.
+*   **otel-collector-export**: Added `selfTelemetry.endpoint` (empty by default). Sends undelivered record counters to a collector writing to the store.
+*   **krateo-audit-worm 0.2.11**: Seal table schema extended to support four additional columns. Existing tables will receive columns in a later version. No Deployment restarts required. Do not change `seal.periodDays` or `verify.pin` defaults.
+
+
 ## 3.1.219 — 2026-12-29
 
 ### Prerequisites

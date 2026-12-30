@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.220](https://github.com/krateo-platformops/observability/releases/tag/3.1.220) — 2026-12-30
+
+*   **otel-collector-export**: Memory limit behavior changed for every installation. `GOMEMLIMIT` is set to 80% of the container limit. The memory limiter checks every second and refuses from 45% usage. Requests are limited to 4 MiB when the queue is in memory.
+*   **krateo-audit-worm**: Seal CronJob work volume increased to 16Mi (was 4Mi).
+*   **otel-collector-export 0.1.10**: Added `delivery.queueStorage` (off by default). Enables StatefulSet with volume per replica for disk-based queue. Includes init container for queue file handling.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.251](https://github.com/krateo-platformops/frontend/releases/tag/1.8.251) — 2026-12-30
 
 The Listy widget now supports grouping items under headings based on a specific field value.
