@@ -1,3 +1,27 @@
+## 1.8.250 — 2026-12-30
+
+## Breaking
+
+*   **Content Security Policy:** If you enforce a custom CSP with `script-src 'self'`, add the inline script hash `'sha256-W3rvWQut9nVVhVo1kSt77dH3m1msb4jh5OHPeilNy4E='` to ensure the portal loading message appears. `style-src` must allow `'unsafe-inline'`.
+*   **CRDs:** Install the `frontend-crds` chart of the same version together with the frontend chart to support new widget fields.
+
+## Features
+
+*   **Live Lists:** Parts now name their keys. Failed reads retry automatically until successful.
+*   **Loading States:** The portal indicates loading immediately in the visitor's language. If content fails to load, a message with a "Try again" button is shown.
+*   **Forms:** The Save button activates as soon as any field differs from the initial state. A new `refresh` action allows re-reading widget data without reloading the page.
+*   **Paragraph Widgets:** Support `textLinks` to embed links within text content using placeholders.
+*   **Tables:** Export controls now display reasons why an export is unavailable or incomplete.
+*   **Charts:** Line charts with one fixed bound maintain the data range at the other end. Numbers align correctly with words underneath.
+*   **Sign-in:** Labels support dynamic names (e.g., "Sign in with {name}"). Invalid browser sessions are reported clearly.
+*   **Localization:** Expanded Italian translations, including close buttons and screen reader labels.
+
+## Dependencies
+
+*   **Snowplow:** 1.12.101 required for live list key naming (1.12.98 for signing out on all devices).
+*   **Authn:** 0.117.0 required for sign-in label names (0.93.0 for signing out on all devices). Install `authn-crds` before `authn`.
+
+
 ## 1.8.249 — 2026-12-29
 
 Forms retain entered data when performing actions such as connection tests. Refused actions now specify the reason, including not found, name conflicts, concurrent changes, or policy refusals. If a session expires during a write operation, the sign-in window opens automatically. Drafts from previous years display the year in their date.

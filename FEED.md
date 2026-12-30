@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.250](https://github.com/krateo-platformops/frontend/releases/tag/1.8.250) — 2026-12-30
+
+*   **Content Security Policy:** If you enforce a custom CSP with `script-src 'self'`, add the inline script hash `'sha256-W3rvWQut9nVVhVo1kSt77dH3m1msb4jh5OHPeilNy4E='` to ensure the portal loading message appears. `style-src` must allow `'unsafe-inline'`.
+*   **CRDs:** Install the `frontend-crds` chart of the same version together with the frontend chart to support new widget fields.
+*   **Live Lists:** Parts now name their keys. Failed reads retry automatically until successful.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.14.2](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.14.2) — 2026-12-29
 
 *   **Usage Figure Transparency:** Compute rows billed by use now indicate when figures were missing. The `basis` field reports `max`, `some`, or `none`. Quantities, amounts, and record IDs remain unchanged. `off` and `report` modes produce the same records as previous versions.
