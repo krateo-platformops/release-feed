@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1101](https://github.com/krateo-platformops/installer/releases/tag/0.3.1101) — 2026-12-31
+
+- Upgrade CRDs before their corresponding charts: `frontend-crd` before `frontend`, `authn-crd` before `authn`, and `access-review-crd` before `access-review`.
+- The `authn` chart now rejects malformed names, hosts, Secret keys, and image references. Verify `componentValues.authn`.
+- The `access-review` telemetry endpoint must be reachable, or set `otel.auditLogs` to `off`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.254](https://github.com/krateo-platformops/frontend/releases/tag/1.8.254) — 2026-12-31
 
 - Administrators must install the `frontend-crds` chart of the same version together with the frontend chart.

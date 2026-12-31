@@ -1,3 +1,18 @@
+## 0.3.1101 — 2026-12-31
+
+### Breaking
+
+- Upgrade CRDs before their corresponding charts: `frontend-crd` before `frontend`, `authn-crd` before `authn`, and `access-review-crd` before `access-review`.
+- The `authn` chart now rejects malformed names, hosts, Secret keys, and image references. Verify `componentValues.authn`.
+- The `access-review` telemetry endpoint must be reachable, or set `otel.auditLogs` to `off`.
+- On Cilium clusters, Portal adds a network rule allowing Marketplace jobs to reach the API server. Disable this by setting `portal.marketplace.registries.apiServerEgress` to `port` or configuring `apiServerCidrs`.
+- To revert to 0.3.1100, remove new configuration keys from values before downgrading.
+
+### Updates
+
+- Updated portal to 1.8.331, frontend to 1.8.250, authn to 0.117.0, and access-review to 0.2.14; added optional keys under `componentValues` for navigation access checks, garbage collectors, and group membership writer restrictions.
+
+
 ## 0.3.1100 — 2026-12-31
 
 ### Breaking
