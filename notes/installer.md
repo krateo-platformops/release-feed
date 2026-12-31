@@ -1,3 +1,17 @@
+## 0.3.1099 — 2026-12-31
+
+### Breaking
+
+- `clickstack-agent` is no longer installed unless the ClickHouse server is also installed. Existing ClickHouse servers are retained and reported.
+
+### Changes
+
+- Assistants no longer reference tool servers that are not installed. This prevents configuration errors where assistants name missing servers due to mismatched feature flags (e.g., `features.coreAgents` enabled while `features.specialistAgents` is disabled).
+- The installer now disables references to tool servers if the server is disabled or set to `registerOnly`.
+- Assistants already installed are not reinstalled when a dependent server is set to `registerOnly`.
+- Values explicitly set in `componentValues` are preserved.
+
+
 ## 0.3.1098 — 2026-12-29
 
 ## Breaking

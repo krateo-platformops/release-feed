@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1099](https://github.com/krateo-platformops/installer/releases/tag/0.3.1099) — 2026-12-31
+
+- `clickstack-agent` is no longer installed unless the ClickHouse server is also installed. Existing ClickHouse servers are retained and reported.
+- Assistants no longer reference tool servers that are not installed. This prevents configuration errors where assistants name missing servers due to mismatched feature flags (e.g., `features.coreAgents` enabled while `features.specialistAgents` is disabled).
+- The installer now disables references to tool servers if the server is disabled or set to `registerOnly`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/showback 0.18.0](https://github.com/krateo-platformops/showback/releases/tag/0.18.0) — 2026-12-31
 
 - Repair of unrated usage is now disabled by default.
