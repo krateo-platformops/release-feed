@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1100](https://github.com/krateo-platformops/installer/releases/tag/0.3.1100) — 2026-12-31
+
+*   **Prerequisite Updates:** Before upgrading, ensure `krateo-observability` is at least `0.1.130` and `otel-collector-daemonset` is at least `0.1.60`.
+*   **Environment Variables:** If `SECRET_REFERENCES_NAMESPACE` or `SECRET_REFERENCES_SERVER` are set manually in `env`, `cdc.env`, or `chartInspector.env`, remove them. Use `secretReferences` instead, or the core-provider chart will fail.
+*   **CRD Persistence:** `core-provider-crds` now remain in the cluster after `helm uninstall`. **Warning:** Do not uninstall or switch off `core-provider-crds` on version `0.3.1099` before upgrading. Those CRDs are deleted during uninstall, which removes every definition.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/provider-runtime v1.38.1](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.38.1) — 2026-12-31
 
 *   Fixed an issue where `RemoveFinalizer` was not called during cleanup of deleted objects carrying credential records if the runtime's finalizer was missing. Provider cleanup logic now executes correctly in this scenario.

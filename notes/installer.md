@@ -1,3 +1,23 @@
+## 0.3.1100 — 2026-12-31
+
+### Breaking
+
+*   **Prerequisite Updates:** Before upgrading, ensure `krateo-observability` is at least `0.1.130` and `otel-collector-daemonset` is at least `0.1.60`.
+*   **Environment Variables:** If `SECRET_REFERENCES_NAMESPACE` or `SECRET_REFERENCES_SERVER` are set manually in `env`, `cdc.env`, or `chartInspector.env`, remove them. Use `secretReferences` instead, or the core-provider chart will fail.
+*   **CRD Persistence:** `core-provider-crds` now remain in the cluster after `helm uninstall`. **Warning:** Do not uninstall or switch off `core-provider-crds` on version `0.3.1099` before upgrading. Those CRDs are deleted during uninstall, which removes every definition.
+*   **Pod Termination:** `terminationGracePeriodSeconds` increased from 45 to 75 for core-provider and composition controllers. Drains or uninstalls may take up to 30 seconds longer per pod.
+
+### Changes
+
+*   Updated `core-provider` and `core-provider-crds` to `2.13.206`.
+*   Updated `snowplow` and `snowplow-crd` to `1.12.103`.
+*   `core-provider` secret reference validation runs in `report` mode: cross-namespace Secret usage triggers Warning events but is not refused.
+*   `COMPOSITION_CONTROLLER_RBAC_PRUNE` runs in `report` mode.
+*   `componentValues.snowplow.terminationGracePeriodSeconds` is now configurable.
+*   Composition error messages now show chart-specific text if listed in `core-provider.errorTexts`; otherwise, file and line details are shown.
+*   Core-provider, snowplow, and every composition controller will restart during upgrade.
+
+
 ## 0.3.1099 — 2026-12-31
 
 ### Breaking
