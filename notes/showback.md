@@ -1,3 +1,26 @@
+## 0.18.0 — 2026-12-31
+
+## Breaking
+
+- Repair of unrated usage is now disabled by default.
+- Requires frontend and frontend-crds minimum version 1.8.250.
+
+## Changes
+
+- Costs pages indicate when compute usage was not measured for part of the period.
+- Admin Budgets page create and change forms open in a side panel; organization, tenant, and blueprint are selected from lists.
+- Switching budget alerts off removes their associated Alerts.
+- `GET /v1/coverage` includes `useNotMeasuredSeconds`.
+- Alerts for unrated rows are not rendered unless repair is enabled.
+- Unattributed and stale-feed alert messages now match the log line message.
+- Documentation specifies what compute and storage are billed on.
+- Added CA for calls to the sign-in service.
+
+## Dependencies
+
+- Updated dependencies.
+
+
 ## 0.17.0 — 2026-12-25
 
 ### Cost Budgets

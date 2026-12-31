@@ -1,3 +1,13 @@
+### [krateo-platformops/showback 0.18.0](https://github.com/krateo-platformops/showback/releases/tag/0.18.0) — 2026-12-31
+
+- Repair of unrated usage is now disabled by default.
+- Requires frontend and frontend-crds minimum version 1.8.250.
+- Costs pages indicate when compute usage was not measured for part of the period.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.253](https://github.com/krateo-platformops/frontend/releases/tag/1.8.253) — 2026-12-31
 
 - `navigate` actions no longer accept the `resourceRefId` field. Custom Resource Definitions now require `path` or `pathValueKey`. Configurations using `resourceRefId` will fail validation.
