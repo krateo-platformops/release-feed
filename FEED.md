@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.34.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.34.1) — 2026-12-31
+
+*   Group responses now explicitly carry `"description": ""` when a group has no description, enabling clients to offer editing.
+*   The `description` key is omitted only when the identity provider keeps no descriptions.
+*   The OpenAPI document reflects this behavior.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.26.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.26.0) — 2026-12-31
 
 - **Controller panic on paginated responses:** Fixed a panic ("cannot deep copy int") occurring when paginated `get` responses contain integer values. Previously, this caused the controller to enter BackOff and never become ready for affected kinds.

@@ -1,3 +1,12 @@
+## 0.34.1 — 2026-12-31
+
+### Groups API
+
+*   Group responses now explicitly carry `"description": ""` when a group has no description, enabling clients to offer editing.
+*   The `description` key is omitted only when the identity provider keeps no descriptions.
+*   The OpenAPI document reflects this behavior.
+
+
 ## 0.34.0 — 2026-12-31
 
 ## Changes
