@@ -1,3 +1,11 @@
+### [krateo-platformops/provider-runtime v1.38.1](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.38.1) — 2026-12-31
+
+*   Fixed an issue where `RemoveFinalizer` was not called during cleanup of deleted objects carrying credential records if the runtime's finalizer was missing. Provider cleanup logic now executes correctly in this scenario.
+
+[full note](notes/provider-runtime.md)
+
+---
+
 ### [krateo-platformops/showback 0.18.1](https://github.com/krateo-platformops/showback/releases/tag/0.18.1) — 2026-12-31
 
 *   Crossed budget thresholds now appear in the portal's notification bell. These events are classified as Warnings.

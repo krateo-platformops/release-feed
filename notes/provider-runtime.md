@@ -1,3 +1,10 @@
+## v1.38.1 — 2026-12-31
+
+### Bug Fixes
+
+*   Fixed an issue where `RemoveFinalizer` was not called during cleanup of deleted objects carrying credential records if the runtime's finalizer was missing. Provider cleanup logic now executes correctly in this scenario.
+
+
 ## v1.38.0 — 2026-12-26
 
 ### Features
