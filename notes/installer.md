@@ -1,3 +1,24 @@
+## 0.3.1102 — 2026-12-31
+
+### Breaking Changes and Upgrade Notes
+
+*   **Helm Values Required:** New `otel-collector-export` keys must be set via Helm values files. `kubectl patch` or `kubectl edit` will drop them with only a warning.
+*   **Upgrade Continuity:** Keep your `componentValues.otel-collector-export` block and its entry in `components` in every values file during upgrade. Omitting them reverts configuration to installer defaults.
+*   **Chart Compatibility:** Keys for `child-platform-profile` and `showback` require chart versions newer than those pinned in this installer (e.g., `componentVersions` 0.2.175+). Older charts will refuse these keys.
+*   **ClickHouse TLS:** TLS configuration keys require a `krateo-observability` version that supports them.
+*   **Queue Storage:** Enabling `queueStorage` replaces the Deployment with a StatefulSet, causing approximately 11 seconds of downtime while pods restart.
+*   **Resource Cleanup:** Disabling the export leaves queue volume claims, leases, and the CA Secret until manually deleted.
+*   **Rollback:** To revert to 0.3.1101, remove the new keys from your values first.
+
+### Changes
+
+*   Added optional keys under `componentValues` for `child-platform-profile` (installer versions, read resources), `showback` (budgets, rating repair), and ClickHouse TLS settings.
+*   Updated `otel-collector-export` from 0.1.8 to 0.1.10. Export remains off by default.
+*   `otel-collector-export` now refuses data when memory usage exceeds 45% of its limit (previously 80%).
+*   `selfTelemetry` for the exporter sends no data until an endpoint is configured.
+*   Updated `allowed-component-removals.yaml` to allow `gate-writer` removal.
+
+
 ## 0.3.1101 — 2026-12-31
 
 ### Breaking

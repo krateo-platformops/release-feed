@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1102](https://github.com/krateo-platformops/installer/releases/tag/0.3.1102) — 2026-12-31
+
+*   **Helm Values Required:** New `otel-collector-export` keys must be set via Helm values files. `kubectl patch` or `kubectl edit` will drop them with only a warning.
+*   **Upgrade Continuity:** Keep your `componentValues.otel-collector-export` block and its entry in `components` in every values file during upgrade. Omitting them reverts configuration to installer defaults.
+*   **Chart Compatibility:** Keys for `child-platform-profile` and `showback` require chart versions newer than those pinned in this installer (e.g., `componentVersions` 0.2.175+). Older charts will refuse these keys.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/blueprint-contract-spec 2.1.0](https://github.com/krateo-platformops/blueprint-contract-spec/releases/tag/2.1.0) — 2026-12-31
 
 - **SSO Authentication:** The `sso.requiresAcr` field defines the authentication level required to sign in to the service's console.
