@@ -1,3 +1,14 @@
+## 0.11.0 — 2026-12-31
+
+## Features
+
+- The `inspect` functionality now names the blueprint's resource and the Custom Resource Definitions (CRDs) shipped by the chart.
+
+## Chores
+
+- Updated shared CI workflows to 3.20.0.
+
+
 ## 0.10.0 — 2026-12-29
 
 ### Breaking

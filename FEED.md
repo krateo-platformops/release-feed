@@ -1,3 +1,12 @@
+### [krateo-platformops/helm-render-service 0.11.0](https://github.com/krateo-platformops/helm-render-service/releases/tag/0.11.0) — 2026-12-31
+
+- The `inspect` functionality now names the blueprint's resource and the Custom Resource Definitions (CRDs) shipped by the chart.
+- Updated shared CI workflows to 3.20.0.
+
+[full note](notes/helm-render-service.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1103](https://github.com/krateo-platformops/installer/releases/tag/0.3.1103) — 2026-12-31
 
 - Updated snowplow and snowplow-crd from 1.12.103 to 1.12.104; the snowplow component will restart once during upgrade and may use increased memory with many cached answers.
