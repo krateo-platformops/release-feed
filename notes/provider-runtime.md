@@ -1,3 +1,8 @@
+## v1.38.2 — 2026-12-31
+
+Updates OpenTelemetry modules and OTLP exporters from 1.47.0 to 1.48.0.
+
+
 ## v1.38.1 — 2026-12-31
 
 ### Bug Fixes

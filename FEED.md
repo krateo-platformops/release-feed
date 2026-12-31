@@ -1,3 +1,11 @@
+### [krateo-platformops/provider-runtime v1.38.2](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.38.2) — 2026-12-31
+
+Updates OpenTelemetry modules and OTLP exporters from 1.47.0 to 1.48.0.
+
+[full note](notes/provider-runtime.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1101](https://github.com/krateo-platformops/installer/releases/tag/0.3.1101) — 2026-12-31
 
 - Upgrade CRDs before their corresponding charts: `frontend-crd` before `frontend`, `authn-crd` before `authn`, and `access-review-crd` before `access-review`.
