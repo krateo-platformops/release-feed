@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.221](https://github.com/krateo-platformops/observability/releases/tag/3.1.221) — 2026-12-31
+
+- `auditCollector.resources.limits.memory` default is now 1 GiB.
+- Collector pods restart once during upgrade. Update the tail-sampling collector first, then node agents when Ready.
+- Before reverting to `otel-collector-daemonset` 0.1.72, remove values: `gatewayLogNamespaces`, `platformNamesOnPushedMetrics`, `jsonOnlyContainers`, `networkPolicy`, and `auditCollector.memory`.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/provider-runtime v1.38.2](https://github.com/krateo-platformops/provider-runtime/releases/tag/v1.38.2) — 2026-12-31
 
 Updates OpenTelemetry modules and OTLP exporters from 1.47.0 to 1.48.0.

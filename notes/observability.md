@@ -1,3 +1,23 @@
+## 3.1.221 — 2026-12-31
+
+### Breaking
+
+- `auditCollector.resources.limits.memory` default is now 1 GiB.
+- Collector pods restart once during upgrade. Update the tail-sampling collector first, then node agents when Ready.
+- Before reverting to `otel-collector-daemonset` 0.1.72, remove values: `gatewayLogNamespaces`, `platformNamesOnPushedMetrics`, `jsonOnlyContainers`, `networkPolicy`, and `auditCollector.memory`.
+
+### Changes
+
+- `otel-collector-daemonset` updated to 0.1.73.
+- New value `jsonOnlyContainers` (default `[kagent]`). Non-JSON lines are logged with specific error text.
+- New values `platformNamesOnPushedMetrics` (default `count`) and `gatewayLogNamespaces`.
+- Pushed log rows with timestamps more than five minutes ahead are stored as arrival time. Child mode records without scope default to `otlp`.
+- Gateway row and span `method` and `a2a` fields now have limits.
+- New audit collector memory settings: `auditCollector.memory.goMemLimit` and `auditCollector.memory.limiterCheckInterval`.
+- `networkPolicy.enabled` (default `false`) adds a NetworkPolicy for collectors' OTLP ports.
+- Transform statement paths now carry context (e.g., `log.attributes`, `resource.attributes`).
+
+
 ## 3.1.220 — 2026-12-30
 
 ### Breaking
