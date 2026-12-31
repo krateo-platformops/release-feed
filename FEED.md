@@ -1,3 +1,13 @@
+### [krateo-platformops/blueprint-contract-spec 2.1.0](https://github.com/krateo-platformops/blueprint-contract-spec/releases/tag/2.1.0) — 2026-12-31
+
+- **SSO Authentication:** The `sso.requiresAcr` field defines the authentication level required to sign in to the service's console.
+- **Tag Keys:** Tag keys now accept dots (`.`).
+- **Compatibility:** Charts that validated previously continue to validate.
+
+[full note](notes/blueprint-contract-spec.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.221](https://github.com/krateo-platformops/observability/releases/tag/3.1.221) — 2026-12-31
 
 - `auditCollector.resources.limits.memory` default is now 1 GiB.

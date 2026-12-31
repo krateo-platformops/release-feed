@@ -1,3 +1,12 @@
+## 2.1.0 — 2026-12-31
+
+## Contract v2 Updates
+
+- **SSO Authentication:** The `sso.requiresAcr` field defines the authentication level required to sign in to the service's console.
+- **Tag Keys:** Tag keys now accept dots (`.`).
+- **Compatibility:** Charts that validated previously continue to validate.
+
+
 ## 2.0.0 — 2026-12-29
 
 ## 2.0.0
