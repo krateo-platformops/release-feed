@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.34.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.34.0) — 2026-12-31
+
+*   **UserLifecycle:** Deactivation now records `status.accountNotFound` when no account exists for the username. If an account appears later, it remains unchanged and the `NamesChecked` condition is set to `False` with reason `AccountChanged`.
+*   **UserLifecycle:** Authentication is requested again immediately before an access mark is set.
+*   **Dependencies:** OpenTelemetry modules updated to 1.48.0 (log exporter to 0.24.0). No change in behaviour.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1102](https://github.com/krateo-platformops/installer/releases/tag/0.3.1102) — 2026-12-31
 
 *   **Helm Values Required:** New `otel-collector-export` keys must be set via Helm values files. `kubectl patch` or `kubectl edit` will drop them with only a warning.

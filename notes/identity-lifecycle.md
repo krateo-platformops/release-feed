@@ -1,3 +1,12 @@
+## 0.34.0 — 2026-12-31
+
+## Changes
+
+*   **UserLifecycle:** Deactivation now records `status.accountNotFound` when no account exists for the username. If an account appears later, it remains unchanged and the `NamesChecked` condition is set to `False` with reason `AccountChanged`.
+*   **UserLifecycle:** Authentication is requested again immediately before an access mark is set.
+*   **Dependencies:** OpenTelemetry modules updated to 1.48.0 (log exporter to 0.24.0). No change in behaviour.
+
+
 ## 0.33.1 — 2026-12-29
 
 ### Breaking
