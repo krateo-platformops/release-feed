@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.26.0](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.26.0) — 2026-12-31
+
+- **Controller panic on paginated responses:** Fixed a panic ("cannot deep copy int") occurring when paginated `get` responses contain integer values. Previously, this caused the controller to enter BackOff and never become ready for affected kinds.
+- **RBAC restoration:** Generated controllers now detect if rendered RBAC resources are deleted and redeploy them. Previously, the controller remained unready indefinitely if RBAC was removed manually.
+- **Digest-key label:** Repaired digest-key label handling (carried from 1.25 line).
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/helm-render-service 0.11.0](https://github.com/krateo-platformops/helm-render-service/releases/tag/0.11.0) — 2026-12-31
 
 - The `inspect` functionality now names the blueprint's resource and the Custom Resource Definitions (CRDs) shipped by the chart.

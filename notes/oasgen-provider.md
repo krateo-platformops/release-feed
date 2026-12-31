@@ -1,3 +1,25 @@
+## 1.26.0 — 2026-12-31
+
+## 1.26.0
+
+### Fixes
+- **Controller panic on paginated responses:** Fixed a panic ("cannot deep copy int") occurring when paginated `get` responses contain integer values. Previously, this caused the controller to enter BackOff and never become ready for affected kinds.
+- **RBAC restoration:** Generated controllers now detect if rendered RBAC resources are deleted and redeploy them. Previously, the controller remained unready indefinitely if RBAC was removed manually.
+- **Digest-key label:** Repaired digest-key label handling (carried from 1.25 line).
+
+### Features
+- **Cross-namespace Configuration consent:** Added an optional `SubjectAccessReview` to verify whether a resource's namespace may `use` a referenced Configuration in another namespace. Disabled by default (`rdc.crossNamespaceConfigurationConsent`).
+- **Audit record queue:** Audit records now use a dedicated export queue separate from ordinary logs. The generated Deployment termination grace period is increased to 75s to ensure queue flush on shutdown.
+- **Paginated `get` walk:** `get` verbs now support a `pagination` block to walk to the end of a collection.
+- **Unverifiable deletion:** Added `absenceNotObservable` on delete verbs for vendors that cannot confirm object deletion.
+
+### Dependencies
+- OpenTelemetry exporter dependencies updated to 1.48.0 (metrics, traces, logs).
+
+### Documentation
+- Corrected paginated `get` availability to 1.25.0 (previously documented as 1.23.0).
+
+
 ## 1.24.2 — 2026-12-28
 
 ## Fixes
