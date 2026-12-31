@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.254](https://github.com/krateo-platformops/frontend/releases/tag/1.8.254) — 2026-12-31
+
+- Administrators must install the `frontend-crds` chart of the same version together with the frontend chart.
+- **Navigation:** A back button is now available to return to the previous page where applicable.
+- **Confirmations:** Forms can now require confirmation only when specific field values are present, such as when scaling a component to zero.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1100](https://github.com/krateo-platformops/installer/releases/tag/0.3.1100) — 2026-12-31
 
 *   **Prerequisite Updates:** Before upgrading, ensure `krateo-observability` is at least `0.1.130` and `otel-collector-daemonset` is at least `0.1.60`.

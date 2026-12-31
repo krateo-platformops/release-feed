@@ -1,3 +1,28 @@
+## 1.8.254 — 2026-12-31
+
+### Breaking
+
+- Administrators must install the `frontend-crds` chart of the same version together with the frontend chart.
+
+### Features and Improvements
+
+- **Navigation:** A back button is now available to return to the previous page where applicable.
+- **Confirmations:** Forms can now require confirmation only when specific field values are present, such as when scaling a component to zero.
+- **Notifications:** Older notifications are now paginated, showing 50 at a time.
+- **Search:** Header search results now highlight matching text and indicate states requiring attention.
+- **Page Builder:** Undo actions can now be redone.
+- **Login:** The "Request an account" link appears independently when the portal's request page is public, respecting `login.requestAccountUrl` priority.
+- **Localization:** Added English and Italian texts explaining action failures, read errors, and next steps.
+
+### For Page Authors
+
+- New optional fields `navigate.back` and `typeToConfirm.when` are available in the actions of Button, Card, Collapse, Form, Listy, and Table widgets.
+
+### Dependencies
+
+- Updated OpenTelemetry to 1.48.0, glob to 15, minimatch to 11, and semver to 7.8.6.
+
+
 ## 1.8.253 — 2026-12-31
 
 ### Breaking
