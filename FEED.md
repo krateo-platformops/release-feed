@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1104](https://github.com/krateo-platformops/installer/releases/tag/0.3.1104) — 2026-12-31
+
+*   **Selfservice Line Update:** Updates from 0.2.173 to 0.2.177.
+*   **Pre-Update Configuration:** If `features.selfservice` is enabled, set `componentValues.child-platform-profile.childKrateo.ssoFederation.chart.version: "0.4.1"` before updating. Remove this setting once `selfservicePlatform.postgres-image` is set and selfservice-krateo reaches 0.2.177.
+*   **Git Provider Tokens:** If the platform provides Git login, define customers in `selfservicePlatform.git-provider-token-tenants` before raising selfservice-krateo. If unset, no customers receive tokens.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.34.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.34.1) — 2026-12-31
 
 *   Group responses now explicitly carry `"description": ""` when a group has no description, enabling clients to offer editing.

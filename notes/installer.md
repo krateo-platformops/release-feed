@@ -1,3 +1,29 @@
+## 0.3.1104 — 2026-12-31
+
+### Breaking Changes and Required Actions
+
+*   **Selfservice Line Update:** Updates from 0.2.173 to 0.2.177.
+*   **Pre-Update Configuration:** If `features.selfservice` is enabled, set `componentValues.child-platform-profile.childKrateo.ssoFederation.chart.version: "0.4.1"` before updating. Remove this setting once `selfservicePlatform.postgres-image` is set and selfservice-krateo reaches 0.2.177.
+*   **Git Provider Tokens:** If the platform provides Git login, define customers in `selfservicePlatform.git-provider-token-tenants` before raising selfservice-krateo. If unset, no customers receive tokens.
+*   **Tenant Admission:** If `features.tenantAdmission` is on and the installer release name is not `installer` in `krateo-system`, set `componentValues.tenant-admission.platformWriters` during the update.
+*   **Etcd Snapshots:** New platforms snapshot every 6 hours (keep 28, alert after 8 hours). Existing platforms retain current settings unless manually updated. To revert settings, remove `maxAgeHours`, `keep`, and `alertAfterHours` together with `componentValuesUnset`.
+*   **Rollback:** To revert to 0.3.1103, remove `features.gateWriter` and `componentValues.gate-writer` from values first.
+
+### New Features
+
+*   **Gate-Writer Component:** `gate-writer` can now be installed via `features.gateWriter`. It is off by default and requires `features.blueprintRollout`. Configuration keys are under `componentValues.gate-writer`.
+
+### Component Updates
+
+*   **child-sso-federation:** Updated to 0.5.2. Requires PostgreSQL image configuration for customer platforms with Keycloak.
+*   **tenant-admission:** Namespaces containing `-x-` or starting with `x-` are rejected. Pod labels reserved for the platform cannot be set by customer pods.
+*   **tenant-onboarding:** Renders refuse tenant roles writing `vclusters`, `openstacks`, `novas`, or `krateoauthbasics`. Quotas now include room for one control plane.
+*   **git-provider:** Updated to 0.19.0 in customer platforms (requires selfservice-krateo ≥ 0.2.175).
+*   **blueprint-rollout:** Approved blueprint versions with `chart.gate` entries require later versions to also carry `chart.gate`.
+*   **break-glass:** Grants with audit records can only be deleted after ending and record acceptance. Revocation works at any time.
+*   **Definitions:** `ChildPlatformProfile` and `Announcement` definitions persist even if their component is removed.
+
+
 ## 0.3.1103 — 2026-12-31
 
 - Updated snowplow and snowplow-crd from 1.12.103 to 1.12.104; the snowplow component will restart once during upgrade and may use increased memory with many cached answers.
