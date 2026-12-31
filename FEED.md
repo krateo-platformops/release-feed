@@ -1,3 +1,12 @@
+### [krateo-platformops/frontend 1.8.253](https://github.com/krateo-platformops/frontend/releases/tag/1.8.253) — 2026-12-31
+
+- `navigate` actions no longer accept the `resourceRefId` field. Custom Resource Definitions now require `path` or `pathValueKey`. Configurations using `resourceRefId` will fail validation.
+- Actions triggered by widgets without forms (such as Button or Card) now correctly apply `payloadToOverride` fixed values and expressions. Previously, these values were silently dropped unless the action originated from a form submission.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.332](https://github.com/krateo-platformops/portal/releases/tag/1.8.332) — 2026-12-30
 
 *   Sidebar navigation badges now display their counts. Previously, badges were not drawn because the RESTAction status was not resolved.

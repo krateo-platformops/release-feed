@@ -1,3 +1,14 @@
+## 1.8.253 — 2026-12-31
+
+### Breaking
+
+- `navigate` actions no longer accept the `resourceRefId` field. Custom Resource Definitions now require `path` or `pathValueKey`. Configurations using `resourceRefId` will fail validation.
+
+### Fixes
+
+- Actions triggered by widgets without forms (such as Button or Card) now correctly apply `payloadToOverride` fixed values and expressions. Previously, these values were silently dropped unless the action originated from a form submission.
+
+
 ## 1.8.252 — 2026-12-30
 
 ## Navigation
