@@ -1,3 +1,11 @@
+### [krateo-platformops/showback 0.18.1](https://github.com/krateo-platformops/showback/releases/tag/0.18.1) — 2026-12-31
+
+*   Crossed budget thresholds now appear in the portal's notification bell. These events are classified as Warnings.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1099](https://github.com/krateo-platformops/installer/releases/tag/0.3.1099) — 2026-12-31
 
 - `clickstack-agent` is no longer installed unless the ClickHouse server is also installed. Existing ClickHouse servers are retained and reported.

@@ -1,3 +1,10 @@
+## 0.18.1 — 2026-12-31
+
+### Changes
+
+*   Crossed budget thresholds now appear in the portal's notification bell. These events are classified as Warnings.
+
+
 ## 0.18.0 — 2026-12-31
 
 ## Breaking
