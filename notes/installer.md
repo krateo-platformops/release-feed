@@ -1,3 +1,8 @@
+## 0.3.1103 — 2026-12-31
+
+- Updated snowplow and snowplow-crd from 1.12.103 to 1.12.104; the snowplow component will restart once during upgrade and may use increased memory with many cached answers.
+
+
 ## 0.3.1102 — 2026-12-31
 
 ### Breaking Changes and Upgrade Notes

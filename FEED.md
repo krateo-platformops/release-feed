@@ -1,3 +1,11 @@
+### [krateo-platformops/installer 0.3.1103](https://github.com/krateo-platformops/installer/releases/tag/0.3.1103) — 2026-12-31
+
+- Updated snowplow and snowplow-crd from 1.12.103 to 1.12.104; the snowplow component will restart once during upgrade and may use increased memory with many cached answers.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.34.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.34.0) — 2026-12-31
 
 *   **UserLifecycle:** Deactivation now records `status.accountNotFound` when no account exists for the username. If an account appears later, it remains unchanged and the `NamesChecked` condition is set to `False` with reason `AccountChanged`.
