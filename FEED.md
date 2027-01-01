@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.26.1](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.26.1) — 2027-01-01
+
+*   Controllers stuck in an unready state due to an older render now correctly receive updates when the provider is upgraded. Previously, the readiness gate incorrectly reported `ResourceUpToDate: true`, preventing the update path from re-rendering the controller.
+*   Event messages and logs no longer incorrectly state that refused verbs (403) will not be retried. Refused verbs are retried on every resync; only the text was misleading.
+*   Corrected documentation to reflect that the provider writes secretRef Roles, not the controller. The docs previously described behavior removed in 0.56.0. Role naming conventions and ownership details are updated for accuracy during privilege auditing.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/audit v0.38.0](https://github.com/krateo-platformops/audit/releases/tag/v0.38.0) — 2027-01-01
 
 - **Username Management:** Added `authn.username.move` to transfer usernames to a new account (3 keys, 9 denial reasons) and `authn.username.retire` to permanently retire usernames (1 key, 6 denial reasons).

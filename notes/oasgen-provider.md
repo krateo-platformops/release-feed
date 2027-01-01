@@ -1,3 +1,19 @@
+## 1.26.1 — 2027-01-01
+
+### Bug Fixes
+
+*   Controllers stuck in an unready state due to an older render now correctly receive updates when the provider is upgraded. Previously, the readiness gate incorrectly reported `ResourceUpToDate: true`, preventing the update path from re-rendering the controller.
+*   Event messages and logs no longer incorrectly state that refused verbs (403) will not be retried. Refused verbs are retried on every resync; only the text was misleading.
+
+### Documentation
+
+*   Corrected documentation to reflect that the provider writes secretRef Roles, not the controller. The docs previously described behavior removed in 0.56.0. Role naming conventions and ownership details are updated for accuracy during privilege auditing.
+
+### Dependencies
+
+*   Bumped `unstructured-runtime` to v1.51.7 (transitively brings `otlpmetrichttp` v1.48.0).
+
+
 ## 1.26.0 — 2026-12-31
 
 ## 1.26.0
