@@ -1,3 +1,12 @@
+### [krateo-platformops/alert-provider 0.2.124](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.124) — 2027-01-01
+
+*   `CheckNoVerdict` requests now restrict reason codes. Only five specific codes are retained, each mapped to a fixed provider sentence in the prompt. Any other code or form is dropped, though the exit code remains.
+*   Additional text in the request does not reach the prompt, status, or logs.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.224](https://github.com/krateo-platformops/observability/releases/tag/3.1.224) — 2027-01-01
 
 - Metric alerts configured to open incidents (`opensIncident`) require `alert-provider` version 0.2.110 or later.

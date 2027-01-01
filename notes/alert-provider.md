@@ -1,3 +1,11 @@
+## 0.2.124 — 2027-01-01
+
+## Breaking
+
+*   `CheckNoVerdict` requests now restrict reason codes. Only five specific codes are retained, each mapped to a fixed provider sentence in the prompt. Any other code or form is dropped, though the exit code remains.
+*   Additional text in the request does not reach the prompt, status, or logs.
+
+
 ## 0.2.123 — 2027-01-01
 
 ### Correction Flow and Configuration
