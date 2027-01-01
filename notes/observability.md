@@ -1,3 +1,23 @@
+## 3.1.222 — 2027-01-01
+
+## Breaking
+
+*   Updated alerts receive a new rule mark (`observability.krateo.io/alert-rule`). If an updated alert is firing during the upgrade, it will open a second incident.
+
+## Changes
+
+*   **OOM Detection:** `sre-pod-oomkilled` reports containers stopped at their memory limit on the first occurrence. This requires `otel-collector-deployment 0.3.41` or later; older versions only count events.
+*   **Event Alerts:** Eleven Kubernetes event alerts now judge by when the event was last seen. Old events written again no longer trigger counts.
+*   **Audit Alerts:**
+    *   `sre-audit-retention-too-short` reports if `krateo_audit` or `krateo_security_logs` deletes rows earlier than set or if the limit cannot be read.
+    *   `sre-audit-export-failing` reads additional lines regarding audit records that were given up.
+    *   Setting `defaultAlerts.containerLogs` to `false` now renders six additional alerts (including `sre-audit-queue-not-sent` and `sre-collector-losing-data`).
+    *   `sre-pod-oomkilled` and the new audit alerts carry the annotation `observability.krateo.io/records: context`.
+*   **RBAC Alerts:** `sre-rbac-denied-burst` (extended tier) matches more shapes of refused requests containing `403 Forbidden`, excluding `HTTP error: 403 Forbidden`.
+*   **Export Resilience:** During export pod replacement, collectors queue copies in memory (4 MiB per signal) and resend them 1 to 5 seconds apart. Requests are tried for at most 120 seconds. This applies to `otel-collector-daemonset 0.1.74`, `otel-collector-deployment 0.3.42`, and `otel-collector-tailsampling 0.1.33`.
+*   **ClickHouse:** The `portal_reader_snowplow` profile writes out two server defaults without requiring a restart.
+
+
 ## 3.1.221 — 2026-12-31
 
 ### Breaking

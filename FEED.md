@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.222](https://github.com/krateo-platformops/observability/releases/tag/3.1.222) — 2027-01-01
+
+*   Updated alerts receive a new rule mark (`observability.krateo.io/alert-rule`). If an updated alert is firing during the upgrade, it will open a second incident.
+*   **OOM Detection:** `sre-pod-oomkilled` reports containers stopped at their memory limit on the first occurrence. This requires `otel-collector-deployment 0.3.41` or later; older versions only count events.
+*   **Event Alerts:** Eleven Kubernetes event alerts now judge by when the event was last seen. Old events written again no longer trigger counts.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1105](https://github.com/krateo-platformops/installer/releases/tag/0.3.1105) — 2027-01-01
 
 Helm template comments are now stripped before packaging. This reduces the size of the Helm release Secret, as comments previously accounted for over half of the template content. The rendered chart output remains unchanged.
