@@ -1,3 +1,11 @@
+### [krateo-platformops/sse-proxy 1.13.1](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.13.1) — 2027-01-01
+
+- Corrected `GET /events` to compare time bounds on both `Timestamp` and `TimestampTime` columns. This prevents log entries from being skipped when `otel_logs` is partitioned or ordered by either column.
+
+[full note](notes/sse-proxy.md)
+
+---
+
 ### [krateo-platformops/showback 0.18.2](https://github.com/krateo-platformops/showback/releases/tag/0.18.2) — 2027-01-01
 
 *   **Admin Costs Tab:** Fixed an issue where using the "Group by tag" or "Only this tag" filters could result in a notice or an empty table when combined with other filters.

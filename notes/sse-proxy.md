@@ -1,3 +1,10 @@
+## 1.13.1 — 2027-01-01
+
+### Fixes
+
+- Corrected `GET /events` to compare time bounds on both `Timestamp` and `TimestampTime` columns. This prevents log entries from being skipped when `otel_logs` is partitioned or ordered by either column.
+
+
 ## 1.13.0 — 2027-01-01
 
 ## 1.13.0
