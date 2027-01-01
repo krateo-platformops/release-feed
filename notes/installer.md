@@ -1,3 +1,12 @@
+## 0.3.1108 — 2027-01-01
+
+## Updates
+
+- Updated `frontend` to 1.8.255, `alert-provider` to 0.2.122, and `krateo-tag-governance` to 0.13.0.
+- `frontend-crds`, `builder-gate`, and `alert-provider-crd` were updated to match their respective components.
+- The `alert-provider` now supports the `config.alertNotEvaluatingAfter` key (no default set).
+
+
 ## 0.3.1107 — 2027-01-01
 
 ### Breaking

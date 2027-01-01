@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1108](https://github.com/krateo-platformops/installer/releases/tag/0.3.1108) — 2027-01-01
+
+- Updated `frontend` to 1.8.255, `alert-provider` to 0.2.122, and `krateo-tag-governance` to 0.13.0.
+- `frontend-crds`, `builder-gate`, and `alert-provider-crd` were updated to match their respective components.
+- The `alert-provider` now supports the `config.alertNotEvaluatingAfter` key (no default set).
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/sse-proxy 1.13.1](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.13.1) — 2027-01-01
 
 - Corrected `GET /events` to compare time bounds on both `Timestamp` and `TimestampTime` columns. This prevents log entries from being skipped when `otel_logs` is partitioned or ordered by either column.
