@@ -1,3 +1,22 @@
+## 0.35.0 — 2027-01-01
+
+### Breaking
+
+*   Upgrade the CRDs chart before applying this version.
+
+### New Features
+
+*   Added the optional `people` service (chart: `people`), disabled by default.
+*   Allows members of a configured administrators group to list identity provider accounts, view access details, end access, and restore access by writing `UserLifecycle` objects.
+*   When the people service is enabled, the controller queries authentication to verify username ownership, even if `accessRequest` is off.
+
+### Changes
+
+*   `UserLifecycle` status includes new optional field `grantsRemovedNotBefore`.
+*   Token checks, limits, and HTTP responses are now shared via `internal/serve`.
+*   Audit library updated to 0.37.0.
+
+
 ## 0.34.1 — 2026-12-31
 
 ### Groups API

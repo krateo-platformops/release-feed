@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.35.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.35.0) — 2027-01-01
+
+*   Upgrade the CRDs chart before applying this version.
+*   Added the optional `people` service (chart: `people`), disabled by default.
+*   Allows members of a configured administrators group to list identity provider accounts, view access details, end access, and restore access by writing `UserLifecycle` objects.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1106](https://github.com/krateo-platformops/installer/releases/tag/0.3.1106) — 2027-01-01
 
 *   `blueprint-render-service` limits outgoing connections by default. For chart sources on a private address, configure `config.privateChartHosts` and `networkPolicy` under `componentValues.blueprint-render-service`.
