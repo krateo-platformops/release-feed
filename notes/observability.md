@@ -1,3 +1,17 @@
+## 3.1.224 — 2027-01-01
+
+### Breaking
+- Metric alerts configured to open incidents (`opensIncident`) require `alert-provider` version 0.2.110 or later.
+
+### Changes
+- **otel-collector-tailsampling 0.1.34**: Pods serve for 40 seconds during shutdown; `terminationGracePeriodSeconds` is 75.
+- **krateo-store-backup 0.1.9**: Supports restoring backups created with a shorter retention period.
+- **krateo-observability 0.1.142**: Seven default alerts now use `opensIncident`. `sre-platform-part-down` renders one alert per entry in `defaultAlerts.platformParts`.
+- **krateo-observability 0.1.141**: Snowplow register alerts updated (`sre-snowplow-memory-full`, `sre-snowplow-watch-quiet`) to match snowplow 1.12.104.
+- **otel-collector-daemonset 0.1.75**: Exact client address retained on six additional actions. Seven audit keys removed from non-audit log records.
+- **krateo-sse-proxy 0.1.46**: Uses sse-proxy 1.13.0. Optional sign-in check applies to every route accepting a token (disabled by default).
+
+
 ## 3.1.223 — 2027-01-01
 
 ### Breaking

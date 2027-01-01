@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.224](https://github.com/krateo-platformops/observability/releases/tag/3.1.224) — 2027-01-01
+
+- Metric alerts configured to open incidents (`opensIncident`) require `alert-provider` version 0.2.110 or later.
+- **otel-collector-tailsampling 0.1.34**: Pods serve for 40 seconds during shutdown; `terminationGracePeriodSeconds` is 75.
+- **krateo-store-backup 0.1.9**: Supports restoring backups created with a shorter retention period.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.255](https://github.com/krateo-platformops/frontend/releases/tag/1.8.255) — 2027-01-01
 
 - Install the `frontend-crds` chart of the same version together with the `frontend` chart.
