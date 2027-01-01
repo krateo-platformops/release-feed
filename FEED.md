@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.225](https://github.com/krateo-platformops/observability/releases/tag/3.1.225) — 2027-01-01
+
+*   Upgrade `otel-collector-daemonset` before updating programs that write `krateo.request.claimed_addresses`. Downgrading below version 0.1.77 requires resetting senders of this field first.
+*   Enabling `config.securityLogs` in `otel-collector-daemonset` requires `krateo-observability` 0.1.134 with `securityLogs` enabled.
+*   **otel-collector-daemonset 0.1.77**: `krateo.request.claimed_addresses` in audit records is shortened similarly to `krateo.request.source_ips`. If there are more than 8 entries, the first 8 and the last remain, with `::/0` representing the others. Non-audit log records no longer keep this field.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/access-review 0.2.15](https://github.com/krateo-platformops/access-review/releases/tag/0.2.15) — 2027-01-01
 
 - Upgrade `access-review-crds` before applying this release.

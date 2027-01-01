@@ -1,3 +1,18 @@
+## 3.1.225 — 2027-01-01
+
+### Breaking
+
+*   Upgrade `otel-collector-daemonset` before updating programs that write `krateo.request.claimed_addresses`. Downgrading below version 0.1.77 requires resetting senders of this field first.
+*   Enabling `config.securityLogs` in `otel-collector-daemonset` requires `krateo-observability` 0.1.134 with `securityLogs` enabled.
+
+### Changes
+
+*   **otel-collector-daemonset 0.1.77**: `krateo.request.claimed_addresses` in audit records is shortened similarly to `krateo.request.source_ips`. If there are more than 8 entries, the first 8 and the last remain, with `::/0` representing the others. Non-audit log records no longer keep this field.
+*   **otel-collector-daemonset 0.1.76**: Added `config.securityLogs` (off by default). When enabled, the gateway's access log and logs of listed containers are written to a separate table with permitted fields only and addresses as networks. The exact client address is kept on `idp.account.impersonated`. Five audit keys are deleted from log records that are not audit records.
+*   **krateo-sse-proxy 0.1.47**: Uses sse-proxy image 1.13.1. `GET /events` compares its time window on both time columns of `otel_logs`.
+*   **Authn**: `session.id` is stored as its fingerprint.
+
+
 ## 3.1.224 — 2027-01-01
 
 ### Breaking
