@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.39.0](https://github.com/krateo-platformops/audit/releases/tag/v0.39.0) — 2027-01-01
+
+This release expands audit record fields for identity provider administration, impersonation, and access requests. Existing records without these fields are processed as in v0.38.0.
+**Identity Provider Administration**
+- `idp.admin.*` records now include the identity provider writer's person, group ID, group path, and groups associated with a created account.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1108](https://github.com/krateo-platformops/installer/releases/tag/0.3.1108) — 2027-01-01
 
 - Updated `frontend` to 1.8.255, `alert-provider` to 0.2.122, and `krateo-tag-governance` to 0.13.0.

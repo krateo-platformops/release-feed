@@ -1,3 +1,29 @@
+## v0.39.0 — 2027-01-01
+
+### Audit Schema and Validation Updates
+
+This release expands audit record fields for identity provider administration, impersonation, and access requests. Existing records without these fields are processed as in v0.38.0.
+
+**Identity Provider Administration**
+- `idp.admin.*` records now include the identity provider writer's person, group ID, group path, and groups associated with a created account.
+- Records lacking a resource path are marked `resource_path`; refused paths are marked accordingly.
+- Check flags groups belonging to another writer on `idp.admin.*` as `not-for-writer`.
+
+**Impersonation**
+- For `idp.account.impersonated`, the administrator is the actor and the impersonated account is the affected user.
+- `client_id` is optional if the actor class is unknown.
+- New fields `krateo.audit.identity_provider.impersonator.{id,name,realm}` are recorded on sign-in, sign-out, and account actions.
+
+**Access Requests**
+- `accessrequest.decision` now captures the decision, rejection reason (from a closed list), and whether text was written (text content is not stored).
+
+**Validation**
+- Check flags group lists shorter than their count without a mark, or exceeding limits.
+- Maximum record size remains 120,000 bytes.
+
+Schema definitions in `schema/v1.yaml` have been updated. Generated files `schema_gen.go` and `docs/schema.md` reflect these changes.
+
+
 ## v0.38.0 — 2027-01-01
 
 ### New Features
