@@ -1,3 +1,17 @@
+## 1.26.2 — 2027-01-01
+
+## Fixes
+
+- **Redaction of encoded values:** Value-based redaction now covers encoded forms of registered values. Previously, if an encoder rewrote a value (e.g., via JSON escaping), it was not matched against the dump and could appear unredacted. Sensitive data is now hidden regardless of wire formatting.
+- **Release gate reliability:** The published-chart gate now correctly executes retry logic and has an increased timeout budget. Previously, the step exited immediately due to shell error handling, and the time budget was insufficient for actual release durations.
+
+## Documentation
+
+- README install pins updated from 1.26.1 to 1.26.2.
+- Added a per-feature test report attached to each release.
+- Added `docs/features.yaml` cataloguing 41 features and tagged corresponding tests.
+
+
 ## 1.26.1 — 2027-01-01
 
 ### Bug Fixes

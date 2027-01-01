@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.26.2](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.26.2) — 2027-01-01
+
+- **Redaction of encoded values:** Value-based redaction now covers encoded forms of registered values. Previously, if an encoder rewrote a value (e.g., via JSON escaping), it was not matched against the dump and could appear unredacted. Sensitive data is now hidden regardless of wire formatting.
+- **Release gate reliability:** The published-chart gate now correctly executes retry logic and has an increased timeout budget. Previously, the step exited immediately due to shell error handling, and the time budget was insufficient for actual release durations.
+- README install pins updated from 1.26.1 to 1.26.2.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/audit v0.39.0](https://github.com/krateo-platformops/audit/releases/tag/v0.39.0) — 2027-01-01
 
 This release expands audit record fields for identity provider administration, impersonation, and access requests. Existing records without these fields are processed as in v0.38.0.
