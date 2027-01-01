@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.226](https://github.com/krateo-platformops/observability/releases/tag/3.1.226) — 2027-01-01
+
+*   **krateo-portal-rollup 0.1.7**: Existing installations must recreate views and tables and perform a new backfill. The feature is off by default. See `docs/portal-rollups.md`.
+*   **krateo-otlp-receiver 0.1.0**: New chart available to receive platform telemetry export over HTTP/gRPC with TLS and token. Logs arrivals and optionally stores records to a volume when `store.enabled` is set. Certificate and token are sourced from Secrets.
+*   **krateo-observability 0.1.143**: Audit page table and views now accept time ranges, preventing full table reads for day-specific queries. Login snowplow_reader can query `otel_traces_trace_id_ts`.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1111](https://github.com/krateo-platformops/installer/releases/tag/0.3.1111) — 2027-01-01
 
 - `otel-collector-tailsampling` 0.1.34 requires Kubernetes 1.30 or later.
