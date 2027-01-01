@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.120](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.120) — 2027-01-01
+
+Alerts outside the release namespace now see only rows of their own namespace. To restore cross-namespace access, you must add the Alert's namespace to `config.platformNamespaces`.
+Before upgrading, identify affected Alerts:
+```
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.222](https://github.com/krateo-platformops/observability/releases/tag/3.1.222) — 2027-01-01
 
 *   Updated alerts receive a new rule mark (`observability.krateo.io/alert-rule`). If an updated alert is firing during the upgrade, it will open a second incident.

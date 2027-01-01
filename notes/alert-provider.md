@@ -1,3 +1,28 @@
+## 0.2.120 — 2027-01-01
+
+## 0.2.120
+
+## Breaking
+
+Alerts outside the release namespace now see only rows of their own namespace. To restore cross-namespace access, you must add the Alert's namespace to `config.platformNamespaces`.
+
+Before upgrading, identify affected Alerts:
+```
+kubectl get alerts.observability.krateo.io -A --field-selector metadata.namespace!=krateo-system
+```
+If any must read rows of other namespaces, add their namespace to `config.platformNamespaces` during the upgrade.
+
+## Changes
+
+*   **Validation:** `where`, `value`, and `evidenceWhere` must be plain row expressions. `groupBy` keys must be lower-case with a dot. Invalid text prevents evaluation.
+*   **HyperDX Refusals:** Errors (400 or 422) appear in Status, Ready condition, and a log line repeated every 23 hours.
+*   **Deletion:** Deleted Alerts are retained until HyperDX deletes the alert and dashboard (max `config.deleteWait`, default 1h).
+*   **Incidents:** Workload lists are bounded (20 names, 2,000 characters). The list indicates how many are omitted.
+*   **Annotations:** Alerts with `observability.krateo.io/records: context` are not compared by rows; open incidents take the firing state.
+*   **Prompts:** Condition quotes are limited to 6,000 characters.
+*   **Configuration:** `config.compareModelNamespace` sets the namespace for the comparison ModelConfig and key Secret (default: release namespace).
+
+
 ## 0.2.115 — 2026-12-26
 
 ### Breaking
