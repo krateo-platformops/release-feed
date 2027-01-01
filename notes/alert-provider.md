@@ -1,3 +1,16 @@
+## 0.2.122 — 2027-01-01
+
+Alerts whose queries fail continuously now trigger incidents in the Alert's namespace. This occurs when a query fails for the duration configured in `alertNotEvaluatingAfter` (default 30m, minimum 5m). Set this value to `0` to disable the feature.
+
+*   Incidents name the Alert, severity, and failure type (`QUERY_ERROR` or `QUERY_TIMEOUT`).
+*   Incidents carry the label `observability.krateo.io/not-evaluated` and close automatically after two successful evaluation passes.
+*   At most 3 Alerts per namespace receive individual incidents. Additional failures are grouped into a single `alerts-not-evaluated` incident.
+*   No incidents open while `hyperdx-not-evaluating` is open or counting majority.
+*   The `Evaluating` status remains False until an evaluation finishes.
+
+A new configuration value `alertNotEvaluatingAfter` has been added to the values schema. No CRD or permission changes were made.
+
+
 ## 0.2.121 — 2027-01-01
 
 ### Breaking

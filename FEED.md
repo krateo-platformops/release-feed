@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.122](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.122) — 2027-01-01
+
+Alerts whose queries fail continuously now trigger incidents in the Alert's namespace. This occurs when a query fails for the duration configured in `alertNotEvaluatingAfter` (default 30m, minimum 5m). Set this value to `0` to disable the feature.
+*   Incidents name the Alert, severity, and failure type (`QUERY_ERROR` or `QUERY_TIMEOUT`).
+*   Incidents carry the label `observability.krateo.io/not-evaluated` and close automatically after two successful evaluation passes.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/sse-proxy 1.13.0](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.13.0) — 2027-01-01
 
 - Added optional sign-in validation for `/events`, `/audit`, `/openapi.json`, and notification streams via `SIGN_IN_CHECK_URL`. Disabled by default.
