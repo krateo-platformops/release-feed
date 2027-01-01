@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1106](https://github.com/krateo-platformops/installer/releases/tag/0.3.1106) — 2027-01-01
+
+*   `blueprint-render-service` limits outgoing connections by default. For chart sources on a private address, configure `config.privateChartHosts` and `networkPolicy` under `componentValues.blueprint-render-service`.
+*   The installer no longer passes `vertexAI` to `model-configs`. Gemini is selected for three slots only when models do not go through the agent gateway and no local model is used.
+*   Assistant conversations are retained for 90 days by default (`componentValues.kagent.postgres.retention.sessionDays`).
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.223](https://github.com/krateo-platformops/observability/releases/tag/3.1.223) — 2027-01-01
 
 - `krateo-audit-worm` verifier pods now use the label `app: <name>-verify`. Update network policies admitting clients to the key service to allow this label.

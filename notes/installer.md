@@ -1,3 +1,23 @@
+## 0.3.1106 — 2027-01-01
+
+## Breaking
+
+*   `blueprint-render-service` limits outgoing connections by default. For chart sources on a private address, configure `config.privateChartHosts` and `networkPolicy` under `componentValues.blueprint-render-service`.
+*   The installer no longer passes `vertexAI` to `model-configs`. Gemini is selected for three slots only when models do not go through the agent gateway and no local model is used.
+*   Assistant conversations are retained for 90 days by default (`componentValues.kagent.postgres.retention.sessionDays`).
+
+## Updates
+
+*   Updated `authn` to 0.121.0, `snowplow` to 1.12.107, `model-configs` to 0.5.0, and `blueprint-render-service` to 0.11.0. New optional keys are declared but unset.
+
+## Changes
+
+*   Components residing in their own namespace remain installed during version changes.
+*   Package templates no longer include comment text.
+*   `trial-reaper` reports only unless overridden by the operator.
+*   `check-rendered-names` prints refusal messages in full.
+
+
 ## 0.3.1105 — 2027-01-01
 
 Helm template comments are now stripped before packaging. This reduces the size of the Helm release Secret, as comments previously accounted for over half of the template content. The rendered chart output remains unchanged.
