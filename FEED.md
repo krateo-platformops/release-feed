@@ -1,3 +1,13 @@
+### [krateo-platformops/access-review 0.2.15](https://github.com/krateo-platformops/access-review/releases/tag/0.2.15) — 2027-01-01
+
+- Upgrade `access-review-crds` before applying this release.
+- **Revoked Grant Verification:** The controller now verifies revoked subjects against the apiserver before writing the report. Grants still present are reported as `StillGranted`; those unreadable within an hour are `NotConfirmed`. Revoked rights that are re-granted are listed in the status for 30 days after the campaign closes.
+- **Deletion Performance:** Access review deletion completes faster when the receiver is temporarily unavailable. In tested scenarios, deletion took 30 to 33 seconds instead of 171 to 179 seconds.
+
+[full note](notes/access-review.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1109](https://github.com/krateo-platformops/installer/releases/tag/0.3.1109) — 2027-01-01
 
 *   Downgrading to 0.3.1108 requires the `kyverno` and `cert-manager` namespaces to exist if their definitions are served.

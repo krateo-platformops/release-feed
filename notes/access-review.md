@@ -1,3 +1,22 @@
+## 0.2.15 — 2027-01-01
+
+## Breaking
+
+- Upgrade `access-review-crds` before applying this release.
+
+## Changes
+
+- **Revoked Grant Verification:** The controller now verifies revoked subjects against the apiserver before writing the report. Grants still present are reported as `StillGranted`; those unreadable within an hour are `NotConfirmed`. Revoked rights that are re-granted are listed in the status for 30 days after the campaign closes.
+- **Deletion Performance:** Access review deletion completes faster when the receiver is temporarily unavailable. In tested scenarios, deletion took 30 to 33 seconds instead of 171 to 179 seconds.
+- **Reconciliation Rate:** `maxReconcileRate` now bounds the passes started per second across all campaigns.
+
+## Dependencies
+
+- OpenTelemetry modules updated to 1.48.0.
+- grpc-gateway updated to 2.34.0.
+- Shared workflows updated to 3.20.0.
+
+
 ## 0.2.14 — 2026-12-30
 
 ### Breaking
