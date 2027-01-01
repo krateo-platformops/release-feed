@@ -1,3 +1,12 @@
+### [krateo-platformops/showback 0.18.2](https://github.com/krateo-platformops/showback/releases/tag/0.18.2) — 2027-01-01
+
+*   **Admin Costs Tab:** Fixed an issue where using the "Group by tag" or "Only this tag" filters could result in a notice or an empty table when combined with other filters.
+*   Updated OpenTelemetry to 1.48.0 and brotli to 1.2.7.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.124](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.124) — 2027-01-01
 
 *   `CheckNoVerdict` requests now restrict reason codes. Only five specific codes are retained, each mapped to a fixed provider sentence in the prompt. Any other code or form is dropped, though the exit code remains.

@@ -1,3 +1,14 @@
+## 0.18.2 — 2027-01-01
+
+## Fixes
+
+*   **Admin Costs Tab:** Fixed an issue where using the "Group by tag" or "Only this tag" filters could result in a notice or an empty table when combined with other filters.
+
+## Dependencies
+
+*   Updated OpenTelemetry to 1.48.0 and brotli to 1.2.7.
+
+
 ## 0.18.1 — 2026-12-31
 
 ### Changes
