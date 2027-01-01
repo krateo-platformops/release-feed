@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.121](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.121) — 2027-01-01
+
+Alerts monitoring the provider's logs for error text must match the beginning of the line (e.g., `refused: HyperDX answered`) instead of searching for words within the error text.
+- **Reanalysis:** `status.reanalysis.feedback` for `CheckNoVerdict` requests now provides the check and its exit code rather than printed output. This enables the assistant to run script reads directly to determine why a check gave no verdict.
+- **Error Logging:** Log lines and incidents now identify the specific field and rule for failures, including scripts unable to run, values outside limits, failed calls by HTTP status, or timeouts.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.15.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.15.0) — 2027-01-01
 
 OpenStack usage records now include the name of the blueprint instance they belong to.

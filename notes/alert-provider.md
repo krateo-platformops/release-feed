@@ -1,3 +1,18 @@
+## 0.2.121 — 2027-01-01
+
+### Breaking
+Alerts monitoring the provider's logs for error text must match the beginning of the line (e.g., `refused: HyperDX answered`) instead of searching for words within the error text.
+
+### Changes
+- **Reanalysis:** `status.reanalysis.feedback` for `CheckNoVerdict` requests now provides the check and its exit code rather than printed output. This enables the assistant to run script reads directly to determine why a check gave no verdict.
+- **Error Logging:** Log lines and incidents now identify the specific field and rule for failures, including scripts unable to run, values outside limits, failed calls by HTTP status, or timeouts.
+- **HyperDX Refusals:** Errors from HyperDX now specify the field and rule (e.g., `HyperDX answered 400: thresholdType: Invalid enum value`).
+- **HyperDX Rate Limits:** Reads of firing records wait with other requests for up to 3 minutes. New incidents include workloads immediately if HyperDX answers within 5 seconds; otherwise, workloads are added when the limit allows. Firings prevented from comparison by the limit open one incident referencing the newest open incident in `observability.krateo.io/related-to`.
+- **Dependencies:** OpenTelemetry updated to 1.48.0.
+
+No chart values, CRDs, or rights were changed.
+
+
 ## 0.2.120 — 2027-01-01
 
 ## 0.2.120
