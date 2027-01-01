@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.333](https://github.com/krateo-platformops/portal/releases/tag/1.8.333) — 2027-01-01
+
+*   **Action Visibility:** Actions that cannot be used are now visible but greyed out, displaying the reason why they are unavailable instead of being hidden.
+*   **Service Desk Queue:** The queue now lists all organization requests for users with read permissions.
+*   **Blueprint Navigation:** Submitting a new blueprint version now redirects to the version's status page. Versions without critical actions explicitly indicate this status.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.121](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.121) — 2027-01-01
 
 Alerts monitoring the provider's logs for error text must match the beginning of the line (e.g., `refused: HyperDX answered`) instead of searching for words within the error text.

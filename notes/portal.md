@@ -1,3 +1,14 @@
+## 1.8.333 — 2027-01-01
+
+### Features and Improvements
+
+*   **Action Visibility:** Actions that cannot be used are now visible but greyed out, displaying the reason why they are unavailable instead of being hidden.
+*   **Service Desk Queue:** The queue now lists all organization requests for users with read permissions.
+*   **Blueprint Navigation:** Submitting a new blueprint version now redirects to the version's status page. Versions without critical actions explicitly indicate this status.
+*   **Error Reporting:** Failed read operations now report the specific HTTP status code and the content that was read.
+*   **Version Cards:** Tested versions retain their name on cards even when they are no longer the newest version. Widgets for failed reads maintain a valid status when the read operation succeeds.
+
+
 ## 1.8.332 — 2026-12-30
 
 ### Fixes
