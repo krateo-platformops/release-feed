@@ -1,3 +1,16 @@
+## 3.1.223 — 2027-01-01
+
+### Breaking
+- `krateo-audit-worm` verifier pods now use the label `app: <name>-verify`. Update network policies admitting clients to the key service to allow this label.
+
+### Changes
+- New alert `sre-export-records-not-delivered` reports undelivered export records or collector startup errors. Requires `otel-collector-export` 0.1.10 or later with `selfTelemetry.endpoint`.
+- Seal table schema adds four columns automatically without restart.
+- ClickHouse schema Job uses fixed query IDs to prevent concurrent schema changes. Jobs fail if a change runs longer than 10 minutes.
+- Runbooks updated for `sre-collector-export-copies-dropped`, `sre-audit-page-table-doubled`, and `sre-audit-page-table-behind`.
+- Bumps `krateo-observability` to 0.1.140 and `krateo-audit-worm` to 0.2.12.
+
+
 ## 3.1.222 — 2027-01-01
 
 ## Breaking

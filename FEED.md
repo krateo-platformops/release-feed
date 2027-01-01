@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.223](https://github.com/krateo-platformops/observability/releases/tag/3.1.223) — 2027-01-01
+
+- `krateo-audit-worm` verifier pods now use the label `app: <name>-verify`. Update network policies admitting clients to the key service to allow this label.
+- New alert `sre-export-records-not-delivered` reports undelivered export records or collector startup errors. Requires `otel-collector-export` 0.1.10 or later with `selfTelemetry.endpoint`.
+- Seal table schema adds four columns automatically without restart.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.122](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.122) — 2027-01-01
 
 Alerts whose queries fail continuously now trigger incidents in the Alert's namespace. This occurs when a query fails for the duration configured in `alertNotEvaluatingAfter` (default 30m, minimum 5m). Set this value to `0` to disable the feature.
