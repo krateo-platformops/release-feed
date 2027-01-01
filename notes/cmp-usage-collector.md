@@ -1,3 +1,12 @@
+## 0.15.0 — 2027-01-01
+
+### OpenStack Usage Records
+
+OpenStack usage records now include the name of the blueprint instance they belong to.
+
+Servers, volumes, snapshots, and floating IPs can optionally generate individual records with their own tags. The project's sum remains unchanged. This feature is off by default.
+
+
 ## 0.14.2 — 2026-12-29
 
 ## Changes

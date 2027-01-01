@@ -1,3 +1,12 @@
+### [krateo-platformops/cmp-usage-collector 0.15.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.15.0) — 2027-01-01
+
+OpenStack usage records now include the name of the blueprint instance they belong to.
+Servers, volumes, snapshots, and floating IPs can optionally generate individual records with their own tags. The project's sum remains unchanged. This feature is off by default.
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/openbao 0.3.0](https://github.com/krateo-platformops/openbao/releases/tag/0.3.0) — 2027-01-01
 
 *   With `unseal.mode shamir`, every server must be unsealed by hand before the next one restarts. Read "Before you upgrade" in CHANGELOG.md before upgrading.
