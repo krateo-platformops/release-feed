@@ -1,3 +1,13 @@
+### [krateo-platformops/alert-provider 0.2.123](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.123) — 2027-01-01
+
+The agent now answers correction requests with only the `howToFix` fields it changes, merging them into the first report instead of requesting a full report refresh.
+*   **Configuration:** New option `config.correctionPatch` (default `true`). Set to `false` to always request the whole report during correction.
+*   **Patch Consistency:** `apply`, `applyAction`, and `rollback` must be included together in a patch if changed. Removing `applyAction` requires setting it to `null`.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1107](https://github.com/krateo-platformops/installer/releases/tag/0.3.1107) — 2027-01-01
 
 *   **authn configuration:** If you set `componentValues.authn.env.AUTHN_PEOPLE_INCLUDE_ACCOUNT`, remove it. Use `componentValues.authn.people.includeAccount` instead. The chart refuses the old environment variable.

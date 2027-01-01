@@ -1,3 +1,15 @@
+## 0.2.123 — 2027-01-01
+
+### Correction Flow and Configuration
+
+The agent now answers correction requests with only the `howToFix` fields it changes, merging them into the first report instead of requesting a full report refresh.
+
+*   **Configuration:** New option `config.correctionPatch` (default `true`). Set to `false` to always request the whole report during correction.
+*   **Patch Consistency:** `apply`, `applyAction`, and `rollback` must be included together in a patch if changed. Removing `applyAction` requires setting it to `null`.
+*   **Error Handling:** HTTP errors on patch calls trigger one subsequent request for the full report. Maximum correction calls limited to `1 + analysisRetries + 2`.
+*   **Logging:** New fields `status.error`, `incident.analysis.corrections`, and `missingContext` are available.
+
+
 ## 0.2.122 — 2027-01-01
 
 Alerts whose queries fail continuously now trigger incidents in the Alert's namespace. This occurs when a query fails for the duration configured in `alertNotEvaluatingAfter` (default 30m, minimum 5m). Set this value to `0` to disable the feature.
