@@ -1,3 +1,20 @@
+## 0.3.1110 — 2027-01-01
+
+## Breaking
+
+*   **Downgrading below 0.3.1104:** You must stop at version 0.3.1103 first. Older versions refuse the step because they do not recognize the component gate-writer.
+*   **Existing `expose: false` settings:** If your values already specify `expose: false` for a component with a public address, that address is now removed. Previously, this setting was ignored. The component's Service becomes `ClusterIP`, and its route, listener, and certificate name are removed. Consult `docs/api.md` before applying this to authn, snowplow, keycloak, or frontend.
+
+## New Settings
+
+*   `exposure.signInMaintenance`: Takes public sign-in routes offline for maintenance.
+*   `components: [{name: <component>, expose: false}]`: Removes a component's public address while keeping it accessible inside the cluster.
+
+## Upgrade Path
+
+*   **Reverting to 0.3.1109:** Both settings are dropped. Closed addresses open again, and sign-in routes become public.
+
+
 ## 0.3.1109 — 2027-01-01
 
 ## 0.3.1109

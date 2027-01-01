@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1110](https://github.com/krateo-platformops/installer/releases/tag/0.3.1110) — 2027-01-01
+
+*   **Downgrading below 0.3.1104:** You must stop at version 0.3.1103 first. Older versions refuse the step because they do not recognize the component gate-writer.
+*   **Existing `expose: false` settings:** If your values already specify `expose: false` for a component with a public address, that address is now removed. Previously, this setting was ignored. The component's Service becomes `ClusterIP`, and its route, listener, and certificate name are removed. Consult `docs/api.md` before applying this to authn, snowplow, keycloak, or frontend.
+*   `exposure.signInMaintenance`: Takes public sign-in routes offline for maintenance.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.225](https://github.com/krateo-platformops/observability/releases/tag/3.1.225) — 2027-01-01
 
 *   Upgrade `otel-collector-daemonset` before updating programs that write `krateo.request.claimed_addresses`. Downgrading below version 0.1.77 requires resetting senders of this field first.
