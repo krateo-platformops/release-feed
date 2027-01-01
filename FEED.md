@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.38.0](https://github.com/krateo-platformops/audit/releases/tag/v0.38.0) — 2027-01-01
+
+- **Username Management:** Added `authn.username.move` to transfer usernames to a new account (3 keys, 9 denial reasons) and `authn.username.retire` to permanently retire usernames (1 key, 6 denial reasons).
+- **Deletion Records:** Introduced `user.deletion_request`, `user.deletion_withdraw`, `accountinvitation.retention_delete`, and `userlifecycle.retention_delete` to schedule record deletion after a period.
+- **Schema Updates:** Person ID (UUID) is now optional on four controller actions. Account realm is optional on nine controller and action writer actions.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.35.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.35.0) — 2027-01-01
 
 *   Upgrade the CRDs chart before applying this version.

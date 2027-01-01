@@ -1,3 +1,17 @@
+## v0.38.0 — 2027-01-01
+
+### New Features
+- **Username Management:** Added `authn.username.move` to transfer usernames to a new account (3 keys, 9 denial reasons) and `authn.username.retire` to permanently retire usernames (1 key, 6 denial reasons).
+- **Deletion Records:** Introduced `user.deletion_request`, `user.deletion_withdraw`, `accountinvitation.retention_delete`, and `userlifecycle.retention_delete` to schedule record deletion after a period.
+- **Schema Updates:** Person ID (UUID) is now optional on four controller actions. Account realm is optional on nine controller and action writer actions.
+- **Error Handling:** Added `signer_timeout` error type for the request writer.
+- **Validation:** Intents with outcomes or reasons not on their list are marked `refused_value` only; Check accepts them. The `audit.test` scope is reserved exclusively for test records.
+- **Limits:** `MaxProtectedBytes` is defined as 106,000.
+
+### Dependencies
+- Updated `otlploghttp` to 0.24.0 and OpenTelemetry Go modules to 1.48.0. The export queue now reads errors from the exporter.
+
+
 ## v0.37.0 — 2026-12-29
 
 ### Breaking
