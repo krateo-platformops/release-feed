@@ -1,3 +1,20 @@
+## 1.8.334 — 2027-01-01
+
+### Portal Improvements
+
+The audit page now displays labels for more records, shows emergency access details, and indicates who received what. The activity chart counts each record once at the time of first delivery.
+
+Blueprints currently being deleted now display their status, and no new versions are submitted for them. Compositions with unknown health status now explain why.
+
+Grant names and labels are valid for every group name. Roles written by the admins policy are checked by the API server. The list of recurring errors reads the log once.
+
+### Fixes
+
+Fixed an issue on the audit page where a name without an object was not preserved across every jq version.
+
+CI now names the published chart by its whole address. The reference check looks the chart up where it is published.
+
+
 ## 1.8.333 — 2027-01-01
 
 ### Features and Improvements

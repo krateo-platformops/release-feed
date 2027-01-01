@@ -1,3 +1,13 @@
+### [krateo-platformops/portal 1.8.334](https://github.com/krateo-platformops/portal/releases/tag/1.8.334) — 2027-01-01
+
+The audit page now displays labels for more records, shows emergency access details, and indicates who received what. The activity chart counts each record once at the time of first delivery.
+Blueprints currently being deleted now display their status, and no new versions are submitted for them. Compositions with unknown health status now explain why.
+Grant names and labels are valid for every group name. Roles written by the admins policy are checked by the API server. The list of recurring errors reads the log once.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.226](https://github.com/krateo-platformops/observability/releases/tag/3.1.226) — 2027-01-01
 
 *   **krateo-portal-rollup 0.1.7**: Existing installations must recreate views and tables and perform a new backfill. The feature is off by default. See `docs/portal-rollups.md`.
