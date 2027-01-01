@@ -1,3 +1,10 @@
+## 0.3.1105 — 2027-01-01
+
+Helm template comments are now stripped before packaging. This reduces the size of the Helm release Secret, as comments previously accounted for over half of the template content. The rendered chart output remains unchanged.
+
+New validation scripts verify consistency between source and packaged templates using Go's template parser. The shared release workflow was updated from 3.8.0 to 3.24.0 to support the `template_comments_strip` option.
+
+
 ## 0.3.1104 — 2026-12-31
 
 ### Breaking Changes and Required Actions
