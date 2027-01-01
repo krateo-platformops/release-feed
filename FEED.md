@@ -1,3 +1,13 @@
+### [krateo-platformops/audit v0.40.0](https://github.com/krateo-platformops/audit/releases/tag/v0.40.0) — 2027-01-01
+
+Events now support an optional `krateo.request.claimed_addresses` field. It records addresses named by `X-Forwarded-For` and `X-Real-Ip` headers in canonical form.
+Limits for `claimed_addresses`:
+- Last 32 entries.
+
+[full note](notes/audit.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1110](https://github.com/krateo-platformops/installer/releases/tag/0.3.1110) — 2027-01-01
 
 *   **Downgrading below 0.3.1104:** You must stop at version 0.3.1103 first. Older versions refuse the step because they do not recognize the component gate-writer.

@@ -1,3 +1,23 @@
+## v0.40.0 — 2027-01-01
+
+### New Fields and Functions
+
+Events now support an optional `krateo.request.claimed_addresses` field. It records addresses named by `X-Forwarded-For` and `X-Real-Ip` headers in canonical form.
+
+Limits for `claimed_addresses`:
+- Last 32 entries.
+- Maximum 2,048 bytes.
+- Longer lists are marked `claimed_addresses_cut`.
+
+The new function `audit.RequestAddresses` returns the connection address and addresses named by headers. It uses the last 1,024 entries of `X-Forwarded-For` at most. Entries above 64 bytes are left out.
+
+The schema generator now takes a format on a list of strings. SQL and check judgments validate sizes for records carrying the new key. The description for `krateo.request.source_ips` has changed.
+
+### Deployment Coordination
+
+Writers should send the new key only once the log collector treats it like `krateo.request.source_ips`. Readers must update before writers.
+
+
 ## v0.39.0 — 2027-01-01
 
 ### Audit Schema and Validation Updates
