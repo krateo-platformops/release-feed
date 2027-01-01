@@ -1,3 +1,13 @@
+### [krateo-platformops/sse-proxy 1.13.0](https://github.com/krateo-platformops/sse-proxy/releases/tag/1.13.0) — 2027-01-01
+
+- Added optional sign-in validation for `/events`, `/audit`, `/openapi.json`, and notification streams via `SIGN_IN_CHECK_URL`. Disabled by default.
+- Validation requires Snowplow 1.12.106 or later to set the check address correctly.
+- Returns 401 for session end or missing credentials; 503 for blocked users or unavailable keys.
+
+[full note](notes/sse-proxy.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.333](https://github.com/krateo-platformops/portal/releases/tag/1.8.333) — 2027-01-01
 
 *   **Action Visibility:** Actions that cannot be used are now visible but greyed out, displaying the reason why they are unavailable instead of being hidden.

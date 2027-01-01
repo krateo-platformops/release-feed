@@ -1,3 +1,18 @@
+## 1.13.0 — 2027-01-01
+
+## 1.13.0
+
+## Features
+
+- Added optional sign-in validation for `/events`, `/audit`, `/openapi.json`, and notification streams via `SIGN_IN_CHECK_URL`. Disabled by default.
+- Validation requires Snowplow 1.12.106 or later to set the check address correctly.
+- Returns 401 for session end or missing credentials; 503 for blocked users or unavailable keys.
+- Check results cached for 5 seconds (up to 30 seconds during upstream unavailability); 20,000 token limit.
+- Streams close if sign-in ends, user is blocked, or one minute after last valid check.
+- New config: `SIGN_IN_CHECK_CLEAR_HEADER`, `SIGN_IN_CHECK_ENDING_CAUSES`.
+- `Retry-After` header exposed cross-origin on all routes.
+
+
 ## 1.12.1 — 2026-12-28
 
 ### Breaking
