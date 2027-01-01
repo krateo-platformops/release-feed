@@ -1,3 +1,17 @@
+## 0.18.3 — 2027-01-01
+
+### Usage Quantities and Units
+
+Costs pages, usage tables, and exports now display quantities with human-readable units, such as core-hours, GiB-hours, instance-hours, counts, or amounts. Composition pages show the average price per unit. Where a quantity cannot be calculated, the interface explains why.
+
+Existing costs, prices, ratings, and stored quantities remain unchanged.
+
+### API
+
+*   `GET /v1/showback` and `GET /v1/composition-items` now return `usage`, `usageUnit`, and `usageState`.
+*   A new `usageMetrics` field indicates whether metrics are levels or counts.
+
+
 ## 0.18.2 — 2027-01-01
 
 ## Fixes

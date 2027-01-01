@@ -1,3 +1,13 @@
+### [krateo-platformops/showback 0.18.3](https://github.com/krateo-platformops/showback/releases/tag/0.18.3) — 2027-01-01
+
+Costs pages, usage tables, and exports now display quantities with human-readable units, such as core-hours, GiB-hours, instance-hours, counts, or amounts. Composition pages show the average price per unit. Where a quantity cannot be calculated, the interface explains why.
+Existing costs, prices, ratings, and stored quantities remain unchanged.
+*   `GET /v1/showback` and `GET /v1/composition-items` now return `usage`, `usageUnit`, and `usageState`.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/audit v0.40.0](https://github.com/krateo-platformops/audit/releases/tag/v0.40.0) — 2027-01-01
 
 Events now support an optional `krateo.request.claimed_addresses` field. It records addresses named by `X-Forwarded-For` and `X-Real-Ip` headers in canonical form.
