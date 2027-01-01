@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1109](https://github.com/krateo-platformops/installer/releases/tag/0.3.1109) — 2027-01-01
+
+*   Downgrading to 0.3.1108 requires the `kyverno` and `cert-manager` namespaces to exist if their definitions are served.
+*   Downgrading below 0.3.1104 requires stopping at 0.3.1103 first.
+*   The Installer no longer blocks when a component with its own namespace (e.g., kyverno, cert-manager) is disabled but its definition remains served. Previously, the Installer stayed not Ready with `namespaces "kyverno" not found`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.26.2](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.26.2) — 2027-01-01
 
 - **Redaction of encoded values:** Value-based redaction now covers encoded forms of registered values. Previously, if an encoder rewrote a value (e.g., via JSON escaping), it was not matched against the dump and could appear unredacted. Sensitive data is now hidden regardless of wire formatting.

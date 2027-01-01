@@ -1,3 +1,18 @@
+## 0.3.1109 — 2027-01-01
+
+## 0.3.1109
+
+### Breaking
+
+*   Downgrading to 0.3.1108 requires the `kyverno` and `cert-manager` namespaces to exist if their definitions are served.
+*   Downgrading below 0.3.1104 requires stopping at 0.3.1103 first.
+
+### Fixes
+
+*   The Installer no longer blocks when a component with its own namespace (e.g., kyverno, cert-manager) is disabled but its definition remains served. Previously, the Installer stayed not Ready with `namespaces "kyverno" not found`.
+*   No action is required for upgrades. Manually created namespaces from previous workarounds can remain.
+
+
 ## 0.3.1108 — 2027-01-01
 
 ## Updates
