@@ -1,3 +1,22 @@
+## 0.3.1107 — 2027-01-01
+
+### Breaking
+
+*   **authn configuration:** If you set `componentValues.authn.env.AUTHN_PEOPLE_INCLUDE_ACCOUNT`, remove it. Use `componentValues.authn.people.includeAccount` instead. The chart refuses the old environment variable.
+*   **alert-provider namespaces:** Alerts outside the platform's namespace now see only their own namespace rows. If you have existing Alerts outside the platform namespace, add their namespace to `componentValues.alert-provider.config.platformNamespaces`.
+*   **Request form routing:** If your request form has its own route (`componentValues.identity-lifecycle.accessRequest.intake.route.enabled`), it no longer publishes on a second host. Use the address on the portal's host.
+
+### Updates
+
+*   Updates `authn` to 0.122.0 and `alert-provider` to 0.2.121.
+
+### Changes
+
+*   **authn:** New `status.signInEnded` field on `Person` objects. `status.account` is written when `people.includeAccount` is enabled.
+*   **alert-provider:** Alerts refused by HyperDX now report status and reason. Deleted Alerts are retained until HyperDX removal completes (default 1h). Incident workload lists are bounded.
+*   **Installer:** New option `exposure.strangerRoutes.enabled` allows policies to treat unsigned requests separately via `snowplow-strangers` and `snowplow-preflight` routes.
+
+
 ## 0.3.1106 — 2027-01-01
 
 ## Breaking

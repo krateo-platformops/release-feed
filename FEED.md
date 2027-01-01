@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1107](https://github.com/krateo-platformops/installer/releases/tag/0.3.1107) — 2027-01-01
+
+*   **authn configuration:** If you set `componentValues.authn.env.AUTHN_PEOPLE_INCLUDE_ACCOUNT`, remove it. Use `componentValues.authn.people.includeAccount` instead. The chart refuses the old environment variable.
+*   **alert-provider namespaces:** Alerts outside the platform's namespace now see only their own namespace rows. If you have existing Alerts outside the platform namespace, add their namespace to `componentValues.alert-provider.config.platformNamespaces`.
+*   **Request form routing:** If your request form has its own route (`componentValues.identity-lifecycle.accessRequest.intake.route.enabled`), it no longer publishes on a second host. Use the address on the portal's host.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.26.1](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.26.1) — 2027-01-01
 
 *   Controllers stuck in an unready state due to an older render now correctly receive updates when the provider is upgraded. Previously, the readiness gate incorrectly reported `ResourceUpToDate: true`, preventing the update path from re-rendering the controller.
