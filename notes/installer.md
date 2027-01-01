@@ -1,3 +1,26 @@
+## 0.3.1111 — 2027-01-01
+
+### Breaking
+
+- `otel-collector-tailsampling` 0.1.34 requires Kubernetes 1.30 or later.
+- Custom `otel-collector-daemonset` configurations for `addressMinimisation.audit.exactAddress.actions` or `processors.transform.log_statements` now override chart defaults which have changed. Compare your values with the new defaults.
+- Rollback below 0.3.1104 requires stopping at 0.3.1103 first due to the `gate-writer` component.
+- Leave `auth.sessionCheckUrl` empty unless running snowplow 1.12.106 or later; older versions return 503 errors on all routes.
+- `terminationGracePeriodSeconds` must be at least 30 seconds higher than `lifecycleHooks.preStop.sleep.seconds` (defaults: 75s and 40s).
+- ClickHouse and collectors restart once during update.
+
+### Changes
+
+- Updated observability charts to 3.1.225 and alert-provider to 0.2.124.
+- Platform components without available pods for 10 minutes now open Critical incidents (sign-in, portal, API, gateways). Some metric-based alerts now open incidents that require manual closure upon recovery.
+- Security logs table added (off by default). Enable via `componentValues.krateo-observability.securityLogs.enabled` and related otel-collector settings.
+- `krateo-sse-proxy` can verify sign-in status via `componentValues.krateo-sse-proxy.auth.sessionCheckUrl` (off by default).
+- `alert-provider` now requests corrections only for incorrect report parts by default. Set `config.correctionPatch: false` to request the whole report.
+- Incident analysis now includes reasons for missing verdicts (e.g., API server unresponsive).
+- Audit record addresses named by request headers are shortened like client addresses, except during administrator session takeover.
+- When rolling back, remove new settings from `componentValues` and empty `auth.sessionCheckUrl` before reverting. Open incidents remain open and must be closed manually.
+
+
 ## 0.3.1110 — 2027-01-01
 
 ## Breaking

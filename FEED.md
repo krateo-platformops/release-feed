@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1111](https://github.com/krateo-platformops/installer/releases/tag/0.3.1111) — 2027-01-01
+
+- `otel-collector-tailsampling` 0.1.34 requires Kubernetes 1.30 or later.
+- Custom `otel-collector-daemonset` configurations for `addressMinimisation.audit.exactAddress.actions` or `processors.transform.log_statements` now override chart defaults which have changed. Compare your values with the new defaults.
+- Rollback below 0.3.1104 requires stopping at 0.3.1103 first due to the `gate-writer` component.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/showback 0.18.3](https://github.com/krateo-platformops/showback/releases/tag/0.18.3) — 2027-01-01
 
 Costs pages, usage tables, and exports now display quantities with human-readable units, such as core-hours, GiB-hours, instance-hours, counts, or amounts. Composition pages show the average price per unit. Where a quantity cannot be calculated, the interface explains why.
