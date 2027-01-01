@@ -1,3 +1,13 @@
+### [krateo-platformops/openbao 0.3.0](https://github.com/krateo-platformops/openbao/releases/tag/0.3.0) — 2027-01-01
+
+*   With `unseal.mode shamir`, every server must be unsealed by hand before the next one restarts. Read "Before you upgrade" in CHANGELOG.md before upgrading.
+*   **Readiness:** Sealed servers are no longer `Ready`. Rolling updates stop at the first server that does not open. PodDisruptionBudget protects open servers and allows sealed eviction.
+*   **Self-Initialization:** Added `selfInit` for key store self-initialisation (off by default). Pod 0 asks peers only while it could initialise.
+
+[full note](notes/openbao.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.120](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.120) — 2027-01-01
 
 Alerts outside the release namespace now see only rows of their own namespace. To restore cross-namespace access, you must add the Alert's namespace to `config.platformNamespaces`.

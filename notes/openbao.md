@@ -1,3 +1,17 @@
+## 0.3.0 — 2027-01-01
+
+### Breaking
+
+*   With `unseal.mode shamir`, every server must be unsealed by hand before the next one restarts. Read "Before you upgrade" in CHANGELOG.md before upgrading.
+
+### Changes
+
+*   **Readiness:** Sealed servers are no longer `Ready`. Rolling updates stop at the first server that does not open. PodDisruptionBudget protects open servers and allows sealed eviction.
+*   **Self-Initialization:** Added `selfInit` for key store self-initialisation (off by default). Pod 0 asks peers only while it could initialise.
+*   **Status Job:** Outputs one JSON line at every run. Optional Alerts added.
+*   **Helm Test:** Works with an audience set.
+
+
 ## 0.2.1 — 2026-12-23
 
 ### Breaking
