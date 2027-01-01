@@ -1,3 +1,26 @@
+## 1.8.255 — 2027-01-01
+
+### Breaking
+
+- Install the `frontend-crds` chart of the same version together with the `frontend` chart.
+- Snowplow version 1.12.101 or later is required.
+- The chart value `config.api.SNOWPLOW_IDENTITY_INJECTION` no longer has an effect, though existing values files remain valid.
+
+### Features and Fixes
+
+- Pages indicate when parts may be out of date and offer retry options.
+- Stacked tables respond to keyboard navigation and clicks; one-word headers are read fully, and tags wrap instead of cutting.
+- Builder guide titles wrap on narrow screens.
+- Busy sign-in services display status with seconds until the next try.
+- Pages restored by the browser verify sign-in status.
+- The signed-in person's name is no longer sent with each read; identity is declared via `identityContext`.
+- New optional CRD fields (no defaults):
+  - Form: `submitPost.bodyViewerLanguage` sends visitor language; `textLocales` defines checkbox link words per language.
+  - Markdown: `hideWhenFormNotOffered` hides lines when the adjacent form is not offered.
+  - Builder: Name, start form, and guide can reference a catalog key.
+- Dependency updates include js-yaml and ws.
+
+
 ## 1.8.254 — 2026-12-31
 
 ### Breaking

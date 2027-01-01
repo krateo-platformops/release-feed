@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.255](https://github.com/krateo-platformops/frontend/releases/tag/1.8.255) — 2027-01-01
+
+- Install the `frontend-crds` chart of the same version together with the `frontend` chart.
+- Snowplow version 1.12.101 or later is required.
+- The chart value `config.api.SNOWPLOW_IDENTITY_INJECTION` no longer has an effect, though existing values files remain valid.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.123](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.123) — 2027-01-01
 
 The agent now answers correction requests with only the `howToFix` fields it changes, merging them into the first report instead of requesting a full report refresh.
