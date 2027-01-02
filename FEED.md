@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1118](https://github.com/krateo-platformops/installer/releases/tag/0.3.1118) — 2027-01-02
+
+- Keycloak restarts once during upgrade; sign-in is unavailable until pods are ready.
+- `KeycloakUser` resources with inline password `value` must be updated to use `valueSecretRef` or `secretDataSecretRef` before upgrading. Inline values are now refused.
+- Set `db.cloudnativepg.serviceAccount` to `existing` and define `db.cloudnativepg.imageName` for existing databases before applying. Once set, `imageName` must not be removed.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/frontend 1.8.256](https://github.com/krateo-platformops/frontend/releases/tag/1.8.256) — 2027-01-02
 
 - The assistant's panel now displays publish stages with their state during a build. Stage names follow the selected language.

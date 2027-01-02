@@ -1,3 +1,23 @@
+## 0.3.1118 — 2027-01-02
+
+### Breaking
+- Keycloak restarts once during upgrade; sign-in is unavailable until pods are ready.
+- `KeycloakUser` resources with inline password `value` must be updated to use `valueSecretRef` or `secretDataSecretRef` before upgrading. Inline values are now refused.
+- Set `db.cloudnativepg.serviceAccount` to `existing` and define `db.cloudnativepg.imageName` for existing databases before applying. Once set, `imageName` must not be removed.
+- The Keycloak Operator RoleBinding to the built-in `view` role has been removed.
+- To downgrade below 0.3.1104, you must stop at 0.3.1103 first.
+
+### Changes
+- Updated Keycloak and Keycloak Operator to 0.24.0 (Keycloak 26.8.3).
+- Updated Keycloak Config Kog to 0.39.0.
+- Added `componentValues` for Keycloak shutdown, outgoing HTTP timeouts, CloudNativePG affinity, and External Secrets controller service accounts.
+
+### Fixes
+- Deleted Keycloak groups were incorrectly recreated with new IDs; this is now prevented.
+- Restored databases with recovery enabled now receive a full backup schedule.
+- Keycloak pods now answer for 5 seconds during stop to allow graceful connection termination.
+
+
 ## 0.3.1117 — 2027-01-02
 
 ### Breaking
