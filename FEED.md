@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1121](https://github.com/krateo-platformops/installer/releases/tag/0.3.1121) — 2027-01-02
+
+*   **Downgrade Path:** To downgrade below 0.3.1104, you must stop at 0.3.1103 first.
+*   **Rollback to 0.3.1120:** If `gate-writer` was enabled, set `features.gateWriter` to `false` and remove `componentValues.gate-writer*` settings before downgrading.
+*   **Deprecation:** `childAccess.collectorServiceAccount` is deprecated in `child-platform-profile-crd`. Use `childAccess.readers`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.228](https://github.com/krateo-platformops/observability/releases/tag/3.1.228) — 2027-01-02
 
 - The `auditPage.refreshSeconds` configuration value now accepts integers between 10 and 120.

@@ -1,3 +1,21 @@
+## 0.3.1121 — 2027-01-02
+
+### Breaking
+
+*   **Downgrade Path:** To downgrade below 0.3.1104, you must stop at 0.3.1103 first.
+*   **Rollback to 0.3.1120:** If `gate-writer` was enabled, set `features.gateWriter` to `false` and remove `componentValues.gate-writer*` settings before downgrading.
+*   **Deprecation:** `childAccess.collectorServiceAccount` is deprecated in `child-platform-profile-crd`. Use `childAccess.readers`.
+*   **Custom Versions:** If managing selfservice chart versions independently, update all together. Apply `child-platform-profile-crd` before `child-platform-profile`.
+
+### Changes
+
+*   Updated selfservice charts to 0.2.181 and added `gate-writer-crd`.
+*   **tenant-onboarding:** Child control planes are now counted from Vcluster compositions.
+*   **trial-reaper:** Tenants are only torn down after verifying the user is a person and holds no administrator role.
+*   **git-provider-token / restore-check:** ServiceAccount stores now receive Role and RoleBinding permissions for External Secrets token requests.
+*   **gate-writer:** New feature (off by default) controlled via `features.gateWriter`. Adds report kinds for approvers.
+
+
 ## 0.3.1120 — 2027-01-02
 
 ## Component Updates
