@@ -1,3 +1,23 @@
+## 0.3.1117 — 2027-01-02
+
+### Breaking
+
+- **git-provider 0.19.0:** `secretRef`, `usernameRef`, and `configMapKeyRef` must reference objects in the resource's own namespace. Cross-namespace references are refused.
+- **Kubernetes version:** Kubernetes 1.30 or later is required.
+- **Upgrade:** Count resources requiring changes before updating. If `git-provider` and `git-provider-crd` are in `components`, update both to 0.19.0 or remove both.
+- **Downgrade:** To downgrade below 0.3.1104, stop at 0.3.1103 first. When reverting to 0.3.1116, keep `git-provider` components at 0.19.0.
+
+### Changes
+
+- Updated `git-provider` and `git-provider-crd` from 0.17.0 to 0.19.0.
+- `LocalResource` `fromRef` copies objects only from its own namespace.
+- Credential redirects follow only the same server; moved repositories require a URL update.
+- Sources with a `.git` folder or file below the root now error.
+- Deleting a resource no longer waits for its Secret.
+- `LocalResource` detects commit drift and rewrites files if syncing is enabled.
+- `toRepo.credentials` of a `LocalResource` can be changed in place.
+
+
 ## 0.3.1116 — 2027-01-02
 
 ### Breaking

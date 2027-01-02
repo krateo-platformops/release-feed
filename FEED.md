@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1117](https://github.com/krateo-platformops/installer/releases/tag/0.3.1117) — 2027-01-02
+
+- **git-provider 0.19.0:** `secretRef`, `usernameRef`, and `configMapKeyRef` must reference objects in the resource's own namespace. Cross-namespace references are refused.
+- **Kubernetes version:** Kubernetes 1.30 or later is required.
+- **Upgrade:** Count resources requiring changes before updating. If `git-provider` and `git-provider-crd` are in `components`, update both to 0.19.0 or remove both.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1116](https://github.com/krateo-platformops/installer/releases/tag/0.3.1116) — 2027-01-02
 
 *   **Downgrade Steps:** To downgrade below this version, remove new settings from your values first. Older versions drop them without warning.
