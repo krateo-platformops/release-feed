@@ -1,3 +1,13 @@
+### [krateo-platformops/showback 0.19.1](https://github.com/krateo-platformops/showback/releases/tag/0.19.1) — 2027-01-02
+
+- Usage collector marks are no longer offered as tags.
+- Tenant page Role and RoleBinding objects use new names (`showback-page-access`, `showback-costs-access`, `showback-budgets-access`). An upgrade Job removes the old objects.
+- The default peers of the ingress rule now include the collector's child-reader.
+
+[full note](notes/showback.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.210](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.210) — 2027-01-02
 
 The composition controller no longer remains stuck on "no names found for …" when a kind is served late by the API server. Previously, querying a kind before it was fully available resulted in an empty answer cached for 48 hours or until restart. Empty answers are no longer stored, allowing subsequent passes to retry successfully.

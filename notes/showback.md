@@ -1,3 +1,21 @@
+## 0.19.1 — 2027-01-02
+
+### Breaking
+
+- Usage collector marks are no longer offered as tags.
+- Tenant page Role and RoleBinding objects use new names (`showback-page-access`, `showback-costs-access`, `showback-budgets-access`). An upgrade Job removes the old objects.
+- The default peers of the ingress rule now include the collector's child-reader.
+
+### Features
+
+- The tenant Costs page supports splitting costs by tag using **Group by tag** and **Only this tag** over the tenant's own tags of the month. No configuration is required; downgrading removes the section without data loss.
+
+### Fixes and Changes
+
+- Blocked customer cost roles are emptied and bindings removed when the namespace label `identity.krateo.io/access=none` is present. Removing the label restores them.
+- The coverage line indicates that shown costs can be too low.
+
+
 ## 0.18.3 — 2027-01-01
 
 ### Usage Quantities and Units
