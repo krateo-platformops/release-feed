@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1113](https://github.com/krateo-platformops/installer/releases/tag/0.3.1113) — 2027-01-02
+
+*   **Database Backup:** Back up the showback database before updating. The schema changes on first start.
+*   **Billing Calculation:** Compute amounts may decrease. Billing now uses request alone unless `childReader.useFigures: "bill"` is configured.
+*   **Service Interruption:** Showback restarts during update; cost pages may be unavailable for up to one minute.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.38.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.38.0) — 2027-01-02
 
 - Update the CRDs before applying this release.

@@ -1,3 +1,17 @@
+## 0.3.1113 — 2027-01-02
+
+## Breaking
+
+*   **Database Backup:** Back up the showback database before updating. The schema changes on first start.
+*   **Billing Calculation:** Compute amounts may decrease. Billing now uses request alone unless `childReader.useFigures: "bill"` is configured.
+*   **Service Interruption:** Showback restarts during update; cost pages may be unavailable for up to one minute.
+*   **Rollback:** Reverting to 0.3.1112 requires removing new configuration keys and running a migration job before downgrading.
+
+## Changes
+
+*   Updated showback to 0.18.3 and cmp-usage-collector to 0.15.0. Features include Costs tab, budget limits (off by default), corrected hour counting, and OpenStack blueprint instance tracking. New configuration keys available for TLS, OTel, and metrics.
+
+
 ## 0.3.1112 — 2027-01-02
 
 ### Breaking
