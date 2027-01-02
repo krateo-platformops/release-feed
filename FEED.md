@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.38.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.38.0) — 2027-01-02
+
+- Update the CRDs before applying this release.
+- `UserLifecycle` resources accept a new optional `spec.deletedAccountID` field to identify an account removed from the identity provider.
+- When `userLifecycle.platformUsername.retire` is enabled, the controller ends remaining access and retires the username so it is preserved but unassignable.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.37.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.37.0) — 2027-01-02
 
 - **Groups service:** Group changes are now processed sequentially across all service copies, restoring behavior from version 0.34.2.

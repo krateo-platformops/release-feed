@@ -1,3 +1,18 @@
+## 0.38.0 — 2027-01-02
+
+### Breaking
+
+- Update the CRDs before applying this release.
+
+### Changes
+
+- `UserLifecycle` resources accept a new optional `spec.deletedAccountID` field to identify an account removed from the identity provider.
+- When `userLifecycle.platformUsername.retire` is enabled, the controller ends remaining access and retires the username so it is preserved but unassignable.
+- This action occurs only when the account is gone, no other account holds the username, and authn provides proof linking the username to the ID.
+- `userLifecycle.accountDeletion.requestPolicy` now covers the `deletedAccountID` field.
+- Configurations omitting this field behave as before.
+
+
 ## 0.37.0 — 2027-01-02
 
 ### Changes
