@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1122](https://github.com/krateo-platformops/installer/releases/tag/0.3.1122) — 2027-01-02
+
+*   **Prerequisite:** `krateo-observability` version 0.1.130 or later must run before updating.
+*   **Configuration:** Remove `core-provider.chartInspector.kinds` from your values if set; older charts refuse this setting.
+*   **Rollback:** Rolling back below 0.3.1121 with `gate-writer` enabled requires manually lifting gates via ConfigMap edits before disabling the feature.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/showback 0.19.1](https://github.com/krateo-platformops/showback/releases/tag/0.19.1) — 2027-01-02
 
 - Usage collector marks are no longer offered as tags.

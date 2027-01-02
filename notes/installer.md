@@ -1,3 +1,22 @@
+## 0.3.1122 — 2027-01-02
+
+### Breaking
+
+*   **Prerequisite:** `krateo-observability` version 0.1.130 or later must run before updating.
+*   **Configuration:** Remove `core-provider.chartInspector.kinds` from your values if set; older charts refuse this setting.
+*   **Rollback:** Rolling back below 0.3.1121 with `gate-writer` enabled requires manually lifting gates via ConfigMap edits before disabling the feature.
+
+### Changes
+
+*   **Dependency Update:** Updated `core-provider` and `core-provider-crds` to 2.13.210.
+*   **Application Stall Fix:** Applications no longer stall for 48 hours when a controller requests a kind before Kubernetes serves it. Recovery now occurs within seconds.
+*   **Controller Restarts:** Core providers and composition controllers restart once during the update. Applications continue running without new Helm revisions.
+*   **Retry Logic:** Failed updates or installs retry with growing pauses (up to 10 minutes for Kubernetes refusals, 30 seconds otherwise).
+*   **Authentication:** Refused sign-in tokens are replaced immediately.
+*   **Side Effect:** On platforms not updated since installation, `alert-provider` and `krateo-observability` may receive one extra Helm revision due to Installer update steps.
+*   **New Setting:** `core-provider.chartInspector.kinds.mode` is available (off by default).
+
+
 ## 0.3.1121 — 2027-01-02
 
 ### Breaking
