@@ -1,3 +1,13 @@
+### [krateo-platformops/openbao 0.3.1](https://github.com/krateo-platformops/openbao/releases/tag/0.3.1) — 2027-01-02
+
+*   **Store Isolation:** Deletion rules, request policies, sign-in bindings, and Roles are now named using namespace, release, and a short hash. Multiple stores with the same release name can now run in different namespaces with isolated rules. Upgrading from 0.2.1 ensures exactly one set of these objects remains.
+*   **Backup Status:** The status line and status ConfigMap now report the time of the last successful backup.
+*   **Alerts:** New alerts trigger if a backup is overdue or before the KMIP client certificate expires.
+
+[full note](notes/openbao.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1112](https://github.com/krateo-platformops/installer/releases/tag/0.3.1112) — 2027-01-02
 
 *   Remove the temporary `authn-crd` component entry from your values file if it was added for the 0.3.1111 upgrade.

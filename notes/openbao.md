@@ -1,3 +1,17 @@
+## 0.3.1 — 2027-01-02
+
+### Changes
+
+*   **Store Isolation:** Deletion rules, request policies, sign-in bindings, and Roles are now named using namespace, release, and a short hash. Multiple stores with the same release name can now run in different namespaces with isolated rules. Upgrading from 0.2.1 ensures exactly one set of these objects remains.
+*   **Backup Status:** The status line and status ConfigMap now report the time of the last successful backup.
+*   **Alerts:** New alerts trigger if a backup is overdue or before the KMIP client certificate expires.
+*   **Backup Configuration:**
+    *   Backup login credentials can be copied from another namespace.
+    *   Backup region can be set.
+    *   An admission policy can now preserve the store's volume claims.
+*   **Defaults:** All new options are disabled by default.
+
+
 ## 0.3.0 — 2027-01-01
 
 ### Breaking
