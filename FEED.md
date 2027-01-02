@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.37.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.37.0) — 2027-01-02
+
+- **Groups service:** Group changes are now processed sequentially across all service copies, restoring behavior from version 0.34.2.
+- **People service:** The OpenAPI 3.1 document is now served at `GET <people.prefix>/openapi.json`.
+- **Account list tracking:** The `userLifecycle.accountList` setting (off by default) enables the controller to maintain a list of blocked and deleted accounts in object storage.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/alert-provider 0.2.125](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.125) — 2027-01-02
 
 - The `key-bootstrap` Job now deploys within the release's namespace.

@@ -1,3 +1,16 @@
+## 0.37.0 — 2027-01-02
+
+### Changes
+
+- **Groups service:** Group changes are now processed sequentially across all service copies, restoring behavior from version 0.34.2.
+- **People service:** The OpenAPI 3.1 document is now served at `GET <people.prefix>/openapi.json`.
+- **Account list tracking:** The `userLifecycle.accountList` setting (off by default) enables the controller to maintain a list of blocked and deleted accounts in object storage.
+- **Admin events audit:** The `eventsReader.adminEvents` setting (off by default) enables writing realm admin events to the audit trail.
+- **Dependencies:** Audit library updated to 0.39.0.
+
+With these new settings disabled, rendered objects change only where `groups.enabled` is on. See `docs/log.md` for details, update procedures, and rollback instructions.
+
+
 ## 0.36.0 — 2027-01-02
 
 ### New Features
