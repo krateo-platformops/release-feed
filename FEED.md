@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.38.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.38.1) — 2027-01-02
+
+*   Reads (list or single person) now wait at most five seconds total for identity provider interactions. If unanswered, the service stops querying and returns existing record data.
+*   Errors affecting a specific person mark that row as unknown but allow the reading process to continue for others.
+*   Missing tokens are treated as errors.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1121](https://github.com/krateo-platformops/installer/releases/tag/0.3.1121) — 2027-01-02
 
 *   **Downgrade Path:** To downgrade below 0.3.1104, you must stop at 0.3.1103 first.

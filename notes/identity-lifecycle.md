@@ -1,3 +1,13 @@
+## 0.38.1 — 2027-01-02
+
+### People Service
+
+*   Reads (list or single person) now wait at most five seconds total for identity provider interactions. If unanswered, the service stops querying and returns existing record data.
+*   Errors affecting a specific person mark that row as unknown but allow the reading process to continue for others.
+*   Missing tokens are treated as errors.
+*   Cluster reads are excluded from this timeout limit.
+
+
 ## 0.38.0 — 2027-01-02
 
 ### Breaking
