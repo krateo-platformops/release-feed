@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1124](https://github.com/krateo-platformops/installer/releases/tag/0.3.1124) — 2027-01-02
+
+- Scripts reading `/api-info/names`, `/capabilities`, or `/swagger/doc.json` must now send a token or receive 401.
+- Monitors checking `/readyz` must rely on status code instead of body content.
+- Alerts counting `POST /jq` failures as 5xx must be updated to count 400.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.335](https://github.com/krateo-platformops/portal/releases/tag/1.8.335) — 2027-01-02
 
 Reader roles for developers, SREs, and reader groups now explicitly reference the RESTActions shipped in the release namespace. All three role types derive permissions from a single source list.

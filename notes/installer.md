@@ -1,3 +1,16 @@
+## 0.3.1124 — 2027-01-02
+
+### Breaking
+- Scripts reading `/api-info/names`, `/capabilities`, or `/swagger/doc.json` must now send a token or receive 401.
+- Monitors checking `/readyz` must rely on status code instead of body content.
+- Alerts counting `POST /jq` failures as 5xx must be updated to count 400.
+- If `componentValues.snowplow.cors.allowedOrigins` is set, cookies are allowed only for listed addresses.
+- RESTActions listing across all namespaces without `userAccessFilter` require cluster-wide rights.
+- Rollback below version 0.3.1121 requires manual gate-lifting steps before removing the chart.
+
+Updated snowplow and snowplow-crds to 1.12.114.
+
+
 ## 0.3.1123 — 2027-01-02
 
 ### Bug Fixes
