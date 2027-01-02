@@ -1,3 +1,12 @@
+## 0.2.125 — 2027-01-02
+
+## 0.2.125
+
+### Changes
+- The `key-bootstrap` Job now deploys within the release's namespace.
+- The analysis role now names the four role kinds.
+
+
 ## 0.2.124 — 2027-01-01
 
 ## Breaking

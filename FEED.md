@@ -1,3 +1,12 @@
+### [krateo-platformops/alert-provider 0.2.125](https://github.com/krateo-platformops/alert-provider/releases/tag/0.2.125) — 2027-01-02
+
+- The `key-bootstrap` Job now deploys within the release's namespace.
+- The analysis role now names the four role kinds.
+
+[full note](notes/alert-provider.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.36.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.36.0) — 2027-01-02
 
 *   **Account Deletion:** Accounts can be requested for deletion and withdrawn in the people service. A specific right controls this action.
