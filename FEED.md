@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1123](https://github.com/krateo-platformops/installer/releases/tag/0.3.1123) — 2027-01-02
+
+*   Updates no longer trigger unnecessary Helm revisions for `alert-provider` and `krateo-observability`. Previously, the update step wrote unset settings even when they were absent, leaving empty settings behind. Now, settings are only cleared if present.
+*   Declared `componentValues.keycloak-config-kog.snowplow.restActionsNamespace` and `componentValues.keycloak-config-kog.snowplow.endpointSecretName`. Neither has a default.
+*   The Installer creates the namespace specified in `restActionsNamespace` but refuses names conflicting with other components or starting with `kube-`.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.229](https://github.com/krateo-platformops/observability/releases/tag/3.1.229) — 2027-01-02
 
 The `krateo-observability` chart has been updated to version 0.1.146.

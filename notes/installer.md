@@ -1,3 +1,20 @@
+## 0.3.1123 — 2027-01-02
+
+### Bug Fixes
+*   Updates no longer trigger unnecessary Helm revisions for `alert-provider` and `krateo-observability`. Previously, the update step wrote unset settings even when they were absent, leaving empty settings behind. Now, settings are only cleared if present.
+
+### New Settings
+*   Declared `componentValues.keycloak-config-kog.snowplow.restActionsNamespace` and `componentValues.keycloak-config-kog.snowplow.endpointSecretName`. Neither has a default.
+*   The Installer creates the namespace specified in `restActionsNamespace` but refuses names conflicting with other components or starting with `kube-`.
+*   Current `keycloak-config-kog` (0.39.0) ignores these settings; they are reserved for future versions.
+
+### Downgrade Instructions
+*   **Below 0.3.1122:** Remove `componentValues.keycloak-config-kog.snowplow` from values first. The namespace persists.
+*   **Below 0.3.1121 (with gate-writer):** Lift gates via the `gate-writer-releases` ConfigMap, wait for `gate-writer-status` to show `allReleased`, remove gate-writer values, set `features.gateWriter` to `false`, then downgrade to 0.3.1120.
+*   **Below 0.3.1113:** Stop at 0.3.1115 first and wait for Ready status.
+*   **Below 0.3.1104:** Stop at 0.3.1103 first and wait for Ready status. Older versions do not recognize `zendesk-organisations-crd`, `gate-writer-crd`, or `gate-writer`.
+
+
 ## 0.3.1122 — 2027-01-02
 
 ### Breaking
