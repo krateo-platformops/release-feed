@@ -1,3 +1,22 @@
+## 0.16.0 — 2027-01-02
+
+### Features
+
+**Order Labels as Cost Tags**
+The collector can now propagate order labels as tags on compute and storage records and ledger entries. Enable via `childReader.orderTags.enabled` (off by default).
+*   Only keys on a published list are taken, limited to 16 per order.
+*   Record IDs and quantities remain unchanged.
+*   Ledger entries require showback 0.17.0 or later to display tags; older versions receive entries without tags.
+*   **Operational Note:** Before rolling back with this enabled, switch it off and wait for the next reading.
+
+**OpenStack Condition Events**
+Events ending a condition on the OpenStack object now specify which condition is over.
+
+### Configuration
+
+*   Added `childReader.orderTags.enabled` to control order label propagation.
+
+
 ## 0.15.0 — 2027-01-01
 
 ### OpenStack Usage Records

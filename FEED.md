@@ -1,3 +1,13 @@
+### [krateo-platformops/cmp-usage-collector 0.16.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.16.0) — 2027-01-02
+
+**Order Labels as Cost Tags**
+The collector can now propagate order labels as tags on compute and storage records and ledger entries. Enable via `childReader.orderTags.enabled` (off by default).
+*   Only keys on a published list are taken, limited to 16 per order.
+
+[full note](notes/cmp-usage-collector.md)
+
+---
+
 ### [krateo-platformops/observability 3.1.227](https://github.com/krateo-platformops/observability/releases/tag/3.1.227) — 2027-01-02
 
 *   `krateo-otlp-receiver` 0.1.1 now takes certificates from cert-manager.
