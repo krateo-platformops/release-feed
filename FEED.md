@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.207](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.207) — 2027-01-02
+
+*   **Failed upgrades and installs no longer spam revisions.** Retries now use growing pauses (30s–10m for Kubernetes refusals, 1s–30s for others) instead of ~6 attempts per minute. If you repair a failure externally, request a reconciliation (`krateo.io/reconcile-requested-at`) to avoid waiting up to 10 minutes for the next attempt.
+*   **Authn tokens refresh immediately on 401.** Definitions and compositions no longer stagnate after authn key rotation or ServiceAccount mapping changes. Requires snowplow plumbing v1.36.0+.
+*   **Controller Deployments preserve annotations and labels.** Writes no longer strip `deployment.kubernetes.io/revision` or manual annotations, preventing unnecessary restarts and generation bumps.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1113](https://github.com/krateo-platformops/installer/releases/tag/0.3.1113) — 2027-01-02
 
 *   **Database Backup:** Back up the showback database before updating. The schema changes on first start.

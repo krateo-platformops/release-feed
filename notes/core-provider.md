@@ -1,3 +1,19 @@
+## 2.13.207 — 2027-01-02
+
+### Fixes
+
+*   **Failed upgrades and installs no longer spam revisions.** Retries now use growing pauses (30s–10m for Kubernetes refusals, 1s–30s for others) instead of ~6 attempts per minute. If you repair a failure externally, request a reconciliation (`krateo.io/reconcile-requested-at`) to avoid waiting up to 10 minutes for the next attempt.
+*   **Authn tokens refresh immediately on 401.** Definitions and compositions no longer stagnate after authn key rotation or ServiceAccount mapping changes. Requires snowplow plumbing v1.36.0+.
+*   **Controller Deployments preserve annotations and labels.** Writes no longer strip `deployment.kubernetes.io/revision` or manual annotations, preventing unnecessary restarts and generation bumps.
+*   **RBAC cleanup retains delete rights for existing objects.** Fixes an issue where rollbacks or failed upgrades caused cleanup to lose permissions for objects still present in the cluster.
+*   **Composition version labels remain stable during CRD transitions.** Writes without explicit versions no longer revert compositions to older controller versions during multi-version serving periods.
+*   **Chart-inspector readiness probe uses `/readyz`.** Liveness remains a TCP check. Status messages for recoverable chart refusals (e.g., `lookup`) now indicate recovery is possible.
+
+### Dependencies
+
+*   OpenTelemetry 1.48.0, exporters 0.24.0, and unstructured-runtime v1.52.0.
+
+
 ## 2.13.206 — 2026-12-29
 
 ### Audit Logging
