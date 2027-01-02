@@ -1,3 +1,12 @@
+### [krateo-platformops/portal 1.8.335](https://github.com/krateo-platformops/portal/releases/tag/1.8.335) — 2027-01-02
+
+Reader roles for developers, SREs, and reader groups now explicitly reference the RESTActions shipped in the release namespace. All three role types derive permissions from a single source list.
+A new lint script ensures the permission list, shipped RESTActions, and RBAC roles remain synchronized. Updates to `docs/configuration.md` reflect the current role definitions.
+
+[full note](notes/portal.md)
+
+---
+
 ### [krateo-platformops/oasgen-provider 1.26.3](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.26.3) — 2027-01-02
 
 - Resources no longer remain stuck in the `Creating` state indefinitely when a delegated create fails before leaving the process (e.g., name resolution failure, connection refused). This issue often occurred when the service restarted during creation. Previously, this prevented deletion and required manual annotation removal to recover.

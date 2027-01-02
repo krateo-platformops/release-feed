@@ -1,3 +1,12 @@
+## 1.8.335 — 2027-01-02
+
+### RBAC and RESTAction Alignment
+
+Reader roles for developers, SREs, and reader groups now explicitly reference the RESTActions shipped in the release namespace. All three role types derive permissions from a single source list.
+
+A new lint script ensures the permission list, shipped RESTActions, and RBAC roles remain synchronized. Updates to `docs/configuration.md` reflect the current role definitions.
+
+
 ## 1.8.334 — 2027-01-01
 
 ### Portal Improvements
