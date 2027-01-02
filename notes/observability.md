@@ -1,3 +1,14 @@
+## 3.1.228 — 2027-01-02
+
+### 3.1.228
+
+### Observability Chart 0.1.145
+
+- The `auditPage.refreshSeconds` configuration value now accepts integers between 10 and 120.
+- The `krateo_audit_page` view includes 24 additional columns. Data populates in a secondary table and switches into the main view once daily filling and checks are complete.
+- A new `krateo_audit_page_state` view indicates whether the prepared table is ready, its completion timestamp, and the active column set.
+
+
 ## 3.1.227 — 2027-01-02
 
 *   `krateo-otlp-receiver` 0.1.1 now takes certificates from cert-manager.

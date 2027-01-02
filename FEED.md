@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.228](https://github.com/krateo-platformops/observability/releases/tag/3.1.228) — 2027-01-02
+
+- The `auditPage.refreshSeconds` configuration value now accepts integers between 10 and 120.
+- The `krateo_audit_page` view includes 24 additional columns. Data populates in a secondary table and switches into the main view once daily filling and checks are complete.
+- A new `krateo_audit_page_state` view indicates whether the prepared table is ready, its completion timestamp, and the active column set.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1120](https://github.com/krateo-platformops/installer/releases/tag/0.3.1120) — 2027-01-02
 
 - Updates `oasgen-provider`, `oasgen-provider-crd`, and `controller-render-service` from 1.18.0 to 1.24.2.
