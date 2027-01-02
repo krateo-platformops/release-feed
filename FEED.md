@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.210](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.210) — 2027-01-02
+
+The composition controller no longer remains stuck on "no names found for …" when a kind is served late by the API server. Previously, querying a kind before it was fully available resulted in an empty answer cached for 48 hours or until restart. Empty answers are no longer stored, allowing subsequent passes to retry successfully.
+Chart-inspector no longer fails to delete compositions when a hook of such a kind receives no rule in the derived role.
+- All modules updated from plumbing v1.158.0 to v1.158.1.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.38.1](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.38.1) — 2027-01-02
 
 *   Reads (list or single person) now wait at most five seconds total for identity provider interactions. If unanswered, the service stops querying and returns existing record data.

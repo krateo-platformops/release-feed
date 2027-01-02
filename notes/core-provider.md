@@ -1,3 +1,20 @@
+## 2.13.210 — 2027-01-02
+
+## Fixes
+
+The composition controller no longer remains stuck on "no names found for …" when a kind is served late by the API server. Previously, querying a kind before it was fully available resulted in an empty answer cached for 48 hours or until restart. Empty answers are no longer stored, allowing subsequent passes to retry successfully.
+
+Chart-inspector no longer fails to delete compositions when a hook of such a kind receives no rule in the derived role.
+
+## Dependencies
+
+- All modules updated from plumbing v1.158.0 to v1.158.1.
+
+## Compatibility
+
+Upgrades and downgrades between this version and recent releases (2.13.206, 2.13.194) leave applications `Ready` without writing Helm revisions or refusing requests.
+
+
 ## 2.13.209 — 2027-01-02
 
 ### Chart Inspector Kind Restrictions
