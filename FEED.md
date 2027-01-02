@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1116](https://github.com/krateo-platformops/installer/releases/tag/0.3.1116) — 2027-01-02
+
+*   **Downgrade Steps:** To downgrade below this version, remove new settings from your values first. Older versions drop them without warning.
+    *   To downgrade below `0.3.1113`, stop at `0.3.1113` first (older versions do not recognize `zendesk-organisations-crd`).
+    *   To downgrade below `0.3.1104`, stop at `0.3.1103` first (older versions do not recognize `gate-writer`).
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1115](https://github.com/krateo-platformops/installer/releases/tag/0.3.1115) — 2027-01-02
 
 - If `customRoles.namePrefix` was changed in `krateo-capability-roles`, set `componentValues.portal.adminReadCustomRolePrefix` to the same value.
