@@ -1,3 +1,16 @@
+## 1.26.3 — 2027-01-02
+
+## Fixes
+
+- Resources no longer remain stuck in the `Creating` state indefinitely when a delegated create fails before leaving the process (e.g., name resolution failure, connection refused). This issue often occurred when the service restarted during creation. Previously, this prevented deletion and required manual annotation removal to recover.
+- Connection reuse is disabled for delegated create calls to prevent duplicate provisioning sequences if a connection closes before answering.
+
+## Changes
+
+- The ClusterRole now specifies explicit verbs (`create`, `get`, `update`, `delete`) on ServiceAccounts instead of using wildcards.
+- README install pin updated to match this tag.
+
+
 ## 1.26.2 — 2027-01-01
 
 ## Fixes

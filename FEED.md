@@ -1,3 +1,13 @@
+### [krateo-platformops/oasgen-provider 1.26.3](https://github.com/krateo-platformops/oasgen-provider/releases/tag/1.26.3) — 2027-01-02
+
+- Resources no longer remain stuck in the `Creating` state indefinitely when a delegated create fails before leaving the process (e.g., name resolution failure, connection refused). This issue often occurred when the service restarted during creation. Previously, this prevented deletion and required manual annotation removal to recover.
+- Connection reuse is disabled for delegated create calls to prevent duplicate provisioning sequences if a connection closes before answering.
+- The ClusterRole now specifies explicit verbs (`create`, `get`, `update`, `delete`) on ServiceAccounts instead of using wildcards.
+
+[full note](notes/oasgen-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1123](https://github.com/krateo-platformops/installer/releases/tag/0.3.1123) — 2027-01-02
 
 *   Updates no longer trigger unnecessary Helm revisions for `alert-provider` and `krateo-observability`. Previously, the update step wrote unset settings even when they were absent, leaving empty settings behind. Now, settings are only cleared if present.
