@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1119](https://github.com/krateo-platformops/installer/releases/tag/0.3.1119) — 2027-01-02
+
+*   **Custom Policy Roles:** If you have policies targeting kinds other than Pods, Services, Deployments, StatefulSets, DaemonSets, ReplicaSets, Jobs, or CronJobs, apply the necessary read role before upgrading.
+*   **Downgrade Path:** To downgrade below version 0.3.1104, you must stop at 0.3.1103 first. When downgrading to 0.3.1118, remove `componentValues.kyverno.kyverno.secretTriggers.enabled` from your values.
+*   Updated Kyverno chart from 3.9.6 to 3.9.7.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1118](https://github.com/krateo-platformops/installer/releases/tag/0.3.1118) — 2027-01-02
 
 - Keycloak restarts once during upgrade; sign-in is unavailable until pods are ready.
