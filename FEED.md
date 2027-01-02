@@ -1,3 +1,12 @@
+### [krateo-platformops/core-provider 2.13.208](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.208) — 2027-01-02
+
+The `core-provider` Helm chart now explicitly lists verbs in its ClusterRole. A new test enforces this configuration to prevent broader permissions.
+There are no changes to CRDs, status fields, or controller logic. Upgrade paths have been verified without Helm revision issues or API server refusals.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/cmp-usage-collector 0.16.0](https://github.com/krateo-platformops/cmp-usage-collector/releases/tag/0.16.0) — 2027-01-02
 
 **Order Labels as Cost Tags**

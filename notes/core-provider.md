@@ -1,3 +1,12 @@
+## 2.13.208 — 2027-01-02
+
+## 2.13.208
+
+The `core-provider` Helm chart now explicitly lists verbs in its ClusterRole. A new test enforces this configuration to prevent broader permissions.
+
+There are no changes to CRDs, status fields, or controller logic. Upgrade paths have been verified without Helm revision issues or API server refusals.
+
+
 ## 2.13.207 — 2027-01-02
 
 ### Fixes
