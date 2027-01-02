@@ -1,3 +1,14 @@
+## 0.34.2 — 2027-01-02
+
+### Groups Service
+
+Changes to a single group are now made one after the other. A change holds a Lease from the first read of its group to its end, in every copy of the service.
+
+The Helm chart creates the Leases and the rights to get and update them.
+
+A deletion reads the people once more right before it.
+
+
 ## 0.35.0 — 2027-01-01
 
 ### Breaking

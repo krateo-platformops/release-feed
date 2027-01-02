@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.34.2](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.34.2) — 2027-01-02
+
+Changes to a single group are now made one after the other. A change holds a Lease from the first read of its group to its end, in every copy of the service.
+The Helm chart creates the Leases and the rights to get and update them.
+A deletion reads the people once more right before it.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/portal 1.8.334](https://github.com/krateo-platformops/portal/releases/tag/1.8.334) — 2027-01-01
 
 The audit page now displays labels for more records, shows emergency access details, and indicates who received what. The activity chart counts each record once at the time of first delivery.
