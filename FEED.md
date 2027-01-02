@@ -1,3 +1,13 @@
+### [krateo-platformops/identity-lifecycle 0.36.0](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.36.0) — 2027-01-02
+
+*   **Account Deletion:** Accounts can be requested for deletion and withdrawn in the people service. A specific right controls this action.
+*   **Username Lifecycle:** Usernames can be blocked at authentication when access ends. Upon account deletion, usernames are retired; the name is kept but cannot be reassigned.
+*   **Invitations:** Invitations can be configured to delete after a period.
+
+[full note](notes/identity-lifecycle.md)
+
+---
+
 ### [krateo-platformops/openbao 0.3.1](https://github.com/krateo-platformops/openbao/releases/tag/0.3.1) — 2027-01-02
 
 *   **Store Isolation:** Deletion rules, request policies, sign-in bindings, and Roles are now named using namespace, release, and a short hash. Multiple stores with the same release name can now run in different namespaces with isolated rules. Upgrading from 0.2.1 ensures exactly one set of these objects remains.

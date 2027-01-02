@@ -1,3 +1,18 @@
+## 0.36.0 — 2027-01-02
+
+### New Features
+
+*   **Account Deletion:** Accounts can be requested for deletion and withdrawn in the people service. A specific right controls this action.
+*   **Username Lifecycle:** Usernames can be blocked at authentication when access ends. Upon account deletion, usernames are retired; the name is kept but cannot be reassigned.
+*   **Invitations:** Invitations can be configured to delete after a period.
+*   **Group Memberships:** Memberships with a configured label are left to what they belong to.
+
+### Changes
+
+*   **Audit Records:** The audit library is updated to 0.38.0. Records now name the account by its ID and its realm.
+*   **Configuration:** All new features are disabled by default.
+
+
 ## 0.34.2 — 2027-01-02
 
 ### Groups Service
