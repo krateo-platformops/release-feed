@@ -1,3 +1,13 @@
+## 3.1.227 — 2027-01-02
+
+*   `krateo-otlp-receiver` 0.1.1 now takes certificates from cert-manager.
+*   `clickhouse-operator` 0.1.8 has updated rights in the namespaces it watches.
+*   `otel-collector-daemonset` 0.1.78 node agent reads kubelet `nodes/stats` and `nodes/pods`.
+*   `krateo-observability` 0.1.144 records security log table reads (off by default).
+*   `krateo-store-backup` 0.1.10 adds frequent backup sets and checks of earlier copies (off by default).
+*   `otel-collector-export` updated to 0.1.11.
+
+
 ## 3.1.226 — 2027-01-01
 
 ### Breaking

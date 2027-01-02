@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.227](https://github.com/krateo-platformops/observability/releases/tag/3.1.227) — 2027-01-02
+
+*   `krateo-otlp-receiver` 0.1.1 now takes certificates from cert-manager.
+*   `clickhouse-operator` 0.1.8 has updated rights in the namespaces it watches.
+*   `otel-collector-daemonset` 0.1.78 node agent reads kubelet `nodes/stats` and `nodes/pods`.
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1114](https://github.com/krateo-platformops/installer/releases/tag/0.3.1114) — 2027-01-02
 
 Downgrading to 0.3.1113 or earlier requires manual cleanup. You must remove declared settings from your values and the Installer object before reverting. Specifically, remove all keys under `selfservicePlatform`. If present, even as empty text, the older Installer cannot render charts (conditions `ChartRenderable` and `Ready` become `False`).
