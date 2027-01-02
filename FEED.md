@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1114](https://github.com/krateo-platformops/installer/releases/tag/0.3.1114) — 2027-01-02
+
+Downgrading to 0.3.1113 or earlier requires manual cleanup. You must remove declared settings from your values and the Installer object before reverting. Specifically, remove all keys under `selfservicePlatform`. If present, even as empty text, the older Installer cannot render charts (conditions `ChartRenderable` and `Ready` become `False`).
+*   If `child-tenancy-tenants` was used, end tenancy according to `selfservice-krateo` documentation before removing settings.
+*   To downgrade below 0.3.1104, stop at 0.3.1103 first due to the `gate-writer` component.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.207](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.207) — 2027-01-02
 
 *   **Failed upgrades and installs no longer spam revisions.** Retries now use growing pauses (30s–10m for Kubernetes refusals, 1s–30s for others) instead of ~6 attempts per minute. If you repair a failure externally, request a reconciliation (`krateo.io/reconcile-requested-at`) to avoid waiting up to 10 minutes for the next attempt.

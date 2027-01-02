@@ -1,3 +1,23 @@
+## 0.3.1114 — 2027-01-02
+
+### Breaking
+
+Downgrading to 0.3.1113 or earlier requires manual cleanup. You must remove declared settings from your values and the Installer object before reverting. Specifically, remove all keys under `selfservicePlatform`. If present, even as empty text, the older Installer cannot render charts (conditions `ChartRenderable` and `Ready` become `False`).
+
+*   If `child-tenancy-tenants` was used, end tenancy according to `selfservice-krateo` documentation before removing settings.
+*   To downgrade below 0.3.1104, stop at 0.3.1103 first due to the `gate-writer` component.
+
+This release declares new settings in `selfservicePlatform` and `componentValues` for use with later chart versions. No component versions are bumped, and no defaults change. Settings have no effect until explicitly set.
+
+New settings include:
+*   `selfservicePlatform`: `child-tenancy-tenants`, `child-tenancy-compositions`, `child-tenancy-own-namespaces`, `child-tenancy-ended`, `openstack-console-requires-acr`.
+*   `componentValues`: Keys for `selfservice-status`, `child-platform-profile`, `tenant-onboarding`, `krateo-capability-roles`, `cmp-usage-collector`, and `external-secrets` (specifically `rbac.serviceAccountTokenCreate`).
+
+Unknown settings set in these paths are dropped by the Installer; the component remains Ready using chart defaults. The Installer object condition `FieldsDeclared` becomes `False` if unknown fields are present.
+
+When patching settings immediately after update, specify the version in the resource (`installers.<version>.composition.krateo.io`) to prevent older versions from dropping the fields.
+
+
 ## 0.3.1113 — 2027-01-02
 
 ## Breaking
