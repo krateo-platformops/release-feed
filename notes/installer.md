@@ -1,3 +1,20 @@
+## 0.3.1115 — 2027-01-02
+
+### Breaking
+- If `customRoles.namePrefix` was changed in `krateo-capability-roles`, set `componentValues.portal.adminReadCustomRolePrefix` to the same value.
+- To downgrade to 0.3.1114, remove `componentValues.portal.adminReadCustomRolePrefix`, `componentValues.resources-page.logsNamespace`, and `componentValues.clusters-page.serviceDeskNamespace` from values first.
+- To downgrade below 0.3.1104, stop at 0.3.1103 first.
+
+### Changes
+- Updated portal and pages to 1.8.334.
+- Unavailable actions are greyed out with reasons instead of hidden.
+- Sidebar numbers are visible again; pages with identical names in different namespaces have separate entries.
+- Service desk queue lists requests from all organizations to authorized readers.
+- Blueprint status page opens after submitting a new version; deleting blueprints indicate status.
+- Failed reads name HTTP status and content; compositions with unknown state explain why.
+- Audit page labels more records, shows emergency access, and counts each record once in activity charts.
+
+
 ## 0.3.1114 — 2027-01-02
 
 ### Breaking

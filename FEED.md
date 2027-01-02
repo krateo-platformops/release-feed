@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1115](https://github.com/krateo-platformops/installer/releases/tag/0.3.1115) — 2027-01-02
+
+- If `customRoles.namePrefix` was changed in `krateo-capability-roles`, set `componentValues.portal.adminReadCustomRolePrefix` to the same value.
+- To downgrade to 0.3.1114, remove `componentValues.portal.adminReadCustomRolePrefix`, `componentValues.resources-page.logsNamespace`, and `componentValues.clusters-page.serviceDeskNamespace` from values first.
+- To downgrade below 0.3.1104, stop at 0.3.1103 first.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.208](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.208) — 2027-01-02
 
 The `core-provider` Helm chart now explicitly lists verbs in its ClusterRole. A new test enforces this configuration to prevent broader permissions.
