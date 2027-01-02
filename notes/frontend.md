@@ -1,3 +1,22 @@
+## 1.8.256 — 2027-01-02
+
+### User Interface
+- The assistant's panel now displays publish stages with their state during a build. Stage names follow the selected language.
+- Long notes in list rows wrap within the row.
+- On mobile, the date range calendar opens next to the field and stays within the window.
+- Input fields have clearer borders, focused sortable column headers are indicated, and row menu buttons are easier to select.
+- Background list reads no longer display a loading sign below the list.
+- Data fetching logic updated: external figures reload on page open, return, time range change, or reload, but not when opening drawers or tabs on the same page.
+- Decimal numbers use the language-specific decimal mark. Prices per unit show up to six decimals.
+- Updated English and Italian translations for charts, audit, cost, and support pages.
+
+### For Administrators
+- New optional fields are available in widget CRDs:
+  - `Flex`: `items[].extras` passes request extras to child widgets.
+  - `Table`: `hidden` allows a table to declare itself undrawn.
+- Install the `frontend-crds` chart of the same version together with the frontend chart.
+
+
 ## 1.8.255 — 2027-01-01
 
 ### Breaking

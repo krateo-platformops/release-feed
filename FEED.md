@@ -1,3 +1,13 @@
+### [krateo-platformops/frontend 1.8.256](https://github.com/krateo-platformops/frontend/releases/tag/1.8.256) — 2027-01-02
+
+- The assistant's panel now displays publish stages with their state during a build. Stage names follow the selected language.
+- Long notes in list rows wrap within the row.
+- On mobile, the date range calendar opens next to the field and stays within the window.
+
+[full note](notes/frontend.md)
+
+---
+
 ### [krateo-platformops/core-provider 2.13.209](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.209) — 2027-01-02
 
 A new setting `chartInspector.kinds.mode` controls which Kubernetes kinds the chart-inspector can read. The default is `off`, preserving previous rendering behavior.
