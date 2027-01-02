@@ -1,3 +1,24 @@
+## 2.13.209 — 2027-01-02
+
+### Chart Inspector Kind Restrictions
+
+A new setting `chartInspector.kinds.mode` controls which Kubernetes kinds the chart-inspector can read. The default is `off`, preserving previous rendering behavior.
+
+*   **`on`**: Reads only kinds listed in the chart, cluster CRDs, and `chartInspector.kinds.additional`.
+*   **`report`**: Reads every kind but logs what `on` would restrict.
+
+When `on`, core-provider maintains a second ClusterRole for cluster CRD kinds (get, list, watch). This role is owned by the chart's binding and removed when the mode returns to `off`.
+
+### Behavioral Changes
+
+*   **Ready Message**: In every mode, the `Ready` status message now says "chart-inspector could not assess it" instead of "gave no answer" when assessment is unavailable.
+*   **Composition Waiting**: If a kind is not readable, chart-inspector returns HTTP 503 `KindNotReadableYet`. The composition waits as if the inspector gave no answer.
+*   **Requirements**: Mode `on` requires `serviceAccount.create: true`.
+*   **Limits**: Secrets remain on the allowed list. Remote target chart-inspector copies read every kind in every mode.
+
+No CRD changes or new Ready reason/status fields were introduced.
+
+
 ## 2.13.208 — 2027-01-02
 
 ## 2.13.208

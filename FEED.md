@@ -1,3 +1,13 @@
+### [krateo-platformops/core-provider 2.13.209](https://github.com/krateo-platformops/core-provider/releases/tag/2.13.209) — 2027-01-02
+
+A new setting `chartInspector.kinds.mode` controls which Kubernetes kinds the chart-inspector can read. The default is `off`, preserving previous rendering behavior.
+*   **`on`**: Reads only kinds listed in the chart, cluster CRDs, and `chartInspector.kinds.additional`.
+*   **`report`**: Reads every kind but logs what `on` would restrict.
+
+[full note](notes/core-provider.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1117](https://github.com/krateo-platformops/installer/releases/tag/0.3.1117) — 2027-01-02
 
 - **git-provider 0.19.0:** `secretRef`, `usernameRef`, and `configMapKeyRef` must reference objects in the resource's own namespace. Cross-namespace references are refused.
