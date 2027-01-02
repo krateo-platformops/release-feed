@@ -1,3 +1,13 @@
+### [krateo-platformops/observability 3.1.229](https://github.com/krateo-platformops/observability/releases/tag/3.1.229) — 2027-01-02
+
+The `krateo-observability` chart has been updated to version 0.1.146.
+**Audit Page Table Enhancements**
+The `krateo_audit_page` view now supports a third set of columns (columns_version 3). The prepared table includes six new fields:
+
+[full note](notes/observability.md)
+
+---
+
 ### [krateo-platformops/installer 0.3.1122](https://github.com/krateo-platformops/installer/releases/tag/0.3.1122) — 2027-01-02
 
 *   **Prerequisite:** `krateo-observability` version 0.1.130 or later must run before updating.

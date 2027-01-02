@@ -1,3 +1,20 @@
+## 3.1.229 — 2027-01-02
+
+### krateo-observability Chart 0.1.146
+
+The `krateo-observability` chart has been updated to version 0.1.146.
+
+**Audit Page Table Enhancements**
+The `krateo_audit_page` view now supports a third set of columns (columns_version 3). The prepared table includes six new fields:
+*   Impersonator flag (whether a record names an impersonator of the identity provider)
+*   Impersonator name and ID
+*   Acting user ID
+*   Decision reason
+*   Identity provider resource path
+
+The view transitions to the new table structure automatically once populated and checked. Documentation in `docs/audit-page-table.md` describes the column sets and update process.
+
+
 ## 3.1.228 — 2027-01-02
 
 ### 3.1.228
