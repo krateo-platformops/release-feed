@@ -1,3 +1,15 @@
+## 0.3.1112 — 2027-01-02
+
+### Breaking
+*   Remove the temporary `authn-crd` component entry from your values file if it was added for the 0.3.1111 upgrade.
+
+### Changes
+*   Updated `authn` and `authn-crds` to 0.126.0.
+*   Enables username moving and retirement, account hashing in tokens, and new audit counters.
+*   Requires `otel-collector-daemonset` 0.1.75+ for username moves and audit library 0.38.0+ for custom audit tools.
+*   Defaults differ from Installer 0.3.1105 and older: kubeconfig not returned in sign-in responses; username names omitted from audit records.
+
+
 ## 0.3.1111 — 2027-01-01
 
 ### Breaking

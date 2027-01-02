@@ -1,3 +1,13 @@
+### [krateo-platformops/installer 0.3.1112](https://github.com/krateo-platformops/installer/releases/tag/0.3.1112) — 2027-01-02
+
+*   Remove the temporary `authn-crd` component entry from your values file if it was added for the 0.3.1111 upgrade.
+*   Updated `authn` and `authn-crds` to 0.126.0.
+*   Enables username moving and retirement, account hashing in tokens, and new audit counters.
+
+[full note](notes/installer.md)
+
+---
+
 ### [krateo-platformops/identity-lifecycle 0.34.2](https://github.com/krateo-platformops/identity-lifecycle/releases/tag/0.34.2) — 2027-01-02
 
 Changes to a single group are now made one after the other. A change holds a Lease from the first read of its group to its end, in every copy of the service.
